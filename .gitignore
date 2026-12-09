@@ -21,3 +21,4 @@ __pycache__/
 .agents/skills/design-taste-frontend/
 .agents/skills/impeccable/
 .taste-skill/
+.claude/
