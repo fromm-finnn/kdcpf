@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fromm-finnn · 포트폴리오 & 데일리 작업 일지</title>
+  <meta name="description" content="매일 만들고, 배우고, 남기는 개인 포트폴리오 및 작업 일지 아카이브" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-name">fromm-finnn</a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#projects">프로젝트</a>
+        <a href="#logs">데일리 로그</a>
+        <a href="#how-to-log">기록 방법</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="테마 전환" title="라이트/다크 모드 전환">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-label" id="theme-label">다크</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero / Profile -->
+    <section class="hero" aria-label="소개">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-badge">기록 중</span>
+      </div>
+      <h1 class="hero-title" id="hero-headline"></h1>
+      <p class="hero-bio" id="hero-bio"></p>
+
+      <div class="focus-list" id="focus-list" aria-label="관심 분야"></div>
+
+      <div class="hero-actions">
+        <a href="#logs" class="btn btn-primary">데일리 로그 보기</a>
+        <a href="#projects" class="btn btn-secondary">대표 프로젝트 보기</a>
+        <div class="external-links" id="external-links"></div>
+      </div>
+
+      <div class="stats-grid" aria-label="기록 요약 통계">
+        <div class="stat-card">
+          <span class="stat-label">대표 프로젝트</span>
+          <strong class="stat-value" id="stat-projects">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">누적 작업 일지</span>
+          <strong class="stat-value" id="stat-logs">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">기록 시작일</span>
+          <strong class="stat-value mono" id="stat-started">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 · SELECTED WORK</span>
+          <h2 id="projects-heading">대표 프로젝트</h2>
+        </div>
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="프로젝트 카테고리 필터"></div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Daily Work Log Section -->
+    <section id="logs" class="section" aria-labelledby="logs-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 · DAILY WORK LOG</span>
+          <h2 id="logs-heading">데일리 작업 일지</h2>
+        </div>
+        <div class="log-controls">
+          <div class="search-box">
+            <input
+              type="search"
+              id="log-search"
+              placeholder="제목, 내용, 태그 검색..."
+              aria-label="작업 일지 검색"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar log-filter-bar" id="log-filters" role="tablist" aria-label="작업 일지 카테고리 필터"></div>
+      <div class="timeline" id="log-timeline"></div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Quick Guide for Adding Logs -->
+    <section id="how-to-log" class="section guide-section" aria-labelledby="guide-heading">
+      <div class="guide-card">
+        <div class="guide-left">
+          <span class="eyebrow">WORKFLOW</span>
+          <h2 id="guide-heading">오늘 한 일, 이렇게 쌓아갑니다</h2>
+          <p>
+            모든 프로젝트와 일일 기록은 <code>data/portfolio-data.js</code> 파일 하나로 관리됩니다.
+            Orca에서 이 프로젝트 폴더를 열고 <strong>"오늘 한 일 기록해줘"</strong>라고 말하면,
+            AI가 <code>add-work-log</code> 스킬을 사용해 새 카드를 자동으로 추가합니다.
+          </p>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="mono step-idx">01</span>
+            <span>오늘 한 일·배운 점을 편하게 말하기</span>
+          </div>
+          <div class="guide-step">
+            <span class="mono step-idx">02</span>
+            <span>Diff 화면으로 추가된 기록 확인</span>
+          </div>
+          <div class="guide-step">
+            <span class="mono step-idx">03</span>
+            <span>커밋 & 배포로 나만의 기록 영구 보관</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy"></span>
+      <span class="mono footer-note">Built with ai-workspace-hub</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta" id="modal-meta"></div>
+          <h3 id="modal-title"></h3>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-block">
+          <h4>핵심 내용 & 성과</h4>
+          <ul class="bullet-list" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-block">
+          <h4>사용 도구 & 스택</h4>
+          <div class="tag-row" id="modal-stack"></div>
+        </div>
+
+        <div class="modal-block" id="modal-related-wrap">
+          <h4>관련 데일리 작업 일지</h4>
+          <div class="related-logs" id="modal-related-logs"></div>
+        </div>
+
+        <div class="modal-links" id="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

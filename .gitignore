@@ -1,0 +1,17 @@
+# 환경 변수 및 민감 정보 (절대 커밋 금지)
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node / Python 기본 캐시
+node_modules/
+__pycache__/
+.venv/
