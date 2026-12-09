@@ -19,6 +19,14 @@ const sodaFigures = [
   }
 ];
 
+const sodaCompressionFigure = {
+  src: "assets/fig-soda-compression.png",
+  alt: "SODA 모델의 단계별 온디바이스 경량화(139 MB에서 4 MB)와 4채널 INT8 오차 검증 도식",
+  badge: "Fig. 3 · Compression",
+  title: "단계별 온디바이스 경량화 (139 MB → 4 MB)",
+  caption: "DS · LLC · CR · INT8 PTQ 단계별 경량화로 3.8M 파라미터(~97% 절감) 달성 및 4채널 Soundr 대비 거리 63%·방향 79% 오차 절감"
+};
+
 const unlearningFigures = [
   {
     src: "assets/fig-unlearning-concept.png",
@@ -45,19 +53,60 @@ const trafficFigure = {
 };
 
 const kslFigure = {
-  src: "assets/fig-ksl-ui.png",
-  alt: "한국수어 입력과 번역 결과를 표시하는 실시간 웹 화면의 익명화 도식",
-  badge: "System UI",
-  title: "한국수어 실시간 웹 번역 데모 화면",
-  caption: "ResNet-101 + BiLSTM(99.3%) 모델을 ONNX · FastAPI · CUDA Docker로 서빙한 실시간 웹 인터페이스(익명화 도식)"
+  src: "assets/fig-ksl-system.png",
+  alt: "한국수어 9개 단어 영상 증강, ResNet+BiLSTM 모델 비교, ONNX·CUDA Docker 24배 GPU 가속 파이프라인 도식",
+  badge: "System & Benchmark",
+  title: "한국수어(KSL) End-to-End 인식 & GPU 서빙 파이프라인",
+  caption: "7종 동영상 증강 · ResNet-18/101 + BiLSTM 정확도 비교(98.1% / 99.3%) 및 ONNX · NVIDIA-Docker GPU 24배 가속(120ms → 5ms)"
 };
 
-const song2Figure = {
-  src: "assets/fig-song2-demo.png",
-  alt: "SONG2 개인화 멀티모달 캐릭터 AI의 실제 대화, 감정 표정 전환 및 음성 재생 화면",
-  badge: "SONG2 · Live UI",
-  title: "SONG2 대화 · 감정 표정 · 음성 재생 화면",
-  caption: "Gemini LLM 구조화 출력과 6종 감정 표현, Qwen3-TTS 개인화 참조 음성 합성을 결합한 순차 응답 UI"
+const song2Figures = [
+  {
+    src: "assets/fig-song2-demo.png",
+    alt: "SONG2 개인화 멀티모달 캐릭터 AI의 실제 대화, 감정 표정 전환 및 음성 재생 화면",
+    badge: "SONG2 · Live UI",
+    title: "SONG2 대화 · 감정 표정 · 음성 재생 화면",
+    caption: "Gemini LLM 구조화 출력과 6종 감정 표현, Qwen3-TTS 개인화 참조 음성 합성을 결합한 순차 응답 UI"
+  },
+  {
+    src: "assets/fig-song2-arch.png",
+    alt: "SONG2의 Gemini 구조화 출력, 6종 표정 전환, Qwen3-TTS 개인화 음성 합성 및 14.2% 지연 단축 아키텍처",
+    badge: "SONG2 · Architecture",
+    title: "멀티모달 순차 응답 아키텍처 & TTS 지연 최적화",
+    caption: "텍스트·표정 우선 표시(3.08초) + 동의 기반 참조 음성 검수 및 로컬 TTS 처리 시간 14.2% 단축(18.05s → 15.49s)"
+  }
+];
+
+const deepfakeFigure = {
+  src: "assets/fig-deepfake-moe.png",
+  alt: "Wav2Vec SSL, AASIST 그래프 인코더, Self-Routed Unsupervised MoE 및 3단계 Seen/Unseen 평가 설계 도식",
+  badge: "Architecture · MoE",
+  title: "SSL + AASIST + Bonafide-Centric MoE 탐지 구조",
+  caption: "Wav2Vec 2.0 + AASIST + Self-Routed MoE 아키텍처 및 ASVspoof(Seen) · DFADD(Open-set) · 상용 LLM TTS(Closed-set) 3단계 평가 설계"
+};
+
+const timeseriesFigure = {
+  src: "assets/fig-timeseries-chronos.png",
+  alt: "연속형·이진·범주형 혼합 다변량 시계열을 동결된 Chronos-2 백본으로 이상 탐지하는 파이프라인 도식",
+  badge: "Pipeline · Zero-Retraining",
+  title: "Chronos-2 기반 혼합형 다변량 시계열 이상 탐지 구조",
+  caption: "백본 재학습 없이 채널별 보정 · 변수 유형별 스코어링 · 안정적 Score Fusion으로 혼합형 다변량 시계열 이상 탐지"
+};
+
+const industrialAdFigure = {
+  src: "assets/fig-industrial-ad.png",
+  alt: "YOLO 검사 영역 탐지, CRAD 결함 검출 및 정상·결함 특징 결합 이상 이미지 합성 이중 트랙 도식",
+  badge: "Dual-Track Pipeline",
+  title: "YOLO·CRAD 산업 결함 검출 & 이상 이미지 합성 구조",
+  caption: "검사 영역(ROI) 탐지 → 메모리 기반 결함 판정(CRAD) 파이프라인과 희소 결함 보완용 특징 결합 이미지 합성 연구"
+};
+
+const aiScannerFigure = {
+  src: "assets/fig-ai-scanner.png",
+  alt: "3시점 카메라 입력, OpenCV 차영상·형태학 자동 크롭 및 3개 카메라 분류기 앙상블 무인결제 상품 인식 도식",
+  badge: "Multi-View Pipeline",
+  title: "다중 시점 무인결제 상품 분리 & 3-View 앙상블 구조",
+  caption: "L/R/T 3시점 카메라 입력 → OpenCV 차영상·형태학 자동 크롭(Detectron2/Mask R-CNN 비교) → 카메라별 분류기 앙상블"
 };
 
 const authFlowFigures = [
@@ -103,11 +152,11 @@ window.PORTFOLIO_DATA = {
   },
 
   featuredFigures: [
-    ...sodaFigures.map((figure) => ({ ...figure, href: "#/research", linkLabel: "연구 보기" })),
-    { ...unlearningFigures[1], href: "#/research", linkLabel: "연구 보기" },
-    { ...song2Figure, href: "#/project/proj-song2", linkLabel: "SONG2 보기" },
+    ...sodaFigures.map((figure) => ({ ...figure, href: "#/project/proj-soda", linkLabel: "SODA 보기" })),
+    { ...unlearningFigures[1], href: "#/project/proj-unlearning", linkLabel: "Unlearning 보기" },
+    { ...song2Figures[0], href: "#/project/proj-song2", linkLabel: "SONG2 보기" },
     { ...authFlowFigures[1], href: "#/project/proj-auth-flow", linkLabel: "AUTH FLOW 보기" },
-    { ...kslFigure, href: "#/project/proj-ksl", linkLabel: "프로젝트 보기" }
+    { ...kslFigure, href: "#/project/proj-ksl", linkLabel: "KSL 보기" }
   ],
 
   publications: [
@@ -200,7 +249,7 @@ window.PORTFOLIO_DATA = {
       period: "2026.12 — 현재",
       organization: "Personal Project · Independent Research Prototype",
       summary: "페르소나·대화 맥락·메모리 기반의 캐릭터 대화에 감정별 시각 표현(6종)과 동의 기반 개인화 음성 합성(Qwen3-TTS)을 결합한 멀티모달 캐릭터 AI 프로토타입입니다.",
-      figures: [song2Figure],
+      figures: song2Figures,
       highlights: [
         "Gemini LLM 구조화 출력(대사·감정·발화 스타일)과 음성 합성 대기 중 텍스트·표정을 먼저 보여주는 순차 응답 UX 설계",
         "pyannote.audio · Faster-Whisper 기반 동의 검증 참조 음성 후보 검토·비교 파이프라인 구축",
@@ -301,11 +350,12 @@ window.PORTFOLIO_DATA = {
       period: "2024.09 — 2025.07",
       organization: "성균관대학교 / 삼성리서치 · 석사학위 연구 (기여도 100%)",
       summary: "2–4채널 소수 마이크 환경에서 화자의 위치·발화 방향(DOV)과 소리 도래 방향(DOA)을 하나의 경량 모델로 공동 추정하는 석사학위 및 삼성리서치 전략산학 연구입니다.",
-      figures: sodaFigures,
+      figures: [...sodaFigures, sodaCompressionFigure],
       highlights: [
-        "3D 좌표 기반 누락 DOA 라벨 생성, 공유 CNN–LSTM–Attention 백본 및 위치 조건부 듀얼 헤드 설계·검증 주도",
-        "동일 4채널 비교(Table 1): 단일 과제 대비 멀티태스크로 DOV 7.2° → 5.8°, DOA 9.5° → 6.1° 개선",
-        "채널 축소·프루닝·INT8 PTQ 경량화 적용(Table 2: 131 MB → 4 MB) 및 ICASSP 2026 제1저자 채택"
+        "DOV 단독 레이블 한계를 새 녹음 없이 기존 3D 좌표 재해석으로 해결: DOA 라벨 생성 및 배열 기준 상대 좌표계(M-DOV) 재구성",
+        "공유 CNN–LSTM–Attention 백본과 3D 위치 조건부(Position-Conditioned) DOV·DOA 듀얼 헤드 설계·검증 주도",
+        "동일 4채널 비교(Table 1): 단일 과제 대비 멀티태스크로 DOV 7.2° → 5.8°, DOA 9.5° → 6.1° 개선 (최고 Joint M-DOV: 0.08m / 6.1° / 6.3°)",
+        "단계별 온디바이스 경량화(Base 139 MB → +DS 129 MB → +LLC 51 MB → +CR 14 MB → +INT8 4 MB, 3.8M params, ~97% 절감) · ICASSP 2026 제1저자"
       ],
       links: [
         { label: "IEEE DOI", url: "https://doi.org/10.1109/ICASSP55912.2026.11460456" },
@@ -345,11 +395,12 @@ window.PORTFOLIO_DATA = {
       status: "산학 연구 완료",
       period: "2025.08 — 2026.08",
       organization: "성균관대학교 / 삼성리서치 전략산학 (기여도 100%)",
-      summary: "상용·오픈소스 TTS로 생성된 합성 음성과 실제 발화(Bonafide)를 판별하기 위해 평가 데이터셋을 구축하고, 자기지도 음성 표현과 탐지 아키텍처의 일반화 성능을 비교 연구한 산학 과제입니다. (사내 비공개 수치는 제외)",
+      summary: "상용·오픈소스 TTS로 생성된 합성 음성과 실제 발화(Bonafide)를 판별하기 위해 Seen(ASVspoof) · Unseen Open-set(DFADD) · Unseen Closed-set(상용 LLM TTS) 3단계 평가 체계를 구축하고, Wav2Vec + AASIST 및 Self-Routed MoE 탐지 구조를 연구한 산학 과제입니다. (사내 비공개 수치 제외)",
+      figures: [deepfakeFigure],
       highlights: [
-        "상용·오픈소스 TTS 기반 다중 조건 평가 데이터셋 설계 및 구축 주도",
-        "Wav2Vec 음성 표현과 AASIST · Mixture of Experts(MoE) 등 탐지 구조 비교 실험 및 일반화·오탐 분석 수행",
-        "산학 과제 목표 기준을 충족하는 탐지 파이프라인 검증 완료 (보안상 사내 실험 수치는 비공개)"
+        "스펙트럼·위상 불연속성 및 고주파 왜곡 단서를 기반으로 ASVspoof 2019/2021/5(LA), DFADD(Diffusion D1–D3 · Flow-Matching F1–F2), 상용 LLM TTS(ElevenLabs · Gemini) 평가 파이프라인 구축",
+        "단일 AASIST 대비 Wav2Vec 2.0 SSL 특징 추출기 결합으로 Seen/Unseen 일반화 성능 향상 검증 및 t-SNE 기반 코덱 도메인 격차(Dev ↔ Eval) 분석",
+        "공유 AASIST 인코더 + Bonafide Expert(One-Class) + Self-Routed Unsupervised MoE(Load Balancing · Bonafide-Centric Fusion) 구조 설계 및 직무발명서 제출"
       ],
       stack: ["Wav2Vec", "AASIST", "MoE", "Speech Security", "PyTorch"]
     },
@@ -363,10 +414,11 @@ window.PORTFOLIO_DATA = {
       period: "2026.04 — 2026.08",
       organization: "성균관대학교 / 삼성리서치 산학연구 (기여도 100%)",
       summary: "연속형·이진·범주형 변수가 섞인 다변량 시계열에서 백본 재학습 없이 예측 기반 시계열 파운데이션 모델(Chronos-2)을 이상 탐지에 적용하는 방법을 설계·주도한 산학 연구입니다. (사내 비공개 수치는 제외)",
+      figures: [timeseriesFigure],
       highlights: [
         "Chronos-2 백본을 동결(Freeze)한 상태에서 연속형·이진·범주형 각 변수 특성에 맞는 채널별 보정 기법 설계",
-        "변수 유형별 이상 스코어링과 안정적 점수 결합(Score Fusion) 알고리즘을 단독 설계·구현",
-        "혼합형 시계열 이상 탐지 벤치마크에서 기존 대비 의미 있는 탐지 성능 향상 확인 (세부 사내 실험 수치 비공개)"
+        "변수 유형마다 다른 오차 분포를 보정하는 Type-Aware 이상 스코어링 및 안정적 점수 결합(Stable Score Fusion) 단독 설계·구현",
+        "TSB-AD-M 혼합형 다변량 이상 탐지 벤치마크에서 추론 단계 적응만으로 유의미한 성능 향상 검증 (세부 사내 실험 수치 비공개)"
       ],
       stack: ["Chronos-2", "PyTorch", "Time-Series", "Anomaly Detection", "Score Fusion"]
     },
@@ -402,10 +454,11 @@ window.PORTFOLIO_DATA = {
       period: "2023.09 — 2026.08",
       organization: "성균관대학교 / SEMES 산학연구 (기여도 20%)",
       summary: "산업 공정 영상에서 검사 영역(ROI)을 탐지해 결함을 검출하고, 희소한 결함 데이터를 보완하기 위해 정상·결함 특징을 결합한 이상 이미지 합성을 연구한 장기 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
+      figures: [industrialAdFigure],
       highlights: [
-        "YOLO 기반 검사 영역 검출 및 CRAD(Continuous Memory Representation for Anomaly Detection) 결함 검사 파이프라인 기여",
-        "정상 이미지 특징과 결함 특징을 결합해 학습용 이상 이미지를 생성하는 결함 합성 연구 참여",
-        "산업 데이터 대상 팀 검증 완료 및 2025년 이상 이미지 합성 논문 학회 투고 참여 (사내 정량 수치 비공개)"
+        "YOLO 기반 검사 영역(ROI) 자동 탐지 및 CRAD(Continuous Memory Representation for Anomaly Detection) 결함 검출 파이프라인 기여",
+        "희소 결함 데이터 부족을 보완하기 위해 정상 영상 특징과 결함 특징을 결합하는 이상 이미지 합성 연구 참여",
+        "산업 공정 데이터 대상 팀 검증 완료 및 2025년 이상 이미지 합성 학회 논문 투고 참여 (사내 정량 수치 비공개)"
       ],
       stack: ["YOLO", "CRAD", "Anomaly Detection", "Defect Synthesis", "PyTorch"]
     },
@@ -418,12 +471,12 @@ window.PORTFOLIO_DATA = {
       status: "최우수작품상",
       period: "2023.09 — 2024.01",
       organization: "성균관대학교 종합설계프로젝트 · 4인 팀 (기여도 60%)",
-      summary: "단어형 한국수어 9개 클래스를 분류하고 실시간 웹 데모로 서빙한 엔드투엔드 시스템. 영상 데이터셋 구축·증강 실험과 ONNX 변환·GPU 서빙 파이프라인을 담당했습니다.",
+      summary: "일상 한국수어 9개 단어(안녕하세요·연락하다·반갑다·수고하다·다음·감기·다시·조심하세요·만나다)를 영상으로 실시간 분류하고 GPU 웹 서비스로 배포한 종합설계 최우수작품상 프로젝트입니다.",
       figures: [kslFigure],
       highlights: [
-        "프레임별 CNN/ResNet 특징 추출 → BiLSTM 시퀀스 모델링 (증강 ResNet-101 테스트 정확도 99.3%)",
-        "MATLAB 모델을 ONNX로 변환 후 FastAPI · CUDA · NVIDIA Docker로 GPU 서빙 구축",
-        "모델 추론 시간 0.12s(CPU) → 0.005s(GPU)로 약 24배 단축 (추론 구간 기준) · 2023 졸업작품 최우수작품상 수상"
+        "다양한 각도로 9개 수어 단어 영상 자체 촬영(Train:Val:Test = 6:2:2) 및 7종 동영상 단위 증강(밝기·노이즈·속도 0.5–2×·그레이스케일·컬러지터·인코딩·회전 ±10°) 설계",
+        "6종 CNN 백본(AlexNet 59.4% ~ ResNet-101 94.1%) 및 하이퍼파라미터(FPS·Batch·Optimizer·LR·BiLSTM Units·Dropout) 체계적 비교: 증강 적용 ResNet-101 99.3%(672 MB), 경량 ResNet-18 98.1%(187 MB, +5.9%p 향상)",
+        "MATLAB(.mat) 모델을 ONNX로 변환 후 NVIDIA-Docker(CUDA·cuDNN) + FastAPI 실시간 스트리밍 추론 서버 구축: 모델 추론 시간 0.12s(CPU, 8 FPS) → 0.005s(GPU, 200 FPS, 24배 가속)"
       ],
       stack: ["MATLAB", "ResNet", "BiLSTM", "ONNX", "FastAPI", "CUDA", "Docker"]
     },
@@ -437,10 +490,11 @@ window.PORTFOLIO_DATA = {
       period: "2022.03 — 2023.05",
       organization: "성균관대학교 / 기산전자 산학연구 (기여도 50%)",
       summary: "다중 카메라 무인결제 환경에서 여러 상품이 함께 놓인 장면으로부터 개별 상품을 자동 크롭·분리하고, 카메라별 분류기 결과를 앙상블해 상품을 인식하는 파이프라인을 개발한 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
+      figures: [aiScannerFigure],
       highlights: [
-        "OpenCV 차영상 및 형태학(Morphology) 연산을 활용한 다중 상품 자동 크롭·객체 분리 파이프라인 개발",
-        "Detectron2(PyTorch) · Mask R-CNN 기반 객체 분할 대안 모델 성능 비교 평가 수행",
-        "3개 시점(L/R/T) 카메라별 분류기 결과 앙상블 결합 기여 및 산학 기술이전 1건 참여"
+        "L/R/T 3시점 RGB·Depth 다중 상품 장면에서 OpenCV 배경 차영상 및 형태학(Morphology) 연산으로 개별 상품 자동 크롭·객체 분리 파이프라인 개발",
+        "신규 상품 추가 환경에서의 일반화·속도 비교를 위해 PyTorch Detectron2 · Mask R-CNN 기반 객체 분할 대안 모델 성능 평가 수행",
+        "가림(Occlusion)·라벨 회전 보완용 3시점 카메라별 분류기 앙상블 결합 기여 및 기산전자 산학 기술이전 1건 참여"
       ],
       stack: ["OpenCV", "Detectron2", "Mask R-CNN", "Multi-View Ensemble", "PyTorch"]
     }
