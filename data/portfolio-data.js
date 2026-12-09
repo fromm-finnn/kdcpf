@@ -191,6 +191,23 @@ window.PORTFOLIO_DATA = {
 
   logs: [
     {
+      id: "log-20261209-04",
+      date: "2026-12-09",
+      title: "Orca 3대장 오케스트레이션 · 송이 봇 · MCP 4종 & PC +202 GB 대통합",
+      category: "AI 환경",
+      summary: "Claude Code·Codex·Antigravity 병렬 오케스트레이션과 전담 매니저 봇(송이), MCP 4종 연결을 완료하고, 로컬 PC를 사람+AI 공용 3구역 구조로 대통합하며 C드라이브 201.9 GB를 확보했습니다.",
+      done: [
+        "전역 스킬 3종 구축: baoyu-youtube-transcript(유튜브 5편 분석), init-project(새 프로젝트 3초 생성기), file-organizer",
+        "첫 Orca 병렬 오케스트레이션 성공(Codex 구성 점검 + Claude 설계 동시 실행) 및 개선안 AGENTS.md 반영",
+        "전담 매니저 봇 '송이'(Claude Opus 5.5 + 커스텀 토끼 아바타) 생성 및 MCP 4종(GitHub·Google Drive·Notion·Figma) 연동",
+        "로컬 PC 3구역 AI-Native 대통합(projects/career-hub·creative-hub·my-portfolio·srpg + Documents/Archive + Downloads 루트 0개) 및 C드라이브 +201.9 GB 확보",
+        "오늘 전체 작업 과정을 다이어그램 포함 블로그 포스팅(docs/blog-2026-12-09.md)으로 정리"
+      ],
+      learned: "에이전트의 체감 속도는 디스크 속도가 아니라 '폴더를 헤매지 않는 구조(WORKSPACE_MAP.md + INDEX.md)'에서 나오며, 직접 오케스트레이션 툴을 짜기보다 Orca + 공통 규칙 2장 조합이 압도적으로 효율적입니다.",
+      next: "송이 봇에 WORKSPACE_MAP을 기억시키고, 매일 작업 내용을 다이어그램과 함께 블로그·포트폴리오에 꾸준히 누적하기",
+      tags: ["Orca", "Orchestration", "MCP", "Bot", "Workspace", "Cleanup"]
+    },
+    {
       id: "log-20261209-03",
       date: "2026-12-09",
       title: "실제 이력·논문 정리 및 UI/UX 디자인 스킬 3종 적용 리디자인",
