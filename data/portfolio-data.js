@@ -126,11 +126,36 @@ const authFlowFigures = [
   }
 ];
 
+const workspaceHubFigure = {
+  src: "assets/art-workspace-hub.jpg",
+  alt: "중앙 코어를 중심으로 세 개의 에이전트 노드가 연결된 통합 AI 작업 환경 아키텍처 아트",
+  badge: "Architecture Art",
+  title: "멀티 에이전트 관제 허브 비주얼 아키텍처",
+  caption: "Orca 관제탑 아래에서 Claude Code · Codex · Antigravity가 공통 규칙과 MCP로 협업하는 구조"
+};
+
+const srpgFigure = {
+  src: "assets/art-srpg.jpg",
+  alt: "네이비 석재 타일과 도자기 피규어, 전술 카드가 떠 있는 인디 SRPG 아이소메트릭 디오라마 아트",
+  badge: "Concept Diorama",
+  title: "SRPG 전술 보드 · 피규어 · 카드 시스템 컨셉",
+  caption: "3D 피규어·카드 물리 흔들림과 캠프·의상 스탯을 결합해 개발 중인 인디 전략 게임 프로토타입"
+};
+
+const portfolioArtFigure = {
+  src: "assets/art-hero-acoustic.jpg",
+  alt: "순백 배경 위 딥 네이비 음향 파동 조각과 정밀 센서 배열을 표현한 에디토리얼 3D 아트워크",
+  badge: "Editorial Art",
+  title: "Spatial Acoustics & Minimal Archive 키 비주얼",
+  caption: "음성·공간 음향 연구와 매일의 엔지니어링 기록을 화이트·네이비 에디토리얼 미감으로 엮은 대표 아트워크"
+};
+
 window.PORTFOLIO_DATA = {
   profile: {
     nameKo: "김동찬",
     nameEn: "Dongchan Kim",
     photo: "assets/profile-dongchan.jpg",
+    heroArt: "assets/art-hero-acoustic.jpg",
     handle: "fromm-finnn",
     role: "AI Researcher · Audio Processing, Multimodal AI & Machine Unlearning",
     affiliation: "IRIS Lab, 성균관대학교 전기컴퓨터공학과 석사",
@@ -170,6 +195,12 @@ window.PORTFOLIO_DATA = {
       authors: "Dongchan Kim, Jonguk Yoo, Kangseok Choi, Chang Woo Han, Hoon-Young Cho, Jong Hwan Ko",
       summary: "2–4채널 소수 마이크로 화자가 바라보는 방향(DOV)과 소리가 들어오는 방향(DOA)을 동시에 추정하는 통합 프레임워크. 3D 위치 기반 DOA 라벨 생성, 공유 CNN–LSTM–Attention 백본과 듀얼 태스크 헤드, 경량화(INT8 PTQ·프루닝) 검증을 주도했습니다.",
       contribution: "데이터 구축 및 DOA 라벨 생성 · 통합 모델 설계 · 경량화 및 정량 검증 주도",
+      story: {
+        oneLiner: "마이크 4개만으로 '화자가 어디에 있고 어느 쪽을 보고 말하는지' 동시에 맞히는 4MB 초경량 공간 음향 AI",
+        why: "거실에 TV·스피커·에어컨이 여러 대 있을 때, 사용자가 누구를 보며 말했는지 알아내려면 기존에는 마이크 16개짜리 대형 장비가 필요했습니다.",
+        how: "새 녹음 없이 기존 3D 위치 좌표로 '소리 도래 방향(DOA)' 정답을 새로 만들어내고, 화자 위치를 먼저 추정한 뒤 방향을 예측하는 통합 모델과 4단계 경량화(139MB→4MB)를 설계했습니다.",
+        result: "동일 4채널 기준 거리 오차를 0.43m에서 0.13m로 줄이고, 4MB 초경량 INT8 모델에서도 기존 대비 거리 63%·방향 79% 오차 절감을 달성해 세계 최대 음향학회 ICASSP 2026 제1저자로 채택됐습니다."
+      },
       figures: sodaFigures,
       metrics: [
         { label: "동일 4ch Z-DOV 거리 오차", value: "0.43m → 0.13m", note: "재현 Soundr 대비 Single-task SODA" },
@@ -192,6 +223,12 @@ window.PORTFOLIO_DATA = {
       authors: "Taesoo Kim, Jinju Kim, Dongchan Kim, Gyeong-Moon Park, Jong Hwan Ko",
       summary: "Zero-Shot 음성 합성 모델에서 특정 화자의 음성 복제만 선택적으로 억제하면서 나머지 화자의 합성 품질은 유지하는 화자 언러닝 연구. 문헌 조사와 Negative Gradient·KL-divergence 기준 방법 재현 및 trade-off 평가를 담당했습니다.",
       contribution: "문헌 조사 · Negative Gradient / KL-divergence 베이스라인 재현 및 trade-off 평가",
+      story: {
+        oneLiner: "'내 목소리는 복제하지 마' 요청을 AI 음성 모델에 반영해 특정 화자만 선택적으로 잊게 만드는 프라이버시 기술",
+        why: "요즘 AI는 3초짜리 샘플만 있어도 누구의 목소리든 복제합니다. 하지만 특정인이 복제를 거부할 때마다 거대 AI 모델을 처음부터 다시 학습시키는 건 사실상 불가능합니다.",
+        how: "거부 요청된 화자 음성이 입력되면 원래 목소리 대신 무작위 화자 음색으로 출력하도록 유도하는 Guided Unlearning을 제안하고, 기존 기준 기법(NG·KL)을 직접 재현해 '망각 효과 vs 일반 품질 유지' 균형을 검증했습니다.",
+        result: "지정된 10명의 목소리 복제 유사도를 0.169까지 크게 낮추면서도 다른 사람들의 음성 품질은 원본 대비 2.8% 수준만 변화시켜 ICML 2025·NeurIPS 2025 Workshop 게재 및 특허 출원으로 이어졌습니다."
+      },
       figures: unlearningFigures,
       metrics: [
         { label: "Forget 화자 유사도 (SIM-F)", value: "0.169", note: "LibriHeavy 10명 forget 팀 결과 (TGU, Table 1)" },
@@ -215,6 +252,12 @@ window.PORTFOLIO_DATA = {
       authors: "Hyeonmin Lee*, Dongchan Kim*, Donggyu Beom*, Gyurin Byun, Van-Vi Vo, Hyunseung Choo",
       summary: "ConvLSTM의 시공간 표현과 Graph Attention Network(GAT)의 서비스 간 관계 표현을 결합해 네트워크 트래픽 예측과 이상 공격 유형 분류를 함께 수행한 하이브리드 모델 연구입니다.",
       contribution: "ConvLSTM + GAT 하이브리드 모델 연구 참여 및 IMCOM 2025 공동 제1저자",
+      story: {
+        oneLiner: "네트워크 트래픽의 시간 흐름과 서비스 간 연결 구조를 함께 읽어 사이버 공격 유형을 더 정확히 잡아내는 하이브리드 AI",
+        why: "사이버 공격은 단일 서버가 아니라 여러 포트와 프로토콜을 타고 퍼집니다. 기존 모델은 시간 흐름만 보느라 서비스 간 연결 관계를 놓치는 한계가 있었습니다.",
+        how: "트래픽의 시간·공간 패턴을 읽는 ConvLSTM에 프로토콜·포트 간 연결망을 학습하는 그래프 어텐션(GAT)과 불균형 공격을 잘 잡는 Focal Loss를 결합했습니다.",
+        result: "CICIDS2018 벤치마크에서 공격 분류 성능(Macro F1)을 13.3% 상대 향상(0.5008→0.5675)시켰고, 트래픽 예측 오차와의 균형(trade-off)까지 분석해 IMCOM 2025 공동 제1저자로 발표했습니다."
+      },
       figures: [trafficFigure],
       diagramKey: "traffic-hybrid",
       metrics: [
@@ -243,12 +286,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-song2",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
+      tone: "studio",
+      toneLabel: "Multimodal Character AI · Voice UX",
+      cover: "assets/fig-song2-demo.png",
       title: "SONG2: 개인화 멀티모달 캐릭터 AI (Multimodal Character AI)",
       category: "멀티모달 AI · 음성",
       status: "진행 중",
       period: "2026.12 — 현재",
       organization: "Personal Project · Independent Research Prototype",
       summary: "페르소나·대화 맥락·메모리 기반의 캐릭터 대화에 감정별 시각 표현(6종)과 동의 기반 개인화 음성 합성(Qwen3-TTS)을 결합한 멀티모달 캐릭터 AI 프로토타입입니다.",
+      story: {
+        oneLiner: "대화 맥락을 기억하고 6가지 표정과 개인화된 목소리로 자연스럽게 답하는 캐릭터 AI",
+        why: "기존 캐릭터 챗봇은 텍스트만 주고받거나, 음성이 붙어도 기다리는 시간이 길고 화자 동의·권한 관리가 느슨해 실제 서비스로 쓰기 어려웠습니다.",
+        how: "한 번의 Gemini 호출로 대사·감정·말투를 동시에 뽑아 텍스트와 감정 표정을 먼저(3.08초) 보여주고, 뒤이어 동의 검수를 통과한 참조 음성으로 Qwen3-TTS 음성을 재생하는 순차 응답 UX를 만들었습니다.",
+        result: "로컬 TTS 처리 시간을 14.2%(18.05초→15.49초) 단축하고, 음성 분석·복제·공개 권한을 분리한 검수 화면과 소스 코드·시연 영상을 공개했습니다.",
+        metrics: [
+          { value: "-14.2%", label: "로컬 TTS 처리 단축", sub: "18.05s → 15.49s (warm 5회)" },
+          { value: "3.08s", label: "텍스트·표정 우선 응답", sub: "대기 체감 완화 순차 UX" },
+          { value: "6종", label: "감정별 시각 표현", sub: "동의 검수 기반 참조 음성" }
+        ],
+        takeaway: "음성 모델 최적화뿐 아니라 '기다림을 덜 느끼게 하는 UX'와 '윤리적 음성 동의 체계'까지 제품 단위로 설계했습니다."
+      },
       figures: song2Figures,
       highlights: [
         "Gemini LLM 구조화 출력(대사·감정·발화 스타일)과 음성 합성 대기 중 텍스트·표정을 먼저 보여주는 순차 응답 UX 설계",
@@ -266,12 +324,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-auth-flow",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
+      tone: "fintech",
+      toneLabel: "Authentication UX · Operations AI",
+      cover: "assets/fig-authflow-home.png",
       title: "AUTH FLOW: 지능형 비대면 인증 UX & 운영 관제 프로토타입",
       category: "서비스 기획 · AI UX",
       status: "진행 중",
       period: "2026.12 — 현재",
       organization: "Personal Project · Service Planning Prototype",
       summary: "모바일 금융 비대면 신분증 촬영 실패 원인을 브라우저 Canvas 2D에서 실시간 진단해 원인별 행동 안내와 대체 인증 경로를 제시하고, 운영 퍼널 대시보드와 개선 리포트까지 통합 설계한 독립 프로토타입입니다.",
+      story: {
+        oneLiner: "비대면 촬영이 자꾸 실패해 포기하는 고객을 원인을 짚어 도와주고, 운영팀에 개선 리포트까지 주는 인증 UX",
+        why: "모바일 금융에서 신분증 촬영이 실패하면 '다시 찍어주세요'만 반복돼 고객이 원인을 모른 채 이탈하는 문제가 잦습니다.",
+        how: "브라우저 안에서 이미지를 저장하지 않고 실시간으로 빛 반사·흐림·기울기·어두움을 진단해 '카드를 살짝 기울여 보세요'처럼 한 번에 하나의 행동을 안내하고, 연속 2회 실패 시 상담원 대체 경로를 열어주며 운영 대시보드로 병목을 집계합니다.",
+        result: "합성 고정 평가 180장에서 저조도·과노출·기울기 20/20, 빛 반사 19/20, 흐림 17/20을 검출했고, 정상 이미지 오탐(2/20)까지 투명하게 분석해 개선 실험을 문서화했습니다.",
+        metrics: [
+          { value: "19/20", label: "빛 반사 후보 검출", sub: "합성 고정 평가 180장 검증" },
+          { value: "17/20", label: "흐림(Blur) 검출", sub: "저조도·과노출·기울기 20/20" },
+          { value: "Zero", label: "서버 이미지 저장", sub: "브라우저 내 로컬 분석 설계" }
+        ],
+        takeaway: "AI 품질 지표(검출률·오탐률)를 고객 행동 안내, 예외 정책, 운영 대시보드 KPI까지 하나의 서비스 흐름으로 연결했습니다."
+      },
       figures: authFlowFigures,
       highlights: [
         "촬영 품질 분석과 모의 본인확인 절차를 분리하고, 연속 2회 실패 시 상담원 대체 경로를 제공하는 인증 UX·정책 설계 (브라우저 내 비저장 처리)",
@@ -289,12 +362,28 @@ window.PORTFOLIO_DATA = {
       id: "proj-my-portfolio",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
+      tone: "editorial",
+      toneLabel: "Editorial Web Archive · Static SPA",
+      cover: "assets/art-hero-acoustic.jpg",
       title: "개인 포트폴리오 & 날짜별 작업 블로그 아카이브",
       category: "웹 개발 · AI 워크플로",
       status: "운영 중",
       period: "2026.12 — 현재",
       organization: "Personal Project",
       summary: "연구 이력과 매일의 개발·자동화·창작 기록을 날짜별·프로젝트별 개별 페이지로 연동해 쌓아가는 정적 웹사이트입니다.",
+      figures: [portfolioArtFigure],
+      story: {
+        oneLiner: "논문·프로젝트 이력과 매일의 성장 기록을 서버 없이 한눈에 탐색하는 나만의 에디토리얼 웹 아카이브",
+        why: "PDF 이력서는 정적이고, 매일 진행하는 실험과 개발 기록은 노트에 흩어져 '내가 무엇을 꾸준히 만들어왔는지' 한곳에서 보여주기 어려웠습니다.",
+        how: "데이터 파일 1개(portfolio-data.js)만 갱신하면 홈·날짜별 블로그·프로젝트 전용 페이지·연구·이력이 양방향으로 자동 연결되는 무설치 정적 멀티페이지 웹을 설계하고, Claude Code Opus와 Codex 협업으로 디자인을 고도화했습니다.",
+        result: "개인 5개·대학/산학 8개 총 13개 프로젝트와 16종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
+        metrics: [
+          { value: "13개", label: "수록 프로젝트", sub: "개인 5 · 대학/산학 8 분리" },
+          { value: "7개", label: "전용 페이지 라우트", sub: "날짜별 · 프로젝트별 양방향 연동" },
+          { value: "0초", label: "서버 설치 비용", sub: "로컬 즉시 실행 · Private 백업" }
+        ],
+        takeaway: "AI 에이전트와 협업해 콘텐츠 구조화, 디자인 시스템, 자동 기록 스킬까지 하나로 묶은 지속 가능한 개인 플랫폼입니다."
+      },
       diagramKeys: ["ai-architecture"],
       highlights: [
         "서버 설치 없이 즉시 열리는 해시 라우팅 멀티 페이지 구조(홈 · 연구 · 프로젝트 상세 · 날짜별 블로그 · 이력)",
@@ -307,12 +396,28 @@ window.PORTFOLIO_DATA = {
       id: "proj-ai-workspace-hub",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
+      tone: "command",
+      toneLabel: "Multi-Agent Orchestration · AI-Native OS",
+      cover: "assets/art-workspace-hub.jpg",
       title: "통합 AI 작업 환경 허브 (ai-workspace-hub)",
       category: "AI 워크플로",
       status: "운영 중",
       period: "2026.12 — 현재",
       organization: "Personal Project",
       summary: "Orca 관제탑 아래에서 Claude Code, Codex, Antigravity와 전담 매니저 봇(송이)을 공통 규칙(AGENTS.md)과 인수인계 문서(STATUS.md), 전역 스킬, MCP 4종으로 통합 운영하는 개인 AI-Native 작업 허브입니다.",
+      figures: [workspaceHubFigure],
+      story: {
+        oneLiner: "Claude · Codex · Antigravity 3대 AI를 하나의 팀처럼 지휘하고 맥락이 끊기지 않게 만든 개인 AI 관제실",
+        why: "AI 도구를 여러 개 쓰다 보면 대화 맥락이 흩어지고, 파일 폴더가 어지러워 매번 처음부터 다시 설명해야 하는 비효율이 컸습니다.",
+        how: "모든 AI가 공통으로 읽는 규칙서(AGENTS.md), 인수인계서(STATUS.md), 폴더 지도(WORKSPACE_MAP.md)를 만들고 Orca 병렬 오케스트레이션 + 전담 봇(송이) + MCP 4종(GitHub·Drive·Notion·Figma)을 연결했습니다.",
+        result: "Codex와 Claude Code가 충돌 없이 동시 협업하는 워크플로를 실전 검증했고, 로컬 PC를 3구역 AI-Native 구조로 대통합해 C드라이브 201.9GB를 확보했습니다.",
+        metrics: [
+          { value: "3대장+봇", label: "멀티 에이전트 팀", sub: "Claude · Codex · Antigravity · 송이" },
+          { value: "MCP 4종", label: "외부 도구 연결", sub: "GitHub · Drive · Notion · Figma" },
+          { value: "+201.9 GB", label: "로컬 환경 정비", sub: "3구역 아키텍처 · Downloads 루트 0개" }
+        ],
+        takeaway: "AI를 단순 채팅 도구가 아니라 '규칙·지도·안전장치로 움직이는 병렬 엔지니어링 조직'으로 운영하는 시스템을 구축했습니다."
+      },
       diagramKeys: ["ai-architecture", "three-zone-cleanup"],
       highlights: [
         "Orca 병렬 오케스트레이션 검증(Codex + Claude Code 동시 협업) 및 충돌 방지 규칙 정립",
@@ -325,12 +430,28 @@ window.PORTFOLIO_DATA = {
       id: "proj-srpg",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
+      tone: "tactical",
+      toneLabel: "Indie Tactical Game · Interactive Prototype",
+      cover: "assets/art-srpg.jpg",
       title: "SRPG 인디 게임 프로토타입 (srpg)",
       category: "게임 · 창작",
       status: "진행 중",
       period: "2026.12 — 현재",
       organization: "Personal Project",
       summary: "AI 에이전트와 협업해 제작 중인 3D 피규어·카드·캠프·RPG 스탯 기반 인디 전략 게임 프로젝트입니다.",
+      figures: [srpgFigure],
+      story: {
+        oneLiner: "손맛 있는 피규어·카드 물리 연출과 캠프·의상 육성을 결합해 AI와 함께 만드는 인디 전략 RPG",
+        why: "연구와 엔지니어링 역량을 넘어, 직접 재미있게 플레이할 수 있는 인터랙티브 게임 세계를 AI 협업 개발로 완성해 보고 싶었습니다.",
+        how: "카드와 3D 피규어가 자연스럽게 흔들리는 물리 감각(dangle physics)과 의상·RPG 스탯, 캠프 확장 및 핸드북 UI를 모듈별로 쪼개 전용 Git 워크스페이스에서 반복 프로토타이핑하고 있습니다.",
+        result: "핵심 인터랙션·스탯·캠프 시스템을 동작하는 프로토타입으로 구현했고, 향후 Orca Worktree 기반으로 기능·아트·밸런스를 병렬 확장할 준비를 마쳤습니다.",
+        metrics: [
+          { value: "Physics", label: "피규어·카드 손맛", sub: "Dangle Physics 인터랙션" },
+          { value: "RPG Loop", label: "육성·캠프 시스템", sub: "의상 스탯 · 캠프 확장 · 핸드북" },
+          { value: "Git + AI", label: "전용 워크스페이스", sub: "projects/srpg 이관 완료" }
+        ],
+        takeaway: "복잡한 인터랙티브 상태와 시각 연출을 AI 에이전트와 함께 빠르게 프로토타이핑하고 검증하는 창작 실험실입니다."
+      },
       highlights: [
         "카드·피규어 물리 흔들림(dangle physics), RPG·의상 스탯, 캠프 확장 및 핸드북 UI 구현",
         "전용 projects/srpg 워크스페이스로 이관 완료(Git 히스토리 및 AGENTS.md 보존)",
@@ -344,12 +465,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-soda",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "acoustic",
+      toneLabel: "Spatial Acoustics · ICASSP 2026 First Author",
+      cover: "assets/fig-soda-scenario.png",
       title: "SODA: 화자 발화 방향(DOV) 및 도래 방향(DOA) 공동 추정",
       category: "공간 음향 · 모델 경량화",
       status: "ICASSP 2026 제1저자",
       period: "2024.09 — 2025.07",
       organization: "성균관대학교 / 삼성리서치 · 석사학위 연구 (기여도 100%)",
       summary: "2–4채널 소수 마이크 환경에서 화자의 위치·발화 방향(DOV)과 소리 도래 방향(DOA)을 하나의 경량 모델로 공동 추정하는 석사학위 및 삼성리서치 전략산학 연구입니다.",
+      story: {
+        oneLiner: "마이크 4개만으로 '화자가 어디에 있고 어느 기기를 보며 말했는지' 동시에 맞히는 4MB 초경량 공간 음향 AI",
+        why: "거실에 TV·스피커·에어컨이 여러 대 있을 때 사용자가 어느 기기를 보고 말했는지 파악하려면 기존에는 마이크 16개짜리 무거운 장비와 별도 모델 2개가 필요했습니다.",
+        how: "새 녹음 없이 기존 3D 위치 좌표를 기하학적으로 재해석해 소리 도래 방향(DOA) 정답을 생성하고, 화자 3D 위치를 먼저 예측한 뒤 그 위치를 조건으로 두 방향을 함께 추정하는 통합 모델과 4단계 경량화(139MB→4MB)를 주도했습니다.",
+        result: "동일 4채널 환경에서 거리 오차를 0.43m→0.13m로 대폭 줄이고, 4MB INT8 초경량 모델에서도 기존 대비 거리 63%·방향 79% 오차 절감을 달성해 ICASSP 2026 제1저자로 채택됐습니다.",
+        metrics: [
+          { value: "139 → 4 MB", label: "모델 크기 ~97% 절감", sub: "3.8M params · INT8 경량화" },
+          { value: "0.43 → 0.13m", label: "동일 4ch 거리 오차", sub: "Table 1 Single-task SODA" },
+          { value: "5.8° / 6.1°", label: "공동 학습 DOV / DOA", sub: "단일 과제 대비 동시 개선" }
+        ],
+        takeaway: "데이터가 부족할 때는 좌표를 재해석하고, 모델이 무거울 때는 4단계 경량화로 끝까지 실사용 크기로 줄여낸 대표 연구입니다."
+      },
       figures: [...sodaFigures, sodaCompressionFigure],
       highlights: [
         "DOV 단독 레이블 한계를 새 녹음 없이 기존 3D 좌표 재해석으로 해결: DOA 라벨 생성 및 배열 기준 상대 좌표계(M-DOV) 재구성",
@@ -367,12 +503,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-unlearning",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "privacy",
+      toneLabel: "Voice Privacy · ICML 2025 & Patent",
+      cover: "assets/fig-unlearning-concept.png",
       title: "Speaker Identity Unlearning for Zero-Shot TTS",
       category: "음성 프라이버시 · 머신 언러닝",
       status: "ICML · NeurIPS WS · 특허 출원",
       period: "2024.10 — 2025.03",
       organization: "성균관대 IRIS Lab / 고려대 VGI Lab 공동연구 (기여도 20%)",
       summary: "Zero-Shot 음성 합성 모델에서 특정 화자의 음성 복제 능력만 선택적으로 제거하면서 나머지 화자의 합성 품질은 보존하는 화자 언러닝 공동 연구입니다.",
+      story: {
+        oneLiner: "'내 목소리는 복제하지 마세요' 요청을 AI에 반영해 특정 화자만 선택적으로 잊게 만드는 음성 프라이버시 기술",
+        why: "몇 초짜리 음성만으로 누구의 목소리든 흉내 내는 Zero-Shot TTS가 보급되면서, 무단 보이스 피싱·초상권 침해를 막기 위해 '특정 화자만 복제 금지'하는 안전장치가 필요해졌습니다.",
+        how: "지정된 화자 음성이 들어오면 원음 대신 무작위 화자 음색으로 유도하는 Guided Unlearning 연구팀에서, 선행 문헌 분석과 Negative Gradient·KL-divergence 기준 방법 재현 및 품질-망각 균형(trade-off) 평가를 담당했습니다.",
+        result: "Forget 대상 10명의 목소리 유사도를 0.169까지 억제하면서도 Remain 화자 품질은 원본 대비 2.8% 수준만 변화시켜 ICML 2025·NeurIPS 2025 Workshop 게재 및 국내 특허 출원(KR 10-2026-0034387)을 달성했습니다.",
+        metrics: [
+          { value: "0.169", label: "Forget 화자 유사도", sub: "특정 화자 복제 강하게 억제" },
+          { value: "0.631", label: "Remain 화자 유사도", sub: "원본 0.649 대비 2.8%만 변화" },
+          { value: "ICML · 특허", label: "학회 & 국내 출원", sub: "KR 10-2026-0034387 출원" }
+        ],
+        takeaway: "생성형 AI의 성능만큼 중요한 '프라이버시·안전성 제어' 문제를 정량 기준(WER·SIM·spk-ZRF)으로 엄밀히 검증했습니다."
+      },
       figures: unlearningFigures,
       highlights: [
         "선행 문헌 조사 및 VoiceBox 기반 Negative Gradient · KL-divergence 언러닝 베이스라인 재현·trade-off 비교 평가 담당",
@@ -390,12 +541,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-speech-deepfake",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "security",
+      toneLabel: "Audio Anti-Spoofing · Samsung Research",
+      cover: "assets/fig-deepfake-moe.png",
       title: "Speech Deepfake Detection (생성 음성 위변조 탐지)",
       category: "음성 보안 · 위변조 탐지",
       status: "산학 연구 완료",
       period: "2025.08 — 2026.08",
       organization: "성균관대학교 / 삼성리서치 전략산학 (기여도 100%)",
       summary: "상용·오픈소스 TTS로 생성된 합성 음성과 실제 발화(Bonafide)를 판별하기 위해 Seen(ASVspoof) · Unseen Open-set(DFADD) · Unseen Closed-set(상용 LLM TTS) 3단계 평가 체계를 구축하고, Wav2Vec + AASIST 및 Self-Routed MoE 탐지 구조를 연구한 산학 과제입니다. (사내 비공개 수치 제외)",
+      story: {
+        oneLiner: "사람 목소리인지 최신 AI가 만든 가짜 음성인지 가려내는 차세대 음성 딥페이크 탐지 연구",
+        why: "ElevenLabs·Gemini 같은 최신 AI 음성 모델은 귀로 구별하기 힘들 만큼 자연스럽습니다. 기존 탐지기는 학습 때 본 옛날 TTS만 잡을 뿐, 처음 보는 신형 TTS에서는 성능이 급락했습니다.",
+        how: "표준 데이터(ASVspoof)뿐 아니라 최신 Diffusion·Flow-Matching(DFADD)과 상용 LLM TTS까지 3단계 평가망을 직접 만들고, Wav2Vec 음향 특징 + AASIST 그래프 인코더에 '여러 전문가가 나눠 판별하는 Self-Routed MoE' 구조를 결합했습니다.",
+        result: "단일 모델 대비 Seen/Unseen 환경 전반의 일반화 개선과 코덱 도메인 격차 원인을 규명하고, 산학 완료검수 기준 충족 및 직무발명서 1건 제출로 이어졌습니다. (보안상 사내 실험 수치는 비공개)",
+        metrics: [
+          { value: "100%", label: "연구·실험 주도", sub: "데이터 구축 · 모델 비교 · MoE 설계" },
+          { value: "3-Tier", label: "Seen/Unseen 평가망", sub: "ASVspoof · DFADD · 상용 LLM TTS" },
+          { value: "직무발명", label: "신규 구조 고안", sub: "Bonafide-Centric Self-Routed MoE" }
+        ],
+        takeaway: "'학습 때 못 본 최신 생성 공격에도 버티는가?'라는 실전 보안 관점에서 평가 체계와 모델 구조를 함께 설계했습니다."
+      },
       figures: [deepfakeFigure],
       highlights: [
         "스펙트럼·위상 불연속성 및 고주파 왜곡 단서를 기반으로 ASVspoof 2019/2021/5(LA), DFADD(Diffusion D1–D3 · Flow-Matching F1–F2), 상용 LLM TTS(ElevenLabs · Gemini) 평가 파이프라인 구축",
@@ -408,12 +574,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-timeseries-ad",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "blueprint",
+      toneLabel: "Foundation Model Adaptation · Samsung Research",
+      cover: "assets/fig-timeseries-chronos.png",
       title: "Mixed-Type Multivariate Time-Series Anomaly Detection",
       category: "시계열 이상 탐지 · 파운데이션 모델",
       status: "산학 연구 완료",
       period: "2026.04 — 2026.08",
       organization: "성균관대학교 / 삼성리서치 산학연구 (기여도 100%)",
       summary: "연속형·이진·범주형 변수가 섞인 다변량 시계열에서 백본 재학습 없이 예측 기반 시계열 파운데이션 모델(Chronos-2)을 이상 탐지에 적용하는 방법을 설계·주도한 산학 연구입니다. (사내 비공개 수치는 제외)",
+      story: {
+        oneLiner: "온도(연속)·스위치(ON/OFF)·상태코드(범주)가 뒤섞인 센서 데이터에서 재학습 없이 이상 징후를 찾아내는 AI",
+        why: "실제 산업 장비 로그는 숫자 센서뿐 아니라 ON/OFF 스위치와 상태 코드가 한꺼번에 섞여 있습니다. 이걸 같은 자로 재면 큰 숫자 센서 하나가 전체 알람을 왜곡하는 문제가 생깁니다.",
+        how: "거대 시계열 파운데이션 모델(Chronos-2)을 비싼 재학습 없이 그대로 동결(Freeze)해 두고, 변수 유형마다 다른 오차 스케일을 보정한 뒤 안정적으로 합치는 Score Fusion 알고리즘을 단독 설계했습니다.",
+        result: "모델 재학습 비용 0원으로 혼합형 다변량 이상 탐지 벤치마크(TSB-AD-M)에서 뚜렷한 탐지력 개선을 입증했습니다. (보안상 세부 사내 실험 수치는 비공개)",
+        metrics: [
+          { value: "100%", label: "단독 설계·주도", sub: "채널 보정 · 유형별 스코어 · Fusion" },
+          { value: "Zero", label: "백본 재학습 비용", sub: "Frozen Chronos-2 추론 적응" },
+          { value: "3 Types", label: "혼합 변수 통합", sub: "Continuous · Binary · Categorical" }
+        ],
+        takeaway: "거대 파운데이션 모델을 무작정 파인튜닝하지 않고, 도메인 데이터 특성에 맞춘 영리한 후처리·보정으로 한계를 돌파했습니다."
+      },
       figures: [timeseriesFigure],
       highlights: [
         "Chronos-2 백본을 동결(Freeze)한 상태에서 연속형·이진·범주형 각 변수 특성에 맞는 채널별 보정 기법 설계",
@@ -426,12 +607,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-network-traffic",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "cyber",
+      toneLabel: "Spatiotemporal Graph · IMCOM 2025 Co-First",
+      cover: "assets/fig-traffic-arch.png",
       title: "Network Traffic and Cyberattack Prediction",
       category: "시공간 그래프 · 네트워크 보안",
       status: "IMCOM 2025 공동 제1저자",
       period: "2024.08 — 2024.12",
       organization: "성균관대학교 (기여도 40%)",
       summary: "패킷 트래픽의 시공간 패턴(ConvLSTM)과 네트워크 서비스·포트 간 관계 표현(GAT)을 결합해 리소스 수요 예측과 사이버 공격 유형 분류를 함께 수행한 하이브리드 딥러닝 연구입니다.",
+      story: {
+        oneLiner: "네트워크의 '시간 흐름'과 '서비스 연결 지도'를 함께 읽어 사이버 공격을 정밀 분류하는 하이브리드 AI",
+        why: "DDoS·Botnet 같은 사이버 공격은 특정 포트와 프로토콜 연결을 타고 번집니다. 시간 그래프만 보는 기존 모델은 드물지만 치명적인 공격 유형을 놓치기 쉬웠습니다.",
+        how: "트래픽의 시간·공간 격자를 보는 ConvLSTM과 프로토콜·포트 연결망을 보는 그래프 어텐션(GAT)을 융합하고, 소수 공격 클래스에 집중하도록 Focal Loss를 적용했습니다.",
+        result: "CICIDS2018 평가에서 ConvLSTM 단독 대비 Macro F1 13.3% 상대 향상(0.5008→0.5675), Weighted F1 0.8805를 달성하고 예측 오차와의 균형까지 분석해 IMCOM 2025 공동 제1저자로 발표했습니다.",
+        metrics: [
+          { value: "+13.3%", label: "Macro F1 상대 향상", sub: "0.5008 → 0.5675 (CICIDS2018)" },
+          { value: "0.8805", label: "Weighted F1", sub: "기존 ConvLSTM 0.8417 대비 개선" },
+          { value: "IMCOM 25", label: "공동 제1저자", sub: "IEEE 정식 출판 및 DOI 등재" }
+        ],
+        takeaway: "격자(Grid) 표현과 관계(Graph) 표현의 장점을 결합하고, 성능 향상뿐 아니라 예측 오차 trade-off까지 투명하게 검증했습니다."
+      },
       figures: [trafficFigure],
       diagramKeys: ["traffic-hybrid"],
       highlights: [
@@ -448,12 +644,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-industrial-ad",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "industrial",
+      toneLabel: "Industrial Vision & Synthesis · SEMES",
+      cover: "assets/fig-industrial-ad.png",
       title: "Industrial Anomaly Detection & Defect Image Synthesis",
       category: "산업 비전 · 이상 탐지·합성",
       status: "산학 연구 · 논문 투고",
       period: "2023.09 — 2026.08",
       organization: "성균관대학교 / SEMES 산학연구 (기여도 20%)",
       summary: "산업 공정 영상에서 검사 영역(ROI)을 탐지해 결함을 검출하고, 희소한 결함 데이터를 보완하기 위해 정상·결함 특징을 결합한 이상 이미지 합성을 연구한 장기 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
+      story: {
+        oneLiner: "반도체·공정 현장의 드문 불량을 정확히 찾아내고, 부족한 불량 사진까지 직접 만들어 학습시키는 산업 비전 AI",
+        why: "실제 제조 라인은 99% 이상이 정상 제품이라 AI를 가르칠 '불량 사례 사진'이 턱없이 부족하고, 고해상도 영상에서 검사 영역을 먼저 정교하게 잘라내야 합니다.",
+        how: "YOLO로 검사 관심 영역(ROI)을 찾아낸 뒤 연속 메모리 기반 이상 탐지기(CRAD)로 결함을 판정하는 파이프라인에 기여하고, 정상 특징과 결함 특징을 결합해 학습용 이상 이미지를 합성하는 연구에 참여했습니다.",
+        result: "약 3년간의 장기 산학 과제를 통해 공정 검사 파이프라인 검증에 기여하고, 2025년 이상 이미지 합성 관련 학회 논문 투고에 참여했습니다. (보안상 사내 수치·이미지 비공개)",
+        metrics: [
+          { value: "3년", label: "장기 산학 수행", sub: "2023.09 — 2026.08 (SEMES)" },
+          { value: "Dual-Track", label: "탐지 + 합성 결합", sub: "YOLO·CRAD 검출 & 결함 이미지 합성" },
+          { value: "2025", label: "학회 논문 투고", sub: "이상 이미지 합성 연구 참여" }
+        ],
+        takeaway: "현장 데이터 불균형 문제를 '검사 파이프라인 정밀화'와 '합성 데이터 생성' 두 축으로 풀어낸 실전 산업 비전 경험입니다."
+      },
       figures: [industrialAdFigure],
       highlights: [
         "YOLO 기반 검사 영역(ROI) 자동 탐지 및 CRAD(Continuous Memory Representation for Anomaly Detection) 결함 검출 파이프라인 기여",
@@ -466,12 +677,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-ksl",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "vision",
+      toneLabel: "Real-Time Video AI · Best Capstone Award",
+      cover: "assets/fig-ksl-system.png",
       title: "한국수어(KSL) 실시간 인식 및 GPU 웹 서빙",
       category: "컴퓨터 비전 · 배포",
       status: "최우수작품상",
       period: "2023.09 — 2024.01",
       organization: "성균관대학교 종합설계프로젝트 · 4인 팀 (기여도 60%)",
       summary: "일상 한국수어 9개 단어(안녕하세요·연락하다·반갑다·수고하다·다음·감기·다시·조심하세요·만나다)를 영상으로 실시간 분류하고 GPU 웹 서비스로 배포한 종합설계 최우수작품상 프로젝트입니다.",
+      story: {
+        oneLiner: "웹캠 앞에서 수어로 말하면 실시간 자막으로 번역해 주는 24배 GPU 가속 수어 인식 웹 서비스",
+        why: "농인과 청인이 일상에서 소통할 때 별도 장비 없이 웹 브라우저만으로 수어 동작을 실시간 인식해 주면 좋겠지만, 영상 AI는 CPU에서 너무 느려(초당 8프레임) 실시간 서비스가 불가능했습니다.",
+        how: "팀원들과 다양한 각도로 9개 수어 영상을 직접 촬영하고 7종 동영상 증강으로 데이터를 불린 뒤, ResNet + BiLSTM으로 동작 시퀀스를 학습시켰습니다. 이어 MATLAB 모델을 ONNX로 변환하고 FastAPI·NVIDIA-Docker로 GPU 가속 웹 서버를 구축했습니다.",
+        result: "9개 수어 단어 테스트 정확도 99.3%(경량 ResNet-18도 증강으로 92.2%→98.1%)를 달성했고, 추론 속도를 120ms(CPU)에서 5ms(GPU·200 FPS)로 24배 끌어올려 2023 졸업작품 최우수작품상을 받았습니다.",
+        metrics: [
+          { value: "99.3%", label: "9개 단어 정확도", sub: "ResNet-101 · 경량 ResNet-18 98.1%" },
+          { value: "24× 가속", label: "GPU 추론 단축", sub: "CPU 120ms(8 FPS) → GPU 5ms(200 FPS)" },
+          { value: "최우수상", label: "졸업작품 수상", sub: "성균관대 전자전기공학부 (2023)" }
+        ],
+        takeaway: "데이터 촬영·증강 실험부터 모델 변환(ONNX), Docker GPU 웹 서빙까지 End-to-End로 완주해 수상한 프로젝트입니다."
+      },
       figures: [kslFigure],
       highlights: [
         "다양한 각도로 9개 수어 단어 영상 자체 촬영(Train:Val:Test = 6:2:2) 및 7종 동영상 단위 증강(밝기·노이즈·속도 0.5–2×·그레이스케일·컬러지터·인코딩·회전 ±10°) 설계",
@@ -484,12 +710,27 @@ window.PORTFOLIO_DATA = {
       id: "proj-ai-scanner",
       scope: "academic",
       scopeLabel: "대학 · 산학",
+      tone: "retail",
+      toneLabel: "Multi-View Retail Vision · Tech Transfer",
+      cover: "assets/fig-ai-scanner.png",
       title: "AI Scanner for Unmanned Retail Systems (무인결제 상품 인식)",
       category: "컴퓨터 비전 · 무인결제",
       status: "산학 연구 · 기술이전 참여",
       period: "2022.03 — 2023.05",
       organization: "성균관대학교 / 기산전자 산학연구 (기여도 50%)",
       summary: "다중 카메라 무인결제 환경에서 여러 상품이 함께 놓인 장면으로부터 개별 상품을 자동 크롭·분리하고, 카메라별 분류기 결과를 앙상블해 상품을 인식하는 파이프라인을 개발한 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
+      story: {
+        oneLiner: "무인매장 계산대 위에 물건을 여러 개 올려두어도 카메라 3대가 각 상품의 종류를 한 번에 맞히는 AI 스캐너",
+        why: "무인결제 트레이에 과자·음료를 한꺼번에 올리면 상품끼리 서로 가리거나 라벨이 뒤집혀 단일 카메라와 기본 분류기만으로는 오인식이 잦았습니다.",
+        how: "OpenCV 배경 차영상과 형태학 연산으로 겹친 상품을 개별 이미지로 자동 분리(Detectron2·Mask R-CNN 대안과 비교 검증)하고, 좌·우·상단 3개 카메라 전용 분류기의 판단을 앙상블로 결합했습니다.",
+        result: "다중 상품 환경의 인식 안정성을 크게 끌어올려 기산전자 산학 기술이전 1건에 참여하며 실제 산업 적용으로 이어졌습니다. (보안상 사내 정량 수치·이미지 비공개)",
+        metrics: [
+          { value: "50%", label: "핵심 파이프라인 기여", sub: "자동 크롭·분리 & 3시점 앙상블" },
+          { value: "3-View", label: "다중 시점 카메라", sub: "Left · Right · Top 가림 보완" },
+          { value: "기술이전", label: "산학 성과 1건", sub: "기산전자 무인결제 시스템 적용" }
+        ],
+        takeaway: "고전 영상처리(OpenCV)와 딥러닝 대안(Mask R-CNN)을 냉정히 비교해 현장 속도와 확장성에 맞는 해법을 선택한 경험입니다."
+      },
       figures: [aiScannerFigure],
       highlights: [
         "L/R/T 3시점 RGB·Depth 다중 상품 장면에서 OpenCV 배경 차영상 및 형태학(Morphology) 연산으로 개별 상품 자동 크롭·객체 분리 파이프라인 개발",

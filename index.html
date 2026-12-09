@@ -3,246 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>김동찬 (Dongchan Kim) — AI Research & Work Archive</title>
-  <meta name="description" content="성균관대학교 IRIS Lab 김동찬의 음성·멀티모달 AI 연구 포트폴리오 및 날짜별·프로젝트별 작업 블로그" />
+  <title>김동찬 (Dongchan Kim) — Audio · Spatial AI Research & Engineering</title>
+  <meta name="description" content="성균관대학교 IRIS Lab 김동찬의 공간 음향·음성 프라이버시·멀티모달 AI 연구와 서비스 프로토타입 포트폴리오, 날짜별 작업 아카이브" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#071124" media="(prefers-color-scheme: dark)" />
   <script>
     (function () {
-      var t = null;
+      var d = document.documentElement, t = null;
+      d.className += " js";
       try { t = localStorage.getItem("portfolio-theme"); } catch (_) {}
-      if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" />
+  <link rel="preload" as="image" href="assets/art-hero-acoustic.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
 
   <header class="site-header" id="site-header">
     <div class="shell header-bar">
-      <a href="#/home" class="wordmark" aria-label="홈으로 이동">
-        <span class="wordmark-name" id="brand-name">김동찬</span>
-        <span class="wordmark-sub" id="brand-en">Dongchan Kim</span>
+      <a href="#/home" class="wordmark" aria-label="김동찬 홈으로 이동">
+        <svg class="wordmark-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="24" cy="22" r="3.2" />
+          <path d="M24 12.5a9.5 9.5 0 0 0-9.5 9.5" />
+          <path d="M24 6a16 16 0 0 0-16 16" />
+          <path d="M24 0.5A21.5 21.5 0 0 0 2.5 22" />
+        </svg>
+        <span class="wordmark-text">
+          <span class="wordmark-name" id="brand-name">김동찬</span>
+          <span class="wordmark-sub" id="brand-en">Dongchan Kim</span>
+        </span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="페이지 전환 메뉴">
         <a href="#/home" data-route="home" aria-current="page">홈</a>
-        <a href="#/logs" data-route="logs">날짜별 기록</a>
         <a href="#/projects" data-route="projects">프로젝트</a>
         <a href="#/research" data-route="research">연구</a>
+        <a href="#/logs" data-route="logs">날짜별 기록</a>
         <a href="#/cv" data-route="cv">이력</a>
       </nav>
 
-      <button type="button" id="mobile-nav-toggle" class="mobile-nav-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
-        <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h10"></path>
-        </svg>
-        <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+      <div class="header-tools">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="다크 모드로 전환">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" id="theme-label">다크</span>
+        </button>
 
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="다크 모드로 전환">
-        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span class="theme-label" id="theme-label">다크</span>
-      </button>
+        <button type="button" id="mobile-nav-toggle" class="mobile-nav-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10"></path>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="shell">
+  <main id="main-content" tabindex="-1">
     <!-- PAGE: HOME -->
     <div class="page-view" data-page="home">
-      <section class="hero" aria-labelledby="hero-headline">
-        <div class="hero-copy">
-          <h1 class="hero-title" id="hero-headline"></h1>
-
-          <div class="hero-identity">
-            <figure class="hero-portrait">
-              <img id="hero-portrait" class="hero-portrait-img" src="assets/profile-dongchan.jpg" alt="김동찬 프로필 사진" width="425" height="567" fetchpriority="high" decoding="async" />
-            </figure>
-            <div class="hero-identity-text">
-              <p class="byline">
-                <span class="byline-name" id="hero-name"></span>
-                <span class="byline-affil" id="hero-affiliation"></span>
-                <span class="byline-role" id="hero-role"></span>
-              </p>
-              <p class="hero-bio" id="hero-bio"></p>
+      <section class="hero" id="hero" aria-labelledby="hero-headline">
+        <canvas class="hero-waves" id="hero-waves" aria-hidden="true"></canvas>
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-headline">음성·멀티모달 AI 연구와 실제 동작하는 구현을 잇습니다.</h1>
+            <p class="hero-lead" id="hero-lead">성균관대학교 IRIS Lab 석사 김동찬입니다.</p>
+            <ul class="proof-list" id="proof-list" aria-label="대표 성과"></ul>
+            <div class="hero-actions">
+              <a href="#/projects" class="btn btn-solid">
+                프로젝트 13개 보기
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a href="#/research" class="btn btn-line">연구 · 논문</a>
+              <span class="hero-ext-links" id="hero-ext-links"></span>
             </div>
           </div>
 
-          <ul class="interest-list" id="interest-list" aria-label="주요 연구 분야"></ul>
-
-          <div class="hero-actions">
-            <a href="#/logs" class="btn btn-primary">
-              날짜별 기록 보기
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#/projects" class="btn btn-quiet">프로젝트별 보기</a>
-            <span class="hero-ext-links" id="hero-ext-links"></span>
+          <div class="hero-stage" id="hero-stage">
+            <div class="hero-art-frame">
+              <img class="hero-art" id="hero-art" src="assets/art-hero-acoustic.jpg" alt="순백 배경 위로 딥 네이비 음향 파동 아치가 센서 배열에서 퍼져 나가는 조각 아트워크" width="1344" height="756" fetchpriority="high" decoding="async" />
+            </div>
+            <figure class="author-card" id="author-card">
+              <span class="author-photo">
+                <img id="hero-portrait" src="assets/profile-dongchan.jpg" alt="김동찬 프로필 사진" width="425" height="567" decoding="async" />
+              </span>
+              <figcaption class="author-text">
+                <span class="author-name" id="author-name">김동찬 <em>Dongchan Kim</em></span>
+                <span class="author-affil" id="author-affil">IRIS Lab, 성균관대학교 전기컴퓨터공학과 석사</span>
+                <span class="author-loc" id="author-loc">Suwon, Republic of Korea</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-
-        <figure class="hero-figure">
-          <div class="figure-plate">
-            <svg class="acoustic-svg" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-title">
-              <title id="fig-title">화자의 발화 방향(DOV)과 마이크 어레이 기준 소리 도래 방향(DOA)을 나타낸 기하 도식</title>
-              <g class="polar" transform="translate(262 206)">
-                <circle r="56" class="ring" />
-                <circle r="104" class="ring" />
-                <circle r="152" class="ring ring-outer" />
-                <line x1="-170" y1="0" x2="170" y2="0" class="axis" />
-                <line x1="0" y1="-170" x2="0" y2="170" class="axis" />
-                <g id="polar-ticks"></g>
-                <text x="160" y="-6" class="deg">0°</text>
-                <text x="4" y="-158" class="deg">90°</text>
-                <text x="-168" y="-6" class="deg" text-anchor="start">180°</text>
-              </g>
-              <g class="wavefronts" aria-hidden="true">
-                <circle class="wavefront wf-1" cx="112" cy="104" r="150" />
-                <circle class="wavefront wf-2" cx="112" cy="104" r="150" />
-                <circle class="wavefront wf-3" cx="112" cy="104" r="150" />
-              </g>
-              <line x1="262" y1="206" x2="124" y2="112" class="vec vec-doa" />
-              <path d="M120 109 L133 110 L127 120 Z" class="head-doa" />
-              <path d="M 214 206 A 48 48 0 0 1 222.3 179" class="arc-doa" />
-              <text x="196" y="196" class="lbl lbl-doa">θ</text>
-              <line x1="112" y1="104" x2="196" y2="70" class="vec vec-dov" />
-              <path d="M202 68 L190 64 L193 75 Z" class="head-dov" />
-              <path d="M 146 90.5 A 37 37 0 0 1 142.6 124.6" class="arc-dov" />
-              <text x="152" y="112" class="lbl lbl-dov">φ</text>
-              <circle cx="112" cy="104" r="13" class="speaker-halo" />
-              <circle cx="112" cy="104" r="6" class="speaker" />
-              <rect x="248" y="192" width="28" height="28" rx="6" class="array" />
-              <circle cx="256" cy="200" r="2.2" class="mic" />
-              <circle cx="268" cy="200" r="2.2" class="mic" />
-              <circle cx="256" cy="212" r="2.2" class="mic" />
-              <circle cx="268" cy="212" r="2.2" class="mic" />
-              <text x="206" y="62" class="tag-dov">DOV · 발화 방향</text>
-              <text x="150" y="168" class="tag-doa">DOA · 도래 방향</text>
-              <text x="112" y="76" text-anchor="middle" class="note">Speaker</text>
-              <text x="262" y="240" text-anchor="middle" class="note">2–4ch Mic Array</text>
-            </svg>
-          </div>
-          <figcaption class="figure-caption">
-            <span class="fig-no">Fig. 1</span>
-            SODA — 적은 채널의 마이크로 화자가 바라보는 방향(DOV)과 소리가 들어오는 방향(DOA)을 하나의 모델에서 함께 추정합니다.
-          </figcaption>
-          <dl class="figure-meta" id="figure-meta"></dl>
-        </figure>
+        <p class="doa-readout" id="doa-readout" aria-hidden="true"></p>
       </section>
 
-      <!-- Home Featured Research & Project Figures -->
-      <section class="section" aria-labelledby="home-figures-heading">
-        <div class="section-index">
-          <h2 id="home-figures-heading">연구와 프로젝트 도판</h2>
-          <p class="section-note">논문과 프로젝트에 실린 실제 그림입니다. 그림을 누르면 크게 확대해 볼 수 있습니다.</p>
-          <p class="section-more"><a href="#/research" class="text-link">연구 · 논문 전체 보기</a></p>
-        </div>
-        <div class="section-body" id="home-featured-figures">
-          <!-- Static fallback (no-JS / file://). app.js replaces this with the interactive gallery. -->
-          <div class="figure-gallery">
-            <figure class="figure-card">
-              <a class="figure-card-btn" href="assets/fig-soda-arch.png">
-                <img class="figure-card-img" src="assets/fig-soda-arch.png" alt="SODA 모델 전체 구조도" width="2466" height="501" loading="lazy" decoding="async" />
-              </a>
-              <figcaption class="figure-card-caption"><span class="figure-badge">SODA · Fig. 1</span>DOV·DOA 동시 추정 모델 구조</figcaption>
+      <section class="capabilities shell" aria-labelledby="cap-heading">
+        <h2 class="visually-hidden" id="cap-heading">하는 일</h2>
+        <ol class="cap-list" id="cap-list"></ol>
+      </section>
+
+      <section class="home-section shell" aria-labelledby="home-figures-heading">
+        <header class="home-head">
+          <h2 id="home-figures-heading">논문과 프로젝트의 실제 도판</h2>
+          <p class="home-head-note">그림을 누르면 크게 확대되고, 아래 링크로 해당 프로젝트 페이지에 바로 이동합니다.</p>
+          <a href="#/research" class="text-link">연구 · 논문 전체 보기</a>
+        </header>
+        <div id="home-featured-figures">
+          <!-- Static fallback (no-JS). app.js replaces this with the interactive gallery. -->
+          <div class="gallery">
+            <figure class="gallery-item">
+              <a class="gallery-frame" href="assets/fig-soda-scenario.png"><img src="assets/fig-soda-scenario.png" alt="SODA 실내 화자·마이크 배치 시나리오" width="1920" height="1074" loading="lazy" decoding="async" /></a>
+              <figcaption class="gallery-meta"><strong>DOV &amp; DOA 공간 음향 문제 정의</strong></figcaption>
             </figure>
-            <figure class="figure-card">
-              <a class="figure-card-btn" href="assets/fig-soda-scenario.png">
-                <img class="figure-card-img" src="assets/fig-soda-scenario.png" alt="SODA 실내 화자·마이크 배치 시나리오" width="1920" height="1074" loading="lazy" decoding="async" />
-              </a>
-              <figcaption class="figure-card-caption"><span class="figure-badge">SODA · Fig. 2</span>실내 화자와 마이크 어레이 배치 시나리오</figcaption>
-            </figure>
-            <figure class="figure-card">
-              <a class="figure-card-btn" href="assets/fig-unlearning-tsne.png">
-                <img class="figure-card-img" src="assets/fig-unlearning-tsne.png" alt="언러닝 전후 임베딩 t-SNE 시각화" width="1074" height="428" loading="lazy" decoding="async" />
-              </a>
-              <figcaption class="figure-card-caption"><span class="figure-badge">ICML · t-SNE</span>언러닝 전후 임베딩 분포 비교</figcaption>
-            </figure>
-            <figure class="figure-card">
-              <a class="figure-card-btn" href="assets/fig-ksl-system.png">
-                <img class="figure-card-img" src="assets/fig-ksl-system.png" alt="한국수어(KSL) 실시간 인식 및 GPU 웹 서빙 파이프라인 도식" width="2400" height="1500" loading="lazy" decoding="async" />
-              </a>
-              <figcaption class="figure-card-caption"><span class="figure-badge">KSL · System</span>한국수어 인식 &amp; GPU 서빙 파이프라인</figcaption>
+            <figure class="gallery-item">
+              <a class="gallery-frame" href="assets/fig-ksl-system.png"><img src="assets/fig-ksl-system.png" alt="한국수어 인식 및 GPU 서빙 파이프라인 도식" width="2400" height="1500" loading="lazy" decoding="async" /></a>
+              <figcaption class="gallery-meta"><strong>한국수어 인식 &amp; GPU 서빙 파이프라인</strong></figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <!-- Home Quick Overview: Recent Days & Featured Projects -->
-      <section class="section" aria-labelledby="home-days-heading">
-        <div class="section-index">
-          <h2 id="home-days-heading">최근 날짜별 기록</h2>
-          <p class="section-note">날짜를 누르면 그날의 다이어그램과 블로그 기록 전용 페이지로 바로 이동합니다.</p>
-          <p class="section-more"><a href="#/logs" class="text-link">전체 날짜 목록 보기</a></p>
-        </div>
-        <div class="section-body" id="home-days-list"></div>
+      <section class="home-section shell" aria-labelledby="home-projects-heading">
+        <header class="home-head">
+          <h2 id="home-projects-heading">대표 프로젝트</h2>
+          <p class="home-head-note">직접 기획해 만든 개인 프로젝트와, 연구실·산학 협력으로 수행한 프로젝트를 나눠 보여 줍니다.</p>
+          <a href="#/projects" class="text-link">프로젝트 전체 보기</a>
+        </header>
+        <div id="home-projects-list"></div>
       </section>
 
-      <section class="section" aria-labelledby="home-projects-heading">
-        <div class="section-index">
-          <h2 id="home-projects-heading">진행 중인 주요 프로젝트</h2>
-          <p class="section-note">프로젝트를 누르면 해당 프로젝트의 성과와 연결된 작업 일지를 한 번에 볼 수 있습니다.</p>
-          <p class="section-more"><a href="#/projects" class="text-link">전체 프로젝트 보기</a></p>
-        </div>
-        <div class="section-body" id="home-projects-list"></div>
+      <section class="home-section shell" aria-labelledby="home-days-heading">
+        <header class="home-head">
+          <h2 id="home-days-heading">최근 작업 기록</h2>
+          <p class="home-head-note">날짜를 누르면 그날의 다이어그램과 상세 기록 페이지가 열립니다.</p>
+          <a href="#/logs" class="text-link">날짜별 기록 전체 보기</a>
+        </header>
+        <div id="home-days-list"></div>
       </section>
-    </div>
-
-    <!-- PAGE: DAILY LOGS INDEX -->
-    <div class="page-view" data-page="logs" hidden>
-      <section class="section page-section" aria-labelledby="logs-heading">
-        <div class="section-index">
-          <h2 id="logs-heading">날짜별 기록</h2>
-          <p class="section-note">매일 만든 것과 배운 점을 날짜별 페이지로 차곡차곡 남깁니다.</p>
-
-          <div class="log-tools">
-            <label class="search-field" for="log-search">
-              <span class="visually-hidden">작업 일지 검색</span>
-              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="M21 21l-4.35-4.35"></path>
-              </svg>
-              <input type="search" id="log-search" placeholder="키워드, 태그, 날짜" autocomplete="off" aria-describedby="log-count" />
-              <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            </label>
-            <div class="filter-group" id="log-filters" role="group" aria-label="작업 일지 분류 필터"></div>
-            <p class="log-count" id="log-count" aria-live="polite"></p>
-            <div class="date-jump-box" id="date-jump-list" aria-label="날짜별 바로가기"></div>
-          </div>
-        </div>
-        <div class="section-body">
-          <div class="timeline" id="log-timeline"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE: SINGLE DAY DETAIL (#/day/YYYY-MM-DD) -->
-    <div class="page-view" data-page="day" hidden>
-      <div class="detail-page" id="day-detail-root"></div>
     </div>
 
     <!-- PAGE: PROJECTS INDEX -->
     <div class="page-view" data-page="projects" hidden>
-      <section class="section page-section" aria-labelledby="projects-heading">
-        <div class="section-index">
-          <h2 id="projects-heading">프로젝트</h2>
-          <p class="section-note">각 프로젝트를 클릭하면 전용 페이지에서 상세 내용과 연결된 날짜별 작업 기록을 모두 볼 수 있습니다.</p>
-          <div class="filter-group" id="project-filters" role="group" aria-label="프로젝트 분류 필터"></div>
-        </div>
-        <div class="section-body">
+      <div class="shell page-head">
+        <h1 class="page-title" id="projects-heading">프로젝트</h1>
+        <p class="page-lead">개인 프로젝트와 대학·산학 프로젝트를 나눠 정리했습니다. 카드마다 한 줄 요약을 먼저 읽고, 관심 가는 프로젝트의 전용 페이지에서 배경·방법·결과를 확인하세요.</p>
+      </div>
+      <section class="shell split" aria-labelledby="projects-heading">
+        <aside class="split-aside">
+          <div class="sticky-box">
+            <p class="aside-label" id="project-filter-label">분류</p>
+            <div class="filter-group" id="project-filters" role="group" aria-labelledby="project-filter-label"></div>
+          </div>
+        </aside>
+        <div class="split-body">
           <div class="project-list" id="project-list"></div>
         </div>
       </section>
@@ -250,43 +181,74 @@
 
     <!-- PAGE: SINGLE PROJECT DETAIL (#/project/<id>) -->
     <div class="page-view" data-page="project" hidden>
-      <div class="detail-page" id="project-detail-root"></div>
+      <div class="shell detail-page" id="project-detail-root"></div>
     </div>
 
     <!-- PAGE: RESEARCH -->
     <div class="page-view" data-page="research" hidden>
-      <section class="section page-section" aria-labelledby="research-heading">
-        <div class="section-index">
-          <h2 id="research-heading">연구 · 논문</h2>
-          <p class="section-note">공식 학회 출판 논문과, 논문에 명시된 실험 조건의 수치만 옮겨 적습니다.</p>
-        </div>
-        <div class="section-body">
-          <ol class="pub-list" id="pub-list"></ol>
-          <div class="patent" id="patent-block"></div>
+      <div class="shell page-head">
+        <h1 class="page-title" id="research-heading">연구 · 논문</h1>
+        <p class="page-lead">공식 학회에 출판된 논문 3편과 특허 출원 1건입니다. 수치는 논문에 명시된 실험 조건 그대로 옮겼고, 논문마다 비전공자를 위한 3줄 요약을 함께 붙였습니다.</p>
+      </div>
+      <section class="shell" aria-labelledby="research-heading">
+        <ol class="pub-list" id="pub-list"></ol>
+        <div class="patent" id="patent-block"></div>
+      </section>
+    </div>
+
+    <!-- PAGE: DAILY LOGS INDEX -->
+    <div class="page-view" data-page="logs" hidden>
+      <div class="shell page-head">
+        <h1 class="page-title" id="logs-heading">날짜별 기록</h1>
+        <p class="page-lead">매일 만든 것과 배운 점을 날짜별 페이지로 쌓아 갑니다. <kbd>/</kbd> 키로 바로 검색할 수 있습니다.</p>
+      </div>
+      <section class="shell split" aria-labelledby="logs-heading">
+        <aside class="split-aside">
+          <div class="sticky-box log-tools">
+            <label class="search-field" for="log-search">
+              <span class="visually-hidden">작업 일지 검색</span>
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="log-search" placeholder="키워드, 태그, 날짜" autocomplete="off" spellcheck="false" aria-describedby="log-count" />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </label>
+            <p class="aside-label" id="log-filter-label">분류</p>
+            <div class="filter-group" id="log-filters" role="group" aria-labelledby="log-filter-label"></div>
+            <p class="log-count" id="log-count" aria-live="polite"></p>
+            <div class="date-jump-box" id="date-jump-list"></div>
+          </div>
+        </aside>
+        <div class="split-body">
+          <div class="timeline" id="log-timeline"></div>
         </div>
       </section>
     </div>
 
+    <!-- PAGE: SINGLE DAY DETAIL (#/day/YYYY-MM-DD) -->
+    <div class="page-view" data-page="day" hidden>
+      <div class="shell detail-page" id="day-detail-root"></div>
+    </div>
+
     <!-- PAGE: CV -->
     <div class="page-view" data-page="cv" hidden>
-      <section class="section page-section" aria-labelledby="cv-heading">
-        <div class="section-index">
-          <h2 id="cv-heading">이력</h2>
-          <p class="section-note">성균관대학교 학사·석사 과정과 수상, 교육·강의 경력.</p>
+      <div class="shell page-head">
+        <h1 class="page-title" id="cv-heading">이력</h1>
+        <p class="page-lead">성균관대학교 학사·석사 과정과 수상·장학, 교육·강의 경력입니다.</p>
+      </div>
+      <section class="shell cv-body" aria-labelledby="cv-heading">
+        <div class="cv-group">
+          <h2 class="group-head">학력</h2>
+          <div class="cv-items" id="cv-education"></div>
         </div>
-        <div class="section-body cv-body">
-          <div class="cv-group">
-            <h3 class="group-head">학력</h3>
-            <div class="cv-items" id="cv-education"></div>
-          </div>
-          <div class="cv-group">
-            <h3 class="group-head">수상 · 장학</h3>
-            <div class="cv-items" id="cv-awards"></div>
-          </div>
-          <div class="cv-group">
-            <h3 class="group-head">경력 · 교육</h3>
-            <div class="cv-items" id="cv-experience"></div>
-          </div>
+        <div class="cv-group">
+          <h2 class="group-head">수상 · 장학</h2>
+          <div class="cv-items" id="cv-awards"></div>
+        </div>
+        <div class="cv-group">
+          <h2 class="group-head">경력 · 교육</h2>
+          <div class="cv-items" id="cv-experience"></div>
         </div>
       </section>
     </div>
@@ -294,23 +256,25 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p class="footer-line">
+      <div class="footer-sign">
         <strong id="footer-name">김동찬 (Dongchan Kim)</strong>
         <span>모든 기록은 <code>data/portfolio-data.js</code> 한 곳에서 관리됩니다.</span>
-      </p>
-      <p class="footer-line">
+      </div>
+      <div class="footer-side">
         <span class="mono tabular" id="footer-meta"></span>
-        <a href="#/home" class="footer-top">홈으로</a>
-      </p>
+        <a href="#/home" class="footer-top">맨 위로</a>
+      </div>
     </div>
   </footer>
 
   <!-- Figure Lightbox (opened/closed by app.js) -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="그림 확대 보기">
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox-panel">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">×</button>
-      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="확대 보기 닫기">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div class="lightbox-mat"><img class="lightbox-img" id="lightbox-img" alt="" /></div>
       <p class="lightbox-caption" id="lightbox-caption"></p>
     </div>
   </div>
