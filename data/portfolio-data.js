@@ -143,6 +143,8 @@ window.PORTFOLIO_DATA = {
   projects: [
     {
       id: "proj-my-portfolio",
+      scope: "personal",
+      scopeLabel: "개인 프로젝트",
       title: "개인 포트폴리오 & 날짜별 작업 블로그 아카이브",
       category: "웹 개발 · AI 워크플로",
       status: "운영 중",
@@ -159,6 +161,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "proj-ai-workspace-hub",
+      scope: "personal",
+      scopeLabel: "개인 프로젝트",
       title: "통합 AI 작업 환경 허브 (ai-workspace-hub)",
       category: "AI 워크플로",
       status: "운영 중",
@@ -175,6 +179,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "proj-srpg",
+      scope: "personal",
+      scopeLabel: "개인 프로젝트",
       title: "SRPG 인디 게임 프로토타입 (srpg)",
       category: "게임 · 창작",
       status: "진행 중",
@@ -190,6 +196,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "proj-ksl",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
       title: "한국수어(KSL) 실시간 인식 및 GPU 웹 서빙",
       category: "컴퓨터 비전 · 배포",
       status: "최우수작품상",
@@ -206,6 +214,8 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "proj-industry-research",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
       title: "산학 협력 응용 AI 연구 (음성·비전·시계열)",
       category: "산학 연구",
       status: "연구 수행",

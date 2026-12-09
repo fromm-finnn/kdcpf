@@ -358,27 +358,43 @@
           .join("")}
       </div>`;
 
-    $("home-projects-list").innerHTML = `
-      <div class="quick-list">
-        ${data.projects
-          .slice(0, 4)
-          .map((proj) => {
-            const relCount = logsForProject(proj.id).length;
-            return `
-            <a class="quick-row" href="#/project/${encodeURIComponent(proj.id)}">
-              <div class="quick-left">
-                <span class="mono tabular quick-date">${escapeHtml(proj.period)}</span>
-                <span class="${statusClass(proj.status)}">${escapeHtml(proj.status)}</span>
-              </div>
-              <div class="quick-right">
-                <h3>${escapeHtml(proj.title)}</h3>
-                <p>${escapeHtml(proj.summary)}</p>
-                <span class="row-cta">프로젝트 페이지 보기${relCount ? ` (관련 기록 ${relCount}건)` : ""} ${ICONS.next}</span>
-              </div>
-            </a>`;
-          })
-          .join("")}
-      </div>`;
+    const PROJECT_SCOPES = [
+      { key: "personal", label: "개인 프로젝트", desc: "직접 기획·제작해 운영 중인 개인 작업물" },
+      { key: "academic", label: "대학 · 산학", desc: "성균관대학교 연구실·학부·산학 협력 과제" }
+    ];
+
+    const homeGroups = PROJECT_SCOPES.map((sc) => {
+      const items = data.projects.filter((proj) => (proj.scope || "personal") === sc.key);
+      if (!items.length) return "";
+      return `
+        <div class="project-group home-project-group">
+          <div class="project-group-head">
+            <h3 class="project-group-title">${escapeHtml(sc.label)}</h3>
+            <span class="project-group-count mono tabular">${items.length}개</span>
+          </div>
+          <div class="quick-list">
+            ${items
+              .map((proj) => {
+                const relCount = logsForProject(proj.id).length;
+                return `
+                <a class="quick-row" href="#/project/${encodeURIComponent(proj.id)}">
+                  <div class="quick-left">
+                    <span class="mono tabular quick-date">${escapeHtml(proj.period)}</span>
+                    <span class="${statusClass(proj.status)}">${escapeHtml(proj.status)}</span>
+                  </div>
+                  <div class="quick-right">
+                    <h3>${escapeHtml(proj.title)}</h3>
+                    <p>${escapeHtml(proj.summary)}</p>
+                    <span class="row-cta">프로젝트 페이지 보기${relCount ? ` (관련 기록 ${relCount}건)` : ""} ${ICONS.next}</span>
+                  </div>
+                </a>`;
+              })
+              .join("")}
+          </div>
+        </div>`;
+    }).join("");
+
+    $("home-projects-list").innerHTML = homeGroups;
   }
 
   function renderFeaturedFigures() {
@@ -521,10 +537,52 @@
   }
 
   // --- Projects Index & Detail Page ---
+  const PROJECT_SCOPE_GROUPS = [
+    { key: "personal", label: "개인 프로젝트", desc: "직접 기획·제작해 운영 중인 개인 작업물" },
+    { key: "academic", label: "대학 · 산학", desc: "성균관대학교 연구실·학부·산학 협력 프로젝트" }
+  ];
+
+  function projectScopeLabel(p) {
+    return p.scopeLabel || (p.scope === "academic" ? "대학 · 산학" : "개인 프로젝트");
+  }
+
+  function scopeBadgeHtml(p) {
+    const scope = p.scope === "academic" ? "academic" : "personal";
+    return `<span class="scope-badge scope-badge-${scope}">${escapeHtml(projectScopeLabel(p))}</span>`;
+  }
+
   function statusClass(status) {
     if (status.includes("최우수")) return "status status-award";
     if (status === "진행 중" || status === "운영 중") return "status status-live";
     return "status";
+  }
+
+  function projectCardHtml(p) {
+    const relCount = logsForProject(p.id).length;
+    const preview = p.figures?.[0];
+    return `
+      <article class="project" id="${escapeHtml(p.id)}">
+        <div class="project-meta">
+          <span class="project-period">${escapeHtml(p.period)}</span>
+          <span class="project-org">${escapeHtml(p.organization)}</span>
+          <span class="${statusClass(p.status)}">${escapeHtml(p.status)}</span>
+        </div>
+        <div>
+          <h3><a class="project-title-link" href="#/project/${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a></h3>
+          <p class="project-cat">${scopeBadgeHtml(p)} <span>${escapeHtml(p.category)}</span></p>
+          <p class="project-summary">${escapeHtml(p.summary)}</p>
+          ${preview ? `<a class="project-thumb-wrap" href="#/project/${encodeURIComponent(p.id)}">${figureImageHtml(preview, "project-thumb")}</a>` : ""}
+          <ul class="highlight-list">
+            ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+          </ul>
+          <div class="project-foot">
+            <div class="tag-row">${tagsHtml(p.stack)}</div>
+            <a class="detail-cta" href="#/project/${encodeURIComponent(p.id)}">
+              전용 페이지 열기${relCount ? ` · 일지 ${relCount}건` : ""} ${ICONS.next}
+            </a>
+          </div>
+        </div>
+      </article>`;
   }
 
   function renderProjects() {
@@ -532,42 +590,30 @@
     const list =
       state.projectCategory === ALL
         ? data.projects
-        : data.projects.filter((p) => p.category === state.projectCategory);
+        : data.projects.filter((p) => projectScopeLabel(p) === state.projectCategory);
 
     if (!list.length) {
       container.innerHTML = `<div class="empty-state"><p>이 분류에는 아직 프로젝트가 없습니다.</p></div>`;
       return;
     }
 
-    container.innerHTML = list
-      .map((p) => {
-        const relCount = logsForProject(p.id).length;
-        const preview = p.figures?.[0];
-        return `
-        <article class="project" id="${escapeHtml(p.id)}">
-          <div class="project-meta">
-            <span class="project-period">${escapeHtml(p.period)}</span>
-            <span class="project-org">${escapeHtml(p.organization)}</span>
-            <span class="${statusClass(p.status)}">${escapeHtml(p.status)}</span>
-          </div>
-          <div>
-            <h3><a class="project-title-link" href="#/project/${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a></h3>
-            <p class="project-cat">${escapeHtml(p.category)}</p>
-            <p class="project-summary">${escapeHtml(p.summary)}</p>
-            ${preview ? `<a class="project-thumb-wrap" href="#/project/${encodeURIComponent(p.id)}">${figureImageHtml(preview, "project-thumb")}</a>` : ""}
-            <ul class="highlight-list">
-              ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-            </ul>
-            <div class="project-foot">
-              <div class="tag-row">${tagsHtml(p.stack)}</div>
-              <a class="detail-cta" href="#/project/${encodeURIComponent(p.id)}">
-                전용 페이지 열기${relCount ? ` · 일지 ${relCount}건` : ""} ${ICONS.next}
-              </a>
+    container.innerHTML = PROJECT_SCOPE_GROUPS.map((group) => {
+      const items = list.filter((p) => (p.scope || "personal") === group.key);
+      if (!items.length) return "";
+      return `
+        <section class="project-group" aria-labelledby="proj-group-${group.key}">
+          <div class="project-group-head">
+            <div>
+              <h3 class="project-group-title" id="proj-group-${group.key}">${escapeHtml(group.label)}</h3>
+              <p class="project-group-desc">${escapeHtml(group.desc)}</p>
             </div>
+            <span class="project-group-count mono tabular">${items.length}개</span>
           </div>
-        </article>`;
-      })
-      .join("");
+          <div class="project-group-items">
+            ${items.map(projectCardHtml).join("")}
+          </div>
+        </section>`;
+    }).join("");
   }
 
   function renderProjectDetail(projectId) {
@@ -599,6 +645,8 @@
 
       <header class="detail-header">
         <div class="detail-meta-row">
+          ${scopeBadgeHtml(p)}
+          <span>·</span>
           <span class="mono tabular">${escapeHtml(p.period)}</span>
           <span>·</span>
           <span>${escapeHtml(p.organization)}</span>
@@ -1099,7 +1147,7 @@
   renderFeaturedFigures();
   renderPolarTicks();
   renderResearch();
-  setupFilter("project-filters", data.projects, (p) => p.category, "projectCategory", renderProjects);
+  setupFilter("project-filters", data.projects, projectScopeLabel, "projectCategory", renderProjects);
   renderProjects();
   renderCV();
   setupFilter("log-filters", data.logs, (l) => l.category, "logCategory", renderLogs);

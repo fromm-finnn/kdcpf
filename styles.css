@@ -719,7 +719,58 @@ mark {
 .patent-status { display: block; margin-top: 2px; font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; color: var(--signal); text-align: right; }
 
 /* ---------- Projects ---------- */
-.project-list { border-top: 1px solid var(--ink); }
+.project-list { display: flex; flex-direction: column; gap: 52px; }
+
+.project-group { display: flex; flex-direction: column; }
+.home-project-group + .home-project-group { margin-top: 40px; }
+
+.project-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+}
+.project-group-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.project-group-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.project-group-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.project-group-items { border-top: 1px solid var(--ink); }
+
+.scope-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  vertical-align: middle;
+}
+.scope-badge-personal {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.scope-badge-academic {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.project-cat .scope-badge { margin-right: 6px; }
 
 .project {
   display: grid;
