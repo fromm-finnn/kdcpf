@@ -30,6 +30,9 @@
 - [x] **Orca 멀티 에이전트 병렬 오케스트레이션 검증 완료**:
   - **Claude Code 워커**: `index.html`, `styles.css` 반응형 리디자인, 모바일 드로어, 라이트박스, 화이트 매트 피규어, 375/768/1280px 가로 넘침 0건 확인
   - **Codex 워커**: `data/portfolio-data.js`, `app.js` 데이터/라우팅/확대보기/모바일 메뉴 연동, `node -c` 통과, 개인정보 0건 검증, Orca 브라우저 `file://` 7개 경로 검증
+- [x] **프로젝트 2트랙 분리 및 전체 13개 수록** (CV · 카카오뱅크 포트폴리오 연동, 10개 검증 이미지 자산):
+  - **개인 프로젝트 (5개)**: `SONG2`(Project Page · GitHub · Demo Video + UI 캡처), `AUTH FLOW`(Project Page · Live Demo · GitHub + 고객/운영 대시보드), `my-portfolio`, `ai-workspace-hub`, `srpg`
+  - **대학 · 산학 프로젝트 (8개, CV 전체 반영)**: `SODA`(ICASSP 2026 제1저자 · DOI), `Speaker Identity Unlearning`(ICML 2025 · Demo · GitHub · 특허 출원), `Speech Deepfake Detection`, `Mixed-Type Time-Series AD`, `Network Traffic & Cyberattack`(IMCOM 2025 · DOI), `Industrial AD & Defect Synthesis`, `한국수어(KSL)`(최우수작품상), `AI Scanner`(기술이전 참여)
 - [x] GitHub 비공개 원격 저장소(`https://github.com/fromm-finnn/kdcpf`, `Private`) 연동
 
 ## 3. 앞으로 확장할 로드맵

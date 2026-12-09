@@ -19,12 +19,29 @@ const sodaFigures = [
   }
 ];
 
-const unlearningFigure = {
-  src: "assets/fig-unlearning-tsne.png",
-  alt: "NG, KL, SGU, TGU별로 보존 대상과 망각 대상 화자 임베딩의 분포를 비교한 t-SNE 산점도",
-  badge: "Fig. 3 · t-SNE",
-  title: "화자 임베딩 t-SNE 분포 비교 (NG·KL·SGU·TGU)",
-  caption: "ICML 2025 — Remain 화자는 원본 클러스터를 유지(SIM-R 0.631)하면서 Forget 화자만 무작위 분포로 분산(SIM-F 0.169)"
+const unlearningFigures = [
+  {
+    src: "assets/fig-unlearning-concept.png",
+    alt: "Guided Unlearning으로 특정 화자의 복제만 억제하고 나머지 화자 합성 품질을 유지하는 개념도",
+    badge: "Concept · Guided Unlearning",
+    title: "Guided Unlearning 화자 신원 선택적 제거",
+    caption: "ICML 2025 — Forget 요청 화자 입력 시 무작위 화자 음색으로 유도하고 Remain 화자의 음색 품질은 보존"
+  },
+  {
+    src: "assets/fig-unlearning-tsne.png",
+    alt: "NG, KL, SGU, TGU별로 보존 대상과 망각 대상 화자 임베딩의 분포를 비교한 t-SNE 산점도",
+    badge: "Fig. 3 · t-SNE",
+    title: "화자 임베딩 t-SNE 분포 비교 (NG·KL·SGU·TGU)",
+    caption: "ICML 2025 — Remain 화자는 원본 클러스터를 유지(SIM-R 0.631)하면서 Forget 화자만 무작위 분포로 분산(SIM-F 0.169)"
+  }
+];
+
+const trafficFigure = {
+  src: "assets/fig-traffic-arch.png",
+  alt: "패킷 그리드 이미지의 ConvLSTM과 프로토콜·포트 그래프의 GAT를 결합해 트래픽과 공격을 예측하는 아키텍처",
+  badge: "Architecture · Hybrid",
+  title: "ConvLSTM + GAT 시공간 트래픽 융합 구조",
+  caption: "IMCOM 2025 — 패킷 시공간 패턴(ConvLSTM)과 서비스·포트 관계(GAT)를 결합해 공격 유형 분류 성능 개선"
 };
 
 const kslFigure = {
@@ -34,6 +51,31 @@ const kslFigure = {
   title: "한국수어 실시간 웹 번역 데모 화면",
   caption: "ResNet-101 + BiLSTM(99.3%) 모델을 ONNX · FastAPI · CUDA Docker로 서빙한 실시간 웹 인터페이스(익명화 도식)"
 };
+
+const song2Figure = {
+  src: "assets/fig-song2-demo.png",
+  alt: "SONG2 개인화 멀티모달 캐릭터 AI의 실제 대화, 감정 표정 전환 및 음성 재생 화면",
+  badge: "SONG2 · Live UI",
+  title: "SONG2 대화 · 감정 표정 · 음성 재생 화면",
+  caption: "Gemini LLM 구조화 출력과 6종 감정 표현, Qwen3-TTS 개인화 참조 음성 합성을 결합한 순차 응답 UI"
+};
+
+const authFlowFigures = [
+  {
+    src: "assets/fig-authflow-home.png",
+    alt: "AUTH FLOW 비대면 신분증 촬영 인증 UX 데모 시작 화면",
+    badge: "AUTH FLOW · Customer UX",
+    title: "비대면 촬영 품질 점검 · 재촬영 안내 고객 데모",
+    caption: "브라우저 Canvas 2D 기반 실시간 촬영 품질 진단, 원인별 행동 안내 및 반복 실패 시 대체 인증 경로 제공"
+  },
+  {
+    src: "assets/fig-authflow-ops.png",
+    alt: "AUTH FLOW 인증 퍼널, 촬영 실패 원인 및 운영 지표를 집계하는 Operations 대시보드 화면",
+    badge: "AUTH FLOW · Operations",
+    title: "인증 퍼널 · 실패 원인 분석 Operations 대시보드",
+    caption: "가상 운영 데이터와 테스트 이벤트를 분리 집계해 최초 품질 통과율, 평균 재시도, 실패 원인을 추적"
+  }
+];
 
 window.PORTFOLIO_DATA = {
   profile: {
@@ -61,7 +103,10 @@ window.PORTFOLIO_DATA = {
   },
 
   featuredFigures: [
-    ...[...sodaFigures, unlearningFigure].map((figure) => ({ ...figure, href: "#/research", linkLabel: "연구 보기" })),
+    ...sodaFigures.map((figure) => ({ ...figure, href: "#/research", linkLabel: "연구 보기" })),
+    { ...unlearningFigures[1], href: "#/research", linkLabel: "연구 보기" },
+    { ...song2Figure, href: "#/project/proj-song2", linkLabel: "SONG2 보기" },
+    { ...authFlowFigures[1], href: "#/project/proj-auth-flow", linkLabel: "AUTH FLOW 보기" },
     { ...kslFigure, href: "#/project/proj-ksl", linkLabel: "프로젝트 보기" }
   ],
 
@@ -83,6 +128,7 @@ window.PORTFOLIO_DATA = {
         { label: "공동 학습 DOA 오차 개선", value: "9.5° → 6.1°", note: "4ch 공동 추정 검증 결과 (Table 1)" }
       ],
       links: [
+        { label: "IEEE DOI", url: "https://doi.org/10.1109/ICASSP55912.2026.11460456" },
         { label: "ICASSP Program", url: "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=17253&bare=1" }
       ],
       stack: ["PyTorch", "Spatial Audio", "CNN-LSTM-Attention", "INT8 PTQ"]
@@ -97,7 +143,7 @@ window.PORTFOLIO_DATA = {
       authors: "Taesoo Kim, Jinju Kim, Dongchan Kim, Gyeong-Moon Park, Jong Hwan Ko",
       summary: "Zero-Shot 음성 합성 모델에서 특정 화자의 음성 복제만 선택적으로 억제하면서 나머지 화자의 합성 품질은 유지하는 화자 언러닝 연구. 문헌 조사와 Negative Gradient·KL-divergence 기준 방법 재현 및 trade-off 평가를 담당했습니다.",
       contribution: "문헌 조사 · Negative Gradient / KL-divergence 베이스라인 재현 및 trade-off 평가",
-      figures: [unlearningFigure],
+      figures: unlearningFigures,
       metrics: [
         { label: "Forget 화자 유사도 (SIM-F)", value: "0.169", note: "LibriHeavy 10명 forget 팀 결과 (TGU, Table 1)" },
         { label: "Remain 화자 유사도 (SIM-R)", value: "0.631", note: "원본 0.649 대비 2.8% 수준만 변화 (팀 결과)" }
@@ -105,6 +151,7 @@ window.PORTFOLIO_DATA = {
       links: [
         { label: "ICML / PMLR", url: "https://proceedings.mlr.press/v267/kim25l.html" },
         { label: "Author Demo", url: "https://speechunlearn.github.io/" },
+        { label: "GitHub", url: "https://github.com/mokcho/spk_id_unlearn_icml2025" },
         { label: "NeurIPS Workshop", url: "https://genprocc.github.io/" }
       ],
       stack: ["Zero-Shot TTS", "VoiceBox", "Machine Unlearning", "Evaluation"]
@@ -119,6 +166,7 @@ window.PORTFOLIO_DATA = {
       authors: "Hyeonmin Lee*, Dongchan Kim*, Donggyu Beom*, Gyurin Byun, Van-Vi Vo, Hyunseung Choo",
       summary: "ConvLSTM의 시공간 표현과 Graph Attention Network(GAT)의 서비스 간 관계 표현을 결합해 네트워크 트래픽 예측과 이상 공격 유형 분류를 함께 수행한 하이브리드 모델 연구입니다.",
       contribution: "ConvLSTM + GAT 하이브리드 모델 연구 참여 및 IMCOM 2025 공동 제1저자",
+      figures: [trafficFigure],
       diagramKey: "traffic-hybrid",
       metrics: [
         { label: "CICIDS2018 Macro F1", value: "0.5008 → 0.5675", note: "ConvLSTM 대비 Hybrid 분류 성능 향상 (Table II)" },
@@ -141,6 +189,53 @@ window.PORTFOLIO_DATA = {
   ],
 
   projects: [
+    // --- 개인 프로젝트 (5개) ---
+    {
+      id: "proj-song2",
+      scope: "personal",
+      scopeLabel: "개인 프로젝트",
+      title: "SONG2: 개인화 멀티모달 캐릭터 AI (Multimodal Character AI)",
+      category: "멀티모달 AI · 음성",
+      status: "진행 중",
+      period: "2026.12 — 현재",
+      organization: "Personal Project · Independent Research Prototype",
+      summary: "페르소나·대화 맥락·메모리 기반의 캐릭터 대화에 감정별 시각 표현(6종)과 동의 기반 개인화 음성 합성(Qwen3-TTS)을 결합한 멀티모달 캐릭터 AI 프로토타입입니다.",
+      figures: [song2Figure],
+      highlights: [
+        "Gemini LLM 구조화 출력(대사·감정·발화 스타일)과 음성 합성 대기 중 텍스트·표정을 먼저 보여주는 순차 응답 UX 설계",
+        "pyannote.audio · Faster-Whisper 기반 동의 검증 참조 음성 후보 검토·비교 파이프라인 구축",
+        "로컬 TTS 프로바이더 처리 시간 14.2% 단축 (18.05s → 15.49s, warm 5회 평균 기준) 및 소스 코드·시연 영상 공개"
+      ],
+      links: [
+        { label: "Project Page", url: "https://fromm-finnn.github.io/song2/" },
+        { label: "GitHub", url: "https://github.com/fromm-finnn/song2" },
+        { label: "Demo Video", url: "https://fromm-finnn.github.io/song2/videos/SONG2_Main_Demo_Final.mp4" }
+      ],
+      stack: ["Python", "Gradio", "Gemini", "Qwen3-TTS", "pyannote.audio", "Faster-Whisper"]
+    },
+    {
+      id: "proj-auth-flow",
+      scope: "personal",
+      scopeLabel: "개인 프로젝트",
+      title: "AUTH FLOW: 지능형 비대면 인증 UX & 운영 관제 프로토타입",
+      category: "서비스 기획 · AI UX",
+      status: "진행 중",
+      period: "2026.12 — 현재",
+      organization: "Personal Project · Service Planning Prototype",
+      summary: "모바일 금융 비대면 신분증 촬영 실패 원인을 브라우저 Canvas 2D에서 실시간 진단해 원인별 행동 안내와 대체 인증 경로를 제시하고, 운영 퍼널 대시보드와 개선 리포트까지 통합 설계한 독립 프로토타입입니다.",
+      figures: authFlowFigures,
+      highlights: [
+        "촬영 품질 분석과 모의 본인확인 절차를 분리하고, 연속 2회 실패 시 상담원 대체 경로를 제공하는 인증 UX·정책 설계 (브라우저 내 비저장 처리)",
+        "합성 고정 평가 180장 검증: 저조도·과노출·기울기 20/20, 반사 후보 19/20, 흐림 17/20 검출 및 정상 이미지 오탐(2/20) 개선 과제 도출",
+        "인증 퍼널·실패 원인 분석용 Operations 대시보드 및 규칙 기반·Gemini 연동 AI Copilot 리포트 프로토타입 구현"
+      ],
+      links: [
+        { label: "Project Page", url: "https://fromm-finnn.github.io/auth-flow/" },
+        { label: "Live Demo", url: "https://fromm-finnn.github.io/auth-flow/app/" },
+        { label: "GitHub", url: "https://github.com/fromm-finnn/auth-flow" }
+      ],
+      stack: ["HTML5", "CSS3", "JavaScript", "Canvas 2D", "MediaDevices", "Node.js"]
+    },
     {
       id: "proj-my-portfolio",
       scope: "personal",
@@ -154,7 +249,7 @@ window.PORTFOLIO_DATA = {
       diagramKeys: ["ai-architecture"],
       highlights: [
         "서버 설치 없이 즉시 열리는 해시 라우팅 멀티 페이지 구조(홈 · 연구 · 프로젝트 상세 · 날짜별 블로그 · 이력)",
-        "ui-ux-pro-max · taste-skill · impeccable 원칙 + Claude Code 학술지 리디자인 적용",
+        "frontend-design · web-design-guidelines · taste-skill · impeccable · ui-ux-pro-max 5종 스킬 기반 Claude Code·Codex 협업 리디자인",
         "각 프로젝트 페이지와 날짜별 작업 일지가 양방향으로 자동 연결되며 Private GitHub(kdcpf)에 백업"
       ],
       stack: ["HTML5", "CSS3", "Vanilla JS", "Hash Routing", "Agent Skills", "Git"]
@@ -194,6 +289,126 @@ window.PORTFOLIO_DATA = {
       ],
       stack: ["Game Dev", "Pixel & 3D Assets", "AGENTS.md", "Git"]
     },
+
+    // --- 대학 · 산학 프로젝트 (CV 기준 8개 전체) ---
+    {
+      id: "proj-soda",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "SODA: 화자 발화 방향(DOV) 및 도래 방향(DOA) 공동 추정",
+      category: "공간 음향 · 모델 경량화",
+      status: "ICASSP 2026 제1저자",
+      period: "2024.09 — 2025.07",
+      organization: "성균관대학교 / 삼성리서치 · 석사학위 연구 (기여도 100%)",
+      summary: "2–4채널 소수 마이크 환경에서 화자의 위치·발화 방향(DOV)과 소리 도래 방향(DOA)을 하나의 경량 모델로 공동 추정하는 석사학위 및 삼성리서치 전략산학 연구입니다.",
+      figures: sodaFigures,
+      highlights: [
+        "3D 좌표 기반 누락 DOA 라벨 생성, 공유 CNN–LSTM–Attention 백본 및 위치 조건부 듀얼 헤드 설계·검증 주도",
+        "동일 4채널 비교(Table 1): 단일 과제 대비 멀티태스크로 DOV 7.2° → 5.8°, DOA 9.5° → 6.1° 개선",
+        "채널 축소·프루닝·INT8 PTQ 경량화 적용(Table 2: 131 MB → 4 MB) 및 ICASSP 2026 제1저자 채택"
+      ],
+      links: [
+        { label: "IEEE DOI", url: "https://doi.org/10.1109/ICASSP55912.2026.11460456" },
+        { label: "ICASSP Program", url: "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=17253&bare=1" }
+      ],
+      stack: ["PyTorch", "CNN-LSTM-Attention", "Spatial Audio", "INT8 PTQ", "Pruning"]
+    },
+    {
+      id: "proj-unlearning",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "Speaker Identity Unlearning for Zero-Shot TTS",
+      category: "음성 프라이버시 · 머신 언러닝",
+      status: "ICML · NeurIPS WS · 특허 출원",
+      period: "2024.10 — 2025.03",
+      organization: "성균관대 IRIS Lab / 고려대 VGI Lab 공동연구 (기여도 20%)",
+      summary: "Zero-Shot 음성 합성 모델에서 특정 화자의 음성 복제 능력만 선택적으로 제거하면서 나머지 화자의 합성 품질은 보존하는 화자 언러닝 공동 연구입니다.",
+      figures: unlearningFigures,
+      highlights: [
+        "선행 문헌 조사 및 VoiceBox 기반 Negative Gradient · KL-divergence 언러닝 베이스라인 재현·trade-off 비교 평가 담당",
+        "팀 결과(LibriHeavy 10명 forget, TGU): Forget 화자 유사도(SIM-F) 0.169로 억제, Remain 화자 유사도(SIM-R) 0.631 유지(원본 0.649 대비 2.8% 변화)",
+        "ICML 2025 · NeurIPS 2025 Workshop 공저자 및 국내 특허 출원 (KR 10-2026-0034387)"
+      ],
+      links: [
+        { label: "ICML / PMLR", url: "https://proceedings.mlr.press/v267/kim25l.html" },
+        { label: "Author Demo", url: "https://speechunlearn.github.io/" },
+        { label: "GitHub", url: "https://github.com/mokcho/spk_id_unlearn_icml2025" }
+      ],
+      stack: ["VoiceBox", "Zero-Shot TTS", "Negative Gradient", "KL-Divergence", "PyTorch"]
+    },
+    {
+      id: "proj-speech-deepfake",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "Speech Deepfake Detection (생성 음성 위변조 탐지)",
+      category: "음성 보안 · 위변조 탐지",
+      status: "산학 연구 완료",
+      period: "2025.08 — 2026.08",
+      organization: "성균관대학교 / 삼성리서치 전략산학 (기여도 100%)",
+      summary: "상용·오픈소스 TTS로 생성된 합성 음성과 실제 발화(Bonafide)를 판별하기 위해 평가 데이터셋을 구축하고, 자기지도 음성 표현과 탐지 아키텍처의 일반화 성능을 비교 연구한 산학 과제입니다. (사내 비공개 수치는 제외)",
+      highlights: [
+        "상용·오픈소스 TTS 기반 다중 조건 평가 데이터셋 설계 및 구축 주도",
+        "Wav2Vec 음성 표현과 AASIST · Mixture of Experts(MoE) 등 탐지 구조 비교 실험 및 일반화·오탐 분석 수행",
+        "산학 과제 목표 기준을 충족하는 탐지 파이프라인 검증 완료 (보안상 사내 실험 수치는 비공개)"
+      ],
+      stack: ["Wav2Vec", "AASIST", "MoE", "Speech Security", "PyTorch"]
+    },
+    {
+      id: "proj-timeseries-ad",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "Mixed-Type Multivariate Time-Series Anomaly Detection",
+      category: "시계열 이상 탐지 · 파운데이션 모델",
+      status: "산학 연구 완료",
+      period: "2026.04 — 2026.08",
+      organization: "성균관대학교 / 삼성리서치 산학연구 (기여도 100%)",
+      summary: "연속형·이진·범주형 변수가 섞인 다변량 시계열에서 백본 재학습 없이 예측 기반 시계열 파운데이션 모델(Chronos-2)을 이상 탐지에 적용하는 방법을 설계·주도한 산학 연구입니다. (사내 비공개 수치는 제외)",
+      highlights: [
+        "Chronos-2 백본을 동결(Freeze)한 상태에서 연속형·이진·범주형 각 변수 특성에 맞는 채널별 보정 기법 설계",
+        "변수 유형별 이상 스코어링과 안정적 점수 결합(Score Fusion) 알고리즘을 단독 설계·구현",
+        "혼합형 시계열 이상 탐지 벤치마크에서 기존 대비 의미 있는 탐지 성능 향상 확인 (세부 사내 실험 수치 비공개)"
+      ],
+      stack: ["Chronos-2", "PyTorch", "Time-Series", "Anomaly Detection", "Score Fusion"]
+    },
+    {
+      id: "proj-network-traffic",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "Network Traffic and Cyberattack Prediction",
+      category: "시공간 그래프 · 네트워크 보안",
+      status: "IMCOM 2025 공동 제1저자",
+      period: "2024.08 — 2024.12",
+      organization: "성균관대학교 (기여도 40%)",
+      summary: "패킷 트래픽의 시공간 패턴(ConvLSTM)과 네트워크 서비스·포트 간 관계 표현(GAT)을 결합해 리소스 수요 예측과 사이버 공격 유형 분류를 함께 수행한 하이브리드 딥러닝 연구입니다.",
+      figures: [trafficFigure],
+      diagramKeys: ["traffic-hybrid"],
+      highlights: [
+        "트래픽 데이터 전처리 및 ConvLSTM(그리드 표현) + Graph Attention Network(관계 표현) + Focal Loss 융합 구조 연구 참여",
+        "CICIDS2018 평가(Table II): ConvLSTM 단독 대비 Macro F1 0.5008 → 0.5675 (+13.3% 상대 향상), Weighted F1 0.8417 → 0.8805 개선",
+        "예측 오차(Forecast MAE 0.0506 → 0.0597)와의 trade-off 분석 포함 · IMCOM 2025 공동 제1저자 게재"
+      ],
+      links: [
+        { label: "IEEE DOI", url: "https://doi.org/10.1109/IMCOM64595.2025.10857558" }
+      ],
+      stack: ["ConvLSTM", "GAT", "Focal Loss", "Spatiotemporal", "PyTorch"]
+    },
+    {
+      id: "proj-industrial-ad",
+      scope: "academic",
+      scopeLabel: "대학 · 산학",
+      title: "Industrial Anomaly Detection & Defect Image Synthesis",
+      category: "산업 비전 · 이상 탐지·합성",
+      status: "산학 연구 · 논문 투고",
+      period: "2023.09 — 2026.08",
+      organization: "성균관대학교 / SEMES 산학연구 (기여도 20%)",
+      summary: "산업 공정 영상에서 검사 영역(ROI)을 탐지해 결함을 검출하고, 희소한 결함 데이터를 보완하기 위해 정상·결함 특징을 결합한 이상 이미지 합성을 연구한 장기 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
+      highlights: [
+        "YOLO 기반 검사 영역 검출 및 CRAD(Continuous Memory Representation for Anomaly Detection) 결함 검사 파이프라인 기여",
+        "정상 이미지 특징과 결함 특징을 결합해 학습용 이상 이미지를 생성하는 결함 합성 연구 참여",
+        "산업 데이터 대상 팀 검증 완료 및 2025년 이상 이미지 합성 논문 학회 투고 참여 (사내 정량 수치 비공개)"
+      ],
+      stack: ["YOLO", "CRAD", "Anomaly Detection", "Defect Synthesis", "PyTorch"]
+    },
     {
       id: "proj-ksl",
       scope: "academic",
@@ -202,33 +417,32 @@ window.PORTFOLIO_DATA = {
       category: "컴퓨터 비전 · 배포",
       status: "최우수작품상",
       period: "2023.09 — 2024.01",
-      organization: "성균관대학교 종합설계프로젝트 (4인 팀)",
+      organization: "성균관대학교 종합설계프로젝트 · 4인 팀 (기여도 60%)",
       summary: "단어형 한국수어 9개 클래스를 분류하고 실시간 웹 데모로 서빙한 엔드투엔드 시스템. 영상 데이터셋 구축·증강 실험과 ONNX 변환·GPU 서빙 파이프라인을 담당했습니다.",
       figures: [kslFigure],
       highlights: [
         "프레임별 CNN/ResNet 특징 추출 → BiLSTM 시퀀스 모델링 (증강 ResNet-101 테스트 정확도 99.3%)",
         "MATLAB 모델을 ONNX로 변환 후 FastAPI · CUDA · NVIDIA Docker로 GPU 서빙 구축",
-        "모델 추론 시간 0.12s(CPU) → 0.005s(GPU)로 약 24배 단축 (추론 구간 기준)"
+        "모델 추론 시간 0.12s(CPU) → 0.005s(GPU)로 약 24배 단축 (추론 구간 기준) · 2023 졸업작품 최우수작품상 수상"
       ],
-      stack: ["ResNet", "BiLSTM", "ONNX", "FastAPI", "CUDA", "Docker"]
+      stack: ["MATLAB", "ResNet", "BiLSTM", "ONNX", "FastAPI", "CUDA", "Docker"]
     },
     {
-      id: "proj-industry-research",
+      id: "proj-ai-scanner",
       scope: "academic",
       scopeLabel: "대학 · 산학",
-      title: "산학 협력 응용 AI 연구 (음성·비전·시계열)",
-      category: "산학 연구",
-      status: "연구 수행",
-      period: "2022.03 — 2026.08",
-      organization: "성균관대학교 IRIS Lab · 산학 프로젝트 다수",
-      summary: "기업 협력 과제를 통해 실제 산업 환경의 제약 조건을 다루는 음성 위변조 탐지, 결함 검사·합성, 혼합형 시계열 이상 탐지, 무인결제 상품 인식 파이프라인 연구를 수행했습니다. (보안상 사내 미공개 데이터·수치는 제외)",
+      title: "AI Scanner for Unmanned Retail Systems (무인결제 상품 인식)",
+      category: "컴퓨터 비전 · 무인결제",
+      status: "산학 연구 · 기술이전 참여",
+      period: "2022.03 — 2023.05",
+      organization: "성균관대학교 / 기산전자 산학연구 (기여도 50%)",
+      summary: "다중 카메라 무인결제 환경에서 여러 상품이 함께 놓인 장면으로부터 개별 상품을 자동 크롭·분리하고, 카메라별 분류기 결과를 앙상블해 상품을 인식하는 파이프라인을 개발한 산학 프로젝트입니다. (사내 비공개 수치·이미지 제외)",
       highlights: [
-        "Speech Deepfake Detection (2025.08–2026.08): 상용·오픈소스 TTS 기반 평가 데이터셋 설계 및 탐지 모델 비교 분석",
-        "Industrial Anomaly Detection & Synthesis (2023.09–2026.08): 검사 영역(ROI)·결함 검출 파이프라인 기여 및 결함 데이터 보완용 합성 연구",
-        "Mixed-Type Time-Series Anomaly Detection (2026.04–2026.08): 연속형·이진·범주형 혼합 시계열의 유형별 이상 스코어링 설계",
-        "AI Scanner for Unmanned Retail (2022.03–2023.05): 다중 카메라 상품 분리(OpenCV·Mask R-CNN 대안 평가) 및 분류 결과 앙상블"
+        "OpenCV 차영상 및 형태학(Morphology) 연산을 활용한 다중 상품 자동 크롭·객체 분리 파이프라인 개발",
+        "Detectron2(PyTorch) · Mask R-CNN 기반 객체 분할 대안 모델 성능 비교 평가 수행",
+        "3개 시점(L/R/T) 카메라별 분류기 결과 앙상블 결합 기여 및 산학 기술이전 1건 참여"
       ],
-      stack: ["Speech Deepfake", "Anomaly Detection", "Time-Series", "OpenCV", "PyTorch"]
+      stack: ["OpenCV", "Detectron2", "Mask R-CNN", "Multi-View Ensemble", "PyTorch"]
     }
   ],
 

@@ -364,13 +364,14 @@
     ];
 
     const homeGroups = PROJECT_SCOPES.map((sc) => {
-      const items = data.projects.filter((proj) => (proj.scope || "personal") === sc.key);
-      if (!items.length) return "";
+      const allItems = data.projects.filter((proj) => (proj.scope || "personal") === sc.key);
+      if (!allItems.length) return "";
+      const items = allItems.slice(0, 3);
       return `
         <div class="project-group home-project-group">
           <div class="project-group-head">
             <h3 class="project-group-title">${escapeHtml(sc.label)}</h3>
-            <span class="project-group-count mono tabular">${items.length}개</span>
+            <span class="project-group-count mono tabular">대표 ${items.length} / 전체 ${allItems.length}개</span>
           </div>
           <div class="quick-list">
             ${items
@@ -572,15 +573,16 @@
           <p class="project-cat">${scopeBadgeHtml(p)} <span>${escapeHtml(p.category)}</span></p>
           <p class="project-summary">${escapeHtml(p.summary)}</p>
           ${preview ? `<a class="project-thumb-wrap" href="#/project/${encodeURIComponent(p.id)}">${figureImageHtml(preview, "project-thumb")}</a>` : ""}
-          <ul class="highlight-list">
-            ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-          </ul>
-          <div class="project-foot">
-            <div class="tag-row">${tagsHtml(p.stack)}</div>
-            <a class="detail-cta" href="#/project/${encodeURIComponent(p.id)}">
-              전용 페이지 열기${relCount ? ` · 일지 ${relCount}건` : ""} ${ICONS.next}
-            </a>
-          </div>
+            <ul class="highlight-list">
+              ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+            ${(p.links || []).length ? `<div class="link-row project-links">${p.links.map(linkHtml).join("")}</div>` : ""}
+            <div class="project-foot">
+              <div class="tag-row">${tagsHtml(p.stack)}</div>
+              <a class="detail-cta" href="#/project/${encodeURIComponent(p.id)}">
+                전용 페이지 열기${relCount ? ` · 일지 ${relCount}건` : ""} ${ICONS.next}
+              </a>
+            </div>
         </div>
       </article>`;
   }
@@ -656,6 +658,7 @@
         <h1 class="detail-title">${escapeHtml(p.title)}</h1>
         <p class="detail-lead">${escapeHtml(p.summary)}</p>
         <div class="tag-row" style="margin-top:16px">${tagsHtml(p.stack)}</div>
+        ${(p.links || []).length ? `<div class="link-row detail-links">${p.links.map(linkHtml).join("")}</div>` : ""}
       </header>
 
       <section class="detail-section">

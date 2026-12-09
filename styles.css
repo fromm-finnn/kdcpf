@@ -771,6 +771,8 @@ mark {
   color: var(--accent);
 }
 .project-cat .scope-badge { margin-right: 6px; }
+.project-links { margin: 14px 0 6px -8px; }
+.detail-links { margin: 14px 0 0 -8px; }
 
 .project {
   display: grid;
