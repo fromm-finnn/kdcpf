@@ -3,172 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fromm-finnn · 포트폴리오 & 데일리 작업 일지</title>
-  <meta name="description" content="매일 만들고, 배우고, 남기는 개인 포트폴리오 및 작업 일지 아카이브" />
+  <title>김동찬 (Dongchan Kim) — AI Research & Work Archive</title>
+  <meta name="description" content="성균관대학교 IRIS Lab 김동찬의 음성·멀티모달 AI 연구 포트폴리오 및 데일리 작업 아카이브" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-name">fromm-finnn</a>
-      <nav class="nav-links" aria-label="주요 메뉴">
+    <div class="shell header-bar">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-name" id="brand-name">김동찬</span>
+        <span class="wordmark-sub" id="brand-en">Dongchan Kim</span>
+      </a>
+
+      <nav class="site-nav" aria-label="주요 섹션">
+        <a href="#research">연구 · 논문</a>
         <a href="#projects">프로젝트</a>
+        <a href="#cv">이력</a>
         <a href="#logs">데일리 로그</a>
-        <a href="#how-to-log">기록 방법</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="테마 전환" title="라이트/다크 모드 전환">
-          <span id="theme-icon" aria-hidden="true">☀</span>
-          <span class="theme-label" id="theme-label">다크</span>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="라이트 또는 다크 테마 전환">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">다크</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Hero / Profile -->
-    <section class="hero" aria-label="소개">
-      <div class="status-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="status-badge">기록 중</span>
-      </div>
-      <h1 class="hero-title" id="hero-headline"></h1>
-      <p class="hero-bio" id="hero-bio"></p>
+  <main id="main-content" class="shell">
+    <!-- Hero Section -->
+    <section id="top" class="hero" aria-label="프로필 소개">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-affiliation" id="hero-affiliation"></p>
+          <h1 class="hero-title" id="hero-headline"></h1>
+          <p class="hero-bio" id="hero-bio"></p>
 
-      <div class="focus-list" id="focus-list" aria-label="관심 분야"></div>
+          <ul class="interest-list" id="interest-list" aria-label="주요 연구 분야"></ul>
 
-      <div class="hero-actions">
-        <a href="#logs" class="btn btn-primary">데일리 로그 보기</a>
-        <a href="#projects" class="btn btn-secondary">대표 프로젝트 보기</a>
-        <div class="external-links" id="external-links"></div>
-      </div>
+          <div class="hero-actions">
+            <a href="#research" class="btn btn-primary">대표 논문 보기</a>
+            <a href="#logs" class="btn btn-secondary">데일리 작업 일지</a>
+            <div class="hero-ext-links" id="hero-ext-links"></div>
+          </div>
+        </div>
 
-      <div class="stats-grid" aria-label="기록 요약 통계">
-        <div class="stat-card">
-          <span class="stat-label">대표 프로젝트</span>
-          <strong class="stat-value" id="stat-projects">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">누적 작업 일지</span>
-          <strong class="stat-value" id="stat-logs">0</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">기록 시작일</span>
-          <strong class="stat-value mono" id="stat-started">-</strong>
-        </div>
+        <!-- Crisp Geometric Acoustic Diagram (DOV / DOA Concept Visual) -->
+        <aside class="hero-visual" aria-label="공간 음향 방위 추정 개념 도식">
+          <div class="visual-frame">
+            <svg class="acoustic-svg" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="발화 방향 DOV와 소리 도래 방향 DOA 기하 도식">
+              <!-- Subtle polar coordinate rings -->
+              <circle cx="180" cy="156" r="112" stroke="currentColor" stroke-opacity="0.10" stroke-dasharray="3 5" />
+              <circle cx="180" cy="156" r="74" stroke="currentColor" stroke-opacity="0.14" />
+              <circle cx="180" cy="156" r="36" stroke="currentColor" stroke-opacity="0.18" />
+              <line x1="56" y1="156" x2="304" y2="156" stroke="currentColor" stroke-opacity="0.09" />
+              <line x1="180" y1="36" x2="180" y2="274" stroke="currentColor" stroke-opacity="0.09" />
+
+              <!-- Animated acoustic wave pulses from speaker -->
+              <circle class="wave-pulse wave-1" cx="110" cy="112" r="22" stroke="var(--accent)" stroke-width="1.25" stroke-opacity="0.45" />
+              <circle class="wave-pulse wave-2" cx="110" cy="112" r="40" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.25" />
+
+              <!-- DOA vector (Microphone array -> Speaker) -->
+              <line x1="238" y1="198" x2="118" y2="118" stroke="var(--accent)" stroke-width="2" />
+              <polygon points="115,116 126,118 121,126" fill="var(--accent)" />
+
+              <!-- DOV vector (Speaker orientation) -->
+              <line x1="110" y1="112" x2="178" y2="92" stroke="var(--signal)" stroke-width="2" />
+              <polygon points="183,91 172,89 175,98" fill="var(--signal)" />
+
+              <!-- Angle arc for DOV/DOA -->
+              <path d="M 142 103 A 34 34 0 0 1 138 131" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="3 2" />
+
+              <!-- Speaker node -->
+              <circle cx="110" cy="112" r="7" fill="var(--signal)" />
+              <circle cx="110" cy="112" r="12" stroke="var(--signal)" stroke-width="1.25" stroke-opacity="0.35" />
+
+              <!-- 4-ch Microphone array node -->
+              <rect x="226" y="186" width="24" height="24" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.75" />
+              <circle cx="233" cy="193" r="2" fill="var(--accent)" />
+              <circle cx="243" cy="193" r="2" fill="var(--accent)" />
+              <circle cx="233" cy="203" r="2" fill="var(--accent)" />
+              <circle cx="243" cy="203" r="2" fill="var(--accent)" />
+
+              <!-- Crisp geometric labels -->
+              <text x="188" y="88" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--signal)">DOV · 발화 방향</text>
+              <text x="134" y="172" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--accent)">DOA · 도래 방향</text>
+              <text x="238" y="228" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" fill-opacity="0.62">4-ch Mic Array</text>
+              <text x="110" y="86" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" fill-opacity="0.62">Speaker</text>
+            </svg>
+
+            <div class="visual-meta">
+              <div class="visual-meta-row">
+                <span class="mono meta-key">Latest Paper</span>
+                <span class="meta-val">SODA · ICASSP 2026 (제1저자)</span>
+              </div>
+              <div class="visual-meta-row">
+                <span class="mono meta-key">Published</span>
+                <span class="meta-val tabular">ICASSP · ICML · IMCOM (3편) · 특허 출원 1건</span>
+              </div>
+              <div class="visual-meta-row">
+                <span class="mono meta-key">Work Archive</span>
+                <span class="meta-val tabular" id="hero-archive-count"></span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <hr class="divider" />
+    <!-- Research & Publications -->
+    <section id="research" class="section" aria-labelledby="research-heading">
+      <div class="section-header">
+        <h2 id="research-heading">대표 연구 및 논문</h2>
+        <p class="section-note">공식 학회 출판 논문과 검증된 실험 조건만 표기합니다.</p>
+      </div>
 
-    <!-- Projects Section -->
+      <div class="pub-list" id="pub-list"></div>
+
+      <div class="patent-block" id="patent-block" aria-label="특허 출원"></div>
+    </section>
+
+    <!-- Applied Projects -->
     <section id="projects" class="section" aria-labelledby="projects-heading">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">01 · SELECTED WORK</span>
-          <h2 id="projects-heading">대표 프로젝트</h2>
-        </div>
-        <div class="filter-bar" id="project-filters" role="tablist" aria-label="프로젝트 카테고리 필터"></div>
+      <div class="section-header">
+        <h2 id="projects-heading">프로젝트 및 응용 연구</h2>
+        <div class="filter-group" id="project-filters" role="tablist" aria-label="프로젝트 분류 필터"></div>
       </div>
 
-      <div class="projects-grid" id="projects-grid"></div>
+      <div class="project-list" id="project-list"></div>
     </section>
 
-    <hr class="divider" />
+    <!-- Curriculum Vitae -->
+    <section id="cv" class="section" aria-labelledby="cv-heading">
+      <div class="section-header">
+        <h2 id="cv-heading">학력 · 수상 · 경력</h2>
+        <p class="section-note">성균관대학교 학사·석사 과정 및 교육·강의 이력</p>
+      </div>
 
-    <!-- Daily Work Log Section -->
+      <div class="cv-grid">
+        <div class="cv-column">
+          <h3 class="cv-subhead">학력 (Education)</h3>
+          <div class="cv-items" id="cv-education"></div>
+
+          <h3 class="cv-subhead cv-subhead-gap">경력 및 교육 (Experience)</h3>
+          <div class="cv-items" id="cv-experience"></div>
+        </div>
+
+        <div class="cv-column">
+          <h3 class="cv-subhead">수상 및 장학 (Awards &amp; Honors)</h3>
+          <div class="cv-items" id="cv-awards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Work Log -->
     <section id="logs" class="section" aria-labelledby="logs-heading">
-      <div class="section-head">
+      <div class="section-header">
         <div>
-          <span class="eyebrow">02 · DAILY WORK LOG</span>
           <h2 id="logs-heading">데일리 작업 일지</h2>
+          <p class="section-note">오늘부터 매일 만든 것, 배운 점, 다음 단계를 차곡차곡 남깁니다.</p>
         </div>
-        <div class="log-controls">
-          <div class="search-box">
-            <input
-              type="search"
-              id="log-search"
-              placeholder="제목, 내용, 태그 검색..."
-              aria-label="작업 일지 검색"
-            />
-          </div>
+
+        <div class="log-toolbar">
+          <label class="search-field" for="log-search">
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input type="search" id="log-search" placeholder="키워드, 태그, 날짜 검색" />
+          </label>
         </div>
       </div>
 
-      <div class="filter-bar log-filter-bar" id="log-filters" role="tablist" aria-label="작업 일지 카테고리 필터"></div>
+      <div class="filter-group log-filters" id="log-filters" role="tablist" aria-label="작업 일지 분류 필터"></div>
       <div class="timeline" id="log-timeline"></div>
-    </section>
-
-    <hr class="divider" />
-
-    <!-- Quick Guide for Adding Logs -->
-    <section id="how-to-log" class="section guide-section" aria-labelledby="guide-heading">
-      <div class="guide-card">
-        <div class="guide-left">
-          <span class="eyebrow">WORKFLOW</span>
-          <h2 id="guide-heading">오늘 한 일, 이렇게 쌓아갑니다</h2>
-          <p>
-            모든 프로젝트와 일일 기록은 <code>data/portfolio-data.js</code> 파일 하나로 관리됩니다.
-            Orca에서 이 프로젝트 폴더를 열고 <strong>"오늘 한 일 기록해줘"</strong>라고 말하면,
-            AI가 <code>add-work-log</code> 스킬을 사용해 새 카드를 자동으로 추가합니다.
-          </p>
-        </div>
-        <div class="guide-steps">
-          <div class="guide-step">
-            <span class="mono step-idx">01</span>
-            <span>오늘 한 일·배운 점을 편하게 말하기</span>
-          </div>
-          <div class="guide-step">
-            <span class="mono step-idx">02</span>
-            <span>Diff 화면으로 추가된 기록 확인</span>
-          </div>
-          <div class="guide-step">
-            <span class="mono step-idx">03</span>
-            <span>커밋 & 배포로 나만의 기록 영구 보관</span>
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span id="footer-copy"></span>
-      <span class="mono footer-note">Built with ai-workspace-hub</span>
+    <div class="shell footer-inner">
+      <div>
+        <strong id="footer-name">김동찬 (Dongchan Kim)</strong>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>모든 기록은 <code>data/portfolio-data.js</code>에서 관리됩니다.</span>
+      </div>
+      <span class="mono footer-meta" id="footer-meta"></span>
     </div>
   </footer>
-
-  <!-- Project Detail Modal -->
-  <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-header">
-        <div>
-          <div class="modal-meta" id="modal-meta"></div>
-          <h3 id="modal-title"></h3>
-          <p class="modal-subtitle" id="modal-subtitle"></p>
-        </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="닫기">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-summary" id="modal-summary"></p>
-
-        <div class="modal-block">
-          <h4>핵심 내용 & 성과</h4>
-          <ul class="bullet-list" id="modal-highlights"></ul>
-        </div>
-
-        <div class="modal-block">
-          <h4>사용 도구 & 스택</h4>
-          <div class="tag-row" id="modal-stack"></div>
-        </div>
-
-        <div class="modal-block" id="modal-related-wrap">
-          <h4>관련 데일리 작업 일지</h4>
-          <div class="related-logs" id="modal-related-logs"></div>
-        </div>
-
-        <div class="modal-links" id="modal-links"></div>
-      </div>
-    </div>
-  </div>
 
   <script src="data/portfolio-data.js"></script>
   <script src="app.js"></script>

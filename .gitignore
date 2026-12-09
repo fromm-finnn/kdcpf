@@ -15,3 +15,9 @@ desktop.ini
 node_modules/
 __pycache__/
 .venv/
+
+# 외부 설치형 AI 디자인 스킬 (로컬 유지, Git 저장소/배포에서는 제외)
+.agents/skills/ui-ux-pro-max/
+.agents/skills/design-taste-frontend/
+.agents/skills/impeccable/
+.taste-skill/

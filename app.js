@@ -11,9 +11,29 @@
     searchQuery: ""
   };
 
+  // --- SVG Icons (Consistent 1.75 stroke weight, no emoji/unicode icons) ---
+  const ICONS = {
+    external: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M10 7h7v7"/></svg>`,
+    check: `<svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`
+  };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function highlightAuthor(authorsStr, targetName) {
+    const escaped = escapeHtml(authorsStr);
+    const target = escapeHtml(targetName);
+    return escaped.replace(new RegExp(target, "g"), `<strong>${target}</strong>`);
+  }
+
   // --- Theme Handling ---
   const themeBtn = document.getElementById("theme-toggle");
-  const themeIcon = document.getElementById("theme-icon");
   const themeLabel = document.getElementById("theme-label");
 
   function applyTheme(theme) {
@@ -21,13 +41,7 @@
     try {
       localStorage.setItem("portfolio-theme", theme);
     } catch (_) {}
-    if (theme === "dark") {
-      themeIcon.textContent = "☀";
-      themeLabel.textContent = "라이트";
-    } else {
-      themeIcon.textContent = "☾";
-      themeLabel.textContent = "다크";
-    }
+    themeLabel.textContent = theme === "dark" ? "라이트" : "다크";
   }
 
   const savedTheme = (() => {
@@ -45,44 +59,95 @@
     applyTheme(current === "dark" ? "light" : "dark");
   });
 
-  // --- Helper ---
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
-
-  function statusClass(status) {
-    return status === "운영 중" || status === "완료" ? "status-active" : "status-wip";
-  }
-
   // --- Render Profile ---
   function renderProfile() {
     const p = data.profile;
-    document.title = `${p.displayName} · 포트폴리오 & 데일리 작업 일지`;
-    document.getElementById("brand-name").textContent = `${p.displayName} · archive`;
-    document.getElementById("status-badge").textContent = p.statusBadge;
+    document.title = `${p.nameKo} (${p.nameEn}) — AI Research & Work Archive`;
+    document.getElementById("brand-name").textContent = p.nameKo;
+    document.getElementById("brand-en").textContent = p.nameEn;
+    document.getElementById("hero-affiliation").textContent = `${p.affiliation} · ${p.role}`;
     document.getElementById("hero-headline").textContent = p.headline;
     document.getElementById("hero-bio").textContent = p.bio;
 
-    document.getElementById("focus-list").innerHTML = p.focusAreas
-      .map((item) => `<span class="focus-chip">${escapeHtml(item)}</span>`)
+    document.getElementById("interest-list").innerHTML = p.researchInterests
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join("");
 
-    document.getElementById("external-links").innerHTML = (p.links || [])
+    document.getElementById("hero-ext-links").innerHTML = (p.links || [])
       .map(
-        (link) =>
-          `<a class="ext-link" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} ↗</a>`
+        (lnk) =>
+          `<a class="ext-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)} ${ICONS.external}</a>`
       )
       .join("");
 
-    document.getElementById("stat-projects").textContent = `${data.projects.length}개`;
-    document.getElementById("stat-logs").textContent = `${data.logs.length}건`;
-    document.getElementById("stat-started").textContent = p.startedAt;
-    document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${p.displayName}. Every day counts.`;
+    document.getElementById("hero-archive-count").textContent =
+      `프로젝트 ${data.projects.length}개 · 작업 일지 ${data.logs.length}건 (${p.startedAt}~)`;
+
+    document.getElementById("footer-name").textContent = `${p.nameKo} (${p.nameEn})`;
+    document.getElementById("footer-meta").textContent = `Updated ${data.logs[0]?.date || p.startedAt}`;
+  }
+
+  // --- Render Publications & Patents ---
+  function renderResearch() {
+    const pubList = document.getElementById("pub-list");
+    pubList.innerHTML = data.publications
+      .map(
+        (pub) => `
+        <article class="pub-item">
+          <div class="pub-top">
+            <div class="pub-badges">
+              <span class="venue-pill">${escapeHtml(pub.venue)}</span>
+              <span class="role-pill">${escapeHtml(pub.roleBadge)}</span>
+            </div>
+            <span class="mono tabular pub-date">${escapeHtml(pub.month)}</span>
+          </div>
+          <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
+          <p class="pub-authors">${highlightAuthor(pub.authors, data.profile.nameEn)}</p>
+          <p class="pub-summary">${escapeHtml(pub.summary)}</p>
+          <p class="pub-contrib"><strong>담당 역할:</strong> ${escapeHtml(pub.contribution)}</p>
+
+          <div class="metrics-row">
+            ${pub.metrics
+              .map(
+                (m) => `
+                <div class="metric-box">
+                  <span class="metric-label">${escapeHtml(m.label)}</span>
+                  <span class="metric-val">${escapeHtml(m.value)}</span>
+                  <span class="metric-note">${escapeHtml(m.note)}</span>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+
+          <div class="pub-footer">
+            <div class="tag-row">
+              ${pub.stack.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}
+            </div>
+            <div class="link-row">
+              ${(pub.links || [])
+                .map(
+                  (lnk) =>
+                    `<a class="doc-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)} ${ICONS.external}</a>`
+                )
+                .join("")}
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    const patent = data.patents[0];
+    if (patent) {
+      document.getElementById("patent-block").innerHTML = `
+        <div>
+          <p class="patent-title">특허 출원 · ${escapeHtml(patent.title)}</p>
+          <p class="patent-meta">${highlightAuthor(patent.inventors, data.profile.nameEn)} · ${escapeHtml(patent.status)}</p>
+        </div>
+        <span class="patent-num">${escapeHtml(patent.number)}</span>
+      `;
+    }
   }
 
   // --- Render Projects ---
@@ -105,47 +170,101 @@
     });
   }
 
+  function statusChipClass(status) {
+    if (status.includes("최우수") || status === "운영 중") return "status-chip accent";
+    if (status === "진행 중") return "status-chip signal";
+    return "status-chip";
+  }
+
   function renderProjects() {
-    const grid = document.getElementById("projects-grid");
+    const container = document.getElementById("project-list");
     const filtered =
       state.projectCategory === "전체"
         ? data.projects
         : data.projects.filter((p) => p.category === state.projectCategory);
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state">해당 카테고리의 프로젝트가 아직 없습니다.</div>`;
+      container.innerHTML = `<div class="empty-state">해당 분류의 프로젝트가 아직 없습니다.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered
+    container.innerHTML = filtered
       .map(
         (p) => `
-        <button type="button" class="project-card" data-project-id="${escapeHtml(p.id)}">
-          <div class="card-top">
-            <span class="category-tag">${escapeHtml(p.category)}</span>
-            <span class="status-badge ${statusClass(p.status)}">${escapeHtml(p.status)}</span>
+        <article class="project-row">
+          <div class="project-aside">
+            <span class="project-period">${escapeHtml(p.period)}</span>
+            <span class="project-org">${escapeHtml(p.organization)}</span>
+            <span class="${statusChipClass(p.status)}">${escapeHtml(p.status)}</span>
           </div>
-          <h3 class="project-title">${escapeHtml(p.title)}</h3>
-          <p class="project-sub">${escapeHtml(p.subtitle)}</p>
-          <p class="project-summary">${escapeHtml(p.summary)}</p>
-          <div class="tag-row">
-            ${p.stack.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}
+          <div class="project-main">
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.summary)}</p>
+            <ul class="highlight-list">
+              ${p.highlights
+                .map((h) => `<li><span class="bullet-dot" aria-hidden="true"></span><span>${escapeHtml(h)}</span></li>`)
+                .join("")}
+            </ul>
+            <div class="tag-row">
+              ${p.stack.map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join("")}
+            </div>
           </div>
-          <div class="card-footer">
-            <span class="mono">${escapeHtml(p.period)}</span>
-            <span class="card-cta">자세히 보기 →</span>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  // --- Render CV ---
+  function renderCV() {
+    const { education, awards, experience } = data.cv;
+
+    document.getElementById("cv-education").innerHTML = education
+      .map(
+        (e) => `
+        <div class="cv-row">
+          <div class="cv-row-top">
+            <span class="cv-title">${escapeHtml(e.degree)}</span>
+            <span class="cv-period">${escapeHtml(e.period)}</span>
           </div>
-        </button>
+          <div class="cv-org">${escapeHtml(e.school)}</div>
+          <div class="cv-detail">${escapeHtml(e.detail)}</div>
+        </div>
       `
       )
       .join("");
 
-    grid.querySelectorAll(".project-card").forEach((card) => {
-      card.addEventListener("click", () => openProjectModal(card.dataset.projectId));
-    });
+    document.getElementById("cv-experience").innerHTML = experience
+      .map(
+        (ex) => `
+        <div class="cv-row">
+          <div class="cv-row-top">
+            <span class="cv-title">${escapeHtml(ex.role)}</span>
+            <span class="cv-period">${escapeHtml(ex.period)}</span>
+          </div>
+          <div class="cv-org">${escapeHtml(ex.org)}</div>
+          <div class="cv-detail">${escapeHtml(ex.detail)}</div>
+        </div>
+      `
+      )
+      .join("");
+
+    document.getElementById("cv-awards").innerHTML = awards
+      .map(
+        (a) => `
+        <div class="cv-row">
+          <div class="cv-row-top">
+            <span class="cv-title">${escapeHtml(a.title)}</span>
+            <span class="cv-period">${escapeHtml(a.period)}</span>
+          </div>
+          <div class="cv-org">${escapeHtml(a.org)}</div>
+        </div>
+      `
+      )
+      .join("");
   }
 
-  // --- Render Logs ---
+  // --- Render Daily Work Logs ---
   function renderLogFilters() {
     const categories = ["전체", ...new Set(data.logs.map((l) => l.category))];
     const container = document.getElementById("log-filters");
@@ -193,144 +312,55 @@
       return;
     }
 
-    const projectMap = Object.fromEntries(data.projects.map((p) => [p.id, p]));
-
     timeline.innerHTML = filtered
-      .map((log) => {
-        const linkedProject = log.projectId ? projectMap[log.projectId] : null;
-        return `
+      .map(
+        (log) => `
         <article class="log-entry">
-          <div class="log-date-col">
+          <div class="log-meta-col">
             <time class="log-date" datetime="${escapeHtml(log.date)}">${escapeHtml(log.date)}</time>
-            <span class="category-tag">${escapeHtml(log.category)}</span>
+            <span class="venue-pill">${escapeHtml(log.category)}</span>
           </div>
           <div class="log-card">
             <h3 class="log-title">${escapeHtml(log.title)}</h3>
             <p class="log-summary">${escapeHtml(log.summary)}</p>
-
-            ${
-              log.done && log.done.length
-                ? `
-              <p class="log-block-title">오늘 한 일</p>
-              <ul class="done-list">
-                ${log.done.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-              </ul>
-            `
-                : ""
-            }
-
+            <ul class="done-list">
+              ${(log.done || [])
+                .map((d) => `<li>${ICONS.check}<span>${escapeHtml(d)}</span></li>`)
+                .join("")}
+            </ul>
             ${
               log.learned
-                ? `<div class="learned-box"><strong>배운 점 · </strong>${escapeHtml(log.learned)}</div>`
+                ? `<div class="learned-note"><strong>배운 점 · </strong>${escapeHtml(log.learned)}</div>`
                 : ""
             }
-
             ${
               log.next
-                ? `<p class="next-line"><strong>다음 할 일:</strong> ${escapeHtml(log.next)}</p>`
+                ? `<p class="next-note"><strong>다음 단계:</strong> ${escapeHtml(log.next)}</p>`
                 : ""
             }
-
-            <div class="log-footer">
+            <div class="log-foot">
               <div class="tag-row">
                 ${(log.tags || []).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
               </div>
-              ${
-                linkedProject
-                  ? `<button type="button" class="project-link-btn" data-open-project="${escapeHtml(linkedProject.id)}">프로젝트 보기: ${escapeHtml(linkedProject.title)} →</button>`
-                  : ""
-              }
             </div>
           </div>
         </article>
-      `;
-      })
+      `
+      )
       .join("");
-
-    timeline.querySelectorAll("[data-open-project]").forEach((btn) => {
-      btn.addEventListener("click", () => openProjectModal(btn.dataset.openProject));
-    });
   }
 
-  // --- Search Input ---
   document.getElementById("log-search").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderLogs();
   });
 
-  // --- Project Modal ---
-  const modal = document.getElementById("project-modal");
-  const modalClose = document.getElementById("modal-close");
-
-  function openProjectModal(projectId) {
-    const project = data.projects.find((p) => p.id === projectId);
-    if (!project) return;
-
-    document.getElementById("modal-meta").innerHTML = `
-      <span class="category-tag">${escapeHtml(project.category)}</span>
-      <span class="status-badge ${statusClass(project.status)}">${escapeHtml(project.status)}</span>
-      <span class="mono" style="font-size:12px;color:var(--text-muted)">${escapeHtml(project.period)}</span>
-    `;
-    document.getElementById("modal-title").textContent = project.title;
-    document.getElementById("modal-subtitle").textContent = project.subtitle;
-    document.getElementById("modal-summary").textContent = project.summary;
-
-    document.getElementById("modal-highlights").innerHTML = (project.highlights || [])
-      .map((h) => `<li>${escapeHtml(h)}</li>`)
-      .join("");
-
-    document.getElementById("modal-stack").innerHTML = (project.stack || [])
-      .map((s) => `<span class="tag">${escapeHtml(s)}</span>`)
-      .join("");
-
-    const related = data.logs.filter((l) => l.projectId === project.id);
-    const relatedWrap = document.getElementById("modal-related-wrap");
-    if (related.length > 0) {
-      relatedWrap.hidden = false;
-      document.getElementById("modal-related-logs").innerHTML = related
-        .map(
-          (l) => `
-          <div class="related-log-item">
-            <span>${escapeHtml(l.title)}</span>
-            <span class="mono" style="color:var(--text-muted);white-space:nowrap">${escapeHtml(l.date)}</span>
-          </div>
-        `
-        )
-        .join("");
-    } else {
-      relatedWrap.hidden = true;
-    }
-
-    document.getElementById("modal-links").innerHTML = (project.links || [])
-      .map(
-        (lnk) =>
-          `<a class="btn btn-secondary" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)} ↗</a>`
-      )
-      .join("");
-
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeProjectModal() {
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  modalClose.addEventListener("click", closeProjectModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeProjectModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeProjectModal();
-  });
-
   // --- Init ---
   renderProfile();
+  renderResearch();
   renderProjectFilters();
   renderProjects();
+  renderCV();
   renderLogFilters();
   renderLogs();
 })();

@@ -1,64 +1,211 @@
-// 이 파일 한 곳만 수정하면 포트폴리오와 데일리 작업 일지가 자동으로 업데이트됩니다.
-// Orca에서 "오늘 한 일 기록해줘"라고 요청하면 AI가 이 파일에 새 기록을 추가해 줍니다.
+// 개인 이력, 연구 성과, 프로젝트, 데일리 작업 일지를 한곳에서 관리하는 데이터 파일입니다.
+// 주의: 휴대폰 번호, 사내 미공개 수치/데이터 등 민감 정보는 넣지 않습니다.
+// Orca에서 "오늘 한 일 기록해줘"라고 요청하면 AI가 logs 맨 앞에 새 기록을 추가합니다.
 
 window.PORTFOLIO_DATA = {
   profile: {
+    nameKo: "김동찬",
+    nameEn: "Dongchan Kim",
     handle: "fromm-finnn",
-    displayName: "fromm-finnn",
-    statusBadge: "기록 중 · Building Every Day",
-    headline: "매일 만들고, 배우고, 남기는\n나의 작업 아카이브",
-    bio: "AI 에이전트 워크플로부터 웹·앱 개발, 채용 프로젝트, 게임·창작물, 업무 자동화까지 — 오늘부터 내가 만드는 모든 과정과 결과물을 차곡차곡 기록합니다.",
+    role: "AI Researcher · Audio Processing, Multimodal AI & Machine Unlearning",
+    affiliation: "IRIS Lab, 성균관대학교 전기컴퓨터공학과 석사",
+    location: "Suwon, Republic of Korea",
+    headline: "음성·멀티모달 AI 연구와\n실제 동작하는 구현을 잇습니다.",
+    bio: "적은 채널로 화자의 방향과 소리의 도래 방향을 함께 추정하는 공간 음향 모델부터, Zero-Shot 음성 합성의 화자 프라이버시 보호(Machine Unlearning), 그리고 매일의 개발·자동화 실험까지 — 연구와 제작의 모든 과정을 투명하게 기록하는 개인 아카이브입니다.",
     startedAt: "2026-12-09",
-    focusAreas: [
-      "AI 워크플로",
-      "웹 / 앱 개발",
-      "채용 프로젝트",
-      "게임 & 창작",
-      "업무 자동화"
+    researchInterests: [
+      "Audio & Spatial Speech Processing",
+      "Machine Unlearning (TTS Privacy)",
+      "Multimodal AI Systems",
+      "Computer Vision & Anomaly Detection",
+      "AI Agent Workflows"
     ],
     links: [
-      { label: "GitHub", url: "https://github.com/fromm-finnn" }
+      { label: "GitHub", url: "https://github.com/fromm-finnn" },
+      { label: "Unlearning Demo", url: "https://speechunlearn.github.io/" }
     ]
   },
 
+  publications: [
+    {
+      id: "pub-soda",
+      year: "2026",
+      month: "May 2026",
+      venue: "ICASSP 2026",
+      roleBadge: "제1저자",
+      title: "SODA: A Unified Framework for Joint Estimation of Speaker Orientation and Direction of Arrival",
+      authors: "Dongchan Kim, Jonguk Yoo, Kangseok Choi, Chang Woo Han, Hoon-Young Cho, Jong Hwan Ko",
+      summary: "2–4채널 소수 마이크로 화자가 바라보는 방향(DOV)과 소리가 들어오는 방향(DOA)을 동시에 추정하는 통합 프레임워크. 3D 위치 기반 DOA 라벨 생성, 공유 CNN–LSTM–Attention 백본과 듀얼 태스크 헤드, 경량화(INT8 PTQ·프루닝) 검증을 주도했습니다.",
+      contribution: "데이터 구축 및 DOA 라벨 생성 · 통합 모델 설계 · 경량화 및 정량 검증 주도",
+      metrics: [
+        { label: "동일 4ch Z-DOV 거리 오차", value: "0.43m → 0.13m", note: "재현 Soundr 대비 Single-task SODA" },
+        { label: "공동 학습 DOV 오차 개선", value: "7.2° → 5.8°", note: "4ch 단일 과제 대비 멀티태스크 효과 (Table 1)" },
+        { label: "공동 학습 DOA 오차 개선", value: "9.5° → 6.1°", note: "4ch 공동 추정 검증 결과 (Table 1)" }
+      ],
+      links: [
+        { label: "ICASSP Program", url: "https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=17253&bare=1" }
+      ],
+      stack: ["PyTorch", "Spatial Audio", "CNN-LSTM-Attention", "INT8 PTQ"]
+    },
+    {
+      id: "pub-unlearning",
+      year: "2025",
+      month: "Jul / Dec 2025",
+      venue: "ICML 2025 · NeurIPS 2025 Workshop",
+      roleBadge: "공저자",
+      title: "Do Not Mimic My Voice: Speaker Identity Unlearning for Zero-Shot Text-to-Speech",
+      authors: "Taesoo Kim, Jinju Kim, Dongchan Kim, Gyeong-Moon Park, Jong Hwan Ko",
+      summary: "Zero-Shot 음성 합성 모델에서 특정 화자의 음성 복제만 선택적으로 억제하면서 나머지 화자의 합성 품질은 유지하는 화자 언러닝 연구. 문헌 조사와 Negative Gradient·KL-divergence 기준 방법 재현 및 trade-off 평가를 담당했습니다.",
+      contribution: "문헌 조사 · Negative Gradient / KL-divergence 베이스라인 재현 및 trade-off 평가",
+      metrics: [
+        { label: "Forget 화자 유사도 (SIM-F)", value: "0.169", note: "LibriHeavy 10명 forget 팀 결과 (TGU, Table 1)" },
+        { label: "Remain 화자 유사도 (SIM-R)", value: "0.631", note: "원본 0.649 대비 2.8% 수준만 변화 (팀 결과)" }
+      ],
+      links: [
+        { label: "ICML / PMLR", url: "https://proceedings.mlr.press/v267/kim25l.html" },
+        { label: "Author Demo", url: "https://speechunlearn.github.io/" },
+        { label: "NeurIPS Workshop", url: "https://genprocc.github.io/" }
+      ],
+      stack: ["Zero-Shot TTS", "VoiceBox", "Machine Unlearning", "Evaluation"]
+    },
+    {
+      id: "pub-traffic",
+      year: "2025",
+      month: "Jan 2025",
+      venue: "IMCOM 2025",
+      roleBadge: "공동 제1저자",
+      title: "Spatiotemporal Traffic Analysis: Deep Hybrid Approach for Resource and Cyberattacks Prediction",
+      authors: "Hyeonmin Lee*, Dongchan Kim*, Donggyu Beom*, Gyurin Byun, Van-Vi Vo, Hyunseung Choo",
+      summary: "ConvLSTM의 시공간 표현과 Graph Attention Network(GAT)의 서비스 간 관계 표현을 결합해 네트워크 트래픽 예측과 이상 공격 유형 분류를 함께 수행한 하이브리드 모델 연구입니다.",
+      contribution: "ConvLSTM + GAT 하이브리드 모델 연구 참여 및 IMCOM 2025 공동 제1저자",
+      metrics: [
+        { label: "CICIDS2018 Macro F1", value: "0.5008 → 0.5675", note: "ConvLSTM 대비 Hybrid 분류 성능 향상 (Table II)" },
+        { label: "Weighted F1 / Forecast MAE", value: "0.8805 / 0.0597", note: "분류 개선(0.8417→0.8805)과 예측 오차(0.0506→0.0597) trade-off 확인" }
+      ],
+      links: [
+        { label: "IEEE DOI", url: "https://doi.org/10.1109/IMCOM64595.2025.10857558" }
+      ],
+      stack: ["ConvLSTM", "GAT", "Focal Loss", "Spatiotemporal"]
+    }
+  ],
+
+  patents: [
+    {
+      title: "음성 합성을 위한 학습 처리 장치 및 방법",
+      inventors: "Jinju Kim, Dongchan Kim, Gyeong-Moon Park, Jong Hwan Ko",
+      number: "KR 10-2026-0034387",
+      status: "국내 출원 (2026)"
+    }
+  ],
+
   projects: [
     {
+      id: "proj-ksl",
+      title: "한국수어(KSL) 실시간 인식 및 GPU 웹 서빙",
+      category: "컴퓨터 비전 · 배포",
+      status: "최우수작품상",
+      period: "2023.09 — 2024.01",
+      organization: "성균관대학교 종합설계프로젝트 (4인 팀)",
+      summary: "단어형 한국수어 9개 클래스를 분류하고 실시간 웹 데모로 서빙한 엔드투엔드 시스템. 영상 데이터셋 구축·증강 실험과 ONNX 변환·GPU 서빙 파이프라인을 담당했습니다.",
+      highlights: [
+        "프레임별 CNN/ResNet 특징 추출 → BiLSTM 시퀀스 모델링 (증강 ResNet-101 테스트 정확도 99.3%)",
+        "MATLAB 모델을 ONNX로 변환 후 FastAPI · CUDA · NVIDIA Docker로 GPU 서빙 구축",
+        "모델 추론 시간 0.12s(CPU) → 0.005s(GPU)로 약 24배 단축 (추론 구간 기준)"
+      ],
+      stack: ["ResNet", "BiLSTM", "ONNX", "FastAPI", "CUDA", "Docker"]
+    },
+    {
       id: "proj-my-portfolio",
-      title: "포트폴리오 & 데일리 작업 일지",
-      subtitle: "매일 한 일을 보기 좋게 쌓아가는 개인 아카이브 웹사이트",
-      category: "웹 개발",
+      title: "개인 포트폴리오 & 데일리 작업 일지 아카이브",
+      category: "웹 개발 · AI 워크플로",
       status: "진행 중",
       period: "2026.12 — 현재",
-      summary: "오늘부터 진행하는 모든 프로젝트와 일일 학습·제작 기록을 한곳에서 보기 좋게 정리하고 공유하기 위해 만든 정적 웹사이트입니다.",
+      organization: "Personal Project",
+      summary: "연구 이력과 매일의 개발·자동화·창작 기록을 한곳에서 보기 좋게 축적하기 위해 만든 정적 웹사이트. AI 스킬(add-work-log)로 대화 한 줄이면 새 기록이 자동 추가됩니다.",
       highlights: [
-        "서버 설치 없이 브라우저에서 바로 열리는 정적 웹(HTML/CSS/JS + 데이터 분리) 구조로 설계",
-        "대표 프로젝트 쇼케이스(상세 모달)와 데일리 작업 일지 타임라인(검색·필터)을 한 화면에 통합",
-        "AI 전용 스킬(add-work-log)을 탑재해 '오늘 한 일 기록해줘' 한 마디로 새 기록 추가 가능",
-        "에디토리얼 미니멀 디자인에 라이트/다크 모드 전환 지원"
+        "서버 설치 없이 즉시 열리는 정적 웹 구조(HTML/CSS/JS + 단일 데이터 파일)로 유지보수 최소화",
+        "ui-ux-pro-max · taste-skill · impeccable 디자인 원칙을 적용한 에디토리얼 미니멀 UI",
+        "연구 논문·특허·이력서와 실시간 검색 가능한 데일리 작업 일지를 하나의 아카이브로 통합"
       ],
-      stack: ["HTML5", "CSS3", "Vanilla JS", "AGENTS.md", "Git"],
-      links: []
+      stack: ["HTML5", "CSS3", "Vanilla JS", "Agent Skills", "Git"]
     },
     {
       id: "proj-ai-workspace-hub",
       title: "통합 AI 작업 환경 허브 (ai-workspace-hub)",
-      subtitle: "Orca + Codex + Claude Code + Antigravity 통합 표준 템플릿",
-      category: "AI 환경",
+      category: "AI 워크플로",
       status: "운영 중",
       period: "2026.12 — 현재",
-      summary: "여러 AI 에이전트를 하나의 관제탑(Orca) 아래에서 일관된 규칙과 인수인계 문서로 협업시키기 위해 구축한 개인 AI 작업 표준 허브입니다.",
+      organization: "Personal Project",
+      summary: "Orca 관제탑 아래에서 Codex, Claude Code, Antigravity를 공통 규칙(AGENTS.md)과 인수인계 문서(STATUS.md), 재사용 스킬로 묶어 운영하는 개인 표준 작업 허브입니다.",
       highlights: [
-        "AGENTS.md(공통 규칙), docs/STATUS.md(인수인계 노트), .agents/skills/(재사용 스킬) 뼈대 구축",
-        "Antigravity에서 Orca로 컨텍스트 인수인계(Handoff) 정상 동작 검증",
-        "GitHub CLI(gh) 인증 및 Git Worktree 기반 안전한 분기·Diff 비교·첫 커밋 흐름 체득",
-        "새 프로젝트 생성 시 동일한 규칙과 스킬을 복제 적용할 수 있는 템플릿 완성"
+        "도구 전환 시 맥락이 끊기지 않는 인수인계(Handoff) 규칙 및 자동화 스킬 정립",
+        "Git Worktree 기반 안전 분기, Diff 검증, 커밋 워크플로 표준화",
+        "신규 프로젝트 생성 시 공통 규칙·스킬을 즉시 복제 적용하는 템플릿 운용"
       ],
-      stack: ["Orca", "Codex", "Antigravity", "Git Worktree", "GitHub CLI"],
-      links: []
+      stack: ["Orca", "Codex", "Antigravity", "Git Worktree", "GitHub CLI"]
+    },
+    {
+      id: "proj-industry-research",
+      title: "산학 협력 응용 AI 연구 (음성·비전·시계열)",
+      category: "산학 연구",
+      status: "연구 수행",
+      period: "2022.03 — 2026.08",
+      organization: "성균관대학교 IRIS Lab · 산학 프로젝트 다수",
+      summary: "기업 협력 과제를 통해 실제 산업 환경의 제약 조건을 다루는 음성 위변조 탐지, 결함 검사·합성, 혼합형 시계열 이상 탐지, 무인결제 상품 인식 파이프라인 연구를 수행했습니다. (보안상 사내 미공개 데이터·수치는 제외)",
+      highlights: [
+        "Speech Deepfake Detection (2025.08–2026.08): 상용·오픈소스 TTS 기반 평가 데이터셋 설계 및 탐지 모델 비교 분석",
+        "Industrial Anomaly Detection & Synthesis (2023.09–2026.08): 검사 영역(ROI)·결함 검출 파이프라인 기여 및 결함 데이터 보완용 합성 연구",
+        "Mixed-Type Time-Series Anomaly Detection (2026.04–2026.08): 연속형·이진·범주형 혼합 시계열의 유형별 이상 스코어링 설계",
+        "AI Scanner for Unmanned Retail (2022.03–2023.05): 다중 카메라 상품 분리(OpenCV·Mask R-CNN 대안 평가) 및 분류 결과 앙상블"
+      ],
+      stack: ["Speech Deepfake", "Anomaly Detection", "Time-Series", "OpenCV", "PyTorch"]
     }
   ],
 
+  cv: {
+    education: [
+      {
+        degree: "전기컴퓨터공학과 석사 (M.S.)",
+        school: "성균관대학교 (Sungkyunkwan University)",
+        period: "2024.09 — 2026.08",
+        detail: "IRIS Lab · 지도교수 고종환 · GPA 4.07 / 4.5"
+      },
+      {
+        degree: "전자전기공학부 학사 (B.S.)",
+        school: "성균관대학교 (Sungkyunkwan University)",
+        period: "2017.03 — 2024.08",
+        detail: "최우등 졸업 (Summa Cum Laude) · 전체 4.18 / 4.5 · 전공 4.29 / 4.5"
+      }
+    ],
+    awards: [
+      { title: "대학원 전액 장학금 (Full Academic Scholarship)", org: "성균관대학교 전기컴퓨터공학과", period: "2024.09 — 2026.08" },
+      { title: "BK21 장학금 (BK Scholarship)", org: "성균관대학교", period: "2024.09 · 2025.09 · 2026.03" },
+      { title: "졸업작품 최우수작품상 (Best Graduation Project Award)", org: "성균관대학교 전자전기공학부", period: "2023.12" },
+      { title: "성적우수장학금 3회 & Dean's List 3회", org: "성균관대학교 전자전기공학부", period: "2020 — 2023" }
+    ],
+    experience: [
+      { role: "Teaching Assistant (조교)", org: "성균관대학교", period: "2024.09 — 2026.08", detail: "자료구조와 알고리즘 · 회로이론 2 · 머신러닝 입문 · 운영체제 입문 (4학기)" },
+      { role: "수학 강사 (Mathematics Instructor)", org: "Youngjae Study Academy", period: "2022.08 — 2024.08", detail: "수학 개념 강의 및 문제 해결 지도" }
+    ]
+  },
+
   logs: [
+    {
+      id: "log-20261209-03",
+      date: "2026-12-09",
+      title: "실제 이력·논문 정리 및 UI/UX 디자인 스킬 3종 적용 리디자인",
+      category: "웹 개발",
+      summary: "CV와 연구 포트폴리오 근거 문서를 바탕으로 공개 안전한 이력을 정제해 반영하고, ui-ux-pro-max · taste-skill · impeccable 3종의 디자인 원칙으로 화면을 전면 고도화했습니다.",
+      done: [
+        "CV 및 SOURCE_INVENTORY 근거 검증: ICASSP 2026 · ICML 2025 · IMCOM 2025 논문과 특허 출원, 학력·수상·조교 경력 정리",
+        "보안 안전장치 준수: 휴대폰 번호와 산학 과제 미공개 수치·데이터는 제외하고 공개 검증 수치와 역할만 정직하게 기재",
+        "프로젝트에 ui-ux-pro-max, design-taste-frontend(taste-skill), impeccable 3개 스킬 설치 및 디자인 시스템 반영",
+        "불필요한 장식과 획일적 카드를 덜어내고 에디토리얼 타이포그래피·커스텀 SVG 아이콘·공간 음향(DOV/DOA) 개념 도식 적용"
+      ],
+      learned: "좋은 UI는 요소를 더 붙이는 게 아니라, 뻔한 장식(키커 라벨, 과한 그림자, 이모지 아이콘)을 걷어내고 콘텐츠의 위계와 타이포그래피 대비를 또렷하게 세우는 데서 나옵니다.",
+      next: "GitHub 원격 저장소에 푸시하고 GitHub Pages로 실제 인터넷 주소(URL) 배포해보기",
+      tags: ["UI/UX", "이력정리", "ICASSP", "ICML", "Design System"]
+    },
     {
       id: "log-20261209-02",
       date: "2026-12-09",
@@ -67,14 +214,12 @@ window.PORTFOLIO_DATA = {
       summary: "오늘부터 내가 하는 모든 일을 보기 좋게 남기기 위해 전용 프로젝트 폴더를 만들고 포트폴리오 웹사이트 MVP를 완성했습니다.",
       done: [
         "전용 프로젝트 폴더(projects/my-portfolio) 생성 및 ai-workspace-hub 공통 규칙(AGENTS.md) 적용",
-        "대표 프로젝트 쇼케이스 + 데일리 타임라인 + 검색·카테고리 필터 + 다크/라이트 모드 구현",
         "데이터(portfolio-data.js)와 화면을 분리해 로컬 브라우저에서 즉시 실행되도록 설계",
-        "매일 한 일을 쉽게 기록할 수 있는 전용 AI 스킬(add-work-log) 작성"
+        "매일 한 일을 말 한마디로 기록할 수 있는 전용 AI 스킬(add-work-log) 작성 및 Git 첫 커밋"
       ],
       learned: "데이터를 별도 JS 파일로 분리해두면 로컬 더블클릭 실행과 웹 무료 배포를 동시에 만족하면서도, AI가 안전하게 기록만 추가하기 훨씬 쉬워집니다.",
-      next: "내 소개 문구와 프로필을 취향대로 다듬고, GitHub Pages로 무료 공개 배포해보기",
-      tags: ["포트폴리오", "MVP", "HTML/CSS/JS", "Skill"],
-      projectId: "proj-my-portfolio"
+      next: "실제 이력 반영 및 디자인 고도화 진행",
+      tags: ["포트폴리오", "MVP", "HTML/CSS/JS", "Skill"]
     },
     {
       id: "log-20261209-01",
@@ -86,12 +231,11 @@ window.PORTFOLIO_DATA = {
         "Orca에서 AGENTS.md와 docs/STATUS.md를 읽어 맥락이 끊기지 않는 인수인계(Handoff) 확인",
         "Git 기본 사용자 정보 확인 및 GitHub CLI(gh auth login) 계정 연결 완료",
         "Worktree 브랜치에서 STATUS.md를 수정하고 Diff를 눈으로 검증한 뒤 첫 커밋(a1cd2d7) 실행",
-        "전체 AI 작업 환경 구조·Worktree 흐름·5단계 로드맵을 시각 다이어그램으로 정리"
+        "전체 AI 작업 환경 구조·Worktree 흐름·5단계 로드맵을 인터랙티브 다이어그램으로 시각화"
       ],
       learned: "Git Worktree를 쓰면 원본(main)을 안전하게 보존한 채 별도 작업실에서 자유롭게 실험하고, Diff로 검증한 뒤에만 합칠 수 있습니다.",
       next: "실전 프로젝트(포트폴리오 웹사이트)에 이 워크플로를 바로 적용하며 습관화하기",
-      tags: ["Orca", "Git", "Worktree", "GitHub CLI", "Handoff"],
-      projectId: "proj-ai-workspace-hub"
+      tags: ["Orca", "Git", "Worktree", "GitHub CLI", "Handoff"]
     }
   ]
 };
