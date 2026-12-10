@@ -299,6 +299,50 @@
             <text x="470" y="140">• undo_log.json 100% 원복</text>
           </g>
         </svg>`
+    },
+    "fruit-orchestration": {
+      caption: "Fig. C — 2026-12-10 Project Fruit 3단계 고속 이터레이션 & 멀티에이전트 무중단 역할 전환 흐름",
+      svg: `
+        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project Fruit 고속 이터레이션과 멀티에이전트 무중단 역할 전환 구조">
+          <rect x="148" y="10" width="384" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">인간 디렉터 (실플레이 감각) × 송이 봇 (Orca 관제)</text>
+          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.8">실창 플레이테스트 피드백 → 병렬 워크트리 분배 · 무중단 역할 인계</text>
+
+          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
+            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
+            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
+          </g>
+
+          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · 데모 완주 &amp; 3축 감사</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="32" y="138">• 9섬·9동료·3페이즈 보스 완주</text>
+            <text x="32" y="157">• 아트·기능·재미 P0 15건 해결</text>
+            <text x="32" y="176">• UX 6축 29 → 38 → 44 / 60</text>
+            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 정리 199.4ms → 4.332ms</text>
+          </g>
+
+          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · 생존 UX 전면 재설계</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="254" y="138">• 해무 [살구+수첩] 2장 오프닝</text>
+            <text x="254" y="157">• 수첩 습득 서랍 · 호버 인스펙터</text>
+            <text x="254" y="176">• 솜인형 일꾼 vs 식량 2/인 유지비</text>
+            <text x="254" y="193" font-weight="700" fill="var(--ink-2)">• 메인 컨트롤러 1,052→377줄</text>
+          </g>
+
+          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 무중단 역할 전환</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="476" y="138">• Claude 한도 소진 즉시 인계</text>
+            <text x="476" y="157">• Antigravity: 설계·UI·시각 검수</text>
+            <text x="476" y="176">• Codex: 코어·밸런스·EXE 빌드</text>
+            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 포트폴리오 아카이빙 완료</text>
+          </g>
+
+          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 산출물: ProjectFruit.exe 독립 데모 · 1280×720 인게임 도판 4종 · 날짜별 아카이브 &amp; GitHub Pages 배포</text>
+        </svg>`
     }
   };
 
@@ -1048,6 +1092,7 @@
     const meta = formatDayMeta(dateStr);
     const newerDate = idx > 0 ? dates[idx - 1] : null;
     const olderDate = idx >= 0 && idx < dates.length - 1 ? dates[idx + 1] : null;
+    const figures = figureGalleryHtml(article?.figures);
     const diagrams = diagramStackHtml(article?.diagrams);
     const relProjIds = [...new Set(dayLogs.flatMap((l) => l.projectIds || []))];
     const relProjects = relProjIds.map((id) => projectById[id]).filter(Boolean);
@@ -1077,6 +1122,12 @@
             <div class="kpi"><dt class="kpi-label">${escapeHtml(k.label)}</dt><dd><span class="kpi-value kpi-value-sm">${escapeHtml(k.value)}</span></dd></div>`).join("")}
           </dl>` : ""}
       </header>
+
+      ${figures ? `
+        <section class="pd-section" aria-labelledby="day-fig-h">
+          <header class="pd-sec-head"><h2 id="day-fig-h">이날의 주요 도판</h2><p>그림을 누르면 원본 크기로 확대해 자세히 볼 수 있습니다.</p></header>
+          ${figures}
+        </section>` : ""}
 
       ${diagrams ? `
         <section class="pd-section" aria-labelledby="day-diag-h">
