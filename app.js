@@ -40,6 +40,10 @@
     "assets/fig-authflow-home.png": [1440, 1000],
     "assets/fig-authflow-ops.png": [1440, 1000],
     "assets/fig-deepfake-moe.png": [2400, 1500],
+    "assets/fig-fruit-fog.png": [1280, 720],
+    "assets/fig-fruit-opening.png": [1280, 720],
+    "assets/fig-fruit-palette.png": [1280, 720],
+    "assets/fig-fruit-workforce.png": [1280, 720],
     "assets/fig-industrial-ad.png": [2400, 1500],
     "assets/fig-ksl-system.png": [2400, 1500],
     "assets/fig-soda-arch.png": [2466, 501],
@@ -157,6 +161,7 @@
     "proj-industrial-ad": "산업 결함 검출",
     "proj-ksl": "한국수어 인식",
     "proj-ai-scanner": "AI 무인결제 스캐너",
+    "proj-fruit": "Project Fruit",
     "proj-song2": "SONG2",
     "proj-auth-flow": "AUTH FLOW",
     "proj-my-portfolio": "포트폴리오 아카이브",
@@ -422,8 +427,8 @@
       no: "03",
       title: "멀티모달 제품 & AI 워크플로",
       en: "Multimodal Product · Agent Workflow",
-      body: "표정과 목소리로 답하는 캐릭터 AI, 실패 원인을 짚어 주는 인증 UX처럼 실제로 쓰는 서비스를 만들고, 여러 AI 에이전트를 한 팀처럼 운영합니다.",
-      projects: ["proj-song2", "proj-auth-flow", "proj-ai-workspace-hub"]
+      body: "표정과 목소리로 답하는 캐릭터 AI, 실패 원인을 짚어 주는 인증 UX, 테이블탑 생존 게임까지 직접 만들고 여러 AI 에이전트를 한 팀처럼 운영합니다.",
+      projects: ["proj-fruit", "proj-song2", "proj-auth-flow", "proj-ai-workspace-hub"]
     }
   ];
 
@@ -567,13 +572,14 @@
           const meta = formatDayMeta(dateStr);
           const dayLogs = data.logs.filter((l) => l.date === dateStr);
           const art = (data.dailyArticles || {})[dateStr];
+          const hasDiag = Boolean(art?.diagrams?.length);
           const title = art ? art.title : dayLogs[0]?.title || dateStr;
           const summary = art ? art.lead : dayLogs[0]?.summary || "";
           return `
           <a class="day-row reveal" style="--d:${i * 60}ms" href="#/day/${encodeURIComponent(dateStr)}">
             <span class="day-row-date">
               <time class="mono tabular" datetime="${escapeHtml(dateStr)}">${escapeHtml(dateStr)}</time>
-              <span>${escapeHtml(meta.weekday)} · 기록 ${dayLogs.length}건${art ? " · 다이어그램" : ""}</span>
+              <span>${escapeHtml(meta.weekday)} · 기록 ${dayLogs.length}건${hasDiag ? " · 다이어그램" : art ? " · 블로그" : ""}</span>
             </span>
             <span class="day-row-main">
               <strong>${escapeHtml(title)}</strong>
@@ -1001,7 +1007,9 @@
     timeline.innerHTML = groups
       .map((g) => {
         const meta = formatDayMeta(g.date);
-        const hasArt = Boolean((data.dailyArticles || {})[g.date]);
+        const art = (data.dailyArticles || {})[g.date];
+        const hasArt = Boolean(art);
+        const hasDiag = Boolean(art?.diagrams?.length);
         return `
           <section class="day" aria-labelledby="day-${escapeHtml(g.date)}">
             <header class="day-head">
@@ -1009,7 +1017,7 @@
                 <a href="#/day/${encodeURIComponent(g.date)}"><time datetime="${escapeHtml(g.date)}">${escapeHtml(meta.shortLabel || g.date)}</time></a>
                 <span class="day-sub mono tabular">${escapeHtml(meta.sub)}</span>
               </h2>
-              <a class="btn btn-line btn-sm" href="#/day/${encodeURIComponent(g.date)}">${hasArt ? "블로그·다이어그램 페이지" : "이날 페이지"} ${ICONS.next}</a>
+              <a class="btn btn-line btn-sm" href="#/day/${encodeURIComponent(g.date)}">${hasDiag ? "블로그·다이어그램 페이지" : hasArt ? "블로그 페이지" : "이날 페이지"} ${ICONS.next}</a>
             </header>
             <ol class="entries">${g.items.map((l) => entryHtml(l, { searchable: true })).join("")}</ol>
           </section>`;

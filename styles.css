@@ -121,6 +121,7 @@
 [data-tone="editorial"] { --tone-ink: #0B1B3B; --tone-accent: #1D4ED8; }
 [data-tone="command"]   { --tone-ink: #102A63; --tone-accent: #2563EB; }
 [data-tone="tactical"]  { --tone-ink: #162033; --tone-accent: #3B82F6; }
+[data-tone="tabletop"]  { --tone-ink: #0E2433; --tone-accent: #15803D; }
 
 /* Derived tone tokens are re-declared wherever a tone is set so they resolve locally. */
 :root,
