@@ -427,8 +427,8 @@
       no: "03",
       title: "멀티모달 제품 & AI 워크플로",
       en: "Multimodal Product · Agent Workflow",
-      body: "표정과 목소리로 답하는 캐릭터 AI, 실패 원인을 짚어 주는 인증 UX, 테이블탑 생존 게임까지 직접 만들고 여러 AI 에이전트를 한 팀처럼 운영합니다.",
-      projects: ["proj-fruit", "proj-song2", "proj-auth-flow", "proj-ai-workspace-hub"]
+      body: "표정과 목소리로 답하는 캐릭터 AI, 실패 원인을 짚어 주는 인증 UX처럼 실제로 쓰는 서비스를 만들고, 여러 AI 에이전트를 한 팀처럼 운영합니다.",
+      projects: ["proj-song2", "proj-auth-flow", "proj-ai-workspace-hub"]
     }
   ];
 
@@ -706,6 +706,10 @@
       .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state[stateKey])));
   }
 
+  // Projects index orders academic first and personal second so personal archival
+  // additions placed at the end of personal projects also appear last in the full view.
+  const PROJECTS_PAGE_GROUPS = [PROJECT_SCOPE_GROUPS[1], PROJECT_SCOPE_GROUPS[0]];
+
   // --- Projects Index ---
   function renderProjects() {
     const container = $("project-list");
@@ -719,7 +723,7 @@
       return;
     }
 
-    container.innerHTML = PROJECT_SCOPE_GROUPS.map((group) => {
+    container.innerHTML = PROJECTS_PAGE_GROUPS.map((group) => {
       const items = list.filter((p) => (p.scope || "personal") === group.key);
       if (!items.length) return "";
       return `

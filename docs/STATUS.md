@@ -21,10 +21,10 @@
   - 2px 상단 읽기 진행률 바, `IntersectionObserver` 스태거 스크롤 리빌, 프로스트 글래스 헤더, 모바일 드로어, 라이트박스(포커스 복원)
   - 데스크톱(`1440px`)·모바일(`375px`) 실브라우저 렌더링 검증 완료 (가로 넘침 0건 · 이미지 누락 0건 · 개인정보 유출 0건)
 - [x] **프로젝트 2트랙 분리 (총 14개)**
-  - 개인 프로젝트 6개 (`Project Fruit`, `SONG2`, `AUTH FLOW`, `my-portfolio`, `ai-workspace-hub`, `srpg`)
+  - 개인 프로젝트 6개 (`SONG2`, `AUTH FLOW`, `my-portfolio`, `ai-workspace-hub`, `srpg`, `Project Fruit` — 홈 대표 개인 프로젝트는 기존 3개 유지, `Project Fruit`는 프로젝트 전체 보기·개인 필터 맨 마지막 배치)
   - 대학 · 산학 프로젝트 8개 (`SODA`, `Speaker Identity Unlearning`, `Speech Deepfake Detection`, `Mixed-Type Time-Series AD`, `Network Traffic & Cyberattack`, `Industrial AD`, `한국수어(KSL)`, `AI Scanner`)
-- [x] **2026-12-10 `Project Fruit` 플래그십 케이스 스터디 & 작업 로그 통합**
-  - 해무 2장 오프닝 · 인과적 수첩 해금 · 솜인형 노동력 vs 식량 경제 · 60-30-10 투톤 카드 · 코어-뷰 분리 & 46× 성능 최적화 3막 스토리 및 전용 `tabletop` 톤 팔레트 적용
+- [x] **2026-12-10 `Project Fruit` 케이스 스터디 & 작업 로그 통합 (배치 교정 완료)**
+  - 해무 2장 오프닝 · 인과적 수첩 해금 · 솜인형 노동력 vs 식량 경제 · 60-30-10 투톤 카드 · 코어-뷰 분리 & 46× 성능 최적화 3막 스토리 및 전용 `tabletop` 톤 팔레트 적용 · 홈 `대표 프로젝트` 제외 및 `프로젝트 전체 보기` 맨 마지막 배치 완료
 
 ## 3. 앞으로 확장할 로드맵
 - [ ] 매일 한 일 기록 습관화 (`"오늘 한 일 포트폴리오 날짜별 페이지로 기록해줘"` → `portfolio-data.js` 갱신 → 커밋 & `kdcpf` 백업)
