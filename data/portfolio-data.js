@@ -181,6 +181,65 @@ const fruitFigures = [
   }
 ];
 
+const fruitUiCompareFigure = {
+  src: "assets/fig-fruit-ui-compare.png",
+  alt: "Project Fruit 탈스택랜드 UI/UX 4종 시안(별빛 천구의, 목재 작업대, 공간 마법진 링, 봉랍 두루마리)을 1280x720 기준으로 한눈에 비교한 시트",
+  badge: "UI Concept · A/B/C/D Compare",
+  title: "탈스택랜드 UI/UX 4종 시안 비교 → 시안 A 채택",
+  caption: "별빛 천구의·목재 작업대·공간 마법진 링·순수도트 봉랍 두루마리 4종을 실플레이 1:1 해상도로 비교해 평소 보드 95%를 개방하는 『시안 A』 확정"
+};
+
+const fruitNightHearthFigure = {
+  src: "assets/fig-fruit-night-hearth.png",
+  alt: "밤 시간대에 모닥불, 횃불, 용광로, 마녀의 오두막 창문에서 따뜻한 방사형 빛이 퍼지고 좌측 책갈피 마도서 조합법과 우상단 황동 천구의가 열린 Project Fruit 인게임 화면",
+  badge: "Lighting & UI · Plan A Live",
+  title: "60fps 야간 방사형 광원 셰이더 & 시안 A 천구의·책갈피 마도서",
+  caption: "최대 32개 방사형 광원·창문/화염 일렁임 셰이더(HUD 상위 레이어 분리)와 우상단 회전 황동 천구의·좌측 3색 천 책갈피 마도서 조합법 본적용"
+};
+
+const fruitTitleHdFigure = {
+  src: "assets/fig-fruit-title-hd.png",
+  alt: "별빛 밤바다 위 9명의 과일 마녀와 마녀의 오두막, 모닥불, 공방이 어우러진 Project Fruit HD 리마스터 타이틀 화면",
+  badge: "HD Final · Title Diorama",
+  title: "9마녀 세계관 & Style A Ultra-Clean HD 타이틀 디오라마",
+  caption: "아홉 과일 마녀의 합동 마법 대폭발 서사와 황동 나침반 엠블럼, 40° 탑다운 HD 리마스터 에셋을 한 장면에 담은 공식 타이틀 화면"
+};
+
+const fruitDayVillageFigure = {
+  src: "assets/fig-fruit-day-village.png",
+  alt: "낮 시간대 세이지 초원 위에 마녀의 오두막, 임시 천막, 수호 결계탑, 마녀의 공방, 사역마, 40도 탑다운 HD 카드들과 시안 A 천구의·3색 책갈피가 배치된 인게임 화면",
+  badge: "HD Final · Day Settlement",
+  title: "낮 마을 정착지 & 1섬 플레이 카드 106/106 100% HD 전환",
+  caption: "임시 천막→마녀의 오두막 정착 라인, 역할 문양 봉인 카드, 3색 책갈피와 황동 천구의가 어우러진 최종 HD 인게임 정착지 화면"
+};
+
+const fruitMacro4xFigure = {
+  src: "assets/fig-fruit-macro-4x.png",
+  alt: "4.0배 초근접 커서 줌으로 마녀의 오두막, 살구 캐릭터, 모닥불, 마도서 카드의 픽셀 그리드와 외곽선을 확인하는 인게임 화면",
+  badge: "HD Final · 4.0× Macro Audit",
+  title: "4.0× 초근접 커서 줌 칼도트 검증 (Mixel 0%)",
+  caption: "0.15×~4.0× 17단계 커서 줌의 최대 근접 배율에서도 #38262E 1px 외곽선 꺾임과 Mixel(혼합 픽셀)이 0%인 Style A Ultra-Clean 정제 품질 확인"
+};
+
+const fruit9WitchesFigure = {
+  src: "assets/fig-fruit-9witches-hd.png",
+  alt: "9명의 과일 마녀(살구, 홍시, 복숭아, 오렌지, 블루베리, 포도, 레몬, 멜론, 사과)를 0도 평면에서 40도 탑다운 원근과 9인 9색 고유 표정으로 재설계한 Before/After 비교 시트",
+  badge: "Stage 3-R · 9 Witches 40° Top-Down",
+  title: "9마녀 40° 탑다운(2-Shifts) & 9인 9색 눈·표정 전면 재설계",
+  caption: "정수리 윗면과 U자 곡선 밑단의 40° 탑다운 원근을 전 캐릭터에 통일하고 9인 9색 고유 눈매·표정과 21종 실시간 걷기/작업/대기 모션 시트를 연결"
+};
+
+const fruitV4Figures = [fruitUiCompareFigure, fruitNightHearthFigure];
+const fruitV5FinalFigures = [fruitTitleHdFigure, fruitDayVillageFigure, fruitMacro4xFigure, fruit9WitchesFigure];
+const fruitProjectFigures = [
+  fruitTitleHdFigure,
+  fruitDayVillageFigure,
+  fruitNightHearthFigure,
+  fruitMacro4xFigure,
+  fruitUiCompareFigure,
+  fruit9WitchesFigure
+];
+
 window.PORTFOLIO_DATA = {
   profile: {
     nameKo: "김동찬",
@@ -407,7 +466,7 @@ window.PORTFOLIO_DATA = {
         oneLiner: "논문·프로젝트 이력과 매일의 성장 기록을 서버 없이 한눈에 탐색하는 나만의 에디토리얼 웹 아카이브",
         why: "PDF 이력서는 정적이고, 매일 진행하는 실험과 개발 기록은 노트에 흩어져 '내가 무엇을 꾸준히 만들어왔는지' 한곳에서 보여주기 어려웠습니다.",
         how: "데이터 파일 1개(portfolio-data.js)만 갱신하면 홈·날짜별 블로그·프로젝트 전용 페이지·연구·이력이 양방향으로 자동 연결되는 무설치 정적 멀티페이지 웹을 설계하고, Claude Code Opus와 Codex 협업으로 디자인을 고도화했습니다.",
-        result: "개인 6개·대학/산학 8개 총 14개 프로젝트와 20종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
+        result: "개인 6개·대학/산학 8개 총 14개 프로젝트와 26종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
         metrics: [
           { value: "14개", label: "수록 프로젝트", sub: "개인 6 · 대학/산학 8 분리" },
           { value: "7개", label: "전용 페이지 라우트", sub: "날짜별 · 프로젝트별 양방향 연동" },
@@ -776,35 +835,36 @@ window.PORTFOLIO_DATA = {
       scope: "personal",
       scopeLabel: "개인 프로젝트",
       tone: "tabletop",
-      toneLabel: "Tabletop Survival Crafting · Godot 4 & Multi-Agent",
-      cover: "assets/fig-fruit-opening.png",
-      title: "Project Fruit — 테이블탑 생존·재봉 카드 게임 (Godot 4)",
+      toneLabel: "9-Witch Tabletop Survival · Godot 4.7 & HD Pixel Art",
+      cover: "assets/fig-fruit-title-hd.png",
+      title: "Project Fruit — 9마녀 심리스 대륙 생존 카드 게임 (Godot 4)",
       category: "게임 개발 · 멀티에이전트 디렉팅",
-      status: "진행 중",
+      status: "HD 리마스터 PASS",
       period: "2026.12 — 현재",
-      organization: "Personal Project · Game Directing & Core Engineering (Godot 4)",
-      summary: "Stacklands의 카드 스태킹 문법을 재해석해 해무 탐색 오프닝 · 노동력(솜인형) vs 식량 웨이브 경제 · 9개 조각섬 & 12종 의상 특성을 결합한 테이블탑 생존 크래프팅 게임입니다. Orca 멀티에이전트 병렬 개발과 인간 디렉터의 실플레이 재설계를 결합해 Windows 독립 실행 데모(ProjectFruit.exe)까지 완주했습니다.",
+      organization: "Personal Project · Game Directing, Core Engineering & HD Pixel Pipeline",
+      summary: "9명의 과일 마녀 합동 마법 대폭발 서사를 중심으로 판게아 V4 심리스 대륙(10,240×7,680px 보로노이 퍼즐 도킹), 시안 A(별빛 천구의·3색 책갈피) 고유 UI, 60fps 32광원 낮·밤 셰이더, 그리고 211종 Style A Ultra-Clean 칼도트 HD 리마스터를 완결한 Godot 4 테이블탑 생존 게임입니다. 독립 상업 품질 게이트 54/60 PASS와 24/24 테스트(16,909 checks, 0 failures)를 통과해 Windows 실행 파일(ProjectFruit.exe)로 빌드했습니다.",
       story: {
-        oneLiner: "Stacklands의 카드 스태킹 문법에 해무 탐색 오프닝·솜인형 노동력 경제·9개 조각섬 재봉 시스템을 결합한 Godot 4 테이블탑 생존 게임",
-        why: "멀티에이전트 병렬 파이프라인(설계·코어 엔진·비주얼/UI 워크트리 분리)으로 타이틀·만화 컷씬·9개 섬·9동료·3페이즈 보스·엔딩까지 이어지는 전체 데모와 수천 개의 헤드리스 자동 검증을 단기간에 완주했습니다. 그러나 직접 플레이해 본 첫 3분에서 '자동 테스트 8,000개 통과가 곧 직관적인 재미를 보장하지 않는다'는 본질적 문제를 발견했습니다. 초반부터 쏟아지는 7개 퀘스트와 복잡한 HUD 버튼, 인과관계 없이 생성되는 은유적 카드, 고정 동료 구조 탓에 노동력 확장과 식량 유지비 사이의 긴장감이 빠져 있었습니다.",
-        how: "플레이어의 첫 3분 감각을 기준으로 5대 전면 개편을 수행했습니다. ① 구름 해무(FBM Shader) 한가운데 [살구 + 수첩] 단 2장으로 시작해 안개 속 드래그·랜턴 프리뷰·0.9초 두리번 수색(4회 수색 시 섬 개방)으로 사물과 타자기 독백이 인과적으로 드러나게 했습니다. ② 바닥의 수첩 카드를 주워야 좌측 [목표 | 아이디어] 서랍이 열리고 목표를 1줄씩 순차 해금(호버 즉시 재료·시간 표시, 미해금 UI 은닉)해 초반 인지 부하를 없앴습니다. ③ 재봉대에서 솜인형(천 2 + 목화 2 + 마력 단추 1, 8초)을 제작해 채집·텃밭·통발을 자동 분담시키되 매일 밤 인원당 식량 2 유지비(미충족 시 해진 천 해체 · 아사 시 게임오버) 경제 줄다리기를 완성했습니다. ④ 60-30-10 색채 이론과 역할별 투톤 카드, 24px 계단식 스택·호버 분리 타이머로 정보 위계를 정리하고, ⑤ 156장 자동정리 46배 최적화(199.4ms → 4.33ms)·메인 컨트롤러 5모듈 분리(1,052줄 → 377줄)·세이브 v2→v7 마이그레이션을 구현했습니다.",
-        result: "AI 멀티에이전트가 빠르게 넓힌 프로토타입 위에 인간 디렉터의 실플레이 감각(직관성·인과관계·경제 긴장감·색채 위계)으로 촘촘히 깎아 들어가는 '디렉터-멀티에이전트 고속 이터레이션 워크플로'를 확립하고, Windows 독립 실행 데모(ProjectFruit.exe)까지 완결했습니다.",
+        oneLiner: "9명의 과일 마녀가 흩어진 보로노이 심리스 대륙을 봉합해 나가는 211종 HD 칼도트 테이블탑 생존 크래프팅 게임",
+        why: "초기 프로토타입은 부스터 팩 뽑기·직사각형 바둑판 섬 격자·텍스트 버튼 중심 HUD 때문에 기존 카드 생존 게임의 틀을 벗어나지 못했고, 0° 정면 도트와 혼합 해상도(Mixel)로 상업 인디 게임 수준의 시각 완성도에 미달했습니다.",
+        how: "① 9마녀 합동 카드 수납 마법 대폭발 서사와 4컷 실시간 원형 소환진, 『마녀의 공방』 4탭 UI(진행률 100% 보존), 60fps 32광원 낮→노을→밤→여명 조명 셰이더 및 임시 천막→마녀의 오두막 정착 시스템을 구축해 무치트 1섬 출항 141.99분(2시간 22분) 본편을 완성했습니다. ② UI 4종 비교 프로토타이핑으로 평소 보드 95%를 개방하는 『시안 A: 별빛 천구의 & 3색 책갈피』를 채택하고, 10,240×7,680px 대륙을 보로노이로 분할(overlap=0, missing=0)·16×16 청크 컬링·0.15×~4.0× 17단계 줌·7단계 순차 온보딩으로 심리스 월드를 구현했습니다. ③ Pixelbanana 5단계 + 4-pass 결정론적 정제 엔진으로 9마녀 40° 탑다운(2-Shifts) 9인 9색 재설계와 1섬 카드 106/106(100% HD) 포함 총 211 HD PNG(Mixel 0%)를 제작했습니다.",
+        result: "독립 60점 상업 품질 게이트를 39/60 → 49/60 → 54/60(Art 18 · UI/UX 19 · Atmosphere 17, P0=0, P1=0)로 최종 통과했고, Godot 4.7.2 헤드리스 테스트 24/24 스위트(16,909 checks / 0 failures / 0 script errors), 공식 Windows ProjectFruit.exe(167.87MB, OpenGL 3.3 스모크 EXIT=0) 및 1280×720 60fps 개발일지 영상 아카이빙까지 완결했습니다.",
         metrics: [
-          { value: "199 → 4.3ms", label: "보드 자동정리 46× 최적화", sub: "156장 밀집 보드 · 1,052→377줄 분리" },
-          { value: "9섬 · 12의상", label: "생존·재봉 경제 루프", sub: "2장 해무 오프닝 · 솜인형 vs 식량 2/인" },
-          { value: "v2 → v7", label: "세이브 하위호환 & 데모", sub: "ProjectFruit.exe 독립 실행 빌드" }
+          { value: "54 / 60 PASS", label: "독립 상업 품질 게이트", sub: "Art 18 · UI/UX 19 · Atmosphere 17 (P0·P1=0)" },
+          { value: "211 HD PNG", label: "Style A Ultra-Clean 완결", sub: "1섬 106/106 100% HD · Mixel 0% · 엄격감사 EXIT=0" },
+          { value: "16,909 checks", label: "24/24 테스트 & 2h22m 본편", sub: "0 failures · ProjectFruit.exe (167.87MB)" }
         ],
-        takeaway: "자동화 테스트 8,000개 통과보다 중요한 것은 플레이어의 첫 3분입니다. 멀티에이전트가 구현 폭을 넓히고 인간 디렉터가 실플레이 감각으로 인과관계와 경제 긴장감을 깎아 넣는 협업 방식을 실제 플레이 가능한 게임으로 입증했습니다."
+        takeaway: "멀티에이전트 병렬 오케스트레이션으로 월드·UI·도트 파이프라인을 독립 검증 게이트(54/60 PASS · 16,909 자동 체크)까지 밀어 올려, 1인 디렉팅으로 상업 기준의 인디 게임 빌드와 개발일지까지 완주한 실전 사례입니다."
       },
-      figures: fruitFigures,
+      figures: fruitProjectFigures,
+      diagramKeys: ["fruit-hd-gate"],
       highlights: [
-        "표류 서사형 2장 해무 오프닝: GL Compatibility FBM Shader 해무 한가운데 [살구 + 수첩] 2장만 배치하고, 드래그 실시간 랜턴 프리뷰와 0.9초 수색(4회 수색 시 섬 전체 개방)으로 사물과 타자기 독백이 인과적으로 드러나도록 연출",
-        "인과적 물리 배치 & 점진적 UI/퀘스트 해금: 바닥의 수첩 카드를 직접 주워야 좌측 [목표 | 아이디어] 서랍이 열리고, 목표를 현재 1줄씩만 순차 해금(호버 즉시 재료·소요 시간 표시, 미해금 기능 UI 전면 은닉)해 초반 인지 부하 제거",
-        "솜인형 노동력 증식 vs 식량 웨이브 경제 루프: 다리 수리 후 재봉대에서 천 2 + 목화 2 + 마력 단추 1 (8초)로 솜인형 일꾼 제작, 텃밭·통발 작업 분담 및 매일 밤 인원당 식량 2 유지비(미충족 시 해진 천 해체 · 아사 시 생존 실패) 밸런스 설계",
-        "60-30-10 색채 이론 & 단일 투톤 카드 아키텍처: 세이지 민트 보드 매트(60%) · 역할별 투톤 카드(30%: 채집=모스그린, 건물=테라코타, 특수=골든오커, 재료=슬레이트, 식량=황토) · 위험/게이지 강조(10%), 좌측 정렬 1줄 Noto Sans KR MSDF 헤더(24px 계단식 스택) 및 호버 전용 잔여 시간(X.X초 남음) 분리",
-        "코어-뷰 분리 엔지니어링 & 성능 최적화: 156장 밀집 보드 자동정리 연산 199.4ms → 4.33ms(46×) 최적화, 좌우 반전 52px 오프셋 0px 교정, 1,052줄 메인 씬 컨트롤러를 377줄 + 5개 역할 모듈로 분리, 세이브 스키마 v2 → v7 하위 호환 마이그레이션 및 ProjectFruit.exe 빌드"
+        "9마녀 세계관 & V3 1섬 정석 본편(141.99분 = 2시간 22분): 부스터 카드팩 전면 폐기 → 9마녀 합동 마법 대폭발 서사·4컷 원형 소환진 인트로·마녀의 공방 4탭 UI(사역마 소환 55초·변신 예장·공방 연성·마력 환원, 진행률 100% 보존)·60fps 32광원 낮/노을/밤/여명 셰이더·임시 천막→마녀의 오두막 정착·5일 주기 붉은 균열의 밤 & 3페이즈 대지의 수호 거신 보스전",
+        "탈스택랜드 UI 4종 비교 → 시안 A 본적용: 천구의·목재 작업대·공간 마법진 링·봉랍 두루마리 4종 프로토타이핑 후 우상단 회전 황동 천구의 다이얼 + 좌측 3색 천 책갈피(평소 보드 95% 개방) + 상단 역할 문양 봉인 카드 1:1 인엔진 정합",
+        "판게아 V4 심리스 대륙(5.12배 영토) & 7단계 순차 온보딩: 10,240×7,680px 거대 대륙을 도메인 워핑 보로노이로 역산 분할(overlap=0, missing=0)해 섬 해금 시 금빛 마력선(킨츠기)으로 퍼즐 도킹, 16×16 청크 뷰포트 컬링(60fps)·0.15×~4.0× 17단계 커서 줌·[살구 + 마도서] 1장 출발 7단계 온보딩 및 국소 다중 원형 해무 구현",
+        "Pixelbanana 5단계 Style A Ultra-Clean HD 풀 리마스터(211 HD PNG): 4-pass 결정론적 픽셀 정제 엔진(Lab 팔레트 압축·대각선 보존 잡티 제거·1px #38262E L-jaggy 제거·이진 알파)으로 9마녀 40° 탑다운(2-Shifts) 9인 9색 + 21종 모션 시트, 128×128 랜드마크/보스 8종·적 18종·카드 아이콘 122종(1섬 106/106 100% HD)·HD UI 23종·지형 악센트 9종 완결(오류 0건, Mixel 0%)",
+        "독립 60점 상업 품질 게이트 PASS & 릴리스 검증: 39/60 → 49/60 → 54/60 FINAL GATE PASS, Godot 4.7.2 헤드리스 테스트 24/24(16,909 checks / 0 failures / 0 script errors), Windows ProjectFruit.exe(167.87MB, OpenGL 3.3 실창 스모크 EXIT=0) 및 1280×720 60fps 개발일지 3·4화 MP4 아카이빙"
       ],
-      stack: ["Godot 4.7", "GDScript", "GL Compatibility Shader", "Data-Driven Core/View", "Orca Multi-Agent"]
+      stack: ["Godot 4.7", "GDScript", "GLSL Lighting Shader", "Voronoi Seamless World", "Pixelbanana 4-Pass Pipeline", "Orca Multi-Agent"]
     }
   ],
 
@@ -837,6 +897,66 @@ window.PORTFOLIO_DATA = {
 
   // 날짜별 대표 블로그 아티클 (날짜별 개별 페이지 #/day/YYYY-MM-DD 상단에 다이어그램과 함께 표시)
   dailyArticles: {
+    "2026-12-12": {
+      title: "Project Fruit Style A Ultra-Clean HD 풀 리마스터 완결 & 독립 상업 품질 게이트 54/60 PASS",
+      lead: "9명의 과일 마녀 전원을 40° 탑다운(2-Shifts) 원근과 9인 9색 고유 표정으로 재설계하고, 1섬 플레이 카드 106/106(100% HD) 포함 총 211종의 고해상도 칼도트 PNG를 Mixel 0%로 완성했습니다. Claude Code 독립 상업 검수 게이트 54/60 최종 PASS와 Godot 4.7.2 24/24 전체 스위트(16,909 checks, 0 failures), Windows 실행 파일 및 개발일지 영상 아카이빙까지 마무리지은 완결 기록입니다.",
+      kpis: [
+        { label: "독립 상업 품질 게이트", value: "54 / 60 FINAL PASS" },
+        { label: "HD 칼도트 완결", value: "211 PNG · 1섬 106/106" },
+        { label: "헤드리스 테스트 스위트", value: "24/24 · 16,909 checks" },
+        { label: "릴리스 & 아카이빙", value: "EXE 167.87MB · 개발일지 3·4화" }
+      ],
+      figures: fruitV5FinalFigures,
+      diagrams: ["fruit-hd-gate"],
+      insights: [
+        {
+          title: "시점 통일(40° 탑다운)과 9인 9색 실루엣이 캐릭터 생동감을 가른다",
+          body: "0° 평면 동일 눈매에서 정수리 윗면과 U자 곡선 밑단의 40° 탑다운 원근(2-Shifts) 및 9인 9색 고유 표정·21종 모션 시트로 교체하자, 카드와 지형 위에 섰을 때의 입체감과 개성이 한 번에 살아났습니다."
+        },
+        {
+          title: "엄격 픽셀 자동 감사(Mixel 0%)로 211종 에셋의 품질 바닥을 고정",
+          body: "단순 육안 확인에 의존하지 않고 격자 정렬·팔레트·외곽선 꺾임·혼합 픽셀(Mixel)을 전수 검사하는 엄격 게이트(EXIT=0)를 통과시키자 4.0× 초근접 줌에서도 단 하나의 이질적 에셋이 남지 않았습니다."
+        },
+        {
+          title: "제작자와 분리된 독립 60점 상업 검수 게이트의 힘",
+          body: "Art·UI/UX·Atmosphere 3축 60점 기준의 독립 검수(39 → 49 → 54/60, P0=0, P1=0)를 반복 적용하자, 작업자가 익숙해져 놓치기 쉬운 시각 위계와 야간 분위기 결함까지 객관적으로 걸러낼 수 있었습니다."
+        },
+        {
+          title: "16,909개 자동 체크 + 실창 OpenGL 3.3 스모크로 릴리스 신뢰성 확보",
+          body: "24/24 헤드리스 로직 테스트와 167.87MB 공식 Windows EXE 실창 스모크(EXIT=0), 1280×720 60fps 개발일지 3·4화 MP4 아카이빙을 한 사이클로 묶어 재현 가능한 최종 산출물을 남겼습니다."
+        }
+      ]
+    },
+    "2026-12-11": {
+      title: "Project Fruit 9마녀 세계관 · 시안 A 천구의 UI · 판게아 V4 심리스 대륙 & Pixelbanana 파이프라인",
+      lead: "부스터 카드팩과 바둑판 섬 격자를 과감히 걷어내고, 9마녀 합동 마법 대폭발 서사와 2시간 22분 V3 정석 본편, UI 4종 비교 끝에 채택한 『시안 A: 별빛 천구의 & 3색 책갈피』, 10,240×7,680px 보로노이 퍼즐 도킹 심리스 대륙, 그리고 4-pass 결정론적 칼도트 정제 파이프라인(Pixelbanana Style A)까지 게임성·월드·UI·아트 기반을 하루 만에 전면 전환한 기록입니다.",
+      kpis: [
+        { label: "무치트 1섬 출항 실측", value: "141.99분 (2시간 22분)" },
+        { label: "판게아 V4 영토 & 분할", value: "5.12× · overlap=0, missing=0" },
+        { label: "시안 A UI 보드 개방률", value: "95% 개방 · 17단계 0.15×~4.0× 줌" },
+        { label: "4-pass 칼도트 정제", value: "외곽선 꺾임 0 · 잡티 -98~100%" }
+      ],
+      figures: fruitV4Figures,
+      diagrams: ["fruit-v4-architecture"],
+      insights: [
+        {
+          title: "랜덤 카드팩을 버리고 9마녀 서사와 정착 루프를 세우니 고유성이 생겼다",
+          body: "9명의 과일 마녀 합동 마법 대폭발 인트로와 진행률 100% 보존형 『마녀의 공방』, 임시 천막→마녀의 오두막 정착, 5일 주기 붉은 균열의 밤·3페이즈 거신 보스전을 엮어 2시간 22분 분량의 정석 생존 본편을 완성했습니다."
+        },
+        {
+          title: "UI는 4종을 실해상도로 나란히 비교해야 최선의 절제가 보인다",
+          body: "천구의·목재 작업대·공간 마법진 링·봉랍 두루마리 4종을 1280×720에서 직접 비교한 결과, 텍스트 버튼과 바닥 간판을 걷어내고 보드 95%를 열어두는 『시안 A: 별빛 천구의 & 3색 책갈피』가 가장 선명한 해답이었습니다."
+        },
+        {
+          title: "보로노이 역산 분할과 16×16 컬링으로 5.12배 심리스 대륙을 60fps에 담다",
+          body: "거대 대륙(10,240×7,680px)을 도메인 워핑 보로노이로 overlap=0, missing=0 역산 분할해 섬 해금 시 암벽 절단면이 금빛 마력선(킨츠기)으로 맞물리게 하고, 16×16 청크 뷰포트 컬링으로 9섬 합체 후에도 60fps를 유지했습니다."
+        },
+        {
+          title: "생성 AI 도트의 한계는 4-pass 결정론적 픽셀 정제 엔진으로 돌파한다",
+          body: "Lab 팔레트 압축·대각선 보존 잡티 제거·1px #38262E L-jaggy 제거·이진 알파 4단계 후처리를 자동화하자 외곽선 꺾임 0·잡티 -98~100%의 일관된 코지 아틀리에 동화풍(Style A) 대량 생산 기반이 완성됐습니다."
+        }
+      ]
+    },
     "2026-12-10": {
       title: "Project Fruit 9섬 데모 완주 · 생존 UX 전면 재설계 · 무중단 멀티에이전트 전환",
       lead: "9개 조각섬·9동료·3페이즈 보스까지 완주하는 Windows EXE 데모와 3축 병렬 감사·46배 코어 최적화를 마무리하고, 직접 플레이한 첫 3분 감각을 기준으로 해무 2장 오프닝·Stacklands형 카드 문법·솜인형 노동력 경제까지 전면 재설계한 하루의 기록입니다. 작업 중 모델 한도 소진에도 무중단 역할 전환으로 완주해 포트폴리오에 아카이빙했습니다.",
@@ -899,6 +1019,108 @@ window.PORTFOLIO_DATA = {
   },
 
   logs: [
+    {
+      id: "log-20261212-02",
+      date: "2026-12-12",
+      title: "독립 상업 품질 게이트 54/60 PASS · 24/24 테스트 · Windows EXE & 개발일지 아카이빙",
+      category: "창작",
+      projectIds: ["proj-fruit", "proj-ai-workspace-hub", "proj-my-portfolio"],
+      summary: "Claude Code 기반 독립 60점 상업 품질 게이트를 39 → 49 → 54/60(P0=0, P1=0)으로 최종 통과하고, Godot 4.7.2 전체 24/24 테스트 스위트(16,909 checks, 0 failures)와 공식 Windows EXE 빌드(167.87MB), 1280×720 60fps 개발일지 3·4화 MP4 아카이빙 및 포트폴리오 갱신을 완결했습니다.",
+      done: [
+        "Claude Code 독립 상업 검수 게이트 단계별 개선 및 최종 PASS 달성: 39/60 → 49/60 → 54/60 FINAL GATE: PASS (Art 18 · UI/UX 19 · Atmosphere 17, P0=0, P1=0)",
+        "Godot 4.7.2 전체 헤드리스 테스트 24/24 스위트 16,909 checks / 0 failures / 0 script errors 전량 통과 확인",
+        "공식 Windows 실행 파일 ProjectFruit.exe(167.87MB) 패키징 및 OpenGL 3.3 실창 스모크 테스트 EXIT=0 검증 완료",
+        "1280×720 60fps 개발일지 3·4화 MP4 영상 아카이빙 및 최신 HD 도판 6종을 포트폴리오(my-portfolio)에 반영해 GitHub Pages 배포"
+      ],
+      learned: "제작 루프와 분리된 독립 60점 상업 검수 게이트와 16,909개 헤드리스 회귀 테스트, 실창 스모크 검증을 함께 돌려야 시각적 완성도와 실행 안정성을 동시에 보증할 수 있습니다.",
+      next: "2~9섬 확장 콘텐츠 실플레이 밸런스 검증 및 후속 개발일지 연재 준비",
+      tags: ["Project Fruit", "Quality Gate", "54/60 PASS", "Godot 4.7", "Windows EXE", "Devlog"]
+    },
+    {
+      id: "log-20261212-01",
+      date: "2026-12-12",
+      title: "9마녀 40° 탑다운(2-Shifts) 9인 9색 전면 재설계 & Style A Ultra-Clean 211 HD PNG 100% 완성",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      summary: "9명의 과일 마녀 전원을 40° 탑다운 3D 원근과 각기 다른 9인 9색 눈매·표정으로 전면 재설계하고, 랜드마크·보스·적·카드 아이콘·UI·지형 악센트까지 총 211종의 HD PNG를 오류 0건·Mixel 0%로 100% 완성했습니다.",
+      done: [
+        "9명의 과일 마녀(살구·홍시·복숭아·오렌지·블루베리·포도·레몬·멜론·사과) 전원을 40° 탑다운(2-Shifts: 정수리 윗면 + U자 곡선 밑단) 3D 원근과 9인 9색 고유 눈매·표정으로 전면 재설계",
+        "캐릭터별 실시간 걷기·작업·대기 21종 모션 시트 연결 및 인게임 카드·지형 원근 정합 검증 완료",
+        "128×128 랜드마크·보스 8종 + 적 18종 + 40° 탑다운 카드 아이콘 122종(자연 계열 57/57 + 제작 계열 65/65 = 1섬 플레이 카드 106/106 100.0% HD) + HD UI 23종 + 지형 악센트 9종 총 211 HD PNG 완성",
+        "엄격 픽셀 전수 감사 스크립트(--strict-full) EXIT=0 통과 (오류 0건, Mixel 0%)"
+      ],
+      learned: "캐릭터·아이콘·지형 전 에셋을 단일 40° 탑다운 시점과 #38262E 1px 외곽선 규칙 아래 자동 감사로 통제하면 4.0× 초근접 줌에서도 상업 인디 게임 수준의 밀도를 유지할 수 있습니다.",
+      next: "211 HD PNG 전면 적용 빌드 대상 독립 60점 상업 품질 게이트 및 24/24 전체 회귀 테스트 실행",
+      tags: ["Project Fruit", "Pixel Art", "211 HD PNG", "40° Top-Down", "9 Witches", "Mixel 0%"]
+    },
+    {
+      id: "log-20261211-04",
+      date: "2026-12-11",
+      title: "Pixelbanana 5단계 고해상도 칼도트 파이프라인 구축 & Style A Ultra-Clean 확정",
+      category: "AI 환경",
+      projectIds: ["proj-fruit", "proj-ai-workspace-hub"],
+      summary: "격자 정밀 도트 생성 파이프라인(pixelbanana)과 4-pass 결정론적 픽셀 정제 엔진을 구축하고, A/B/C 3종 컨셉 레퍼시트 비교 끝에 코지 아틀리에 동화풍 『Style A Ultra-Clean』을 최종 아트 바이블로 확정했습니다.",
+      done: [
+        "격자 정밀 도트 파이프라인(pixelbanana) 전용 Python 가상환경 직결 및 5단계 대량 생성·검수 워크플로 구축",
+        "4-pass 결정론적 픽셀 정제 엔진(Lab 색공간 팔레트 압축 · 대각선 보존 잡티 제거 · 1px #38262E L-jaggy 제거 · 이진 알파) 구현",
+        "컨셉 시트 및 레퍼시트 A/B/C 3종 후보를 동일 조건으로 비교해 코지 아틀리에 동화풍 『Style A』 확정",
+        "4-pass 칼도트 정제 적용 결과 외곽선 꺾임(L-jaggy) 0건 및 픽셀 잡티 -98~100% 절감 실측 검증"
+      ],
+      learned: "AI로 도트 초안을 만들 때 성패를 가르는 것은 프롬프트보다 '결정론적 4-pass 픽셀 후처리(Lab 팔레트·L-jaggy·이진 알파)'로 모든 에셋을 동일한 수학적 기준에 정렬하는 파이프라인입니다.",
+      next: "Style A Ultra-Clean 기준으로 9마녀 40° 탑다운 재설계 및 전 게임 에셋 211 HD PNG 양산",
+      tags: ["Pixelbanana", "Pixel Art Pipeline", "4-Pass Cleaner", "Style A", "Art Bible"]
+    },
+    {
+      id: "log-20261211-03",
+      date: "2026-12-11",
+      title: "판게아 V4 심리스 대륙(5.12배 영토) · 100% 퍼즐 도킹 & 7단계 순차 온보딩",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      summary: "직사각형 바둑판 섬 격자를 폐기하고 10,240×7,680px 거대 대륙을 보로노이로 역산 분할(overlap=0, missing=0)해 섬 해금 시 금빛 마력선으로 맞물리는 심리스 대륙과 16×16 청크 컬링·17단계 커서 줌·7단계 순차 온보딩을 완성했습니다.",
+      done: [
+        "직사각형 바둑판 섬 격자 전면 폐기 → 10,240×7,680px(5.12배 영토) 거대 대륙을 도메인 워핑 보로노이로 역산 분할(overlap=0, missing=0)하여 섬 해금 시 암벽 절단면이 퍼즐처럼 맞물리며 금빛 마력선(킨츠기)으로 봉합되는 심리스 월드 구축",
+        "16×16 청크 뷰포트 컬링 적용으로 9개 섬이 모두 합체한 상태에서도 안정적인 60fps 렌더링 성능 유지",
+        "0.15×(광역 군도 조망) ~ 4.0×(초근접 도트 감상) 17단계 커서 중심 줌 확장",
+        "1섬 내부 인위적 구획을 철거하고 [살구 + 마도서] 1장 출발 기반 7단계 순차 온보딩과 국소 다중 원형 해무 시스템 적용"
+      ],
+      learned: "9개 섬을 각각 그려 이어 붙이는 대신 하나의 완성 대륙을 보로노이로 역산 분할하면 기하학적 틈새와 겹침이 원천 제거되어, 해금 순간의 '대륙 복원' 쾌감이 극대화됩니다.",
+      next: "심리스 대륙과 4.0× 초근접 줌에 대응하는 고해상도 Style A 칼도트 에셋 파이프라인 구축",
+      tags: ["Project Fruit", "Voronoi", "Seamless World", "Chunk Culling", "Onboarding", "Godot 4"]
+    },
+    {
+      id: "log-20261211-02",
+      date: "2026-12-11",
+      title: "탈스택랜드 고유 UI/UX 4종 비교 프로토타이핑 → 『시안 A: 별빛 천구의 & 3색 책갈피』 본적용",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      summary: "기존 카드 생존 게임의 틀을 벗어나기 위해 4종의 인터랙티브 UI/UX 시안을 동일 해상도에서 제작·비교한 뒤, 평소 보드 95%를 개방하는 『시안 A: 별빛 천구의 & 3색 책갈피 마도서』를 인엔진에 1:1 정합 적용했습니다.",
+      done: [
+        "인터랙티브 UI/UX 4종 시안(A 별빛 천구의 & 책갈피 마도서 · B 아틀리에 목재 작업대 · C 아케인 공간 마법진 링 · D 순수도트 봉랍 두루마리) 프로토타이핑 및 1280×720 1:1 나란히 비교 검증",
+        "웹게임형 텍스트 버튼·바닥 구역 간판·이중 토스트를 전면 철거하고 『시안 A』를 최종 채택해 인엔진 1:1 정합 구현",
+        "우상단 회전 황동 천구의 다이얼(낮/노을/밤/취침 통합) + 좌측 3색 천 책갈피(평소 보드 95% 개방) + 상단 역할 문양 봉인 카드 체계 확립",
+        "매트 슬레이트 바다와 저노이즈 세이지 초원 팔레트로 배경 시각 잡음을 정리해 카드·캐릭터 시인성 극대화"
+      ],
+      learned: "UI 컨셉을 말로 논의하는 대신 4종을 동일한 실제 게임 보드 위에 올려 나란히 비교하면, 보드 개방률과 세계관 몰입감을 동시에 만족시키는 정답이 즉각 드러납니다.",
+      next: "시안 A UI 위에서 9개 섬이 하나로 이어지는 판게아 V4 심리스 대륙 및 17단계 커서 줌 연동",
+      tags: ["Project Fruit", "UI/UX", "Concept Comparison", "Celestial Dial", "Grimoire Bookmark"]
+    },
+    {
+      id: "log-20261211-01",
+      date: "2026-12-11",
+      title: "9마녀 세계관 전면 개편 · 60fps 자연 조명 셰이더 & V3 1섬 정석 본편(2시간 22분) 완결",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      summary: "부스터 카드팩 컨셉을 전면 폐기하고 9명의 과일 마녀 합동 마법 대폭발 서사와 『마녀의 공방』 4탭 UI, 60fps 32광원 낮·밤 조명 셰이더, 정착 집 시스템, 5일 주기 균열 방어 및 3페이즈 거신 보스전을 완비해 무치트 1섬 출항 141.99분(2시간 22분) 본편을 완성했습니다.",
+      done: [
+        "부스터 카드팩(랜덤 뽑기) 컨셉 전면 폐기 → 9명의 과일 마녀 합동 카드 수납 마법 대폭발 서사 & 4컷 실시간 원형 소환진 인트로 구축",
+        "『마녀의 공방』 4탭 UI(사역마 소환 55초 · 변신 예장 · 공방 연성 · 마력 환원) 구현 및 탭 전환·작업 중단 시 진행률 100% 보존",
+        "60fps 연속 낮→노을→밤→여명 자연 조명 셰이더(최대 32개 방사형 광원 · 화염/창문 일렁임 · HUD 상위 레이어 분리) 및 정착 집 시스템(임시 천막 → 마녀의 오두막: 정원 확장·야간 창문 불빛·체력 회복·평온한 밤 4배속 취침) 구현",
+        "5일 주기 『붉은 균열의 밤』 마물 웨이브 방어와 3페이즈 『대지의 수호 거신』 보스전 완비 — 무치트 1섬 출항 실측 141.99분(2시간 22분) 완결"
+      ],
+      learned: "랜덤 카드팩을 걷어내고 마녀 공방의 결정론적 연성·정착 오두막·5일 주기 균열 방어로 리듬을 재설계하자, 2시간 이상 몰입해 출항까지 이어지는 독자적 생존 본편 루프가 완성됐습니다.",
+      next: "탈스택랜드 고유 UI/UX 4종 비교 프로토타이핑으로 시각적 독창성까지 완성하기",
+      tags: ["Project Fruit", "9 Witches", "Lighting Shader", "Boss Fight", "V3 Playthrough"]
+    },
     {
       id: "log-20261210-03",
       date: "2026-12-10",

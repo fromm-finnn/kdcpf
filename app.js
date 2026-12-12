@@ -40,9 +40,15 @@
     "assets/fig-authflow-home.png": [1440, 1000],
     "assets/fig-authflow-ops.png": [1440, 1000],
     "assets/fig-deepfake-moe.png": [2400, 1500],
+    "assets/fig-fruit-9witches-hd.png": [1620, 1180],
+    "assets/fig-fruit-day-village.png": [1280, 720],
     "assets/fig-fruit-fog.png": [1280, 720],
+    "assets/fig-fruit-macro-4x.png": [1280, 720],
+    "assets/fig-fruit-night-hearth.png": [1280, 720],
     "assets/fig-fruit-opening.png": [1280, 720],
     "assets/fig-fruit-palette.png": [1280, 720],
+    "assets/fig-fruit-title-hd.png": [1280, 720],
+    "assets/fig-fruit-ui-compare.png": [1600, 1026],
     "assets/fig-fruit-workforce.png": [1280, 720],
     "assets/fig-industrial-ad.png": [2400, 1500],
     "assets/fig-ksl-system.png": [2400, 1500],
@@ -342,6 +348,103 @@
 
           <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
           <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 산출물: ProjectFruit.exe 독립 데모 · 1280×720 인게임 도판 4종 · 날짜별 아카이브 &amp; GitHub Pages 배포</text>
+        </svg>`
+    },
+    "fruit-v4-architecture": {
+      caption: "Fig. D — 2026-12-11 Project Fruit 4대 전면 전환 (9마녀 V3 본편 · 시안 A UI · 판게아 V4 심리스 대륙 · Pixelbanana 파이프라인)",
+      svg: `
+        <svg class="blog-svg" viewBox="0 0 680 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026-12-11 Project Fruit 4대 전면 전환 구조">
+          <rect x="116" y="10" width="448" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">Project Fruit V3 → V4 전면 전환 (게임성 · UI · 월드 · 아트)</text>
+          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">부스터 카드팩·바둑판 섬·웹형 HUD 전면 폐기 → 고유 세계관·심리스 대륙·칼도트 기반 구축</text>
+
+          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
+            <path d="M340 56v20M92 76h496M92 76v14M257 76v14M423 76v14M588 76v14"/>
+            <path d="M92 206v16M257 206v16M423 206v16M588 206v16M92 222h496M340 222v14"/>
+          </g>
+
+          <rect x="16" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="92" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">01 · 9마녀 V3 본편</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="24" y="133">• 9마녀 합동 마법 서사</text>
+            <text x="24" y="151">• 마녀의 공방 4탭(100%)</text>
+            <text x="24" y="169">• 60fps 32광원·오두막</text>
+            <text x="24" y="191" font-weight="700" fill="var(--ok)">• 1섬 141.99분 완결</text>
+          </g>
+
+          <rect x="181" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="257" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">02 · 시안 A UI/UX</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="189" y="133">• 4종 시안 1:1 비교</text>
+            <text x="189" y="151">• 황동 천구의 다이얼</text>
+            <text x="189" y="169">• 3색 천 책갈피 마도서</text>
+            <text x="189" y="191" font-weight="700" fill="var(--ok)">• 평소 보드 95% 개방</text>
+          </g>
+
+          <rect x="347" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="423" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">03 · 판게아 V4 대륙</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="355" y="133">• 10,240×7,680 보로노이</text>
+            <text x="355" y="151">• 100% 퍼즐 킨츠기 도킹</text>
+            <text x="355" y="169">• 16×16 컬링·17단계 줌</text>
+            <text x="355" y="191" font-weight="700" fill="var(--ink-2)">• overlap=0, missing=0</text>
+          </g>
+
+          <rect x="512" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <text x="588" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">04 · Pixelbanana</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="520" y="133">• 4-pass 픽셀 정제 엔진</text>
+            <text x="520" y="151">• Lab 압축·#38262E 정리</text>
+            <text x="520" y="169">• A/B/C → Style A 확정</text>
+            <text x="520" y="191" font-weight="700" fill="var(--accent)">• 꺾임 0 · 잡티 -98~100%</text>
+          </g>
+
+          <rect x="40" y="236" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="340" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">다음 단계 연결: Style A Ultra-Clean 기준 전 에셋 211 HD PNG 양산 및 독립 상업 품질 게이트 검증</text>
+        </svg>`
+    },
+    "fruit-hd-gate": {
+      caption: "Fig. E — 2026-12-12 Style A Ultra-Clean 211 HD PNG 풀 리마스터 & 독립 상업 품질 게이트(54/60 PASS) 완결 파이프라인",
+      svg: `
+        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Style A Ultra-Clean 211 HD PNG 리마스터와 독립 상업 품질 게이트 54/60 PASS 구조">
+          <rect x="112" y="10" width="456" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">Style A Ultra-Clean HD 풀 리마스터 100% 완결 &amp; 상업 게이트 PASS</text>
+          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">Pixelbanana 5단계 · 40° 탑다운 원근 통일 · 독립 60점 검수 · 24/24 자동 회귀 테스트</text>
+
+          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
+            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
+            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
+          </g>
+
+          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · 211 HD PNG 100% 완결</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="32" y="138">• 9마녀 40° 탑다운 9인 9색</text>
+            <text x="32" y="157">• 122 아이콘(1섬 106/106 HD)</text>
+            <text x="32" y="176">• 보스8·적18·UI23·지형9·모션21</text>
+            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 엄격감사 EXIT=0 · Mixel 0%</text>
+          </g>
+
+          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · 독립 상업 게이트 PASS</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="254" y="138">• 39/60 → 49/60 → 54/60</text>
+            <text x="254" y="157">• Art 18 · UI/UX 19 · Atmos 17</text>
+            <text x="254" y="176">• 치명/주요 결함 P0=0 · P1=0</text>
+            <text x="254" y="193" font-weight="700" fill="var(--ok)">• Claude Code FINAL PASS</text>
+          </g>
+
+          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 릴리스 &amp; 아카이빙</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="476" y="138">• 24/24 스위트 16,909 checks</text>
+            <text x="476" y="157">• 0 failures · 0 script errors</text>
+            <text x="476" y="176">• ProjectFruit.exe (167.87MB)</text>
+            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 60fps 개발일지 3·4화 MP4</text>
+          </g>
+
+          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 검증 완료: OpenGL 3.3 실창 스모크 EXIT=0 · 1440px/375px 포트폴리오 검수 &amp; GitHub Pages 배포</text>
         </svg>`
     }
   };
