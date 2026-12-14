@@ -229,15 +229,79 @@ const fruit9WitchesFigure = {
   caption: "정수리 윗면과 U자 곡선 밑단의 40° 탑다운 원근을 전 캐릭터에 통일하고 9인 9색 고유 눈매·표정과 21종 실시간 걷기/작업/대기 모션 시트를 연결"
 };
 
+const fruitParchmentBookFigure = {
+  src: "assets/fig-fruit-parchment-book.png",
+  alt: "살구 Lv.1 프로필과 보유 3/13 변신 예장실, 상단 오늘 식사 완료 배지, 하단 열람 중 시간 정지 안내가 양피지 2쪽 펼침면으로 정돈된 시안 A 마녀 수첩 화면",
+  badge: "Wave 2 · Plan A Parchment Book",
+  title: "시안 A 2쪽 양피지 마녀 수첩 전면 리디자인",
+  caption: "원정·항로·접합선 웹 폼 위젯과 px 기술 문구를 0건으로 청산하고, 2쪽 양피지 펼침면에서 9마녀 능력·13벌 예장 실착·열람 중 자동 일시정지까지 통합"
+};
+
+const fruit3dConceptFigure = {
+  src: "assets/fig-fruit-3d-concept.png",
+  alt: "토이 디오라마, 지브리 수채 툰, 스토리북 2.5D 전환 바와 노을 조명 아래 킨츠기 금빛 접합선이 빛나는 Project Fruit 순수 WebGL2 3D 카툰렌더링 R&D 시안 화면",
+  badge: "Concept R&D · WebGL2 59.97fps",
+  title: "3D 카툰렌더링 WebGL2 R&D 비교 시안 (→ 2D 본편 재확정)",
+  caption: "Nano Banana 3종 툰 비교 보드와 순수 WebGL2 59.97fps 100% 오프라인 3D 툰 셰이더 시안을 병렬 검증한 뒤, 9마녀×13예장 확장성을 위해 2D 픽셀 본편 노선 재확정"
+};
+
+const fruitLooksEverydayFigure = {
+  src: "assets/fig-fruit-looks-everyday.png",
+  alt: "살구, 홍시, 복숭아, 오렌지, 블루베리, 포도, 레몬, 멜론, 사과 9명의 과일 마녀 일상복 14프레임 전체 시트를 투명 배경과 초원 배경으로 나란히 검증한 스프라이트 보드",
+  badge: "Target 95 · 9 Witches 14-Frame Sheet",
+  title: "9마녀 일상복 전 14프레임 — 원화 특징 & 실루엣 분리 완결",
+  caption: "포도 안경·복숭아 토끼귀 등 원화 핵심 특징과 9마녀 고유 실루엣(>=145px 차, 작업 폭 차 0px)을 감정 45종·1,638 실착 프레임 체계로 통일"
+};
+
+const fruitContinentJoinFigure = {
+  src: "assets/fig-fruit-continent-join.png",
+  alt: "서리 호수 섬 대륙 봉합 금테 리본 배너 아래 살구와 홍시가 금빛 킨츠기 접합선으로 이어지며 갈라진 대륙이 합체되는 클라이맥스 인게임 화면",
+  badge: "Target 95 · Kintsugi Continent Join",
+  title: "대륙 킨츠기 합체 리본 클라이맥스 (14_join)",
+  caption: "외해 섬 현장 복구 완료 시 금테 리본과 금빛 마력선(킨츠기)으로 보로노이 대륙이 봉합되며 전용 대륙 합체곡이 재생되는 클라이맥스 연출"
+};
+
+const fruitBossArenaFigure = {
+  src: "assets/fig-fruit-boss-arena.png",
+  alt: "최종 보스 폭주한 대마법핵 1페이즈 아레나에서 서리 싹둑 가로 예고선, 4마녀 참전과 1:1 픽셀 이름표·밥공기 0/2 배지, 좌하단 사과 대사가 정돈된 인게임 화면",
+  badge: "Target 95 · Final Boss Arena",
+  title: "최종 보스전 정돈 아레나 & 다중 패턴 예고 (22_boss)",
+  caption: "폭주한 대마법핵 3페이즈 보스전의 다중 가로 예고·거신 보호막 분리·동료 참전 연출과 1:1 픽셀 이름표·밥공기 배지를 정돈된 아레나에 통합"
+};
+
+const fruitV5EndingFigure = {
+  src: "assets/fig-fruit-v5-ending.png",
+  alt: "아홉 조각의 바다를 다시 하나로 되돌렸어요 회고 만화 4컷, 41일 차 항해 최종 통계, 자동 스크롤 엔딩 크레딧과 하단 9마녀 정렬 화면",
+  badge: "Target 95 · V5 Style A Ending",
+  title: "V5 Style A 4컷 회고 엔딩 & 항해 최종 통계 (24_credits)",
+  caption: "아홉 마녀의 대륙 복원 4컷 회고 만화, 41일 항해 최종 통계, 자동 스크롤 크레딧과 9마녀 정렬 화면까지 V5 Style A로 마감한 그랜드 피날레"
+};
+
 const fruitV4Figures = [fruitUiCompareFigure, fruitNightHearthFigure];
-const fruitV5FinalFigures = [fruitTitleHdFigure, fruitDayVillageFigure, fruitMacro4xFigure, fruit9WitchesFigure];
+const fruitV5FinalFigures = [
+  fruitTitleHdFigure,
+  fruitDayVillageFigure,
+  fruitMacro4xFigure,
+  fruit9WitchesFigure,
+  fruitParchmentBookFigure,
+  fruit3dConceptFigure
+];
+const fruitTarget95Figures = [
+  fruitLooksEverydayFigure,
+  fruitContinentJoinFigure,
+  fruitBossArenaFigure,
+  fruitV5EndingFigure
+];
 const fruitProjectFigures = [
   fruitTitleHdFigure,
   fruitDayVillageFigure,
+  fruitParchmentBookFigure,
   fruitNightHearthFigure,
-  fruitMacro4xFigure,
-  fruitUiCompareFigure,
-  fruit9WitchesFigure
+  fruitContinentJoinFigure,
+  fruitBossArenaFigure,
+  fruitV5EndingFigure,
+  fruit3dConceptFigure,
+  fruitLooksEverydayFigure
 ];
 
 window.PORTFOLIO_DATA = {
@@ -466,7 +530,7 @@ window.PORTFOLIO_DATA = {
         oneLiner: "논문·프로젝트 이력과 매일의 성장 기록을 서버 없이 한눈에 탐색하는 나만의 에디토리얼 웹 아카이브",
         why: "PDF 이력서는 정적이고, 매일 진행하는 실험과 개발 기록은 노트에 흩어져 '내가 무엇을 꾸준히 만들어왔는지' 한곳에서 보여주기 어려웠습니다.",
         how: "데이터 파일 1개(portfolio-data.js)만 갱신하면 홈·날짜별 블로그·프로젝트 전용 페이지·연구·이력이 양방향으로 자동 연결되는 무설치 정적 멀티페이지 웹을 설계하고, Claude Code Opus와 Codex 협업으로 디자인을 고도화했습니다.",
-        result: "개인 6개·대학/산학 8개 총 14개 프로젝트와 26종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
+        result: "개인 6개·대학/산학 8개 총 14개 프로젝트와 32종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
         metrics: [
           { value: "14개", label: "수록 프로젝트", sub: "개인 6 · 대학/산학 8 분리" },
           { value: "7개", label: "전용 페이지 라우트", sub: "날짜별 · 프로젝트별 양방향 연동" },
@@ -835,36 +899,36 @@ window.PORTFOLIO_DATA = {
       scope: "personal",
       scopeLabel: "개인 프로젝트",
       tone: "tabletop",
-      toneLabel: "9-Witch Tabletop Survival · Godot 4.7 & HD Pixel Art",
+      toneLabel: "9-Witch Tabletop Survival · Godot 4.7 & 49/49 Commercial Polish",
       cover: "assets/fig-fruit-title-hd.png",
       title: "Project Fruit — 9마녀 심리스 대륙 생존 카드 게임 (Godot 4)",
       category: "게임 개발 · 멀티에이전트 디렉팅",
-      status: "HD 리마스터 PASS",
+      status: "49/49 이중 PASS",
       period: "2026.12 — 현재",
       organization: "Personal Project · Game Directing, Core Engineering & HD Pixel Pipeline",
-      summary: "9명의 과일 마녀 합동 마법 대폭발 서사를 중심으로 판게아 V4 심리스 대륙(10,240×7,680px 보로노이 퍼즐 도킹), 시안 A(별빛 천구의·3색 책갈피) 고유 UI, 60fps 32광원 낮·밤 셰이더, 그리고 211종 Style A Ultra-Clean 칼도트 HD 리마스터를 완결한 Godot 4 테이블탑 생존 게임입니다. 독립 상업 품질 게이트 54/60 PASS와 24/24 테스트(16,909 checks, 0 failures)를 통과해 Windows 실행 파일(ProjectFruit.exe)로 빌드했습니다.",
+      summary: "9명의 과일 마녀 합동 마법 대폭발 서사를 중심으로 판게아 V4 심리스 대륙(10,240×7,680px 보로노이 퍼즐 도킹), 시안 A(별빛 천구의·3색 책갈피·2쪽 양피지 마녀 수첩) 고유 UI, 60fps 32광원 낮·밤 셰이더, V5 Style A 226+ 카드·48kHz 다성부 BGM 19곡을 완결한 Godot 4 테이블탑 생존 게임입니다. 10대 영역 49개 세부 항목 95점 자율 마라톤에서 Gemini 4 Neon·Claude Code Opus 5.5 4라운드 이중 만장일치 PASS(49/49)와 25/25 테스트(22,685 checks, 0 failures)를 통과해 공식 Windows 실행 파일(ProjectFruit.exe, 214.45MB)로 빌드했습니다.",
       story: {
-        oneLiner: "9명의 과일 마녀가 흩어진 보로노이 심리스 대륙을 봉합해 나가는 211종 HD 칼도트 테이블탑 생존 크래프팅 게임",
-        why: "초기 프로토타입은 부스터 팩 뽑기·직사각형 바둑판 섬 격자·텍스트 버튼 중심 HUD 때문에 기존 카드 생존 게임의 틀을 벗어나지 못했고, 0° 정면 도트와 혼합 해상도(Mixel)로 상업 인디 게임 수준의 시각 완성도에 미달했습니다.",
-        how: "① 9마녀 합동 카드 수납 마법 대폭발 서사와 4컷 실시간 원형 소환진, 『마녀의 공방』 4탭 UI(진행률 100% 보존), 60fps 32광원 낮→노을→밤→여명 조명 셰이더 및 임시 천막→마녀의 오두막 정착 시스템을 구축해 무치트 1섬 출항 141.99분(2시간 22분) 본편을 완성했습니다. ② UI 4종 비교 프로토타이핑으로 평소 보드 95%를 개방하는 『시안 A: 별빛 천구의 & 3색 책갈피』를 채택하고, 10,240×7,680px 대륙을 보로노이로 분할(overlap=0, missing=0)·16×16 청크 컬링·0.15×~4.0× 17단계 줌·7단계 순차 온보딩으로 심리스 월드를 구현했습니다. ③ Pixelbanana 5단계 + 4-pass 결정론적 정제 엔진으로 9마녀 40° 탑다운(2-Shifts) 9인 9색 재설계와 1섬 카드 106/106(100% HD) 포함 총 211 HD PNG(Mixel 0%)를 제작했습니다.",
-        result: "독립 60점 상업 품질 게이트를 39/60 → 49/60 → 54/60(Art 18 · UI/UX 19 · Atmosphere 17, P0=0, P1=0)로 최종 통과했고, Godot 4.7.2 헤드리스 테스트 24/24 스위트(16,909 checks / 0 failures / 0 script errors), 공식 Windows ProjectFruit.exe(167.87MB, OpenGL 3.3 스모크 EXIT=0) 및 1280×720 60fps 개발일지 영상 아카이빙까지 완결했습니다.",
+        oneLiner: "9명의 과일 마녀가 흩어진 보로노이 심리스 대륙을 봉합해 나가는 V5 칼도트·48kHz 19곡 상업 마감 테이블탑 생존 게임",
+        why: "초기 프로토타입은 부스터 팩 뽑기·직사각형 바둑판 섬·웹 폼형 HUD와 0° 평면 도트 때문에 상업 인디 게임 기준에 미달했고, HD 리마스터 직후에도 GPT-6.3-Astra 7축 독설 감사(31/70)에서 배식 규칙·줌아웃 가독성·실플레이 마찰·외해 섬 반복 구조 등 냉정한 상업성 한계가 드러났습니다.",
+        how: "① 9마녀 서사·마녀의 공방·60fps 32광원·판게아 V4 심리스 대륙·211 HD PNG(54/60 PASS)를 구축한 뒤, 줌아웃 1:1 픽셀 이름표(CardLabelOverlay)와 Wave 1·2 P0 복구, 실플레이 4대 불편 완치 및 시안 A 2쪽 양피지 마녀 수첩 리디자인(31→38→44/70 PASS)을 완료하고, 3D 카툰 WebGL2(59.97fps) R&D 비교 끝에 9마녀×13예장 확장성을 위해 2D 픽셀 본편 노선을 재확정했습니다. ② 이어 10대 영역 49개 세부 항목 전부 >= 95점(NOT ASSESSED 봉쇄) 루브릭 아래 GPT-6.3-Astra 구현 ↔ Gemini 4 Neon + Claude Code Opus 5.5 4라운드 이중 냉철 검수 마라톤을 수행하며 48kHz 19곡 오디오(0.38 LU)·원화 특징 1,638 실착 프레임·V5 카드 226종·8개 외해 섬 데이터 주도화를 완결했습니다.",
+        result: "Gemini 4 Neon(R1 3→R2 16→R3 46→R4 49/49 PASS, 평균 95.6·최저 95)과 Claude Code Opus 5.5(R1 3→R2 18→R3 41→R4 49/49 PASS, 10/10 전 영역 95+) 이중 만장일치 합격을 달성했습니다. Godot 4.7.2 헤드리스 테스트 25/25 스위트(22,685 checks), 193장 보드 p95 13.101ms, 중앙 이탈 0/24 · 라벨 교차 0/1,793 · 확대 도트 불일치 0/7,054, 공식 ProjectFruit.exe(214.45MB, OpenGL 3.3 120프레임 스모크 EXIT=0)까지 실측 검증을 마쳤습니다.",
         metrics: [
-          { value: "54 / 60 PASS", label: "독립 상업 품질 게이트", sub: "Art 18 · UI/UX 19 · Atmosphere 17 (P0·P1=0)" },
-          { value: "211 HD PNG", label: "Style A Ultra-Clean 완결", sub: "1섬 106/106 100% HD · Mixel 0% · 엄격감사 EXIT=0" },
-          { value: "16,909 checks", label: "24/24 테스트 & 2h22m 본편", sub: "0 failures · ProjectFruit.exe (167.87MB)" }
+          { value: "49 / 49 PASS", label: "이중 만장일치 95+ 검수", sub: "Gemini 4 Neon(평균 95.6) · Claude Opus 5.5(10/10)" },
+          { value: "22,685 checks", label: "25/25 테스트 & 공식 EXE", sub: "193장 보드 p95 13.1ms · EXE 214.45MB" },
+          { value: "19곡 · V5 226+", label: "48kHz 오디오 · V5 카드", sub: "LUFS 0.38 · 1,638프레임 · 8섬 데이터 주도" }
         ],
-        takeaway: "멀티에이전트 병렬 오케스트레이션으로 월드·UI·도트 파이프라인을 독립 검증 게이트(54/60 PASS · 16,909 자동 체크)까지 밀어 올려, 1인 디렉팅으로 상업 기준의 인디 게임 빌드와 개발일지까지 완주한 실전 사례입니다."
+        takeaway: "평균 점수의 함정을 없앤 49개 개별 95점 루브릭과 다중 모델 적대적 교차 QA, 실플레이 피드백·정량 계측(22,685 checks · 실창 126컷)을 결합해 1인 디렉팅으로 상업 마감 기준을 끝까지 돌파한 사례입니다."
       },
       figures: fruitProjectFigures,
-      diagramKeys: ["fruit-hd-gate"],
+      diagramKeys: ["fruit-target95-marathon", "fruit-hd-gate"],
       highlights: [
-        "9마녀 세계관 & V3 1섬 정석 본편(141.99분 = 2시간 22분): 부스터 카드팩 전면 폐기 → 9마녀 합동 마법 대폭발 서사·4컷 원형 소환진 인트로·마녀의 공방 4탭 UI(사역마 소환 55초·변신 예장·공방 연성·마력 환원, 진행률 100% 보존)·60fps 32광원 낮/노을/밤/여명 셰이더·임시 천막→마녀의 오두막 정착·5일 주기 붉은 균열의 밤 & 3페이즈 대지의 수호 거신 보스전",
-        "탈스택랜드 UI 4종 비교 → 시안 A 본적용: 천구의·목재 작업대·공간 마법진 링·봉랍 두루마리 4종 프로토타이핑 후 우상단 회전 황동 천구의 다이얼 + 좌측 3색 천 책갈피(평소 보드 95% 개방) + 상단 역할 문양 봉인 카드 1:1 인엔진 정합",
-        "판게아 V4 심리스 대륙(5.12배 영토) & 7단계 순차 온보딩: 10,240×7,680px 거대 대륙을 도메인 워핑 보로노이로 역산 분할(overlap=0, missing=0)해 섬 해금 시 금빛 마력선(킨츠기)으로 퍼즐 도킹, 16×16 청크 뷰포트 컬링(60fps)·0.15×~4.0× 17단계 커서 줌·[살구 + 마도서] 1장 출발 7단계 온보딩 및 국소 다중 원형 해무 구현",
-        "Pixelbanana 5단계 Style A Ultra-Clean HD 풀 리마스터(211 HD PNG): 4-pass 결정론적 픽셀 정제 엔진(Lab 팔레트 압축·대각선 보존 잡티 제거·1px #38262E L-jaggy 제거·이진 알파)으로 9마녀 40° 탑다운(2-Shifts) 9인 9색 + 21종 모션 시트, 128×128 랜드마크/보스 8종·적 18종·카드 아이콘 122종(1섬 106/106 100% HD)·HD UI 23종·지형 악센트 9종 완결(오류 0건, Mixel 0%)",
-        "독립 60점 상업 품질 게이트 PASS & 릴리스 검증: 39/60 → 49/60 → 54/60 FINAL GATE PASS, Godot 4.7.2 헤드리스 테스트 24/24(16,909 checks / 0 failures / 0 script errors), Windows ProjectFruit.exe(167.87MB, OpenGL 3.3 실창 스모크 EXIT=0) 및 1280×720 60fps 개발일지 3·4화 MP4 아카이빙"
+        "9마녀 세계관 & 판게아 V4 심리스 대륙: 9명의 과일 마녀 합동 마법 대폭발 서사·마녀의 공방 4탭 UI(진행률 100% 보존)·60fps 32광원 낮/노을/밤/여명 셰이더·10,240×7,680px 도메인 워핑 보로노이 역산 분할(overlap=0, missing=0)·16×16 청크 컬링·0.15×~4.0× 17단계 커서 줌·시안 A 별빛 천구의 & 3색 책갈피 구현",
+        "Style A Ultra-Clean HD 풀 리마스터(211 HD PNG · 54/60 PASS) → Wave 1·2 상업성 신뢰 복구(31→38→44/70 PASS): CardLabelOverlay(0.30x~1.15x 1:1 픽셀 이름표 + 1.15x+ MSDF), GPT-6.3-Astra 7축 감사 P0 5건 완치, 실플레이 4대 불편(황금 점선·초반 밀도·양방향 식사/fed_today·시안 A 2쪽 양피지 마녀 수첩 px 문구 0건) 완치 및 54일 무치트 식량 경제 89/89인분 검증",
+        "3D 카툰렌더링 컨셉 R&D → 2D 픽셀 본편 노선 재확정: 본편 무수정 상태로 Nano Banana 3종 툰 비교 보드(토이 디오라마·지브리 수채 툰·팝업북 2.5D/3D)와 순수 WebGL2 59.97fps 오프라인 플레이어블 3D 시안을 병렬 비교한 뒤 9마녀×13예장 확장성을 위해 2D 본편 노선 확정",
+        "10대 영역 49개 세부 항목 95점 자율 마라톤 49/49 이중 만장일치 PASS: GPT-6.3-Astra ↔ Gemini 4 Neon(R1 3→R2 16→R3 46→R4 49/49, 평균 95.6·최저 95) + Claude Code Opus 5.5(R1 3→R2 18→R3 41→R4 49/49, 10/10 전 영역 95+) 4라운드 교차 검증(NOT ASSESSED 봉쇄·실창 126컷)",
+        "상업 마감 도약 & 공식 릴리스 검증: 48kHz 다성부 BGM 19곡(대륙 합체곡·승리곡 분리, LUFS 편차 0.38 LU, 20전환 드롭 0)+12종 SFX, 원화 특징(포도 안경·복숭아 토끼귀)·9마녀 고유 실루엣(>=145px 차, 작업 폭 차 0px)·감정 45종·편지 54통·1,638 실착 프레임, 레거시 pixel_v3 VFX 0건 청산 + V5 카드 226종 + V5 회고 엔딩(24_credits), 8개 외해 섬 2단계 현장 복구·8규칙·8수호자 데이터 주도화(island_* 하드코드 0), 1섬 중반 공백 561.6s→173.9s 단축, 193장 보드 p95 13.101ms, 25/25 테스트 22,685 checks, 공식 ProjectFruit.exe(214.45MB, OpenGL 3.3 120프레임 스모크 EXIT=0)"
       ],
-      stack: ["Godot 4.7", "GDScript", "GLSL Lighting Shader", "Voronoi Seamless World", "Pixelbanana 4-Pass Pipeline", "Orca Multi-Agent"]
+      stack: ["Godot 4.7", "GDScript", "GLSL Lighting Shader", "Voronoi Seamless World", "48kHz Multi-Stem Audio", "Pixelbanana V5 Pipeline", "Orca Multi-Agent"]
     }
   ],
 
@@ -897,17 +961,47 @@ window.PORTFOLIO_DATA = {
 
   // 날짜별 대표 블로그 아티클 (날짜별 개별 페이지 #/day/YYYY-MM-DD 상단에 다이어그램과 함께 표시)
   dailyArticles: {
-    "2026-12-12": {
-      title: "Project Fruit Style A Ultra-Clean HD 풀 리마스터 완결 & 독립 상업 품질 게이트 54/60 PASS",
-      lead: "9명의 과일 마녀 전원을 40° 탑다운(2-Shifts) 원근과 9인 9색 고유 표정으로 재설계하고, 1섬 플레이 카드 106/106(100% HD) 포함 총 211종의 고해상도 칼도트 PNG를 Mixel 0%로 완성했습니다. Claude Code 독립 상업 검수 게이트 54/60 최종 PASS와 Godot 4.7.2 24/24 전체 스위트(16,909 checks, 0 failures), Windows 실행 파일 및 개발일지 영상 아카이빙까지 마무리지은 완결 기록입니다.",
+    "2026-12-13": {
+      title: "Project Fruit 10대 영역 49개 세부 항목 95점 달성 자율 마라톤 — 49/49 이중 만장일치 PASS",
+      lead: "기능·재미·스토리·음악·애니메이션·연출·아트·UI/UX·캐릭터 매력·게임 설계 10대 영역을 49개 세부 항목(영역 평균이 아닌 개별 항목 전부 >= 95/100)으로 세분화하고, NOT ASSESSED 거짓 합격을 원천 봉쇄한 적대적 QA 기준으로 GPT-6.3-Astra ↔ Gemini 4 Neon + Claude Code Opus 5.5 4라운드 이중 교차 검증을 완주했습니다. 48kHz 19곡 오디오, 원화 특징 1,638 실착 프레임, V5 카드 226종·회고 엔딩, 8개 외해 섬 데이터 주도화까지 상업 마감 기준을 돌파하며 49/49 이중 만장일치 PASS와 25/25 테스트(22,685 checks)·공식 ProjectFruit.exe(214.45MB)를 달성한 기록입니다.",
       kpis: [
-        { label: "독립 상업 품질 게이트", value: "54 / 60 FINAL PASS" },
-        { label: "HD 칼도트 완결", value: "211 PNG · 1섬 106/106" },
-        { label: "헤드리스 테스트 스위트", value: "24/24 · 16,909 checks" },
-        { label: "릴리스 & 아카이빙", value: "EXE 167.87MB · 개발일지 3·4화" }
+        { label: "이중 냉철 검수 (R4)", value: "49 / 49 만장일치 PASS" },
+        { label: "헤드리스 테스트 스위트", value: "25/25 · 22,685 checks" },
+        { label: "48kHz 오디오 & V5 아트", value: "19곡(0.38 LU) · V5 226종" },
+        { label: "성능 & 공식 EXE 빌드", value: "p95 13.101ms · 214.45MB" }
+      ],
+      figures: fruitTarget95Figures,
+      diagrams: ["fruit-target95-marathon"],
+      insights: [
+        {
+          title: "평균의 함정을 깬 49개 개별 >= 95점 루브릭과 NOT ASSESSED 봉쇄",
+          body: "영역 평균 95점은 치명적 약점 1~2개를 가리기 쉽습니다. 10대 영역을 49개 세부 항목으로 쪼개 모든 단일 항목 >= 95점과 실증 캡처·수치 기반 채점(NOT ASSESSED 불합격 처리)을 강제하자 진짜 상업 마감 과제가 정밀하게 드러났습니다."
+        },
+        {
+          title: "이중 적대적 교차 QA가 끌어올린 4라운드 수직 도약 (3/49 → 49/49)",
+          body: "GPT-6.3-Astra 구현물을 Gemini 4 Neon(R1 3→R2 16→R3 46→R4 49/49, 평균 95.6·최저 95)과 Claude Code Opus 5.5(R1 3→R2 18→R3 41→R4 49/49, 10/10 전 영역 95+)가 독립 교차 검증하자 서로 다른 맹점이 동시에 보완되며 실창 126컷 전수 기준을 돌파했습니다."
+        },
+        {
+          title: "오디오(48kHz 19곡)·원화 특징(1,638프레임)·V5 연출의 동시 마감",
+          body: "대륙 합체곡·승리곡을 분리한 48kHz 다성부 BGM 19곡(LUFS 편차 0.38 LU, 20전환 드롭 0)과 12종 SFX, 포도 안경·복숭아 토끼귀·실루엣 >=145px 차·감정 45종·편지 54통·1,638 실착 프레임, 레거시 pixel_v3 VFX 0건 청산과 V5 226카드·회고 엔딩까지 전 감각 축의 완성도를 통일했습니다."
+        },
+        {
+          title: "8개 외해 섬 데이터 주도화와 193장 보드 p95 13.101ms 실측 보증",
+          body: "외해 8섬에 2단계 현장 복구·고유 8규칙·고유 8수호자를 데이터 주도화(island_* 하드코드 0)하고 1섬 중반 공백을 561.6s→173.9s로 단축하면서도, 라벨 1,793쌍 교차 0·확대 도트 7,054개 불일치 0·193장 보드 p95 13.101ms와 214.45MB EXE OpenGL 3.3 120프레임 스모크(EXIT=0)를 달성했습니다."
+        }
+      ]
+    },
+    "2026-12-12": {
+      title: "Project Fruit HD 풀 리마스터(54/60 PASS) → 7축 상업 감사 Wave 1·2(44/70 PASS) & 3D R&D 탐색",
+      lead: "오전에는 9마녀 40° 탑다운(2-Shifts) 9인 9색 재설계와 211 HD PNG(1섬 106/106, Mixel 0%)로 독립 상업 품질 게이트 54/60 PASS를 완결했고, 오후~밤에는 줌아웃 1:1 픽셀 이름표와 GPT-6.3-Astra 7축 독설 감사(31/70) 수용 → Wave 1 P0 5건 복구·실플레이 제보 4대 불편 완치·시안 A 2쪽 양피지 마녀 수첩 전면 리디자인으로 Claude Code 교차 검증 44/70 PASS(21,162 checks)까지 돌파했습니다. 이어 3D 카툰렌더링 WebGL2(59.97fps) R&D 시안을 병렬 비교한 뒤 2D 픽셀 본편 노선을 최종 재확정했습니다.",
+      kpis: [
+        { label: "HD 게이트 & 7축 검증", value: "54/60 · 44/70 PASS" },
+        { label: "HD 칼도트 & 양피지 UI", value: "211 PNG · px 0건" },
+        { label: "회귀 테스트 & 54일 경제", value: "21,162 checks · 89/89" },
+        { label: "3D R&D 비교 → 본편 확정", value: "WebGL2 → 2D 확정" }
       ],
       figures: fruitV5FinalFigures,
-      diagrams: ["fruit-hd-gate"],
+      diagrams: ["fruit-hd-gate", "fruit-wave-audit"],
       insights: [
         {
           title: "시점 통일(40° 탑다운)과 9인 9색 실루엣이 캐릭터 생동감을 가른다",
@@ -924,6 +1018,14 @@ window.PORTFOLIO_DATA = {
         {
           title: "16,909개 자동 체크 + 실창 OpenGL 3.3 스모크로 릴리스 신뢰성 확보",
           body: "24/24 헤드리스 로직 테스트와 167.87MB 공식 Windows EXE 실창 스모크(EXIT=0), 1280×720 60fps 개발일지 3·4화 MP4 아카이빙을 한 사이클로 묶어 재현 가능한 최종 산출물을 남겼습니다."
+        },
+        {
+          title: "독설 감사(31/70)와 실플레이 제보 4건이 만든 진짜 상업성 도약 (44/70 PASS)",
+          body: "HD 합격에 안주하지 않고 GPT-6.3-Astra 7축 무삭제 감사(31/70)와 직접 플레이 제보 4건(첫 3분 황금 점선·초반 밀도·양방향 식사/fed_today·시안 A 2쪽 양피지 수첩)을 정면 수용하자, Claude Code R1 24건 적발 → 전수 수정 → R2 44/70 PASS와 54일 무치트 식량 경제 89/89인분·사역마 손실 0까지 끌어올렸습니다."
+        },
+        {
+          title: "3D 카툰 WebGL2(59.97fps)를 직접 띄워 비교하고 2D 픽셀 본편을 확신하다",
+          body: "추측 대신 본편 무수정 상태로 Nano Banana 3종 툰 비교 보드와 순수 WebGL2 59.97fps 플레이어블 3D 시안을 나란히 비교해 본 결과, 9마녀×13예장 확장성과 본편 밀도를 극대화할 최적 노선이 2D 픽셀 아트임을 명확히 재확정하고 3D 시안은 R&D 아카이브로 보존했습니다."
         }
       ]
     },
@@ -1019,6 +1121,91 @@ window.PORTFOLIO_DATA = {
   },
 
   logs: [
+    {
+      id: "log-20261213-02",
+      date: "2026-12-13",
+      title: "상업 마감 핵심 도약 — 48kHz 19곡 · 9마녀 1,638프레임 · 8섬 데이터 주도화 · EXE 214.45MB",
+      category: "창작",
+      projectIds: ["proj-fruit", "proj-my-portfolio"],
+      summary: "48kHz 다성부 BGM 19곡·12종 SFX, 9마녀 원화 특징과 1,638 실착 프레임, 레거시 VFX 청산·V5 카드 226종·회고 엔딩, 8개 외해 섬 데이터 주도화와 193장 보드 p95 13.101ms 성능 검증까지 상업 출시 수준의 마감을 완결하고 공식 ProjectFruit.exe(214.45MB)를 빌드했습니다.",
+      done: [
+        "오디오 전면 업그레이드: 48kHz 다성부 BGM 19곡(전용 대륙 합체곡·승리곡 분리, LUFS 편차 0.38 LU, 20전환 드롭 0) + 전용 12종 SFX 완비",
+        "캐릭터·아트·연출 마감: 원화 특징(포도 안경·복숭아 토끼귀)·9마녀 고유 실루엣(>=145px 차, 작업 폭 차 0px)·감정 45종·편지 54통·1,638 실착 프레임 구축, 레거시 pixel_v3 VFX 0건 청산 + V5 카드 226종 + V5 회고 엔딩(24_credits), 대륙 합체 금테 리본(14_join) 및 보스 아레나 정돈(22_boss)",
+        "게임 설계·리듬 고도화: 8개 외해 섬 필수 현장 복구(2단계) + 고유 8규칙 + 고유 8수호자 + 데이터 주도화(island_* 하드코드 0), 시드 604/605·3전략 분기(12.89~28.27%), 1섬 중반 공백 561.6s → 173.9s 단축",
+        "정량 품질 & 릴리스 검증: 25/25 테스트 22,685 checks · 실창 126컷 · 중앙 이탈 0/24 · 라벨 1,793쌍 교차 0 · 확대 도트 7,054개 불일치 0 · 193장 보드 p95 13.101ms · 공식 ProjectFruit.exe(214.45MB, OpenGL 3.3 120프레임 스모크 EXIT=0)"
+      ],
+      learned: "오디오 음압 편차(0.38 LU), 라벨 교차(0/1,793), 확대 도트 불일치(0/7,054), 193장 보드 p95 프레임타임(13.101ms)처럼 체감 품질을 전 항목 계량화하면 감에 의존하지 않고도 상업 완성도를 일관되게 끌어올릴 수 있습니다.",
+      next: "최신 제작일지·신규 도판 6종을 포트폴리오에 반영하고 후속 플레이테스트·배포 준비 이어가기",
+      tags: ["Project Fruit", "48kHz Audio", "V5 226 Cards", "1,638 Frames", "Data-Driven", "22,685 Checks"]
+    },
+    {
+      id: "log-20261213-01",
+      date: "2026-12-13",
+      title: "10대 영역 49개 세부 항목 95점 루브릭 & 4라운드 이중 냉철 검수 49/49 만장일치 PASS",
+      category: "AI 환경",
+      projectIds: ["proj-fruit", "proj-ai-workspace-hub"],
+      summary: "게임 완성도를 기능·재미·스토리·음악·애니메이션·연출·아트·UI/UX·캐릭터 매력·게임 설계 10대 영역 49개 세부 항목(개별 전부 >= 95/100)으로 분해하고, NOT ASSESSED 거짓 합격을 봉쇄한 적대적 QA로 Gemini 4 Neon과 Claude Code Opus 5.5 4라운드 이중 만장일치 PASS(49/49)를 달성했습니다.",
+      done: [
+        "10대 영역 49개 세부 항목 95점 루브릭 수립: 영역 평균이 아닌 49개 개별 항목 전부 >= 95/100 기준과 NOT ASSESSED 거짓 합격 봉쇄·실창 126컷 증빙 의무화 적용",
+        "GPT-6.3-Astra 구현 ↔ Gemini 4 Neon + Claude Code Opus 5.5 이중 독립 검수 4라운드 자율 마라톤 수행",
+        "Gemini 4 Neon 4라운드 추이: R1 3/49 → R2 16/49 → R3 46/49 → R4 49/49 PASS (평균 95.6 · 최저 95)",
+        "Claude Code Opus 5.5 4라운드 추이: R1 3/49 → R2 18/49 → R3 41/49 → R4 49/49 PASS (10/10 전 영역 95+)"
+      ],
+      learned: "단일 모델 자가 채점은 낙관 편향에 빠지기 쉽지만, 두 독립 심사 모델이 적대적 QA와 미평가 항목 불합격(NOT ASSESSED 봉쇄) 규칙으로 교차 검수하면 4라운드 만에 전 49개 세부 축의 실효 결함을 빈틈없이 걷어낼 수 있습니다.",
+      next: "49/49 이중 만장일치 PASS 빌드 기반의 오디오·아트·성능·EXE 최종 마감 기록 정리",
+      tags: ["Target 95", "49/49 PASS", "Adversarial QA", "GPT-6.3-Astra", "Gemini 4 Neon", "Claude Opus 5.5"]
+    },
+    {
+      id: "log-20261212-05",
+      date: "2026-12-12",
+      title: "3D 카툰렌더링 컨셉 R&D(WebGL2 59.97fps) 병렬 탐색 → 2D 픽셀 본편 노선 재확정",
+      category: "창작",
+      projectIds: ["proj-fruit", "proj-ai-workspace-hub"],
+      summary: "본편 코드를 일절 건드리지 않은 채 Nano Banana 3종 카툰렌더링 비교 보드와 순수 WebGL2 59.97fps 플레이어블 3D 툰 셰이더 시안을 병렬 제작·비교한 뒤, 9마녀×13예장 확장성과 본편 완성도 집중을 위해 2D 픽셀 아트 노선을 최종 재확정했습니다.",
+      done: [
+        "본편 무수정 상태로 Nano Banana 부드러운 카툰렌더링 3종(토이 디오라마 · 지브리 수채 툰 · 팝업북 2.5D/3D) 시각 비교 보드 제작",
+        "GPT-6.3-Astra로 순수 WebGL2 59.97fps 100% 오프라인 플레이어블 3D 툰 셰이더 시안(낮/노을/밤 전환·킨츠기 도킹·카메라 40° 비교) 병렬 구현",
+        "실제 3D 시안과 2D HD 픽셀 본편을 나란히 비교해 9마녀×13예장(117벌 조합) 제작 확장성과 본편 완성도 집중 관점에서 2D 픽셀 아트 본편 노선 최종 재확정",
+        "3D 카툰렌더링 시안 및 비교 캡처는 별도 R&D 아카이브로 안전 보관"
+      ],
+      learned: "아트 방향 전환 고민은 말로 논쟁하는 대신 본편을 오염시키지 않는 독립 R&D 시안을 빠르게 띄워 직접 비교해야, 2D 본편 노선에 대한 확신과 향후 활용 가능한 기술 아카이브를 동시에 얻을 수 있습니다.",
+      next: "재확정된 2D 픽셀 본편을 10대 영역 49개 세부 항목 95점 기준으로 전면 마감하기",
+      tags: ["Project Fruit", "3D Concept R&D", "WebGL2", "Toon Shader", "2D Pixel Art", "Direction"]
+    },
+    {
+      id: "log-20261212-04",
+      date: "2026-12-12",
+      title: "실플레이 제보 4건 완치 · 시안 A 2쪽 양피지 마녀 수첩 리디자인 & Claude Code 교차 검증 44/70 PASS",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      summary: "직접 플레이하며 찾은 4대 불편과 시안 A 2쪽 양피지 마녀 수첩 전면 리디자인, 첫 10분 홍시 잔상 금실 소형 봉합 체험을 완결하고, Claude Code R1(38/70, 24건 적발) → GPT-6.3-Astra 24/24 전수 수정 → R2 44/70 PASS(21,162 checks)를 달성했습니다.",
+      done: [
+        "직접 플레이 제보 4대 불편 완치: 첫 3분 보드 위 황금 점선·발자국 유도 / 초반 수집 카드 밀도 절제 / 양방향 열매 먹기·fed_today 당일 포만 누적·밥공기 0/2 · ✓ 배지 / 시안 A 2쪽 양피지 마녀 수첩 전면 리디자인(원정·항로·접합선 웹 폼 위젯 및 px 문구 0건 청산)",
+        "초반 훅 및 실착 강화: 첫 10분 홍시 잔상 금실 소형 봉합 체험, 균열 선취 이벤트, 살구 예장 실착 6시트 + 옷감 팔레트 스왑 구현",
+        "교차 검증 돌파: Claude Code R1(38/70, 24건 적발) → GPT-6.3-Astra 24/24 전수 수정 → Claude Code R2 44/70 PASS",
+        "21,162 checks 전량 통과 및 살구나무 미발견 조건 54일 무치트 식량 경제 89/89인분 · 사역마 손실 0 실측 확인"
+      ],
+      learned: "웹 폼 위젯과 px 기술 문구를 0건으로 청산한 2쪽 양피지 마녀 수첩처럼 UI를 세계관 소품으로 완전히 통합하고, 살구나무 미발견 같은 악조건 54일 무치트 경제까지 검증해야 플레이어 신뢰가 완성됩니다.",
+      next: "2D 픽셀 본편 대비 3D 카툰렌더링 컨셉 R&D를 본편 무수정 상태로 병렬 비교 검증",
+      tags: ["Project Fruit", "Wave 2", "Parchment UI", "44/70 PASS", "21,162 Checks", "Playtest"]
+    },
+    {
+      id: "log-20261212-03",
+      date: "2026-12-12",
+      title: "줌아웃 1:1 픽셀 이름표 & GPT-6.3-Astra 7축 독설 감사(31/70) → Wave 1 P0 신뢰 복구 5건",
+      category: "창작",
+      projectIds: ["proj-fruit", "proj-ai-workspace-hub"],
+      summary: "CardLabelOverlay(CanvasLayer 5)로 0.30x~1.15x 줌아웃 한글 가독성을 해결하고, GPT-6.3-Astra 7축 상업성 무삭제 감사(31/70, 유료 출시 보류 판정)를 전면 수용해 P0 치명 결함 5건을 즉시 완치(24/24 테스트 17,003 checks)했습니다.",
+      done: [
+        "CardLabelOverlay(CanvasLayer 5) 도입으로 0.30x~1.15x 줌아웃 구간에서 1:1 스크린 픽셀 한글 이름표 유지 + 1.15x 이상 MSDF 인카드 자연 전환 구현",
+        "GPT-6.3-Astra 7축 상업성 무삭제 감사(31/70, 유료 출시 보류 판정) 수용 및 Wave 1 P0 신뢰 복구 5건 즉시 착수·완치",
+        "P0 5건 완치 내역: 실제 배식 순서 복제 경고(오늘 1/2명 · 사역마 1 위험) / 돌 ×4 1~5장 실두께·빈 서랍 제거·단일 헤더 0px 정합 / 첫날 Space 기본 정지·모달 열람 자동 정지 / 기사단장 다중 가로 예고·거신 보호막 분리 / 저장 시 예약 큐 보존",
+        "Godot 4.7.2 24/24 테스트 스위트 17,003 checks 전량 통과로 Wave 1 회귀 0건 확인"
+      ],
+      learned: "54/60 비주얼 합격 이후에도 '유료 출시 보류(31/70)'라는 냉정한 7축 상업성 감사를 정면으로 받아들여 배식 규칙·일시정지·예고선·저장 큐 같은 신뢰의 바닥부터 고칠 때 게임의 체급이 달라집니다.",
+      next: "직접 플레이 제보 4건 완치 및 시안 A 2쪽 양피지 마녀 수첩 리디자인(Wave 2) 착수",
+      tags: ["Project Fruit", "CardLabelOverlay", "7-Axis Audit", "Wave 1", "P0 Fix", "17,003 Checks"]
+    },
     {
       id: "log-20261212-02",
       date: "2026-12-12",

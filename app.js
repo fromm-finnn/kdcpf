@@ -40,15 +40,21 @@
     "assets/fig-authflow-home.png": [1440, 1000],
     "assets/fig-authflow-ops.png": [1440, 1000],
     "assets/fig-deepfake-moe.png": [2400, 1500],
+    "assets/fig-fruit-3d-concept.png": [1280, 720],
     "assets/fig-fruit-9witches-hd.png": [1620, 1180],
+    "assets/fig-fruit-boss-arena.png": [1280, 720],
+    "assets/fig-fruit-continent-join.png": [1280, 720],
     "assets/fig-fruit-day-village.png": [1280, 720],
     "assets/fig-fruit-fog.png": [1280, 720],
+    "assets/fig-fruit-looks-everyday.png": [2688, 1152],
     "assets/fig-fruit-macro-4x.png": [1280, 720],
     "assets/fig-fruit-night-hearth.png": [1280, 720],
     "assets/fig-fruit-opening.png": [1280, 720],
     "assets/fig-fruit-palette.png": [1280, 720],
+    "assets/fig-fruit-parchment-book.png": [1280, 720],
     "assets/fig-fruit-title-hd.png": [1280, 720],
     "assets/fig-fruit-ui-compare.png": [1600, 1026],
+    "assets/fig-fruit-v5-ending.png": [1280, 720],
     "assets/fig-fruit-workforce.png": [1280, 720],
     "assets/fig-industrial-ad.png": [2400, 1500],
     "assets/fig-ksl-system.png": [2400, 1500],
@@ -445,6 +451,103 @@
 
           <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
           <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 검증 완료: OpenGL 3.3 실창 스모크 EXIT=0 · 1440px/375px 포트폴리오 검수 &amp; GitHub Pages 배포</text>
+        </svg>`
+    },
+    "fruit-wave-audit": {
+      caption: "Fig. F — 2026-12-12 후반 GPT-6.3-Astra 7축 감사(31/70) → Wave 1·2(44/70 PASS) & 3D 카툰 R&D → 2D 본편 재확정",
+      svg: `
+        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026-12-12 후반 7축 상업 감사 Wave 1~2 완치와 3D R&D 비교 흐름">
+          <rect x="96" y="10" width="488" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">7축 상업성 독설 감사 돌파 (31 → 38 → 44/70 PASS) &amp; 3D R&amp;D 검증</text>
+          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">줌아웃 1:1 픽셀 이름표 · Wave 1 P0 복구 · 실플레이 4대 불편 &amp; 양피지 수첩 · WebGL2 3D 비교</text>
+
+          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
+            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
+            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
+          </g>
+
+          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · Wave 1 신뢰 복구</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="32" y="138">• 0.30~1.15x 1:1 픽셀 이름표</text>
+            <text x="32" y="157">• 7축 감사 31/70 → P0 5건 완치</text>
+            <text x="32" y="176">• 배식 경고·실두께·자동 정지</text>
+            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 24/24 테스트 17,003 checks</text>
+          </g>
+
+          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · Wave 2 &amp; 교차 PASS</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="254" y="138">• 실플레이 제보 4대 불편 완치</text>
+            <text x="254" y="157">• 2쪽 양피지 수첩(px 문구 0)</text>
+            <text x="254" y="176">• R1 38(24건 수정)→R2 44/70</text>
+            <text x="254" y="193" font-weight="700" fill="var(--ok)">• 21,162 checks · 54일 89/89</text>
+          </g>
+
+          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 3D R&amp;D → 2D 확정</text>
+          <g font-size="11" fill="var(--ink)">
+            <text x="476" y="138">• Nano Banana 3D 툰 3종 보드</text>
+            <text x="476" y="157">• WebGL2 59.97fps 오프라인</text>
+            <text x="476" y="176">• 9마녀×13예장 확장성 비교</text>
+            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 2D 픽셀 본편 노선 재확정</text>
+          </g>
+
+          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">다음 단계 연결: 10대 영역 49개 세부 항목 95점 달성 자율 마라톤(이중 만장일치 검수) 돌입</text>
+        </svg>`
+    },
+    "fruit-target95-marathon": {
+      caption: "Fig. G — 2026-12-13 10대 영역 49개 세부 항목 95점 자율 마라톤 — Gemini 4 Neon & Claude Code Opus 5.5 4라운드 이중 만장일치 PASS (49/49)",
+      svg: `
+        <svg class="blog-svg" viewBox="0 0 680 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10대 영역 49개 세부 항목 95점 달성 4라운드 이중 만장일치 PASS 구조">
+          <rect x="88" y="10" width="504" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">10대 영역 49개 세부 항목 95+ 자율 마라톤 — 49/49 이중 만장일치 PASS</text>
+          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">GPT-6.3-Astra 구현 ↔ Gemini 4 Neon + Claude Code Opus 5.5 적대적 QA (NOT ASSESSED 봉쇄)</text>
+
+          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
+            <path d="M340 56v20M92 76h496M92 76v14M257 76v14M423 76v14M588 76v14"/>
+            <path d="M92 206v16M257 206v16M423 206v16M588 206v16M92 222h496M340 222v14"/>
+          </g>
+
+          <rect x="16" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="92" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">01 · 이중 4라운드 PASS</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="24" y="133">• Neon: 3→16→46→49</text>
+            <text x="24" y="151">  (평균 95.6 · 최저 95)</text>
+            <text x="24" y="169">• Opus: 3→18→41→49</text>
+            <text x="24" y="191" font-weight="700" fill="var(--ok)">• 10/10 전 영역 95+ PASS</text>
+          </g>
+
+          <rect x="181" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="257" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">02 · 48kHz 오디오</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="189" y="133">• 다성부 BGM 19곡</text>
+            <text x="189" y="151">• 합체곡·승리곡 분리</text>
+            <text x="189" y="169">• LUFS 0.38 · 드롭 0</text>
+            <text x="189" y="191" font-weight="700" fill="var(--accent)">• 전용 12종 SFX 완비</text>
+          </g>
+
+          <rect x="347" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="423" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">03 · 캐릭터·V5 연출</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="355" y="133">• 실루엣 ≥145px · 1,638f</text>
+            <text x="355" y="151">• 감정 45종 · 편지 54통</text>
+            <text x="355" y="169">• V5 카드 226 · VFX 청산</text>
+            <text x="355" y="191" font-weight="700" fill="var(--ink-2)">• 합체 리본·보스·엔딩</text>
+          </g>
+
+          <rect x="512" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
+          <text x="588" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">04 · 설계·성능·EXE</text>
+          <g font-size="10" fill="var(--ink)">
+            <text x="520" y="133">• 8섬 복구·규칙·수호자</text>
+            <text x="520" y="151">• 공백 561.6→173.9s</text>
+            <text x="520" y="169">• 193장 p95 13.101ms</text>
+            <text x="520" y="191" font-weight="700" fill="var(--ok)">• 25/25 · 22,685 checks</text>
+          </g>
+
+          <rect x="40" y="236" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="340" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 릴리스: 실창 126컷 · 라벨교차 0/1,793 · 도트불일치 0/7,054 · ProjectFruit.exe 214.45MB (EXIT=0)</text>
         </svg>`
     }
   };
