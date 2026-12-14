@@ -555,7 +555,14 @@
     return `<img class="${className}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${dims} ${eager ? "" : 'loading="lazy" '}decoding="async">`;
   }
 
+  // Editorial caption override per image (keyed by src); the raw caption stays in the data file.
+  function figCopy(figure) {
+    const o = (ed.figures || {})[figure?.src];
+    return o ? { ...figure, ...o } : figure;
+  }
+
   function figureTriggerAttributes(figure) {
+    figure = figCopy(figure);
     return `data-lightbox-src="${escapeHtml(figure.src)}" data-lightbox-caption="${escapeHtml(figure.title + " — " + figure.caption)}" aria-label="${escapeHtml(figure.title)} 크게 보기" aria-haspopup="dialog"`;
   }
 
@@ -577,7 +584,7 @@
         </button>
         <figcaption class="fig-caption">
           <strong>${escapeHtml(figure.title)}</strong>
-          <span>${escapeHtml(figure.caption)}</span>
+          <span>${escapeHtml(figCopy(figure).caption)}</span>
         </figcaption>
       </figure>`;
     }).join("")}</div>`;
@@ -910,7 +917,7 @@
     const c = projectCopy(p);
     const pub = c.publicationId ? (data.publications || []).find((x) => x.id === c.publicationId) : null;
     const pc = pub ? pubCopy(pub) : {};
-    const story = projectStory(p);
+    const story = { ...projectStory(p), ...(c.story || {}) };
     const relLogs = logsForProject(p.id);
     const prevP = idx > 0 ? data.projects[idx - 1] : null;
     const nextP = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
@@ -982,6 +989,7 @@
           <div class="more-body">
             <p class="more-row"><span class="block-label">원제</span><span>${escapeHtml(p.title)}</span></p>
             <p class="more-row"><span class="block-label">요약</span><span>${escapeHtml(p.summary)}</span></p>
+            ${c.story && projectStory(p).result ? `<p class="more-row"><span class="block-label">원문 결과</span><span>${escapeHtml(projectStory(p).result)}</span></p>` : ""}
             ${story.oneLiner ? `<p class="more-row"><span class="block-label">한 줄 소개</span><span>${escapeHtml(story.oneLiner)}</span></p>` : ""}
             ${(p.highlights || []).length ? `<ul class="dash-list">${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
             ${story.takeaway ? `<p class="more-row"><span class="block-label">정리</span><span>${escapeHtml(story.takeaway)}</span></p>` : ""}
@@ -1433,6 +1441,13 @@
     const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * D2R), cy + r * Math.sin(deg * D2R)];
     const norm = (deg) => ((deg % 360) + 540) % 360 - 180;
     const f1 = (n) => n.toFixed(1);
+    // Keep a label inside the visible stage and clear of the legend in the top-left corner.
+    const keepIn = ([x, y]) => {
+      const cx = Math.min(604, Math.max(176, x));
+      let cy = Math.min(368, Math.max(40, y));
+      if (cx < 350 && cy < 96) cy = 96;
+      return [cx, cy];
+    };
 
     // Static floor: range rings around the array, reference axis.
     const floor = el("g", { class: "s-floor", "aria-hidden": "true" });
@@ -1457,8 +1472,6 @@
     const needle = el("g", { class: "s-needle" }, doa);
     el("line", { x1: 0, y1: 0, x2: 68, y2: 0 }, needle);
     el("path", { d: "M78 0 L64 -7 L64 7 Z" }, needle);
-    const doaLabel = el("text", { class: "s-label s-label-doa", "text-anchor": "middle" }, doa);
-    doaLabel.textContent = "DOA";
 
     // Mic array (4 channels)
     const arr = el("g", { class: "s-array", "aria-hidden": "true", transform: `translate(${ARRAY.x} ${ARRAY.y})` });
@@ -1484,6 +1497,9 @@
     el("circle", { r: 9, class: "s-knob" }, handle);
     const dovLabel = el("text", { class: "s-label s-label-dov", "text-anchor": "middle", "aria-hidden": "true" });
     dovLabel.textContent = "DOV";
+    // Labels last: they sit above waves, rays and bodies.
+    const doaLabel = el("text", { class: "s-label s-label-doa", "text-anchor": "middle", "aria-hidden": "true" });
+    doaLabel.textContent = "DOA";
 
     const st = { theta: BASE.theta, phi: BASE.phi, dist: BASE.dist, t: 0, auto: true, playing: !prefersReducedMotion(), phase: "" };
     let raf = 0;
@@ -1507,7 +1523,8 @@
       body.setAttribute("transform", `rotate(${f1(st.phi)})`);
       dov.setAttribute("transform", `translate(${f1(sx)} ${f1(sy)}) rotate(${f1(st.phi)})`);
       handle.setAttribute("transform", "translate(86 0)");
-      const [lx, ly] = pol(sx, sy, 92, st.phi + (norm(st.phi - st.theta) > 0 ? -22 : 22));
+      // DOV label sits behind the speaker's head, where no wavefront ever travels.
+      const [lx, ly] = keepIn(pol(sx, sy, 50, st.phi + 180));
       dovLabel.setAttribute("x", f1(lx));
       dovLabel.setAttribute("y", f1(ly + 4));
 
@@ -1521,7 +1538,9 @@
       const [ax0, ay0] = pol(ARRAY.x, ARRAY.y, 38, 0);
       const [ax1, ay1] = pol(ARRAY.x, ARRAY.y, 38, th);
       doaArc.setAttribute("d", `M${f1(ax0)} ${f1(ay0)} A38 38 0 0 ${th >= 0 ? 1 : 0} ${f1(ax1)} ${f1(ay1)}`);
-      const [tx, ty] = pol(ARRAY.x, ARRAY.y, 100, st.theta + (norm(st.theta - st.phi) > 0 ? 14 : -14));
+      // DOA label sits outside the ring next to the 0° reference where the azimuth arc starts,
+      // on the side away from the speaker: wavefronts never reach that far.
+      const [tx, ty] = keepIn(pol(ARRAY.x, ARRAY.y, 84, th >= 0 ? -22 : 22));
       doaLabel.setAttribute("x", f1(tx));
       doaLabel.setAttribute("y", f1(ty + 4));
 

@@ -349,7 +349,11 @@ main:focus { outline: none; }
 .s-needle path { fill: var(--doa); }
 .s-array rect { fill: var(--canvas); stroke: var(--ink); stroke-width: 1.8; }
 .s-mic { fill: var(--ink); }
-.s-label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+.s-label {
+  font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  /* Halo in the stage colour so wavefronts and rays never run through the glyphs. */
+  paint-order: stroke fill; stroke: var(--porcelain); stroke-width: 7px; stroke-linejoin: round;
+}
 .s-label-doa { fill: var(--doa); }
 .s-label-dov { fill: var(--dov); }
 .s-body { fill: var(--ink); }
@@ -694,14 +698,9 @@ main:focus { outline: none; }
 
 /* ---------- 16. Responsive ---------- */
 @media (max-width: 1100px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "name" "fields" "affil" "stage" "action";
-    grid-template-rows: none;
-  }
-  .hero-name { padding-top: 0; }
-  .soda { margin-top: 32px; max-width: 680px; }
-  .hero-actions { margin-top: 28px; }
+  .hero-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); column-gap: 32px; }
+  .hero-name { padding-top: 8px; font-size: clamp(64px, 10vw, 104px); }
+  .hero-fields { font-size: 20px; }
   .day-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pcard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pub-grid { grid-template-columns: minmax(0, 1fr); }
@@ -709,6 +708,14 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "fields" "affil" "stage" "action";
+    grid-template-rows: none;
+  }
+  .hero-name { padding-top: 0; }
+  .soda { margin-top: 32px; }
+  .hero-actions { margin-top: 28px; }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
   .work.is-lead { grid-template-columns: minmax(0, 1fr); }
   .pd-head { grid-template-columns: minmax(0, 1fr); }

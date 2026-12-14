@@ -37,6 +37,7 @@
   - 디자인 스킬 3종 설치: `.claude/skills/emil-design-eng`, `impeccable`, `design-taste-frontend` (고정 커밋, 각 폴더 `SOURCE.md`에 출처·라이선스 기록, `.gitignore`의 `.claude/`로 공개 산출물 제외)
   - `data/editorial-copy.js` 신규: 원본 데이터는 그대로 두고 화면용 짧은 명사구 문구(프로젝트 주제, 논문 쉬운 주제·용어·기여·조건 명시 결과, 날짜/로그 제목·변화·결과)를 덮어쓰는 레이어. 항목이 없으면 원문 표시
   - 홈 히어로: 이름·분야 + SODA 인터랙티브 장면(DOV=화자 기준 파면, DOA=마이크 배열 기준 방위 바늘, 머리 회전/원호 이동 시퀀스, 포인터·터치·키보드 조작, 감속 모드 정지 화면)
+  - 후속 보정: DOV·DOA 라벨을 파면 없는 위치로 옮기고 배경색 halo를 넣어 12초 전 구간 겹침 0, 1024px 두 열 배치, SODA 수치 표기 정리(DOV 7.2°→5.8°·DOA 9.5°→6.1° 각도 / 0.43 m→0.13 m 거리 오차 분리, 경량 모델 Table 2 수치는 별도 조건으로 표기)
   - `index.html`·`styles.css`·`app.js` 전면 정리(Pretendard 단일 서체, 장식 번호·eyebrow 제거, `#/day/날짜#로그id` 딥링크)
 
 ## 3. 앞으로 확장할 로드맵

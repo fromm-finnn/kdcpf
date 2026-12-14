@@ -66,7 +66,11 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-soda": {
       name: "SODA",
       subject: "화자 발화 방향·소리 도래 방향 동시 추정",
-      publicationId: "pub-soda"
+      publicationId: "pub-soda",
+      // 개요의 결과 문장: 각도와 거리, 모델별 조건을 분리해 표기 (원문은 "기술 상세 · 원문 설명"에 유지)
+      story: {
+        result: "4채널 공동 학습으로 단일 과제 대비 발화 방향 각도 오차 7.2° → 5.8°, 도래 방향 각도 오차 9.5° → 6.1° (논문 Table 1). 화자 위치 거리 오차는 재현 Soundr 0.43 m → SODA 단일 과제 0.13 m. 4MB INT8 경량 모델은 재현 Soundr 대비 거리 오차 63%, 발화 방향 오차 79% 감소 (Table 2). ICASSP 2026 제1저자."
+      }
     },
     "proj-unlearning": {
       name: "화자 언러닝",
@@ -87,6 +91,13 @@ window.PORTFOLIO_EDITORIAL = {
   },
 
   // 논문: 쉬운 주제 → 학회·역할 → 본인 기여 → 대표 결과(비교 조건)
+  // Figure captions shown on screen (raw captions stay in portfolio-data.js).
+  figures: {
+    "assets/fig-soda-compression.png": {
+      caption: "경량화 단계별 모델 크기 · 4MB INT8 모델 오차: 거리 0.16 m(재현 Soundr 0.43 m), 발화 방향 8.9°(재현 Soundr 41.8°), 도래 방향 9.4° · 4채널 · 논문 Table 2"
+    }
+  },
+
   publications: {
     "pub-soda": {
       topic: "화자가 바라보는 방향과 소리가 들어오는 방향의 동시 추정",
@@ -102,8 +113,8 @@ window.PORTFOLIO_EDITORIAL = {
       results: [
         { label: "발화 방향 각도 오차", value: "7.2° → 5.8°", condition: "4채널 · 단일 과제 학습 대비 공동 학습 · 논문 Table 1" },
         { label: "도래 방향 각도 오차", value: "9.5° → 6.1°", condition: "4채널 · 단일 과제 학습 대비 공동 학습 · 논문 Table 1" },
-        { label: "화자 위치 거리 오차", value: "0.43 m → 0.13 m", condition: "4채널 · 재현한 기존 방법(Soundr) 대비 SODA 단일 과제 모델 · 논문 Table 1" },
-        { label: "모델 크기", value: "139 MB → 4 MB", condition: "4단계 경량화(INT8 양자화 포함) · 파라미터 3.8M" }
+        { label: "화자 위치 거리 오차 (각도 아님, 미터)", value: "0.43 m → 0.13 m", condition: "4채널 · 재현한 기존 방법(Soundr) 대비 SODA 단일 과제 모델 · 논문 Table 1" },
+        { label: "모델 크기", value: "139 MB → 4 MB", condition: "4단계 경량화(INT8 양자화 포함) · 파라미터 3.8M · 논문 Table 2" }
       ]
     },
     "pub-unlearning": {
