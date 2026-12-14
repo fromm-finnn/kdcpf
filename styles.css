@@ -308,7 +308,7 @@ main:focus { outline: none; }
   font-size: clamp(26px, 2.6vw, 42px); line-height: 1.04; letter-spacing: -0.01em; color: var(--ink-2);
 }
 .open-fields { margin-top: clamp(14px, 2vh, 22px); color: var(--ink); font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
-.open-work { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: clamp(22px, 3.4vh, 40px); max-width: min(640px, 46vw); }
+.open-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: clamp(22px, 3.4vh, 40px); width: min(460px, 100%); }
 .open-work a {
   display: grid; gap: 2px; padding: 10px 16px; border-radius: 12px; min-height: 44px;
   background: color-mix(in oklab, var(--surface) 72%, transparent); border: 1px solid var(--rule);
@@ -318,7 +318,7 @@ main:focus { outline: none; }
 .open-work a b { font-size: 15px; font-weight: 750; letter-spacing: -0.015em; }
 .open-work a span { color: var(--ink-3); font-size: 12.5px; font-weight: 500; }
 .open-work a:active { transform: scale(0.97); }
-.open-work .open-jump { display: inline-flex; align-items: center; gap: 6px; background: var(--ink); border-color: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 700; }
+.open-work .open-jump { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--ink); border-color: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 700; }
 .open-jump .icon { width: 17px; height: 17px; }
 @media (hover: hover) and (pointer: fine) {
   .open-id:hover, .open-work a:hover { border-color: var(--ink-3); }
@@ -526,7 +526,7 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
 .page-title em { margin-left: 0.12em; font-size: 0.46em; }
 .sec-head h2 em, .sec-title em { margin-left: 0.2em; font-size: 0.8em; }
 .page-meta { margin-top: 22px; color: var(--ink-3); font-size: 15px; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); margin-bottom: clamp(32px, 4vw, 56px); }
+.toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); margin-bottom: clamp(32px, 4vw, 56px); }
 
 .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .filter-btn {
@@ -849,7 +849,7 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .open-en { margin-top: 8px; font-size: 21px; }
   .br-wide { display: none; }
   .open-fields { margin-top: 8px; font-size: 14px; }
-  .open-work { max-width: none; margin-top: 16px; gap: 6px; }
+  .open-work { display: flex; flex-wrap: wrap; width: auto; margin-top: 16px; gap: 6px; }
   .open-work a { padding: 8px 12px; border-radius: 10px; }
   .open-work a b { font-size: 14px; }
   .open-work a span { display: none; }
@@ -924,3 +924,33 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .open-id-cv { font-size: 0; gap: 0; padding-left: 8px; }
   .open-id-cv .icon { width: 18px; height: 18px; }
 }
+
+/* ---------- Field-first classification: filter rows, type badges, record areas ---------- */
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.filter-row-label { width: 100%; margin-top: 10px; color: var(--ink-3); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; }
+.filter-row.is-inline .filter-row-label { width: auto; min-width: 40px; margin: 0 6px 0 0; color: var(--ink-2); font-size: 14px; }
+
+.title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.type-badge {
+  display: inline-flex; flex: none; align-items: center; height: 24px; padding: 0 9px;
+  border: 1.5px solid var(--ink); border-radius: 6px;
+  font-size: 13px; font-weight: 760; line-height: 1; letter-spacing: 0; white-space: nowrap;
+}
+.type-industry { background: var(--ink); color: var(--on-ink); }
+.type-university { background: var(--surface); color: var(--ink); }
+.type-personal { background: transparent; color: var(--ink); border-style: dashed; }
+.type-badge-lg { height: 28px; padding: 0 11px; font-size: 14px; }
+.pd-kicker { margin-bottom: 16px; }
+.pd-field { color: var(--ink-2); font-size: 15px; font-weight: 650; }
+.atlas-cap .title-line { gap: 8px 12px; }
+
+.logs-id { display: grid; gap: 6px; margin-top: clamp(18px, 2.4vw, 28px); }
+.logs-id-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.logs-id-who strong { color: var(--ink); font-size: clamp(20px, 1.8vw, 24px); font-weight: 800; letter-spacing: -0.02em; }
+.logs-id-who span { color: var(--ink-2); font-size: 16px; font-weight: 600; }
+.logs-id-fields { color: var(--ink-3); font-size: 15px; font-weight: 500; }
+.logs-id-fields span { color: var(--accent); font-weight: 700; }
+
+.entry-area { display: block; color: var(--ink-3); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; }
+.entry .entry-area { margin-bottom: 6px; }
+

@@ -23,6 +23,6 @@ description: 사용자가 오늘 한 일이나 새 프로젝트를 포트폴리�
      - `projectId`: 연결된 프로젝트 ID (있으면 기입, 없으면 `null`)
    - **프로젝트 (`projects`) 추가 시**:
      - `id`, `title`, `subtitle`, `category`, `status`(`"진행 중" | "완료" | "운영 중"`), `period`, `summary`, `highlights`(배열), `stack`(배열), `links`(배열)
-2-1. **화면 문구 레이어 갱신**: `data/editorial-copy.js`의 `days[날짜]`(제목 "Project — 핵심 변화" + 주요 변화 3~4개)와 `logs[로그 id]`(title · change · result)에 짧은 명사구 문구를 함께 추가합니다. 비워 두면 원문 제목·요약이 그대로 노출됩니다. 제목·요약에는 PASS 표기, 점수 목록, 내부 용어를 넣지 않습니다(원문은 펼침 영역에 유지).
+2-1. **화면 문구 레이어 갱신**: `data/editorial-copy.js`의 `days[날짜]`(제목 "Project — 핵심 변화" + 주요 변화 3~4개)와 `logs[로그 id]`(title · change · result)에 짧은 명사구 문구를 함께 추가합니다. 비워 두면 원문 제목·요약이 그대로 노출됩니다. 또한 `logArea[로그 id]`에 기록 분야 key(`spatial-audio`·`voice-privacy`·`voice-ai`·`multimodal-ai`·`game`·`web`·`ai-infra`)를 내용에 맞게 지정합니다(미지정 시 "기타"). 날짜 글 안의 연구 메모를 따로 찾게 하려면 `dayNotes[날짜]`에 추가합니다. 새 프로젝트는 `projectMeta[id]`에 주 분야(field)·유형(type: personal·university·industry)·근거(basis)를 넣습니다. 제목·요약에는 PASS 표기, 점수 목록, 내부 용어를 넣지 않습니다(원문은 펼침 영역에 유지).
 3. JavaScript 문법 오류가 없는지 `node -c data/portfolio-data.js`와 `node -c data/editorial-copy.js`로 검증합니다.
 4. 변경된 요약 내용을 사용자에게 보여주고, 원하면 `docs: add work log YYYY-MM-DD` 형식으로 커밋합니다. *(외부 푸시/배포는 반드시 확인 후 실행)*

@@ -297,5 +297,105 @@ window.PORTFOLIO_EDITORIAL = {
       change: "Orca에서 공통 규칙·상태 문서로 인수인계. GitHub CLI 연결.",
       result: "Worktree 브랜치에서 첫 커밋. 작업 흐름 다이어그램 작성."
     }
+  },
+
+  // ---------------------------------------------------------------------------
+  // 프로젝트 분류: 주 분야(한 프로젝트는 한 분야에만 표시) + 유형(개인 · 대학 · 산학)
+  // 유형 근거는 portfolio-data.js의 organization 필드(산학 협력 기관 명시 여부)
+  projectFields: [
+    { key: "spatial-audio", label: "공간 음향" },
+    { key: "voice-security", label: "음성 프라이버시 · 보안" },
+    { key: "multimodal-vision", label: "멀티모달 AI · 컴퓨터 비전" },
+    { key: "timeseries-anomaly", label: "시계열 · 이상 탐지" },
+    { key: "ai-systems-web", label: "AI 시스템 · 웹" },
+    { key: "game", label: "게임 개발" }
+  ],
+  projectTypes: [
+    { key: "industry", label: "산학" },
+    { key: "university", label: "대학" },
+    { key: "personal", label: "개인" }
+  ],
+  projectMeta: {
+    "proj-soda": { field: "spatial-audio", type: "industry", basis: "석사학위 연구 · 삼성리서치 전략산학" },
+    "proj-unlearning": { field: "voice-security", type: "university", basis: "성균관대 IRIS Lab · 고려대 VGI Lab 공동연구" },
+    "proj-speech-deepfake": { field: "voice-security", type: "industry", basis: "삼성리서치 전략산학" },
+    "proj-song2": { field: "multimodal-vision", type: "personal", basis: "개인 연구 프로토타입" },
+    "proj-ksl": { field: "multimodal-vision", type: "university", basis: "성균관대 종합설계프로젝트" },
+    "proj-ai-scanner": { field: "multimodal-vision", type: "industry", basis: "기산전자 산학연구" },
+    "proj-timeseries-ad": { field: "timeseries-anomaly", type: "industry", basis: "삼성리서치 산학연구" },
+    "proj-network-traffic": { field: "timeseries-anomaly", type: "university", basis: "성균관대 연구 · IMCOM 2025" },
+    "proj-industrial-ad": { field: "timeseries-anomaly", type: "industry", basis: "SEMES 산학연구" },
+    "proj-auth-flow": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
+    "proj-my-portfolio": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
+    "proj-ai-workspace-hub": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
+    "proj-srpg": { field: "game", type: "personal", basis: "개인 프로젝트" },
+    "proj-fruit": { field: "game", type: "personal", basis: "개인 프로젝트" }
+  },
+
+  // ---------------------------------------------------------------------------
+  // 기록 분야: 각 기록 내용을 대조해 지정(원자료 category는 원문 기록에 그대로 보존).
+  // 연구 분야를 먼저, 구현 분야를 다음에 둡니다. 기록이 없는 분야는 화면에 나오지 않습니다.
+  // 새 기록: logArea[로그 id] 또는 원자료 log.area에 아래 key 중 하나를 넣습니다.
+  logAreas: [
+    { key: "spatial-audio", label: "공간 음향", group: "연구" },
+    { key: "voice-privacy", label: "음성 프라이버시", group: "연구" },
+    { key: "voice-ai", label: "음성 AI", group: "연구" },
+    { key: "multimodal-ai", label: "멀티모달 AI", group: "연구" },
+    { key: "game", label: "게임 개발", group: "구현" },
+    { key: "web", label: "웹 애플리케이션", group: "구현" },
+    { key: "ai-infra", label: "AI 개발 인프라", group: "구현" }
+  ],
+  logArea: {
+    "log-20261214-01": "web",            // 여행 가이드 웹 · 오프라인 열람
+    "log-20261214-02": "web",            // 포트폴리오 3D 조형물 홈
+    "log-20261214-03": "game",           // Project Fruit 첫 맵
+    "log-20261214-04": "spatial-audio",  // Soundr 단일 마이크 정면 발화 판별
+    "log-20261214-05": "ai-infra",       // AI Workspace Hub 인수인계
+    "log-20261213-02": "game",
+    "log-20261213-01": "game",           // 게임 49개 항목 품질 검수
+    "log-20261212-05": "game",
+    "log-20261212-04": "game",
+    "log-20261212-03": "game",
+    "log-20261212-02": "game",
+    "log-20261212-01": "game",
+    "log-20261211-04": "game",           // 게임 아트 도트 파이프라인
+    "log-20261211-03": "game",
+    "log-20261211-02": "game",
+    "log-20261211-01": "game",
+    "log-20261210-03": "ai-infra",       // 에이전트 역할 전환 · 기록 체계
+    "log-20261210-02": "game",
+    "log-20261210-01": "game",
+    "log-20261209-04": "ai-infra",       // Orca 오케스트레이션 · MCP
+    "log-20261209-03": "web",
+    "log-20261209-02": "web",
+    "log-20261209-01": "ai-infra"
+  },
+  // 날짜 글(dailyArticles)의 연구 메모를 기록 항목으로 노출 — insight: 원문 insights 배열 순번
+  dayNotes: {
+    "2026-12-14": [
+      {
+        id: "note-20261214-song2-dialogue", insight: 0, area: "multimodal-ai", projectIds: ["proj-song2"],
+        title: "SONG2 Studio — 대화 기억 · 응답 규칙 검수",
+        change: "대화 노트와 선택한 기억을 새 대화로 넘기는 흐름 점검. 호칭 제안 · 조언 거절 · 원고 사건 순서를 구분하도록 응답 규칙 수정 후 재실행 확인."
+      },
+      {
+        id: "note-20261214-song2-model", insight: 1, area: "multimodal-ai", projectIds: ["proj-song2"],
+        title: "SONG2 Studio — 대화 모델 비교 · 대사 편집",
+        change: "같은 질문 · 원고 조건으로 후보 모델 비교 후 기존 모델 유지.",
+        result: "내부 검수 단계 · 독립 사용자 평가는 남음."
+      },
+      {
+        id: "note-20261214-song2-tts", insight: 2, area: "voice-ai", projectIds: ["proj-song2"],
+        title: "SONG2 Studio — 한국어 음성 합성 예비 실험",
+        change: "참조 음성별 명료도 비교. 같은 대사를 반가움 · 걱정으로 읽는 청취 샘플 제작.",
+        result: "표현력 최종 판정 보류 · 후속 청취 검수용 자료."
+      },
+      {
+        id: "note-20261214-song2-voice", insight: 3, area: "voice-ai", projectIds: ["proj-song2"],
+        title: "SONG2 Studio — 개인화 음성 연결",
+        change: "참조 음성 선택 재검증, 숫자 · 약어 읽기와 강세 비교, 대화 화면에 개인화 음성 재생 연결.",
+        result: "다인물 음성 · 감정 전달은 후속 청취 검증 과제."
+      }
+    ]
   }
 };

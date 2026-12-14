@@ -385,7 +385,7 @@
       dark: { bgS: srgb("#070C18"), sky: lin("#1A2440"), bounce: lin("#05080F"), rim: lin("#8FB2FF"), dark: 1, dov: srgb("#2DD4BF"), doa: srgb("#FB923C"), ink: srgb("#C9D3E6"), key: 2.4, shade: [0.62, 0.64, 0.7], vig: 0.3, grain: 0.03 }
     };
 
-    const st = { u: 0, t: 0, px: 0, py: 0, ppx: 0, ppy: 0, theme: opts.theme === "dark" ? "dark" : "light", layout: "desktop", w: 1, h: 1, scale: 1, reduced: Boolean(opts.reduced) };
+    const st = { u: 0, t: 0, px: 0, py: 0, ppx: 0, ppy: 0, theme: opts.theme === "dark" ? "dark" : "light", layout: "desktop", w: 1, h: 1, scale: 1, safe: 0, reduced: Boolean(opts.reduced) };
 
     // ---------- scene description ----------
     const N_RIB = 9;
@@ -589,8 +589,21 @@
       gl.clearColor(T.bgS[0], T.bgS[1], T.bgS[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const mob = st.layout === "mobile";
-      const fov = (mob ? lerp(44, 58, sm(1, 2, st.u)) : st.layout === "tablet" ? 33 : 28) * D2R;
-      const shiftX = mob ? 0 : st.layout === "tablet" ? 0.26 : 0.36;
+      let fov = (mob ? lerp(44, 58, sm(1, 2, st.u)) : st.layout === "tablet" ? 33 : 28) * D2R;
+      let shiftX = mob ? 0 : st.layout === "tablet" ? 0.26 : 0.36;
+      // Opening frame: keep the assembled sculpture (incl. shadow, drift and pointer parallax) right of the
+      // hero text column. Its left edge sits SPAN·H left of the lens centre at a 28° lens (measured), scaling with 1/tan(fov/2).
+      if (!mob && st.safe > 0) {
+        const open = 1 - sm(0.3, 0.95, st.u);
+        const SPAN = 0.47 * Math.tan(14 * D2R), MAXS = 0.66;
+        let need = (st.safe + (SPAN / Math.tan(fov / 2)) * st.h - st.w / 2) / (st.w / 2);
+        if (need > MAXS) {   // too narrow for this lens: widen it so the sculpture shrinks into the free area
+          const span = Math.max(0.12, (st.w / 2 * (1 + MAXS) - st.safe) / st.h);
+          fov = lerp(fov, Math.max(fov, 2 * Math.atan(SPAN / span)), open);
+          need = MAXS;
+        }
+        shiftX = lerp(shiftX, Math.max(shiftX, need), open);
+      }
       const shiftY = mob ? lerp(0.5, 0.56, sm(1, 2, st.u)) : lerp(-0.06, 0.02, sm(0, 1, st.u));
       const proj = perspective(fov, aspect, 0.1, 80, shiftX, shiftY);
       const VP = mul(proj, lookAt(sc.eye, sc.tgt, [0, 1, 0]));
@@ -668,6 +681,7 @@
 
     return {
       setProgress(u) { if (Math.abs(u - st.u) > 1e-4) { st.u = u; dirty = true; kick(); } },
+      setSafeLeft(px) { const v = Math.max(0, +px || 0); if (Math.abs(v - st.safe) > 0.5) { st.safe = v; kick(); } },
       setPointer(x, y) { st.px = clamp(x, -1, 1); st.py = clamp(y, -1, 1); kick(); },
       setTheme(t) { st.theme = t === "dark" ? "dark" : "light"; kick(); },
       setReduced(r) { st.reduced = Boolean(r); if (r) { st.ppx = st.px = 0; st.ppy = st.py = 0; } kick(); },

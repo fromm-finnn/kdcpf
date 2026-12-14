@@ -9,8 +9,9 @@
 
   const ALL = "전체";
   const state = {
-    projectCategory: ALL,
-    logCategory: ALL,
+    projectCategory: ALL,   // project field key
+    projectType: ALL,       // personal | university | industry
+    logCategory: ALL,       // log area key
     searchQuery: ""
   };
 
@@ -144,7 +145,7 @@
   const PUB_TO_PROJECT = { "pub-soda": "proj-soda", "pub-unlearning": "proj-unlearning", "pub-traffic": "proj-network-traffic" };
 
   function logsForProject(projectId) {
-    return data.logs.filter((l) => (l.projectIds || []).includes(projectId));
+    return ENTRIES.filter((l) => (l.projectIds || []).includes(projectId));
   }
 
   const projectHref = (p) => `#/project/${encodeURIComponent(p.id)}`;
@@ -164,7 +165,35 @@
     const first = data.logs.find((l) => l.date === date);
     return { title: art ? art.title : first ? first.title : date, changes: [] };
   }
+  // --- Record areas: research first, implementation next (editorial mapping, raw category kept) ---
+  const LOG_AREAS = (ed.logAreas || []).concat([{ key: "etc", label: "기타", group: "구현" }]);
+  const AREA = Object.fromEntries(LOG_AREAS.map((a) => [a.key, a]));
+  const areaOf = (l) => { const k = (ed.logArea || {})[l.id] || l.area; return AREA[k] ? k : "etc"; };
+  // Index entries = daily logs + research notes kept inside a day's article (e.g. SONG2 voice experiments).
+  const ENTRIES = (() => {
+    const out = data.logs.map((l) => ({ ...l, area: areaOf(l) }));
+    Object.entries(ed.dayNotes || {}).forEach(([date, notes]) => {
+      const ins = ((data.dailyArticles || {})[date] || {}).insights || [];
+      notes.forEach((n) => {
+        const raw = ins[n.insight];
+        if (!raw || !AREA[n.area]) return;
+        out.push({ id: n.id, date, kind: "note", area: n.area, projectIds: n.projectIds || [], title: raw.title, summary: raw.body, copy: { title: n.title, change: n.change || "", result: n.result || "" } });
+      });
+    });
+    return out.map((e, i) => [e, i]).sort((a, b) => (a[0].date < b[0].date ? 1 : a[0].date > b[0].date ? -1 : a[1] - b[1])).map((x) => x[0]);
+  })();
+
+  // --- Project field (one per project) and type (개인 · 대학 · 산학) ---
+  const PROJECT_FIELDS = ed.projectFields || [];
+  const PROJECT_TYPES = ed.projectTypes || [];
+  const projMeta = (p) => (ed.projectMeta || {})[p.id] || {};
+  const projectField = (p) => projMeta(p).field || "etc";
+  const projectType = (p) => projMeta(p).type || (p.scope === "personal" ? "personal" : "university");
+  const typeLabel = (p) => (PROJECT_TYPES.find((t) => t.key === projectType(p)) || {}).label || "";
+  const typeBadge = (p, cls = "") => `<span class="type-badge type-${escapeHtml(projectType(p))}${cls ? ` ${cls}` : ""}">${escapeHtml(typeLabel(p))}</span>`;
+
   function logCopy(log) {
+    if (log.copy) return log.copy;
     const c = (ed.logs || {})[log.id];
     return c ? { title: c.title, change: c.change || "", result: c.result || "" } : { title: log.title, change: log.summary || "", result: "" };
   }
@@ -653,6 +682,11 @@
     $("home-work-all").textContent = `전체 프로젝트 ${projects.length}`;
 
     $("footer-name").textContent = p.nameKo;
+    if ($("logs-id-name")) {
+      $("logs-id-name").textContent = p.nameKo;
+      if (prof.affiliation) $("logs-id-affil").textContent = prof.affiliation;
+      if (prof.fields) $("logs-id-fields").textContent = prof.fields.join(" · ");
+    }
     $("footer-meta").textContent = `최근 기록 ${data.logs[0]?.date || p.startedAt}`;
 
     renderHomeWork();
@@ -684,13 +718,13 @@
       const src = coverSrcOf(p);
       const fig = (p.figures || []).find((x) => x.src === src);
       const alt = fig ? fig.alt : `${c.name} 대표 이미지`;
-      const venue = p.scope === "academic" ? p.status : projectScopeLabel(p);
+      const venue = projectStatus(p);
       return `
       <li class="atlas-item"${toneAttr(p)}>
         <a class="atlas-link" href="${projectHref(p)}">
           <span class="atlas-print${isArt(src) ? " is-art" : ""}" style="--focus:${focus};--zoom:${zoom}${fit ? `;--fit:${fit}` : ""}">${imgHtml(src, alt, "atlas-img")}</span>
           <span class="atlas-cap">
-            <strong class="atlas-name">${escapeHtml(c.name)}</strong>
+            <span class="title-line">${typeBadge(p)}<strong class="atlas-name">${escapeHtml(c.name)}</strong></span>
             <span class="atlas-subject">${escapeHtml(c.subject)}</span>
             <span class="atlas-meta-line"><span>${escapeHtml(venue)}</span><span class="tabular">${escapeHtml(periodLabel(p))}</span></span>
           </span>
@@ -840,6 +874,33 @@
     });
   }
 
+  // Labelled filter rows (e.g. 연구 / 구현). Options without any item are not shown.
+  function setupGroupedFilter(containerId, groups, total, stateKey, onChange) {
+    const container = $(containerId);
+    if (!container) return;
+    const btn = (key, label, count) => `
+        <button type="button" class="filter-btn" data-cat="${escapeHtml(key)}" aria-pressed="${state[stateKey] === key}">
+          <span class="f-label">${escapeHtml(label)}</span>
+          <span class="f-count tabular">${count}</span>
+        </button>`;
+    if (groups.length === 1) {   // single labelled row: label · 전체 · options
+      const g = groups[0];
+      container.innerHTML = `<div class="filter-row is-inline" role="group" aria-label="${escapeHtml(g.label)}"><span class="filter-row-label">${escapeHtml(g.label)}</span>${btn(ALL, ALL, total)}${g.options.filter((o) => o.count > 0).map((o) => btn(o.key, o.label, o.count)).join("")}</div>`;
+    } else container.innerHTML = `${btn(ALL, ALL, total)}${groups.map((g) => {
+      const opts = g.options.filter((o) => o.count > 0);
+      if (!opts.length) return "";
+      return `<div class="filter-row" role="group" aria-label="${escapeHtml(g.label)}"><span class="filter-row-label">${escapeHtml(g.label)}</span>${opts.map((o) => btn(o.key, o.label, o.count)).join("")}</div>`;
+    }).join("")}`;
+    container.addEventListener("click", (e) => {
+      const b = e.target.closest(".filter-btn");
+      if (!b) return;
+      state[stateKey] = b.dataset.cat;
+      syncFilter(containerId, stateKey);
+      onChange();
+      armReveals(container.closest(".page-view"));
+    });
+  }
+
   function syncFilter(containerId, stateKey) {
     $(containerId)
       .querySelectorAll(".filter-btn")
@@ -867,7 +928,7 @@
         <a class="pcard-link" href="${projectHref(p)}">
           ${coverHtml(p, "pcard-cover")}
           <span class="pcard-body">
-            <span class="pcard-title">${escapeHtml(c.name)}</span>
+            <span class="title-line">${typeBadge(p)}<span class="pcard-title">${escapeHtml(c.name)}</span></span>
             <span class="pcard-subject">${escapeHtml(c.subject)}</span>
             <span class="pcard-meta"><span class="tabular">${escapeHtml(periodLabel(p))}</span><span>${escapeHtml(projectStatus(p))}</span></span>
           </span>
@@ -878,19 +939,19 @@
   function renderProjects() {
     const container = $("project-list");
     const all = data.projects;
-    $("projects-meta").textContent = `${all.length}개 · 대학·산학 ${all.filter((p) => p.scope === "academic").length} · 개인 ${all.filter((p) => p.scope !== "academic").length}`;
-    const list =
-      state.projectCategory === ALL
-        ? all
-        : all.filter((p) => projectScopeLabel(p) === state.projectCategory);
+    const typeCounts = PROJECT_TYPES.map((t) => `${t.label} ${all.filter((p) => projectType(p) === t.key).length}`).join(" · ");
+    $("projects-meta").textContent = `${all.length}개 · 연구 분야 ${PROJECT_FIELDS.length} · ${typeCounts}`;
+    const list = all.filter((p) =>
+      (state.projectCategory === ALL || projectField(p) === state.projectCategory) &&
+      (state.projectType === ALL || projectType(p) === state.projectType));
 
     if (!list.length) {
-      container.innerHTML = `<div class="empty-state"><p>해당 분류의 프로젝트 없음</p></div>`;
+      container.innerHTML = `<div class="empty-state"><p>해당 조건의 프로젝트 없음</p><button type="button" class="btn btn-line" id="project-reset">필터 초기화</button></div>`;
       return;
     }
-
-    container.innerHTML = PROJECT_SCOPE_GROUPS.map((group) => {
-      const items = list.filter((p) => (p.scope || "personal") === group.key);
+    const groups = PROJECT_FIELDS.concat([{ key: "etc", label: "기타" }]);
+    container.innerHTML = groups.map((group) => {
+      const items = list.filter((p) => projectField(p) === group.key);
       if (!items.length) return "";
       return `
         <section class="project-group" aria-labelledby="proj-group-${group.key}">
@@ -973,11 +1034,13 @@
 
       <header class="pd-head">
         <div class="pd-head-text">
+          <p class="title-line pd-kicker">${typeBadge(p, "type-badge-lg")}<span class="pd-field">${escapeHtml((PROJECT_FIELDS.find((f) => f.key === projectField(p)) || {}).label || "")}</span></p>
           <h1 class="pd-title">${escapeHtml(c.name)}</h1>
           <p class="pd-subject">${escapeHtml(pc.topic || c.subject)}</p>
           <dl class="facts">
             <div><dt>기간</dt><dd class="tabular">${escapeHtml(periodLabel(p))}</dd></div>
-            <div><dt>구분</dt><dd>${escapeHtml(projectScopeLabel(p))} · ${escapeHtml(projectStatus(p))}</dd></div>
+            <div><dt>유형</dt><dd>${escapeHtml(typeLabel(p))} · ${escapeHtml(projMeta(p).basis || projectScopeLabel(p))}</dd></div>
+            <div><dt>상태</dt><dd>${escapeHtml(projectStatus(p))}</dd></div>
             <div><dt>소속</dt><dd>${escapeHtml(orgLabel(p.organization))}</dd></div>
           </dl>
           ${(p.links || []).length ? `<p class="action-row">${p.links.map((l) => extLinkHtml(l)).join("")}</p>` : ""}
@@ -1080,13 +1143,13 @@
 
   // --- Daily Logs Index & Single Day Page ---
   function logMatches(log) {
-    if (state.logCategory !== ALL && log.category !== state.logCategory) return false;
+    if (state.logCategory !== ALL && log.area !== state.logCategory) return false;
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return true;
     const c = logCopy(log);
     const d = dayCopy(log.date);
     const projNames = (log.projectIds || []).map((id) => projectById[id]).filter(Boolean).map((p) => projectCopy(p).name);
-    return [log.date, c.title, c.change, c.result, d.title, ...d.changes, ...projNames, log.title, log.summary, log.category, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
+    return [log.date, c.title, c.change, c.result, d.title, ...d.changes, ...projNames, log.title, log.summary, AREA[log.area]?.label, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
       .join(" ")
       .toLowerCase()
       .includes(q);
@@ -1102,7 +1165,7 @@
   function rawLogHtml(log) {
     return `
       <details class="more">
-        <summary>원문 기록</summary>
+        <summary>${log.kind === "note" ? "원문 메모" : "원문 기록"}</summary>
         <div class="more-body">
           <p class="raw-title">${escapeHtml(log.title)}</p>
           <p>${escapeHtml(log.summary)}</p>
@@ -1120,6 +1183,7 @@
     return `
       <li class="entry-row">
         <a href="#/day/${encodeURIComponent(log.date)}#${encodeURIComponent(log.id)}">
+          <span class="entry-area">${escapeHtml(AREA[log.area]?.label || "")}</span>
           <span class="entry-title">${markText(c.title)}</span>
           ${c.change ? `<span class="entry-change">${markText(c.change)}</span>` : ""}
         </a>
@@ -1132,6 +1196,7 @@
     return `
       <li class="entry" id="${escapeHtml(log.id)}">
         <article aria-labelledby="${escapeHtml(log.id)}-title">
+          <p class="entry-area">${escapeHtml(AREA[log.area]?.label || "")}</p>
           <h3 class="entry-title" id="${escapeHtml(log.id)}-title">${escapeHtml(c.title)}</h3>
           <dl class="story story-tight">
             ${c.change ? `<div><dt>변경</dt><dd>${escapeHtml(c.change)}</dd></div>` : ""}
@@ -1147,15 +1212,15 @@
     if (!box) return;
     box.innerHTML = `
       <p class="aside-label">날짜</p>
-      <ul>${uniqueDates().map((d) => `<li><a href="#/day/${encodeURIComponent(d)}"><span class="tabular">${escapeHtml(d)}</span><span class="f-count tabular">${data.logs.filter((l) => l.date === d).length}</span></a></li>`).join("")}</ul>`;
+      <ul>${uniqueDates().map((d) => `<li><a href="#/day/${encodeURIComponent(d)}"><span class="tabular">${escapeHtml(d)}</span><span class="f-count tabular">${ENTRIES.filter((l) => l.date === d).length}</span></a></li>`).join("")}</ul>`;
   }
 
   function renderLogs() {
     const timeline = $("log-timeline");
-    const total = data.logs.length;
-    const filtered = data.logs.filter(logMatches);
+    const total = ENTRIES.length;
+    const filtered = ENTRIES.filter(logMatches);
     const narrowed = state.searchQuery.trim() || state.logCategory !== ALL;
-    const days = new Set(data.logs.map((l) => l.date)).size;
+    const days = new Set(ENTRIES.map((l) => l.date)).size;
 
     $("log-count").textContent = narrowed ? `${filtered.length}건 표시 · 전체 ${total}건` : `${days}일 · ${total}건`;
 
@@ -1195,7 +1260,7 @@
     const rootEl = $("day-detail-root");
     const dates = uniqueDates();
     const idx = dates.indexOf(dateStr);
-    const dayLogs = data.logs.filter((l) => l.date === dateStr);
+    const dayLogs = ENTRIES.filter((l) => l.date === dateStr);
     const article = (data.dailyArticles || {})[dateStr];
 
     if (!dayLogs.length && !article) {
@@ -1244,7 +1309,7 @@
         const p = projectById[g.pid];
         return `
         <section class="pd-section day-project" aria-labelledby="day-p-${escapeHtml(g.pid || "etc")}">
-          <h2 class="sec-title" id="day-p-${escapeHtml(g.pid || "etc")}">${p ? `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>` : "기타"} <span class="count tabular">${g.items.length}</span></h2>
+          <h2 class="sec-title" id="day-p-${escapeHtml(g.pid || "etc")}">${p ? `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>` : "개별 작업"} <span class="count tabular">${g.items.length}</span></h2>
           <ol class="entries">${g.items.map(entryHtml).join("")}</ol>
         </section>`;
       }).join("")}
@@ -1381,6 +1446,14 @@
       renderLogs();
       armReveals($("log-timeline"));
     }
+  });
+
+  $("project-list").addEventListener("click", (e) => {
+    if (!e.target.closest("#project-reset")) return;
+    state.projectCategory = ALL; state.projectType = ALL;
+    syncFilter("project-filters", "projectCategory"); syncFilter("project-type-filters", "projectType");
+    renderProjects();
+    armReveals($("project-list"));
   });
 
   $("log-timeline").addEventListener("click", (e) => {
@@ -1838,9 +1911,26 @@
         if (open) open.style.opacity = "";
       }
     }
+    // Hero safe zone: the right edge of the opening text column (+ gap) is handed to the engine,
+    // which shifts/narrows its lens so the assembled sculpture always starts right of it.
+    const openEl = story.querySelector(".chapter-open");
+    function measureSafe() {
+      if (!eng || !openEl || openEl.offsetParent === null) return;
+      if (mobileMq.matches) { eng.setSafeLeft(0); return; }
+      const sr = story.getBoundingClientRect();
+      let right = 0;
+      Array.from(openEl.children).forEach((el) => {
+        if (el.classList.contains("open-cue")) return;
+        right = Math.max(right, el.getBoundingClientRect().right - sr.left);
+      });
+      eng.setSafeLeft(right + Math.max(48, window.innerWidth * 0.045));
+    }
+    if ("ResizeObserver" in window && openEl) new ResizeObserver(measureSafe).observe(openEl);
+    document.fonts?.ready?.then(measureSafe);
+
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => { if (eng && active) eng.resize(); onScroll(); });
+    window.addEventListener("resize", () => { if (eng && active) eng.resize(); measureSafe(); onScroll(); });
 
     // Restrained pointer response: camera parallax on fine pointers only, never on touch.
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -1855,6 +1945,7 @@
     themeListeners.push((t) => eng && eng.setTheme(t));
     new MutationObserver(() => eng && eng.setTheme(root.getAttribute("data-theme"))).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     reduceMotionMq?.addEventListener?.("change", () => { if (eng) eng.setReduced(prefersReducedMotion()); update(); });
+    measureSafe();
     update();
     return {
       onRoute(isHome) {
@@ -1863,7 +1954,7 @@
         else update();
         if (!eng) return;
         eng.setVisible(isHome);
-        if (isHome) { eng.resize(); update(); }
+        if (isHome) { eng.resize(); measureSafe(); update(); }
       }
     };
   }
@@ -2009,10 +2100,14 @@
   // --- Init ---
   renderHome();
   renderResearch();
-  setupFilter("project-filters", data.projects, projectScopeLabel, "projectCategory", renderProjects);
+  setupGroupedFilter("project-filters", [{ label: "분야", options: PROJECT_FIELDS.map((f) => ({ key: f.key, label: f.label, count: data.projects.filter((p) => projectField(p) === f.key).length })) }], data.projects.length, "projectCategory", renderProjects);
+  setupGroupedFilter("project-type-filters", [{ label: "유형", options: PROJECT_TYPES.map((t) => ({ key: t.key, label: t.label, count: data.projects.filter((p) => projectType(p) === t.key).length })) }], data.projects.length, "projectType", renderProjects);
   renderProjects();
   renderCV();
-  setupFilter("log-filters", data.logs, (l) => l.category, "logCategory", renderLogs);
+  setupGroupedFilter("log-filters", ["연구", "구현"].map((g) => ({
+    label: g,
+    options: LOG_AREAS.filter((a) => a.group === g).map((a) => ({ key: a.key, label: a.label, count: ENTRIES.filter((l) => l.area === a.key).length }))
+  })), ENTRIES.length, "logCategory", renderLogs);
   renderDateJumpList();
   renderLogs();
   setupLightbox();
