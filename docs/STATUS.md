@@ -1,6 +1,6 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-13 (Antigravity — Project Fruit 2026-12-12 후반 Wave 1·2·3D R&D + 2026-12-13 49/49 이중 만장일치 PASS 제작일지 · 신규 도판 6종 · Fig. F~G 누적 및 GitHub Pages 라이브 배포 완료)
+> 마지막 업데이트: 2026-12-15 (Codex — 2026-12-14 개발일지 및 오프라인 여행 가이드 도판 추가)
 
 ## 1. 프로젝트 목표
 - **목적**: 성균관대학교 IRIS Lab 김동찬의 **AI 연구 포트폴리오(논문·특허·이력·프로젝트 14개)**와 **날짜별·프로젝트별 작업 블로그**를 비전공자도 직관적으로 이해할 수 있게 축적하는 플래그십 아카이브 웹사이트
@@ -8,6 +8,8 @@
 - **디자인 시스템**: **Crisp Pure White (`#FFFFFF`) × Deep Midnight Navy (`#0B1B3B`)** + Obsidian Navy 다크 모드 (`#071124`) + 14종 프로젝트별 맞춤 `data-tone` 무드 팔레트 (`frontend-design`, `web-design-guidelines`, `design-taste-frontend`, `impeccable`, `ui-ux-pro-max` 5종 스킬 + Claude Code Opus 적용)
 
 ## 2. 현재 완료된 항목
+- [x] **2026-12-14 날짜별 개발일지 작성**
+  - 여행 가이드와 한국어 대화·음성 실험을 14일 기록으로 수록했습니다. 15일 새벽 03:47까지의 3D 음향 포트폴리오 미리보기, Project Fruit 실험판, Soundr 평가와 인수인계 갱신도 같은 날짜 페이지에 구분해 담았습니다.
 - [x] `ai-workspace-hub` 표준 구조 및 스킬 적용 (`AGENTS.md`, `CLAUDE.md`, `docs/STATUS.md`, `handoff`, `add-work-log`)
 - [x] UI/UX·웹개발 디자인 스킬 5종 로컬 설치 (`.agents/skills/` — `.gitignore` 분리 관리)
 - [x] **화이트·네이비 전용 아트워크 3종 + 고해상도 도판 32종 (총 35개 자산, 누락 0건)**
@@ -38,5 +40,5 @@
 - [ ] 추후 `SRPG` 실제 플레이 스크린샷·영상이나 신규 프로젝트 진행 시 `portfolio-data.js`에 추가
 
 ## 4. 다음 액션
-1. 라이브 URL(`https://fromm-finnn.github.io/kdcpf/`)에서 홈 대표 프로젝트(Project Fruit 제외), 프로젝트 전체 보기 맨 마지막(14번째) `Project Fruit` 상세, `날짜별 기록` 2026-12-13 · 2026-12-12 · 2026-12-11 · 2026-12-10 아티클을 확인합니다.
+1. 라이브 [`2026-12-14 개발일지`](https://fromm-finnn.github.io/kdcpf/#/day/2026-12-14)에서 날짜별 목록 연결과 가이드 도판을 확인할 수 있습니다.
 2. 이후 작업도 `add-work-log` 절차에 따라 날짜별 기록에 꾸준히 누적합니다.
