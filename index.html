@@ -7,7 +7,7 @@
   <meta name="description" content="김동찬 — 성균관대학교 IRIS Lab. 공간 음향, 음성 프라이버시, 멀티모달 AI 연구와 구현, 날짜별 작업 기록." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#EDE9E1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)" />
   <script>
     (function () {
@@ -84,15 +84,23 @@
 
         <div class="story-track">
           <header class="chapter chapter-open" data-ch="0">
-            <h1 class="open-title" id="story-title">
-              <span class="open-name"><span id="hero-name">김동찬</span> <span class="open-name-en" lang="en">Kim Dongchan</span></span>
-              <span class="open-display">소리의<br />방향</span>
-            </h1>
-            <p class="open-en" lang="en">Direction of Voice,<br />Direction of Arrival</p>
-            <div class="open-foot">
-              <p class="open-fields" id="hero-fields">공간 음향 · 음성 프라이버시 · 멀티모달 AI</p>
-              <p class="open-affil" id="hero-affil">성균관대학교 IRIS Lab · 전기컴퓨터공학 석사</p>
-            </div>
+            <a class="open-id" href="#/cv" aria-label="김동찬 이력 보기">
+              <img class="open-photo" src="assets/profile-dongchan.jpg" alt="" width="425" height="567" decoding="async" />
+              <span class="open-id-text">
+                <span class="open-name"><span id="hero-name">김동찬</span> <span class="open-name-en" lang="en">Kim Dongchan</span></span>
+                <span class="open-affil" id="hero-affil">성균관대학교 IRIS Lab · 전기컴퓨터공학 석사</span>
+              </span>
+              <span class="open-id-cv">이력 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <h1 class="open-title" id="story-title"><span class="visually-hidden">김동찬 — </span><span class="open-display">소리의<br />방향</span></h1>
+            <p class="open-en" lang="en">Direction of Voice, <br class="br-wide" />Direction of Arrival</p>
+            <p class="open-fields" id="hero-fields">공간 음향 · 음성 프라이버시 · 멀티모달 AI</p>
+            <nav class="open-work" aria-label="대표작 바로가기">
+              <a href="#/project/proj-soda"><b>SODA</b><span>발화·도래 방향 동시 추정</span></a>
+              <a href="#/project/proj-unlearning"><b>화자 언러닝</b><span>음성 합성의 화자 복제 차단</span></a>
+              <a href="#/project/proj-speech-deepfake"><b>음성 딥페이크 탐지</b><span>생성 음성 위변조 탐지</span></a>
+              <a href="#/home" class="open-jump" data-jump="atlas">전체 작업 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            </nav>
             <p class="open-cue" aria-hidden="true"><span class="cue-line"></span>스크롤 · 조각의 분해</p>
           </header>
 
@@ -139,7 +147,7 @@
         </div>
       </section>
 
-      <section class="atlas" aria-labelledby="atlas-title">
+      <section class="atlas" id="atlas" aria-labelledby="atlas-title" tabindex="-1">
         <header class="shell atlas-head">
           <h2 class="atlas-title" id="atlas-title">작업 <em lang="en">Selected Work</em></h2>
           <p class="atlas-meta"><a href="#/projects" class="text-link" id="home-work-all">전체 프로젝트</a></p>
@@ -148,7 +156,7 @@
           <ul class="plain-list">
             <li><a href="#/project/proj-soda">SODA — 화자 발화 방향·소리 도래 방향 동시 추정</a></li>
             <li><a href="#/project/proj-unlearning">화자 언러닝 — 제로샷 음성 합성의 특정 화자 복제 차단</a></li>
-            <li><a href="#/project/proj-song2">SONG2 — 개인화 멀티모달 캐릭터 AI</a></li>
+            <li><a href="#/project/proj-speech-deepfake">음성 딥페이크 탐지</a></li>
           </ul>
         </div>
       </section>

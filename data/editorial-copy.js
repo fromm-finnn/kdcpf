@@ -58,7 +58,8 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 프로젝트 이름·주제 (목록·상세·기록 공통)
   projects: {
-    "proj-song2": { name: "SONG2", subject: "개인화 멀티모달 캐릭터 AI" },
+    // cover: 캐릭터 없는 실제 대화 UI + 음성 파형 표지 (원본 figures는 그대로 보존)
+    "proj-song2": { name: "SONG2", subject: "개인화 멀티모달 캐릭터 AI", cover: "assets/cover-song2-ui.png" },
     "proj-auth-flow": { name: "AUTH FLOW", subject: "비대면 신분증 인증 UX · 운영 대시보드" },
     "proj-my-portfolio": { name: "포트폴리오 아카이브", subject: "연구 포트폴리오 · 날짜별 작업 기록" },
     "proj-ai-workspace-hub": { name: "AI 작업 허브", subject: "멀티 에이전트 공통 작업 환경" },

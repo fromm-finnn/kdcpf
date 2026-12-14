@@ -62,6 +62,7 @@
     "assets/fig-soda-compression.png": [2400, 1500],
     "assets/fig-soda-scenario.png": [1920, 1074],
     "assets/fig-song2-arch.png": [2400, 1500],
+    "assets/cover-song2-ui.png": [1600, 1000],
     "assets/fig-song2-demo.png": [1580, 907],
     "assets/fig-timeseries-chronos.png": [2400, 1500],
     "assets/fig-traffic-arch.png": [1542, 447],
@@ -658,32 +659,36 @@
     renderHomeDays();
   }
 
-  // Floating gallery: prints hung at different depths; each drifts with scroll at its own rate.
+  // Home gallery: completed work only (in-progress projects such as SONG2 stay off the home page).
+  // focus/zoom frame the legible part of dense paper figures so every card reads as a cover.
   const ATLAS = [
-    { id: "proj-soda", depth: 0.05 },
-    { id: "proj-unlearning", depth: 0.12 },
-    { id: "proj-song2", depth: 0.08 },
-    { id: "proj-speech-deepfake", depth: 0.15 },
-    { id: "proj-ksl", depth: 0.06 },
-    { id: "proj-timeseries-ad", depth: 0.11 }
+    { id: "proj-soda", focus: "50% 50%", zoom: 1 },
+    { id: "proj-unlearning", focus: "50% 50%", zoom: 1, fit: "contain" },
+    { id: "proj-speech-deepfake", focus: "0% 0%", zoom: 1.7 },
+    { id: "proj-ksl", focus: "100% 84%", zoom: 2 },
+    { id: "proj-timeseries-ad", focus: "0% 0%", zoom: 1.7 },
+    { id: "proj-network-traffic", focus: "56% 50%", zoom: 1 }
   ];
+  const HOME_HIDDEN = new Set(["proj-song2", "proj-fruit"]);
+  // Screen cover: editorial override (e.g. SONG2's character-free UI cover) → data cover → first figure
   function coverSrcOf(p) {
-    const f = (ed.featured || []).find((x) => x.projectId === p.id);
-    return (f && f.image) || p.cover || p.figures?.[0]?.src || "";
+    if (!p) return "";
+    const o = (ed.projects || {})[p.id];
+    return (o && o.cover) || p.cover || p.figures?.[0]?.src || "";
   }
   function renderHomeWork() {
-    const list = ATLAS.map((x) => ({ ...x, p: projectById[x.id] })).filter((x) => x.p);
+    const list = ATLAS.map((x) => ({ ...x, p: projectById[x.id] })).filter((x) => x.p && !HOME_HIDDEN.has(x.id));
     if (!list.length) return;
-    $("home-work").innerHTML = `<ol class="atlas-field">${list.map(({ p, depth }, i) => {
+    $("home-work").innerHTML = `<ol class="atlas-field">${list.map(({ p, focus, zoom, fit }) => {
       const c = projectCopy(p);
       const src = coverSrcOf(p);
       const fig = (p.figures || []).find((x) => x.src === src);
       const alt = fig ? fig.alt : `${c.name} 대표 이미지`;
       const venue = p.scope === "academic" ? p.status : projectScopeLabel(p);
       return `
-      <li class="atlas-item a-${i + 1}" data-depth="${depth}"${toneAttr(p)}>
+      <li class="atlas-item"${toneAttr(p)}>
         <a class="atlas-link" href="${projectHref(p)}">
-          <span class="atlas-print${isArt(src) ? " is-art" : ""}">${imgHtml(src, alt, "atlas-img")}</span>
+          <span class="atlas-print${isArt(src) ? " is-art" : ""}" style="--focus:${focus};--zoom:${zoom}${fit ? `;--fit:${fit}` : ""}">${imgHtml(src, alt, "atlas-img")}</span>
           <span class="atlas-cap">
             <strong class="atlas-name">${escapeHtml(c.name)}</strong>
             <span class="atlas-subject">${escapeHtml(c.subject)}</span>
@@ -848,7 +853,7 @@
 
   // --- Projects Index ---
   function coverHtml(p, className) {
-    const src = p.cover || p.figures?.[0]?.src;
+    const src = coverSrcOf(p);
     if (!src) return "";
     const fig = (p.figures || []).find((f) => f.src === src);
     const alt = fig ? fig.alt : `${projectCopy(p).name} 대표 이미지`;
@@ -953,7 +958,7 @@
     const nextP = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
     const figures = p.figures || [];
     const diagrams = diagramStackHtml(p.diagramKey ? [p.diagramKey] : p.diagramKeys);
-    const coverSrc = p.cover || figures[0]?.src;
+    const coverSrc = coverSrcOf(p);
     const coverFig = figures.find((f) => f.src === coverSrc) || (coverSrc ? { src: coverSrc, title: c.name, caption: p.summary, alt: `${c.name} 대표 이미지` } : null);
     const keyResults = pc.results
       ? resultsHtml(pc.results)
@@ -1863,40 +1868,33 @@
     };
   }
 
-  // --- Floating gallery: per-print scroll drift and a slight tilt toward the pointer ---
+  // --- Home gallery hover: a light sheen follows the pointer (no drift, no tilt) ---
   function setupAtlas() {
     const field = $("home-work");
     if (!field) return () => {};
-    let ticking = false;
-    const items = () => Array.from(field.querySelectorAll(".atlas-item"));
-    function update() {
-      ticking = false;
-      if (prefersReducedMotion() || field.offsetParent === null) return;
-      const mid = window.innerHeight / 2;
-      items().forEach((it) => {
-        const r = it.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-        const d = parseFloat(it.dataset.depth || "0");
-        it.style.setProperty("--drift", `${((r.top + r.height / 2 - mid) * -d).toFixed(1)}px`);
-      });
-    }
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     field.addEventListener("pointermove", (e) => {
-      if (!fine.matches || prefersReducedMotion()) return;
+      if (!fine.matches) return;
       const print = e.target.closest?.(".atlas-print");
       if (!print) return;
       const r = print.getBoundingClientRect();
-      print.style.setProperty("--rx", `${(((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2)}deg`);
-      print.style.setProperty("--ry", `${(((e.clientY - r.top) / r.height - 0.5) * -4).toFixed(2)}deg`);
+      print.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      print.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
     });
-    field.addEventListener("pointerleave", () => field.querySelectorAll(".atlas-print").forEach((p) => { p.style.removeProperty("--rx"); p.style.removeProperty("--ry"); }), true);
-    reduceMotionMq?.addEventListener?.("change", () => items().forEach((it) => it.style.removeProperty("--drift")));
-    update();
-    return update;
+    return () => {};
   }
+
+  // --- First-screen "전체 작업": jump straight past the scroll story, no intermediate animation ---
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("[data-jump]");
+    if (!a) return;
+    const target = document.getElementById(a.dataset.jump);
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - document.getElementById("site-header").offsetHeight;
+    window.scrollTo({ top, behavior: "instant" });
+    target.focus({ preventScroll: true });
+  });
 
   // --- Shared-element page transitions (View Transitions API; plain swap elsewhere) ---
   let vtMedia = null;

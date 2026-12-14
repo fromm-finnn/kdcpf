@@ -184,8 +184,8 @@
   precision highp float;
   precision highp sampler2DShadow;
   in vec3 vW; in vec3 vN; in vec3 vL;
-  uniform vec3 uCam, uBase, uLdir, uLcol, uSky, uBounce, uBgS, uRim, uDov, uDoa, uInk;
-  uniform float uMetal, uRough, uAlpha, uClear, uTrans, uEmit, uTime, uField, uGrain, uDark, uPat, uFade;
+  uniform vec3 uCam, uBase, uLdir, uLcol, uSky, uBounce, uBgS, uRim, uDov, uDoa, uInk, uShade;
+  uniform float uMetal, uRough, uAlpha, uClear, uTrans, uEmit, uTime, uField, uGrain, uDark, uPat, uFade, uVig;
   uniform int uMode;          // 0 object, 1 ground, 2 backdrop
   uniform vec4 uSpk;          // speaker x, z, facing (rad), field visibility
   uniform vec4 uArr;          // array x, z, doa (rad), doa visibility
@@ -221,7 +221,7 @@
   vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
   vec3 toS(vec3 c){ return pow(c, vec3(1.0/2.2)); }
   float grain(){ return (hash(gl_FragCoord.xy + fract(uTime * 7.31) * 113.0) - 0.5) * uGrain; }
-  float vignette(){ vec2 q = gl_FragCoord.xy / uRes - 0.5; return 1.0 - dot(q, q) * 0.38; }
+  float vignette(){ vec2 q = gl_FragCoord.xy / uRes - 0.5; return 1.0 - dot(q, q) * uVig; }
 
   void main() {
     if (uMode == 2) { o = vec4(uBgS * vignette() + grain(), 1.0); return; }
@@ -229,7 +229,7 @@
       vec2 g = vW.xz;
       float sh = shadowAt(vW, vec3(0.0, 1.0, 0.0), 7.0);
       float far = smoothstep(7.0, 16.0, length(g - vec2(0.6, 0.2)));
-      vec3 col = uBgS * mix(mix(0.66, 1.0, sh), 1.0, far);
+      vec3 col = uBgS * mix(mix(uShade, vec3(1.0), sh), vec3(1.0), far);   // cool silver contact shadow
       // DOV: directional pressure field from the speaker, drawn as a dot matrix
       if (uSpk.w > 0.001) {
         float cs = 0.105;
@@ -381,8 +381,8 @@
     };
 
     const THEMES = {
-      light: { bgS: srgb("#EDE9E1"), sky: lin("#F3F0EA"), bounce: lin("#B9B3A8"), rim: lin("#FFFFFF"), dark: 0, dov: srgb("#0F766E"), doa: srgb("#C2410C"), ink: srgb("#0B1B3B"), key: 2.7 },
-      dark: { bgS: srgb("#070C18"), sky: lin("#1A2440"), bounce: lin("#05080F"), rim: lin("#8FB2FF"), dark: 1, dov: srgb("#2DD4BF"), doa: srgb("#FB923C"), ink: srgb("#C9D3E6"), key: 2.4 }
+      light: { bgS: srgb("#F7F8FA"), sky: lin("#FFFFFF"), bounce: lin("#B4BCC9"), rim: lin("#FFFFFF"), dark: 0, dov: srgb("#0F766E"), doa: srgb("#C2410C"), ink: srgb("#0E1726"), key: 2.7, shade: [0.72, 0.75, 0.81], vig: 0.1, grain: 0.012 },
+      dark: { bgS: srgb("#070C18"), sky: lin("#1A2440"), bounce: lin("#05080F"), rim: lin("#8FB2FF"), dark: 1, dov: srgb("#2DD4BF"), doa: srgb("#FB923C"), ink: srgb("#C9D3E6"), key: 2.4, shade: [0.62, 0.64, 0.7], vig: 0.3, grain: 0.03 }
     };
 
     const st = { u: 0, t: 0, px: 0, py: 0, ppx: 0, ppy: 0, theme: opts.theme === "dark" ? "dark" : "light", layout: "desktop", w: 1, h: 1, scale: 1, reduced: Boolean(opts.reduced) };
@@ -590,7 +590,7 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const mob = st.layout === "mobile";
       const fov = (mob ? lerp(44, 58, sm(1, 2, st.u)) : st.layout === "tablet" ? 33 : 28) * D2R;
-      const shiftX = mob ? 0 : st.layout === "tablet" ? 0.22 : 0.3;
+      const shiftX = mob ? 0 : st.layout === "tablet" ? 0.26 : 0.36;
       const shiftY = mob ? lerp(0.5, 0.56, sm(1, 2, st.u)) : lerp(-0.06, 0.02, sm(0, 1, st.u));
       const proj = perspective(fov, aspect, 0.1, 80, shiftX, shiftY);
       const VP = mul(proj, lookAt(sc.eye, sc.tgt, [0, 1, 0]));
@@ -601,7 +601,7 @@
       gl.uniform3fv(u.uCam, sc.eye); gl.uniform3fv(u.uLdir, Ldir); gl.uniform3fv(u.uLcol, lc);
       gl.uniform3fv(u.uSky, T.sky); gl.uniform3fv(u.uBounce, T.bounce); gl.uniform3fv(u.uBgS, T.bgS); gl.uniform3fv(u.uRim, vscale(T.rim, T.dark ? 0.9 : 0.35));
       gl.uniform3fv(u.uDov, T.dov); gl.uniform3fv(u.uDoa, T.doa); gl.uniform3fv(u.uInk, T.ink);
-      gl.uniform1f(u.uTime, st.t); gl.uniform1f(u.uGrain, T.dark ? 0.045 : 0.035); gl.uniform1f(u.uDark, T.dark);
+      gl.uniform1f(u.uTime, st.t); gl.uniform1f(u.uGrain, T.grain); gl.uniform1f(u.uVig, T.vig); gl.uniform3fv(u.uShade, T.shade); gl.uniform1f(u.uDark, T.dark);
       gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uShTexel, 1 / SH);
       gl.uniform4f(u.uSpk, sc.mouth[0], sc.mouth[2], sc.phi, sc.field);
       gl.uniform4f(u.uArr, sc.A[0], sc.A[2], Math.atan2(Math.sin(sc.theta), Math.cos(sc.theta)), sc.doaVis);
