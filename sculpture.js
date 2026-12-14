@@ -589,9 +589,9 @@
       gl.clearColor(T.bgS[0], T.bgS[1], T.bgS[2], 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const mob = st.layout === "mobile";
-      const fov = (mob ? lerp(40, 52, sm(1, 2, st.u)) : st.layout === "tablet" ? 33 : 28) * D2R;
+      const fov = (mob ? lerp(44, 58, sm(1, 2, st.u)) : st.layout === "tablet" ? 33 : 28) * D2R;
       const shiftX = mob ? 0 : st.layout === "tablet" ? 0.22 : 0.3;
-      const shiftY = mob ? lerp(0.4, 0.34, sm(1, 2, st.u)) : lerp(-0.06, 0.02, sm(0, 1, st.u));
+      const shiftY = mob ? lerp(0.5, 0.56, sm(1, 2, st.u)) : lerp(-0.06, 0.02, sm(0, 1, st.u));
       const proj = perspective(fov, aspect, 0.1, 80, shiftX, shiftY);
       const VP = mul(proj, lookAt(sc.eye, sc.tgt, [0, 1, 0]));
       const u = P.u;

@@ -1798,6 +1798,10 @@
 
     let active = true;
     let ticking = false;
+    const copies = Array.from(story.querySelectorAll(".chapter-copy"));
+    const measure = () => copies.forEach((c) => c.style.setProperty("--copy-h", `${c.offsetHeight}px`));
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(measure); copies.forEach((c) => ro.observe(c)); }
+    measure();
     const vh = () => window.innerHeight || 1;
     const snap = (u) => (u < 0.5 ? 0 : u < 1.5 ? 1 : u < 2.5 ? 2.55 : u < 3.5 ? 3.6 : u < 4.3 ? 4 : 4.7);
     function update() {
@@ -1808,7 +1812,26 @@
       const u = Math.min(max, Math.max(0, -r.top / vh()));
       story.style.setProperty("--u", u.toFixed(3));
       document.body.classList.toggle("on-stage", u < 0.45);
-      if (eng) eng.setProgress(prefersReducedMotion() ? snap(u) : u);
+      story.classList.toggle("show-principle", u >= 1.5);
+      const mob = mobileMq.matches;
+      // On phones the chapter text settles in a lower band slightly before its chapter centre,
+      // so the scene runs a little ahead to finish each move while its text is held.
+      const su = mob ? u + 0.3 * Math.min(1, Math.max(0, (u - 0.5) / 0.7)) : u;
+      if (eng) eng.setProgress(prefersReducedMotion() ? snap(su) : su);
+      if (mob) {
+        const H = vh();
+        copies.forEach((c) => {
+          const band = H - c.offsetHeight - 0.06 * H;
+          const top = c.getBoundingClientRect().top;
+          c.style.opacity = String(Math.min(1, Math.max(0, (top - (band - 150)) / 150)).toFixed(3));
+        });
+        const open = story.querySelector(".chapter-open");
+        if (open) open.style.opacity = String(Math.max(0, 1 - u * 1.8).toFixed(3));
+      } else {
+        copies.forEach((c) => (c.style.opacity = ""));
+        const open = story.querySelector(".chapter-open");
+        if (open) open.style.opacity = "";
+      }
     }
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener("scroll", onScroll, { passive: true });

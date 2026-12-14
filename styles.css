@@ -255,9 +255,19 @@ main:focus { outline: none; }
   opacity: clamp(0, calc(1 - (var(--u, 0) - 4.2) * 2.4), 1);
 }
 .story-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.story-still { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+/* No-WebGL / low-end fallback: two framed stills — the sculpture, then the DOV·DOA principle */
+.story-still {
+  position: absolute; top: 50%; right: max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)));
+  display: none; width: min(46vw, 760px); height: auto; max-height: calc(100svh - var(--header-h) - 64px); object-fit: contain;
+  border-radius: 4px; background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(11, 27, 59, 0.08), 0 30px 60px -30px rgba(11, 27, 59, 0.45);
+  transform: translateY(-50%); opacity: 0; transition: opacity 0.4s ease;
+}
 .scroll-story.is-static .story-canvas { display: none; }
 .scroll-story.is-static .story-still { display: block; }
+.scroll-story.is-static .story-still.is-sculpture { opacity: 1; }
+.scroll-story.is-static.show-principle .story-still.is-sculpture { opacity: 0; }
+.scroll-story.is-static.show-principle .story-still.is-principle { opacity: 1; }
 .story-scrim { display: none; }
 .story-track { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; padding-bottom: 70vh; padding-bottom: 70svh; }
 
@@ -275,7 +285,7 @@ main:focus { outline: none; }
 .open-name-en { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 21px; color: var(--ink-2); letter-spacing: 0; }
 .open-display {
   font-size: clamp(84px, 11.5vw, 196px);
-  font-weight: 800; line-height: 0.88; letter-spacing: -0.065em;
+  font-weight: 800; line-height: 1.04; letter-spacing: -0.065em;
 }
 .open-en {
   margin-top: clamp(20px, 2.6vw, 36px);
@@ -784,9 +794,17 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .site-nav a[aria-current="page"] { color: var(--accent); background: transparent; }
   body.nav-open { overflow: hidden; }
 
-  .story-scrim { display: block; position: absolute; inset: auto 0 0 0; height: 64%; background: linear-gradient(to top, var(--canvas) 40%, color-mix(in oklab, var(--canvas) 78%, transparent) 66%, transparent); pointer-events: none; }
-  .chapter { align-items: flex-end; padding-bottom: 9vh; padding-bottom: 9svh; }
-  .chapter-copy { width: 100%; }
+  /* Mobile: sculpture in the upper band, text settles in a solid lower band */
+  .story-scrim { display: block; position: absolute; inset: auto 0 0 0; height: 58%; background: linear-gradient(to top, var(--canvas) 0, var(--canvas) 70%, color-mix(in oklab, var(--canvas) 60%, transparent) 86%, transparent 100%); pointer-events: none; }
+  .chapter { align-items: flex-start; }
+  .chapter-copy {
+    position: sticky; width: 100%;
+    top: max(calc(var(--header-h) + 12px), calc(100svh - var(--copy-h, 300px) - 6svh));
+  }
+  .ch-metrics dd { font-size: 26px; }
+  .ch-actions { margin-top: 20px; }
+  .ch-actions .btn-solid { width: auto; }
+  .story-still { top: max(calc(var(--header-h) + 16px), 16svh); right: var(--gutter); width: calc(100% - 2 * var(--gutter)); max-height: 30svh; transform: none; }
   .chapter-open { align-items: flex-start; justify-content: flex-end; padding-bottom: calc(9svh + 64px); }
   .open-title { gap: 14px; }
   .open-name { font-size: 15px; }
@@ -801,7 +819,6 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .ch-key { margin-top: 18px; font-size: 16px; }
   .ch-metrics { gap: 6px 24px; margin-top: 20px; }
   .ch-metrics dd { font-size: 28px; }
-  .ch-actions .btn-solid { width: 100%; }
   .atlas-field { grid-template-columns: minmax(0, 1fr); row-gap: 72px; }
   .atlas-item { grid-column: 1 / -1 !important; margin-top: 0 !important; }
   .a-2, .a-4, .a-6 { margin-left: 14%; }
