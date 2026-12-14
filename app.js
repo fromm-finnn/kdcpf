@@ -598,17 +598,19 @@
 
   // Figure layout: 1 figure → one wide column; 2+ → two columns, panoramas span the row;
   // an odd number of regular figures promotes the first one to a full-width hero.
-  function figureGalleryHtml(figures = []) {
+  function figureGalleryHtml(figures = [], opts = {}) {
     if (!figures.length) return "";
     const regular = figures.filter((f) => !isPanorama(f.src));
     const promoteFirst = figures.length > 1 && regular.length % 2 === 1;
     const layout = figures.length === 1 ? "fig-grid-single" : "fig-grid-multi";
+    const plateCls = opts.plateStyle === "game" ? " is-game-plate" : opts.plateStyle === "edge" ? " is-edge" : "";
 
     return `<div class="fig-grid ${layout}">${figures.map((figure) => {
       const wide = figures.length > 1 && (isPanorama(figure.src) || (promoteFirst && figure === regular[0]));
+      const matExtra = plateCls || (isArt(figure.src) ? " is-art" : "");
       return `
       <figure class="fig-card${wide ? " is-wide" : ""}${isPanorama(figure.src) ? " is-pano" : ""}">
-        <button type="button" class="fig-mat" ${figureTriggerAttributes(figure)}>
+        <button type="button" class="fig-mat${matExtra}" ${figureTriggerAttributes(figure)}>
           ${imgHtml(figure.src, figure.alt || figure.title, "fig-img")}
           <span class="fig-zoom">${ICONS.zoom}</span>
         </button>
@@ -672,7 +674,13 @@
     const projects = data.projects || [];
     const prof = ed.profile || {};
 
-    $("brand-name").textContent = p.nameKo;
+    const brandName = $("brand-name");
+    const brandEn = p.nameEn || "Dongchan Kim";
+    if (brandName) {
+      brandName.innerHTML = `<em class="wm-name">${escapeHtml(brandEn)}</em> <span class="wm-sep">/</span> <span class="wm-role">R&amp;D Portfolio</span>`;
+      const brandLink = brandName.closest("a.wordmark");
+      if (brandLink) brandLink.setAttribute("aria-label", `${brandEn} / R&D Portfolio 홈`);
+    }
     $("hero-name").textContent = p.nameKo;
     if (prof.affiliation) { $("hero-affil").textContent = prof.affiliation; $("persona-role").textContent = prof.affiliation; }
     if (prof.fields) { $("hero-fields").textContent = prof.fields.join(" · "); $("persona-fields").textContent = prof.fields.join(" · "); }
@@ -752,7 +760,8 @@
   // --- Research ---
   function resultsHtml(results, cls = "results") {
     if (!(results || []).length) return "";
-    return `<dl class="${cls}">${results.map((r) => `
+    const gridCls = results.length === 2 || results.length === 4 ? `${cls} results-even` : cls;
+    return `<dl class="${gridCls}">${results.map((r) => `
       <div class="result">
         <dt>${escapeHtml(r.label)}</dt>
         <dd><span class="result-value tabular">${escapeHtml(r.value)}</span>${r.condition ? `<span class="result-cond">${escapeHtml(r.condition)}</span>` : ""}</dd>
@@ -994,12 +1003,32 @@
         </figure>`;
   }
 
+  const PRODUCT_IDS = new Set(["proj-song2", "proj-auth-flow", "proj-my-portfolio", "proj-ai-workspace-hub"]);
+  function projectArchetype(p) {
+    if (projectField(p) === "game") return "game";
+    if (PRODUCT_IDS.has(p.id)) return "product";
+    return "research";
+  }
+
+  function bandHtml(id, title, enTitle, bodyHtml, { count = null, note = "" } = {}) {
+    if (!bodyHtml) return "";
+    return `
+      <section class="pd-band" aria-labelledby="${escapeHtml(id)}">
+        <div class="pd-band-head">
+          <h2 class="pd-band-title" id="${escapeHtml(id)}">${escapeHtml(title)}${count != null ? ` <span class="count tabular">${count}</span>` : ""}${enTitle ? `<em lang="en">${escapeHtml(enTitle)}</em>` : ""}</h2>
+          ${note ? `<p class="pd-band-note">${escapeHtml(note)}</p>` : ""}
+        </div>
+        <div class="pd-band-body">${bodyHtml}</div>
+      </section>`;
+  }
+
   let sodaCtl = null;
   function renderProjectDetail(projectId) {
     const rootEl = $("project-detail-root");
     const idx = data.projects.findIndex((p) => p.id === projectId);
     const p = data.projects[idx];
     rootEl.removeAttribute("data-tone");
+    rootEl.removeAttribute("data-kind");
     if (!p) {
       rootEl.innerHTML = `
         <div class="empty-state">
@@ -1008,7 +1037,9 @@
         </div>`;
       return;
     }
+    const kind = projectArchetype(p);
     if (p.tone) rootEl.setAttribute("data-tone", p.tone);
+    rootEl.setAttribute("data-kind", kind);
 
     const c = projectCopy(p);
     const pub = c.publicationId ? (data.publications || []).find((x) => x.id === c.publicationId) : null;
@@ -1020,87 +1051,137 @@
     const figures = p.figures || [];
     const diagrams = diagramStackHtml(p.diagramKey ? [p.diagramKey] : p.diagramKeys);
     const coverSrc = coverSrcOf(p);
-    const coverFig = figures.find((f) => f.src === coverSrc) || (coverSrc ? { src: coverSrc, title: c.name, caption: p.summary, alt: `${c.name} 대표 이미지` } : null);
+    const coverFig = figures.find((f) => f.src === coverSrc) || (coverSrc ? { src: coverSrc, title: c.name, caption: c.subject || p.summary, alt: `${c.name} 대표 이미지` } : null);
+    const extraFigures = coverFig ? figures.filter((f) => f.src !== coverFig.src) : figures;
     const keyResults = pc.results
       ? resultsHtml(pc.results)
       : resultsHtml((story.metrics || []).map((m) => ({ label: m.label, value: m.value, condition: m.sub })));
 
-    rootEl.innerHTML = `
-      <nav class="breadcrumb" aria-label="현재 위치">
-        <a href="#/projects">프로젝트</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">${escapeHtml(c.name)}</span>
-      </nav>
+    const fieldLabel = (PROJECT_FIELDS.find((f) => f.key === projectField(p)) || {}).label || "";
+    const statusText = projectStatus(p);
+    const periodText = periodLabel(p);
+    const basisRaw = projMeta(p).basis || projectScopeLabel(p);
+    const tLabel = typeLabel(p);
+    const basisText = basisRaw && tLabel && basisRaw.startsWith(tLabel) ? basisRaw : [tLabel, basisRaw].filter(Boolean).join(" · ");
+    const orgClean = orgLabel(p.organization);
+    const showOrg = orgClean && !(projectType(p) === "personal" && /^personal project$/i.test(orgClean));
 
-      <header class="pd-head">
-        <div class="pd-head-text">
-          <p class="title-line pd-kicker">${typeBadge(p, "type-badge-lg")}<span class="pd-field">${escapeHtml((PROJECT_FIELDS.find((f) => f.key === projectField(p)) || {}).label || "")}</span></p>
-          <h1 class="pd-title">${escapeHtml(c.name)}</h1>
-          <p class="pd-subject">${escapeHtml(pc.topic || c.subject)}</p>
-          <dl class="facts">
-            <div><dt>기간</dt><dd class="tabular">${escapeHtml(periodLabel(p))}</dd></div>
-            <div><dt>유형</dt><dd>${escapeHtml(typeLabel(p))} · ${escapeHtml(projMeta(p).basis || projectScopeLabel(p))}</dd></div>
-            <div><dt>상태</dt><dd>${escapeHtml(projectStatus(p))}</dd></div>
-            <div><dt>소속</dt><dd>${escapeHtml(orgLabel(p.organization))}</dd></div>
-          </dl>
-          ${(p.links || []).length ? `<p class="action-row">${p.links.map((l) => extLinkHtml(l)).join("")}</p>` : ""}
+    const specs = [
+      periodText ? { label: "기간", value: periodText, tabular: true } : null,
+      basisText ? { label: "유형", value: basisText } : null,
+      showOrg ? { label: kind === "research" ? "소속" : "구분", value: orgClean } : null
+    ].filter(Boolean);
+
+    const archetypeMeta = {
+      research: { ko: "연구 기록", en: "Research", resKo: "대표 결과", resEn: "Key Results", figKo: extraFigures.length && diagrams ? "도판 · 구조도" : extraFigures.length ? "도판" : "구조도", figEn: extraFigures.length ? "Figures" : "Diagram" },
+      product: { ko: "제품 · 시스템", en: "Product", resKo: "주요 지표", resEn: "Highlights", figKo: extraFigures.length && diagrams ? "화면 · 구조도" : extraFigures.length ? "화면" : "구조도", figEn: extraFigures.length ? "Interface" : "Architecture" },
+      game: { ko: "게임 개발", en: "Game", resKo: "개발 지표", resEn: "Milestones", figKo: "인게임 도판", figEn: "Gallery" }
+    }[kind];
+
+    const links = p.links || [];
+    const linksHtml = links.length
+      ? `<div class="pd-links">${links.map((l, i) => extLinkHtml(l, i === 0 ? "btn btn-solid btn-sm" : "btn btn-line btn-sm")).join("")}</div>`
+      : "";
+
+    let matCls = "pd-showcase-mat";
+    if (coverFig) {
+      if (kind === "game") matCls += " is-game";
+      else if (kind === "product") matCls += isArt(coverFig.src) ? " is-art" : " is-product-ui";
+      else if (isArt(coverFig.src)) matCls += " is-art";
+      else if (isPanorama(coverFig.src)) matCls += " is-pano";
+    }
+    const coverCopy = coverFig ? figCopy(coverFig) : null;
+    const showCoverCap = coverCopy && (coverCopy.title !== c.name || (coverCopy.caption && coverCopy.caption !== c.subject));
+
+    const showcaseHtml = coverFig ? `
+      <figure class="pd-showcase pd-cover">
+        <button type="button" class="${matCls}" ${figureTriggerAttributes(coverFig)}>
+          ${imgHtml(coverFig.src, coverFig.alt || coverFig.title, "fig-img", { eager: true })}
+          <span class="fig-zoom">${ICONS.zoom}</span>
+        </button>
+        ${showCoverCap ? `
+        <figcaption class="pd-showcase-cap">
+          <span class="pd-showcase-cap-text">
+            <strong>${escapeHtml(coverCopy.title)}</strong>
+            ${coverCopy.caption ? `<span>${escapeHtml(coverCopy.caption)}</span>` : ""}
+          </span>
+          <span class="pd-showcase-hint">클릭하여 확대</span>
+        </figcaption>` : ""}
+      </figure>` : "";
+
+    const resultsBand = keyResults ? bandHtml("pd-res-h", archetypeMeta.resKo, archetypeMeta.resEn, keyResults) : "";
+    const termsBand = pc.terms ? bandHtml("pd-terms-h", "핵심 개념", "Terms", termsHtml(pc.terms)) : "";
+    const sodaBand = p.id === "proj-soda"
+      ? bandHtml("pd-play-h", "두 방향 직접 조작", "Interactive", sodaSceneHtml(), { note: "화자 위치(DOA)와 시선 방향(DOV)을 독립적으로 바꿔 볼 수 있습니다." })
+      : "";
+    const storyContent = storyBlocksHtml(story);
+    const storyBand = storyContent ? bandHtml("pd-story-h", "개요", "Overview", storyContent) : "";
+
+    const plateStyle = kind === "game" ? "game" : kind === "product" ? "edge" : "";
+    const extraFigsHtml = extraFigures.length ? figureGalleryHtml(extraFigures, { plateStyle }) : "";
+
+    const mediaBand = kind === "game"
+      ? (extraFigsHtml ? bandHtml("pd-fig-h", archetypeMeta.figKo, archetypeMeta.figEn, extraFigsHtml, { count: extraFigures.length }) : "")
+      : (extraFigsHtml || diagrams ? bandHtml("pd-fig-h", archetypeMeta.figKo, archetypeMeta.figEn, `${extraFigsHtml}${diagrams}`) : "");
+    const gameDiagramBand = kind === "game" && diagrams
+      ? bandHtml("pd-diag-h", "구조도", "Architecture", diagrams)
+      : "";
+
+    const logsBand = relLogs.length
+      ? bandHtml("pd-log-h", "관련 기록", "Daily Log", relatedLogRowsHtml(relLogs), { count: relLogs.length })
+      : "";
+
+    const me = data.profile.nameEn;
+    const appendixHtml = `
+      <details class="more">
+        <summary id="pd-tech-h">원문 설명 · 기술 스택 열기</summary>
+        <div class="more-body">
+          ${p.title ? `<p class="more-row"><span class="block-label">원제</span><span>${escapeHtml(p.title)}</span></p>` : ""}
+          ${pub && pub.authors ? `<p class="more-row"><span class="block-label">저자</span><span>${highlightAuthor(pub.authors, me)}</span></p>` : ""}
+          ${p.summary ? `<p class="more-row"><span class="block-label">요약</span><span>${escapeHtml(p.summary)}</span></p>` : ""}
+          ${c.story && projectStory(p).result ? `<p class="more-row"><span class="block-label">원문 결과</span><span>${escapeHtml(projectStory(p).result)}</span></p>` : ""}
+          ${story.oneLiner ? `<p class="more-row"><span class="block-label">한 줄 소개</span><span>${escapeHtml(story.oneLiner)}</span></p>` : ""}
+          ${(p.highlights || []).length ? `<div class="more-row"><span class="block-label">주요 내용</span><ul class="dash-list">${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul></div>` : ""}
+          ${story.takeaway ? `<p class="more-row"><span class="block-label">정리</span><span>${escapeHtml(story.takeaway)}</span></p>` : ""}
+          ${(p.stack || []).length ? `<div class="more-row"><span class="block-label">기술</span><ul class="stack-list">${p.stack.map((s) => `<li class="stack-tag">${escapeHtml(s)}</li>`).join("")}</ul></div>` : ""}
         </div>
-        ${coverFig ? `
-        <figure class="pd-cover">
-          <button type="button" class="fig-mat${isArt(coverFig.src) ? " is-art" : ""}" ${figureTriggerAttributes(coverFig)}>
-            ${imgHtml(coverFig.src, coverFig.alt || coverFig.title, "fig-img", { eager: true })}
-            <span class="fig-zoom">${ICONS.zoom}</span>
-          </button>
-        </figure>` : ""}
+      </details>`;
+    const appendixBand = bandHtml("pd-appendix-h", "기술 상세", "Appendix", appendixHtml);
+
+    const bodyOrder = kind === "game"
+      ? [resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
+      : kind === "product"
+        ? [resultsBand, storyBand, mediaBand, logsBand, appendixBand]
+        : [resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, appendixBand];
+
+    rootEl.innerHTML = `
+      <div class="pd-topbar">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <a href="#/projects">${ICONS.back} 프로젝트</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">${escapeHtml(c.name)}</span>
+        </nav>
+        <p class="pd-archetype">${escapeHtml(archetypeMeta.ko)} <em lang="en">${escapeHtml(archetypeMeta.en)}</em></p>
+      </div>
+
+      <header class="pd-hero pd-hero-${kind}">
+        <div class="pd-hero-copy">
+          <p class="pd-kicker">${typeBadge(p, "type-badge-lg")}${fieldLabel ? `<span class="pd-field">${escapeHtml(fieldLabel)}</span>` : ""}${statusText ? `<span class="pd-sep" aria-hidden="true">·</span><span class="pd-status">${escapeHtml(statusText)}</span>` : ""}</p>
+          <h1 class="pd-title">${escapeHtml(c.name)}</h1>
+          ${pc.topic || c.subject ? `<p class="pd-subject">${escapeHtml(pc.topic || c.subject)}</p>` : ""}
+          ${pub && pub.title ? `<p class="pd-paper-title" lang="en">${escapeHtml(pub.title)}</p>` : ""}
+        </div>
+
+        ${specs.length || linksHtml ? `
+        <div class="pd-meta-bar">
+          ${specs.length ? `<dl class="pd-specs">${specs.map((s) => `<div class="pd-spec"><dt>${escapeHtml(s.label)}</dt><dd${s.tabular ? ' class="tabular"' : ""}>${escapeHtml(s.value)}</dd></div>`).join("")}</dl>` : ""}
+          ${linksHtml}
+        </div>` : ""}
+
+        ${showcaseHtml}
       </header>
 
-      ${pc.terms ? `<section class="pd-section" aria-label="용어">${termsHtml(pc.terms)}</section>` : ""}
-
-      ${keyResults ? `
-      <section class="pd-section" aria-labelledby="pd-res-h">
-        <h2 class="sec-title" id="pd-res-h">대표 결과</h2>
-        ${keyResults}
-      </section>` : ""}
-
-      ${p.id === "proj-soda" ? `
-      <section class="pd-section" aria-labelledby="pd-play-h">
-        <h2 class="sec-title" id="pd-play-h">두 방향 직접 조작 <em lang="en">Interactive</em></h2>
-        ${sodaSceneHtml()}
-      </section>` : ""}
-
-      ${story.why || story.how || story.result ? `
-      <section class="pd-section" aria-labelledby="pd-story-h">
-        <h2 class="sec-title" id="pd-story-h">개요</h2>
-        ${storyBlocksHtml(story)}
-      </section>` : ""}
-
-      ${figures.length || diagrams ? `
-      <section class="pd-section" aria-labelledby="pd-fig-h">
-        <h2 class="sec-title" id="pd-fig-h">도판</h2>
-        ${figureGalleryHtml(figures)}
-        ${diagrams}
-      </section>` : ""}
-
-      <section class="pd-section" aria-labelledby="pd-tech-h">
-        <details class="more">
-          <summary id="pd-tech-h">기술 상세 · 원문 설명</summary>
-          <div class="more-body">
-            <p class="more-row"><span class="block-label">원제</span><span>${escapeHtml(p.title)}</span></p>
-            <p class="more-row"><span class="block-label">요약</span><span>${escapeHtml(p.summary)}</span></p>
-            ${c.story && projectStory(p).result ? `<p class="more-row"><span class="block-label">원문 결과</span><span>${escapeHtml(projectStory(p).result)}</span></p>` : ""}
-            ${story.oneLiner ? `<p class="more-row"><span class="block-label">한 줄 소개</span><span>${escapeHtml(story.oneLiner)}</span></p>` : ""}
-            ${(p.highlights || []).length ? `<ul class="dash-list">${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
-            ${story.takeaway ? `<p class="more-row"><span class="block-label">정리</span><span>${escapeHtml(story.takeaway)}</span></p>` : ""}
-            ${(p.stack || []).length ? `<p class="more-row"><span class="block-label">기술</span><span>${p.stack.map(escapeHtml).join(", ")}</span></p>` : ""}
-          </div>
-        </details>
-      </section>
-
-      ${relLogs.length ? `
-      <section class="pd-section" aria-labelledby="pd-log-h">
-        <h2 class="sec-title" id="pd-log-h">관련 기록 <span class="count tabular">${relLogs.length}</span></h2>
-        ${relatedLogRowsHtml(relLogs)}
-      </section>` : ""}
+      ${bodyOrder.join("")}
 
       <nav class="pager" aria-label="이전·다음 프로젝트">
         ${prevP ? pagerCardHtml(prevP, "prev") : `<span class="pager-spacer"></span>`}
@@ -1116,7 +1197,7 @@
     return `
       <a class="pager-card pager-${dir}" href="${projectHref(p)}">
         <span class="pager-dir">${dir === "prev" ? `${ICONS.back} 이전` : `다음 ${ICONS.next}`}</span>
-        <strong>${escapeHtml(c.name)}</strong>
+        <span class="pager-title-row">${typeBadge(p)}<strong>${escapeHtml(c.name)}</strong></span>
         <span class="pager-sub">${escapeHtml(c.subject)}</span>
       </a>`;
   }
