@@ -7,8 +7,8 @@
   <meta name="description" content="김동찬 — 성균관대학교 IRIS Lab. 공간 음향, 음성 프라이버시, 멀티모달 AI 연구와 구현, 날짜별 작업 기록." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#071124" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#EDE9E1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070C18" media="(prefers-color-scheme: dark)" />
   <script>
     (function () {
       var d = document.documentElement, t = null;
@@ -20,6 +20,9 @@
   </script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -71,49 +74,76 @@
   <main id="main-content" tabindex="-1">
     <!-- 홈 -->
     <div class="page-view" data-page="home">
-      <section class="hero" id="hero" aria-labelledby="hero-name">
-        <div class="shell hero-grid">
-          <h1 class="hero-name" id="hero-name">김동찬</h1>
-          <p class="hero-fields" id="hero-fields">공간 음향 · 음성 프라이버시 · 멀티모달 AI</p>
-          <p class="hero-affil" id="hero-affil">성균관대학교 IRIS Lab · 전기컴퓨터공학 석사</p>
+      <section class="scroll-story" id="story" aria-labelledby="story-title">
+        <div class="story-stage">
+          <canvas class="story-canvas" id="sculpture" aria-hidden="true"></canvas>
+          <img class="story-still" src="assets/art-hero-acoustic.jpg" alt="" aria-hidden="true" />
+          <div class="story-scrim" aria-hidden="true"></div>
+        </div>
 
-          <figure class="soda" id="soda" aria-labelledby="soda-caption">
-            <div class="soda-frame" id="soda-frame">
-              <svg class="soda-scene" id="soda-scene" viewBox="150 24 480 360" role="group" aria-labelledby="soda-desc">
-                <desc id="soda-desc">SODA 개념 장면. 화자 한 명과 4채널 마이크 배열. 청록 파면은 화자가 바라보며 말하는 발화 방향, 주황 바늘은 마이크 배열에서 본 소리 도래 방향.</desc>
-              </svg>
-              <ul class="soda-legend" aria-hidden="true">
-                <li class="is-dov"><svg viewBox="0 0 28 14"><path d="M4 2a9 9 0 0 1 0 10M10 0.5a14 14 0 0 1 0 13M16 -1a19 19 0 0 1 0 16" /></svg><span><b>발화 방향</b> DOV · 화자 기준</span></li>
-                <li class="is-doa"><svg viewBox="0 0 28 14"><circle cx="5" cy="7" r="3" /><path d="M8 7h18M21 3l5 4-5 4" /></svg><span><b>도래 방향</b> DOA · 마이크 배열 기준</span></li>
-              </ul>
-              <p class="soda-phase" id="soda-phase" aria-hidden="true"></p>
-              <button type="button" class="soda-toggle" id="soda-toggle" aria-pressed="false" aria-label="장면 일시정지">
-                <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>
-                <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z"/></svg>
-              </button>
+        <div class="story-track">
+          <header class="chapter chapter-open" data-ch="0">
+            <h1 class="open-title" id="story-title">
+              <span class="open-name"><span id="hero-name">김동찬</span> <span class="open-name-en" lang="en">Kim Dongchan</span></span>
+              <span class="open-display">소리의<br />방향</span>
+            </h1>
+            <p class="open-en" lang="en">Direction of Voice,<br />Direction of Arrival</p>
+            <div class="open-foot">
+              <p class="open-fields" id="hero-fields">공간 음향 · 음성 프라이버시 · 멀티모달 AI</p>
+              <p class="open-affil" id="hero-affil">성균관대학교 IRIS Lab · 전기컴퓨터공학 석사</p>
             </div>
-            <figcaption class="soda-caption" id="soda-caption">
-              <a href="#/project/proj-soda" class="soda-link"><strong>SODA</strong><span>화자 발화 방향·소리 도래 방향 동시 추정</span></a>
-              <span class="soda-venue">ICASSP 2026 · 제1저자</span>
-            </figcaption>
-          </figure>
+            <p class="open-cue" aria-hidden="true"><span class="cue-line"></span>스크롤 · 조각의 분해</p>
+          </header>
 
-          <div class="hero-actions">
-            <a href="#/projects" class="btn btn-solid">프로젝트 보기
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#/research" class="text-link">연구 · 논문</a>
-            <span id="hero-ext-links"></span>
-          </div>
+          <section class="chapter" data-ch="1" aria-labelledby="ch1-title">
+            <div class="chapter-copy">
+              <h2 class="ch-title" id="ch1-title">층의 분해 <em lang="en">Layers</em></h2>
+              <p class="ch-sub">아홉 겹의 파면 · 네이비 래커와 반투명 유리 · 은색 4채널 배열</p>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="2" aria-labelledby="ch2-title">
+            <div class="chapter-copy">
+              <h2 class="ch-title" id="ch2-title">발화 방향 <em lang="en">Direction of Voice</em></h2>
+              <p class="ch-key is-dov"><b>DOV</b>화자 기준 · 말하는 쪽으로 퍼지는 파면</p>
+              <p class="ch-sub">머리 회전 → 파면의 방향만 변화 · 도래 방향은 그대로</p>
+            </div>
+          </section>
+
+          <section class="chapter" data-ch="3" aria-labelledby="ch3-title">
+            <div class="chapter-copy">
+              <h2 class="ch-title" id="ch3-title">도래 방향 <em lang="en">Direction of Arrival</em></h2>
+              <p class="ch-key is-doa"><b>DOA</b>마이크 배열 기준 · 소리가 들어오는 방위</p>
+              <p class="ch-sub">원호 이동 → 방위 바늘만 변화 · 발화 방향은 그대로</p>
+            </div>
+          </section>
+
+          <section class="chapter chapter-end" data-ch="4" aria-labelledby="ch4-title">
+            <div class="chapter-copy">
+              <h2 class="ch-title" id="ch4-title">동시 추정 <em lang="en">SODA</em></h2>
+              <p class="ch-sub" id="ch4-venue">ICASSP 2026 · 제1저자</p>
+              <dl class="ch-metrics" id="ch4-metrics">
+                <div class="is-dov"><dt>발화 방향 각도 오차</dt><dd class="tabular">7.2° → 5.8°</dd></div>
+                <div class="is-doa"><dt>도래 방향 각도 오차</dt><dd class="tabular">9.5° → 6.1°</dd></div>
+              </dl>
+              <p class="ch-cond">4채널 · 단일 과제 학습 대비 공동 학습 · 논문 Table 1</p>
+              <p class="ch-actions">
+                <a href="#/project/proj-soda" class="btn btn-solid">SODA 자세히
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="#/research" class="text-link">연구 · 논문</a>
+              </p>
+            </div>
+          </section>
         </div>
       </section>
 
-      <section class="home-section shell" aria-labelledby="home-work-heading">
-        <header class="sec-head">
-          <h2 id="home-work-heading">대표 작업</h2>
-          <a href="#/projects" class="text-link" id="home-work-all">전체 프로젝트</a>
+      <section class="atlas" aria-labelledby="atlas-title">
+        <header class="shell atlas-head">
+          <h2 class="atlas-title" id="atlas-title">작업 <em lang="en">Selected Work</em></h2>
+          <p class="atlas-meta"><a href="#/projects" class="text-link" id="home-work-all">전체 프로젝트</a></p>
         </header>
-        <div id="home-work">
+        <div class="shell" id="home-work">
           <ul class="plain-list">
             <li><a href="#/project/proj-soda">SODA — 화자 발화 방향·소리 도래 방향 동시 추정</a></li>
             <li><a href="#/project/proj-unlearning">화자 언러닝 — 제로샷 음성 합성의 특정 화자 복제 차단</a></li>
@@ -122,9 +152,21 @@
         </div>
       </section>
 
+      <section class="persona shell" aria-labelledby="persona-title">
+        <figure class="persona-photo">
+          <img src="assets/profile-dongchan.jpg" alt="김동찬 프로필 사진" loading="lazy" decoding="async" />
+        </figure>
+        <div class="persona-text">
+          <h2 class="persona-name" id="persona-title">김동찬 <em lang="en">Kim Dongchan</em></h2>
+          <p class="persona-role" id="persona-role">성균관대학교 IRIS Lab · 전기컴퓨터공학 석사</p>
+          <p class="persona-fields" id="persona-fields">공간 음향 · 음성 프라이버시 · 멀티모달 AI</p>
+          <p class="persona-links" id="hero-ext-links"></p>
+        </div>
+      </section>
+
       <section class="home-section shell" aria-labelledby="home-days-heading">
         <header class="sec-head">
-          <h2 id="home-days-heading">최근 기록</h2>
+          <h2 id="home-days-heading">최근 기록 <em lang="en">Daily Log</em></h2>
           <a href="#/logs" class="text-link">전체 기록</a>
         </header>
         <div id="home-days"></div>
@@ -134,7 +176,7 @@
     <!-- 프로젝트 목록 -->
     <div class="page-view" data-page="projects" hidden>
       <header class="shell page-head">
-        <h1 class="page-title" id="projects-heading">프로젝트</h1>
+        <h1 class="page-title" id="projects-heading">프로젝트 <em lang="en">Work</em></h1>
         <p class="page-meta" id="projects-meta"></p>
       </header>
       <section class="shell" aria-labelledby="projects-heading">
@@ -153,7 +195,7 @@
     <!-- 연구 -->
     <div class="page-view" data-page="research" hidden>
       <header class="shell page-head">
-        <h1 class="page-title" id="research-heading">연구 · 논문</h1>
+        <h1 class="page-title" id="research-heading">연구 · 논문 <em lang="en">Research</em></h1>
         <p class="page-meta" id="research-meta"></p>
       </header>
       <section class="shell" aria-labelledby="research-heading">
@@ -165,7 +207,7 @@
     <!-- 날짜별 기록 -->
     <div class="page-view" data-page="logs" hidden>
       <header class="shell page-head">
-        <h1 class="page-title" id="logs-heading">날짜별 기록</h1>
+        <h1 class="page-title" id="logs-heading">날짜별 기록 <em lang="en">Daily Log</em></h1>
         <p class="page-meta" id="log-count" aria-live="polite"></p>
       </header>
       <section class="shell split" aria-labelledby="logs-heading">
@@ -198,7 +240,7 @@
     <!-- 이력 -->
     <div class="page-view" data-page="cv" hidden>
       <header class="shell page-head">
-        <h1 class="page-title" id="cv-heading">이력</h1>
+        <h1 class="page-title" id="cv-heading">이력 <em lang="en">Curriculum Vitae</em></h1>
       </header>
       <section class="shell cv-body" aria-labelledby="cv-heading">
         <div class="cv-group">
@@ -241,6 +283,7 @@
 
   <script src="data/portfolio-data.js"></script>
   <script src="data/editorial-copy.js"></script>
+  <script src="sculpture.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

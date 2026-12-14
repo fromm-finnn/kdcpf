@@ -644,11 +644,11 @@
 
     $("brand-name").textContent = p.nameKo;
     $("hero-name").textContent = p.nameKo;
-    if (prof.affiliation) $("hero-affil").textContent = prof.affiliation;
-    if (prof.fields) $("hero-fields").textContent = prof.fields.join(" · ");
+    if (prof.affiliation) { $("hero-affil").textContent = prof.affiliation; $("persona-role").textContent = prof.affiliation; }
+    if (prof.fields) { $("hero-fields").textContent = prof.fields.join(" · "); $("persona-fields").textContent = prof.fields.join(" · "); }
 
     const gh = (p.links || []).find((l) => /github/i.test(l.url));
-    $("hero-ext-links").innerHTML = gh ? extLinkHtml(gh) : "";
+    $("hero-ext-links").innerHTML = `<a class="text-link" href="#/cv">이력</a><a class="text-link" href="#/research">연구 · 논문</a>${gh ? extLinkHtml(gh) : ""}`;
     $("home-work-all").textContent = `전체 프로젝트 ${projects.length}`;
 
     $("footer-name").textContent = p.nameKo;
@@ -658,30 +658,40 @@
     renderHomeDays();
   }
 
+  // Floating gallery: prints hung at different depths; each drifts with scroll at its own rate.
+  const ATLAS = [
+    { id: "proj-soda", depth: 0.05 },
+    { id: "proj-unlearning", depth: 0.12 },
+    { id: "proj-song2", depth: 0.08 },
+    { id: "proj-speech-deepfake", depth: 0.15 },
+    { id: "proj-ksl", depth: 0.06 },
+    { id: "proj-timeseries-ad", depth: 0.11 }
+  ];
+  function coverSrcOf(p) {
+    const f = (ed.featured || []).find((x) => x.projectId === p.id);
+    return (f && f.image) || p.cover || p.figures?.[0]?.src || "";
+  }
   function renderHomeWork() {
-    const list = (ed.featured || []).map((f) => ({ f, p: projectById[f.projectId] })).filter((x) => x.p);
+    const list = ATLAS.map((x) => ({ ...x, p: projectById[x.id] })).filter((x) => x.p);
     if (!list.length) return;
-    $("home-work").innerHTML = `<div class="work-grid">${list.map(({ f, p }, i) => {
+    $("home-work").innerHTML = `<ol class="atlas-field">${list.map(({ p, depth }, i) => {
       const c = projectCopy(p);
-      const fig = (p.figures || []).find((x) => x.src === f.image);
-      const alt = fig ? fig.alt : `${c.name} 대표 도판`;
+      const src = coverSrcOf(p);
+      const fig = (p.figures || []).find((x) => x.src === src);
+      const alt = fig ? fig.alt : `${c.name} 대표 이미지`;
       const venue = p.scope === "academic" ? p.status : projectScopeLabel(p);
       return `
-      <article class="work${i === 0 ? " is-lead" : ""}"${toneAttr(p)}>
-        <a class="work-media" href="${projectHref(p)}" tabindex="-1" aria-hidden="true">${imgHtml(f.image, alt, "work-img")}</a>
-        <div class="work-body">
-          <h3 class="work-title"><a href="${projectHref(p)}">${escapeHtml(c.name)}</a></h3>
-          <p class="work-subject">${escapeHtml(c.subject)}</p>
-          <p class="work-meta"><span>${escapeHtml(f.kind)}</span><span>${escapeHtml(venue)}</span><span class="tabular">${escapeHtml(periodLabel(p))}</span></p>
-          ${f.result ? `
-          <p class="work-result">
-            <span class="work-value tabular">${escapeHtml(f.result.value)}</span>
-            <span class="work-label">${escapeHtml(f.result.label)}<small>${escapeHtml(f.result.condition)}</small></span>
-          </p>` : ""}
-          <p class="work-links"><a class="text-link" href="${projectHref(p)}">상세</a>${(f.links || []).map((l) => extLinkHtml(l)).join("")}</p>
-        </div>
-      </article>`;
-    }).join("")}</div>`;
+      <li class="atlas-item a-${i + 1}" data-depth="${depth}"${toneAttr(p)}>
+        <a class="atlas-link" href="${projectHref(p)}">
+          <span class="atlas-print${isArt(src) ? " is-art" : ""}">${imgHtml(src, alt, "atlas-img")}</span>
+          <span class="atlas-cap">
+            <strong class="atlas-name">${escapeHtml(c.name)}</strong>
+            <span class="atlas-subject">${escapeHtml(c.subject)}</span>
+            <span class="atlas-meta-line"><span>${escapeHtml(venue)}</span><span class="tabular">${escapeHtml(periodLabel(p))}</span></span>
+          </span>
+        </a>
+      </li>`;
+    }).join("")}</ol>`;
   }
 
   function renderHomeDays() {
@@ -751,12 +761,6 @@
           <div class="pub-grid">
             <div class="pub-text">
               ${termsHtml(c.terms)}
-              <section class="pub-block" aria-label="본인 기여">
-                <h3 class="block-label">본인 기여</h3>
-                ${(c.contribution || []).length
-                  ? `<ul class="dash-list">${c.contribution.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
-                  : `<p>${escapeHtml(pub.contribution)}</p>`}
-              </section>
               <section class="pub-block" aria-label="대표 결과">
                 <h3 class="block-label">대표 결과</h3>
                 ${c.results ? resultsHtml(c.results) : rawMetricsHtml(pub.metrics)}
@@ -899,6 +903,32 @@
     }).join("")}</ol>`;
   }
 
+  // Organization without the contribution/role note ("기여도 …") kept in the raw data.
+  const orgLabel = (org) => String(org || "").replace(/\s*\((?:기여도|기여)[^)]*\)/g, "").replace(/\s*·\s*$/, "").trim();
+
+  function sodaSceneHtml() {
+    const h = ed.hero || {};
+    return `
+        <figure class="soda" id="soda" aria-labelledby="soda-caption">
+          <div class="soda-frame" id="soda-frame">
+            <svg class="soda-scene" id="soda-scene" viewBox="150 24 480 360" role="group" aria-labelledby="soda-desc">
+              <desc id="soda-desc">${escapeHtml(h.description || "SODA 개념 장면")}</desc>
+            </svg>
+            <ul class="soda-legend" aria-hidden="true">
+              <li class="is-dov"><svg viewBox="0 0 28 14"><path d="M4 2a9 9 0 0 1 0 10M10 0.5a14 14 0 0 1 0 13M16 -1a19 19 0 0 1 0 16" /></svg><span><b>발화 방향</b> DOV · 화자 기준</span></li>
+              <li class="is-doa"><svg viewBox="0 0 28 14"><circle cx="5" cy="7" r="3" /><path d="M8 7h18M21 3l5 4-5 4" /></svg><span><b>도래 방향</b> DOA · 마이크 배열 기준</span></li>
+            </ul>
+            <p class="soda-phase" id="soda-phase" aria-hidden="true"></p>
+            <button type="button" class="soda-toggle" id="soda-toggle" aria-pressed="false" aria-label="장면 일시정지">
+              <svg class="icon icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>
+              <svg class="icon icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z"/></svg>
+            </button>
+          </div>
+          <figcaption class="soda-caption" id="soda-caption">${escapeHtml(h.hint || "화자 끌기 · 방향 고리 회전")} · 화살표 키 조작</figcaption>
+        </figure>`;
+  }
+
+  let sodaCtl = null;
   function renderProjectDetail(projectId) {
     const rootEl = $("project-detail-root");
     const idx = data.projects.findIndex((p) => p.id === projectId);
@@ -943,7 +973,7 @@
           <dl class="facts">
             <div><dt>기간</dt><dd class="tabular">${escapeHtml(periodLabel(p))}</dd></div>
             <div><dt>구분</dt><dd>${escapeHtml(projectScopeLabel(p))} · ${escapeHtml(projectStatus(p))}</dd></div>
-            <div><dt>소속 · 기여</dt><dd>${escapeHtml(p.organization)}</dd></div>
+            <div><dt>소속</dt><dd>${escapeHtml(orgLabel(p.organization))}</dd></div>
           </dl>
           ${(p.links || []).length ? `<p class="action-row">${p.links.map((l) => extLinkHtml(l)).join("")}</p>` : ""}
         </div>
@@ -964,10 +994,10 @@
         ${keyResults}
       </section>` : ""}
 
-      ${pc.contribution ? `
-      <section class="pd-section" aria-labelledby="pd-contrib-h">
-        <h2 class="sec-title" id="pd-contrib-h">본인 기여</h2>
-        <ul class="dash-list">${pc.contribution.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      ${p.id === "proj-soda" ? `
+      <section class="pd-section" aria-labelledby="pd-play-h">
+        <h2 class="sec-title" id="pd-play-h">두 방향 직접 조작 <em lang="en">Interactive</em></h2>
+        ${sodaSceneHtml()}
       </section>` : ""}
 
       ${story.why || story.how || story.result ? `
@@ -1009,6 +1039,8 @@
         ${nextP ? pagerCardHtml(nextP, "next") : `<span class="pager-spacer"></span>`}
       </nav>
     `;
+    if (sodaCtl) { sodaCtl.destroy(); sodaCtl = null; }
+    if (p.id === "proj-soda") sodaCtl = setupSodaScene();
   }
 
   function pagerCardHtml(p, dir) {
@@ -1712,35 +1744,156 @@
     }));
     handle.addEventListener("keydown", (e) => keyStep(e, (s) => { st.phi += s * 10; }));
 
+    const ac = new AbortController();
+    let io = null;
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
+      io = new IntersectionObserver((entries) => {
         visible = entries.some((en) => en.isIntersecting);
         if (visible) schedule();
         else stop();
-      }).observe(frame);
+      });
+      io.observe(frame);
     }
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : schedule()));
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : schedule()), { signal: ac.signal });
     reduceMotionMq?.addEventListener?.("change", () => {
       st.playing = !prefersReducedMotion();
       stop();
       syncToggle();
       draw(performance.now());
       schedule();
-    });
+    }, { signal: ac.signal });
 
     syncToggle();
     draw(0);
     schedule();
-    return () => {
-      draw(performance.now());
-      schedule();
+    return {
+      destroy() { stop(); ac.abort(); if (io) io.disconnect(); }
     };
+  }
+
+
+  // --- Home story: the acoustic sculpture comes apart along the page scroll ---
+  // The stage is sticky; chapters scroll over it normally (no scroll capture). `u` is the scroll
+  // position in viewport heights from the top of the story, which maps 1:1 to chapters.
+  function setupStory() {
+    const story = $("story");
+    const canvas = $("sculpture");
+    if (!story || !canvas) return { onRoute() {} };
+    const conn = navigator.connection || {};
+    const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 2) || conn.saveData === true;
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+    let eng = null;
+    if (!lowEnd && window.SoundSculpture) {
+      try {
+        eng = window.SoundSculpture.create(canvas, {
+          theme: root.getAttribute("data-theme"),
+          reduced: prefersReducedMotion(),
+          mobile: mobileMq.matches,
+          onLost: () => { story.classList.remove("is-3d"); story.classList.add("is-static"); }
+        });
+      } catch (err) { eng = null; }
+    }
+    story.classList.add(eng ? "is-3d" : "is-static");
+    story.sculpture = eng; // inspection hook for local verification
+
+    let active = true;
+    let ticking = false;
+    const vh = () => window.innerHeight || 1;
+    const snap = (u) => (u < 0.5 ? 0 : u < 1.5 ? 1 : u < 2.5 ? 2.55 : u < 3.5 ? 3.6 : u < 4.3 ? 4 : 4.7);
+    function update() {
+      ticking = false;
+      if (!active) return;
+      const r = story.getBoundingClientRect();
+      const max = Math.max(0, (r.height - vh()) / vh());
+      const u = Math.min(max, Math.max(0, -r.top / vh()));
+      story.style.setProperty("--u", u.toFixed(3));
+      document.body.classList.toggle("on-stage", u < 0.45);
+      if (eng) eng.setProgress(prefersReducedMotion() ? snap(u) : u);
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { if (eng && active) eng.resize(); onScroll(); });
+
+    // Restrained pointer response: camera parallax on fine pointers only, never on touch.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    window.addEventListener("pointermove", (e) => {
+      if (!eng || !active || !finePointer.matches || prefersReducedMotion()) return;
+      eng.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / vh()) * 2 - 1);
+    }, { passive: true });
+
+    if (eng && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => eng.setVisible(active && entries.some((en) => en.isIntersecting))).observe(story);
+    }
+    themeListeners.push((t) => eng && eng.setTheme(t));
+    new MutationObserver(() => eng && eng.setTheme(root.getAttribute("data-theme"))).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    reduceMotionMq?.addEventListener?.("change", () => { if (eng) eng.setReduced(prefersReducedMotion()); update(); });
+    update();
+    return {
+      onRoute(isHome) {
+        active = isHome;
+        if (!isHome) document.body.classList.remove("on-stage");
+        else update();
+        if (!eng) return;
+        eng.setVisible(isHome);
+        if (isHome) { eng.resize(); update(); }
+      }
+    };
+  }
+
+  // --- Floating gallery: per-print scroll drift and a slight tilt toward the pointer ---
+  function setupAtlas() {
+    const field = $("home-work");
+    if (!field) return () => {};
+    let ticking = false;
+    const items = () => Array.from(field.querySelectorAll(".atlas-item"));
+    function update() {
+      ticking = false;
+      if (prefersReducedMotion() || field.offsetParent === null) return;
+      const mid = window.innerHeight / 2;
+      items().forEach((it) => {
+        const r = it.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        const d = parseFloat(it.dataset.depth || "0");
+        it.style.setProperty("--drift", `${((r.top + r.height / 2 - mid) * -d).toFixed(1)}px`);
+      });
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    field.addEventListener("pointermove", (e) => {
+      if (!fine.matches || prefersReducedMotion()) return;
+      const print = e.target.closest?.(".atlas-print");
+      if (!print) return;
+      const r = print.getBoundingClientRect();
+      print.style.setProperty("--rx", `${(((e.clientX - r.left) / r.width - 0.5) * 5).toFixed(2)}deg`);
+      print.style.setProperty("--ry", `${(((e.clientY - r.top) / r.height - 0.5) * -4).toFixed(2)}deg`);
+    });
+    field.addEventListener("pointerleave", () => field.querySelectorAll(".atlas-print").forEach((p) => { p.style.removeProperty("--rx"); p.style.removeProperty("--ry"); }), true);
+    reduceMotionMq?.addEventListener?.("change", () => items().forEach((it) => it.style.removeProperty("--drift")));
+    update();
+    return update;
+  }
+
+  // --- Shared-element page transitions (View Transitions API; plain swap elsewhere) ---
+  let vtMedia = null;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.('a[href^="#/project/"]');
+    if (!a || !document.startViewTransition || prefersReducedMotion()) return;
+    const img = a.querySelector("img");
+    if (img) { vtMedia = img; img.style.viewTransitionName = "cover"; }
+  });
+  function navigate() {
+    if (!document.startViewTransition || prefersReducedMotion() || firstRoute) { applyRoute(); return; }
+    const vt = document.startViewTransition(() => applyRoute({ transition: true }));
+    vt.finished.finally(() => { if (vtMedia) { vtMedia.style.viewTransitionName = ""; vtMedia = null; } });
   }
 
   // --- Hash Router (zero-server, file:// compatible) ---
   const pageViews = Array.from(document.querySelectorAll(".page-view"));
   const navLinks = Array.from(document.querySelectorAll(".site-nav a[data-route]"));
-  let refreshHero = null;
+  let storyCtl = null;
+  let updateAtlas = null;
   let updateScrollChrome = null;
   let firstRoute = true;
 
@@ -1766,7 +1919,7 @@
     return r({ page: "home", nav: "home" });
   }
 
-  function applyRoute() {
+  function applyRoute(opts = {}) {
     const route = parseRoute();
     closeLightbox();
     setMobileNavOpen(false);
@@ -1814,7 +1967,7 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
     if (activeView) {
-      if (!firstRoute && !prefersReducedMotion()) {
+      if (!firstRoute && !opts.transition && !prefersReducedMotion()) {
         void activeView.offsetWidth;
         activeView.classList.add("is-entering");
       }
@@ -1826,7 +1979,8 @@
         main.focus({ preventScroll: true });
       }
     }
-    if (route.page === "home" && refreshHero) refreshHero();
+    if (storyCtl) storyCtl.onRoute(route.page === "home");
+    if (route.page === "home" && updateAtlas) updateAtlas();
     if (updateScrollChrome) updateScrollChrome();
     firstRoute = false;
   }
@@ -1843,8 +1997,9 @@
   setupLightbox();
   setupMobileNav();
   updateScrollChrome = setupScrollChrome();
-  refreshHero = setupSodaScene();
+  storyCtl = setupStory();
+  updateAtlas = setupAtlas();
 
-  window.addEventListener("hashchange", applyRoute);
+  window.addEventListener("hashchange", navigate);
   applyRoute();
 })();
