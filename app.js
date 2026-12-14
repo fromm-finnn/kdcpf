@@ -110,20 +110,6 @@
 
   const NEW_TAB = `<span class="visually-hidden"> (새 창)</span>`;
 
-  function linkHtml(lnk) {
-    return `<a class="text-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}${ICONS.external}${NEW_TAB}</a>`;
-  }
-
-  function actionLinkHtml(lnk, i) {
-    return `<a class="action ${i === 0 ? "action-primary" : ""}" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}${ICONS.external}${NEW_TAB}</a>`;
-  }
-
-  function tagsHtml(list, { prefix = "", searchable = false } = {}) {
-    return (list || [])
-      .map((t) => `<span class="tag">${prefix}${searchable ? markText(t) : escapeHtml(t)}</span>`)
-      .join("");
-  }
-
   function parseLocalDate(iso) {
     const [y, m, d] = String(iso).split("-").map(Number);
     return new Date(y, (m || 1) - 1, d || 1);
@@ -163,24 +149,24 @@
   const projectHref = (p) => `#/project/${encodeURIComponent(p.id)}`;
   const toneAttr = (p) => (p && p.tone ? ` data-tone="${escapeHtml(p.tone)}"` : "");
   const projectStory = (p) => p.story || {};
+  // Editorial copy layer (data/editorial-copy.js). Falls back to the original record.
+  const ed = window.PORTFOLIO_EDITORIAL || {};
   const shortTitle = (title) => String(title || "").split(/[:(（]/)[0].trim();
-  const SHORT_NAMES = {
-    "proj-soda": "SODA 공간 음향",
-    "proj-unlearning": "화자 언러닝",
-    "proj-speech-deepfake": "음성 딥페이크 탐지",
-    "proj-timeseries-ad": "시계열 이상 탐지",
-    "proj-network-traffic": "트래픽 공격 예측",
-    "proj-industrial-ad": "산업 결함 검출",
-    "proj-ksl": "한국수어 인식",
-    "proj-ai-scanner": "AI 무인결제 스캐너",
-    "proj-fruit": "Project Fruit",
-    "proj-song2": "SONG2",
-    "proj-auth-flow": "AUTH FLOW",
-    "proj-my-portfolio": "포트폴리오 아카이브",
-    "proj-ai-workspace-hub": "AI 작업 허브",
-    "proj-srpg": "SRPG 프로토타입"
-  };
-  const shortName = (p) => SHORT_NAMES[p.id] || shortTitle(p.title);
+  function projectCopy(p) {
+    const c = (ed.projects || {})[p.id] || {};
+    return { ...c, name: c.name || shortTitle(p.title), subject: c.subject || p.category || "" };
+  }
+  function dayCopy(date) {
+    const c = (ed.days || {})[date];
+    if (c) return { title: c.title, changes: c.changes || [] };
+    const art = (data.dailyArticles || {})[date];
+    const first = data.logs.find((l) => l.date === date);
+    return { title: art ? art.title : first ? first.title : date, changes: [] };
+  }
+  function logCopy(log) {
+    const c = (ed.logs || {})[log.id];
+    return c ? { title: c.title, change: c.change || "", result: c.result || "" } : { title: log.title, change: log.summary || "", result: "" };
+  }
 
   // --- Built-in Diagrams (theme-aware: every colour is a CSS token) ---
   const DIAGRAMS = {
@@ -557,7 +543,7 @@
     if (!diagrams.length) return "";
 
     return `<div class="diagram-stack">${diagrams.map((diagram) => `
-      <figure class="diagram-figure reveal">
+      <figure class="diagram-figure">
         <div class="diagram-plate">${diagram.svg}</div>
         <figcaption class="figure-note">${escapeHtml(diagram.caption)}</figcaption>
       </figure>`).join("")}</div>`;
@@ -584,13 +570,12 @@
     return `<div class="fig-grid ${layout}">${figures.map((figure) => {
       const wide = figures.length > 1 && (isPanorama(figure.src) || (promoteFirst && figure === regular[0]));
       return `
-      <figure class="fig-card reveal${wide ? " is-wide" : ""}${isPanorama(figure.src) ? " is-pano" : ""}">
+      <figure class="fig-card${wide ? " is-wide" : ""}${isPanorama(figure.src) ? " is-pano" : ""}">
         <button type="button" class="fig-mat" ${figureTriggerAttributes(figure)}>
           ${imgHtml(figure.src, figure.alt || figure.title, "fig-img")}
           <span class="fig-zoom">${ICONS.zoom}</span>
         </button>
         <figcaption class="fig-caption">
-          <span class="fig-badge">${escapeHtml(figure.badge)}</span>
           <strong>${escapeHtml(figure.title)}</strong>
           <span>${escapeHtml(figure.caption)}</span>
         </figcaption>
@@ -600,7 +585,6 @@
 
   // --- Theme ---
   const themeBtn = $("theme-toggle");
-  const themeLabel = $("theme-label");
   const themeListeners = [];
 
   function readSavedTheme() {
@@ -617,9 +601,7 @@
     if (persist) {
       try { localStorage.setItem("portfolio-theme", theme); } catch (_) {}
     }
-    const next = theme === "dark" ? "라이트" : "다크";
-    themeLabel.textContent = next;
-    themeBtn.setAttribute("aria-label", `${next} 모드로 전환`);
+    themeBtn.setAttribute("aria-label", theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
     themeListeners.forEach((fn) => fn(theme));
   }
 
@@ -635,291 +617,183 @@
     });
   }
 
-  // --- Status helpers ---
+  // --- Labels ---
   function projectScopeLabel(p) {
     return p.scopeLabel || (p.scope === "academic" ? "대학 · 산학" : "개인 프로젝트");
   }
+  const projectStatus = (p) => projectCopy(p).status || p.status || "";
+  const shortDate = (iso) => String(iso || "").replace(/^\d{4}-(\d{2})-(\d{2})$/, (_, m, d) => `${Number(m)}.${Number(d)}`);
+  const periodLabel = (p) => String(p.period || "").replace(/\s*—\s*/g, " – ");
 
-  function scopeBadgeHtml(p) {
-    const scope = p.scope === "academic" ? "academic" : "personal";
-    return `<span class="scope-badge scope-${scope}">${escapeHtml(projectScopeLabel(p))}</span>`;
-  }
-
-  function statusClass(status) {
-    const s = String(status || "");
-    if (s.includes("최우수")) return "status status-award";
-    if (s === "진행 중" || s === "운영 중") return "status status-live";
-    if (/제1저자|ICML|ICASSP|IMCOM/.test(s)) return "status status-pub";
-    return "status";
-  }
-
-  function toneLabelHtml(p) {
-    return p.toneLabel ? `<span class="tone-label"><span class="tone-bar" aria-hidden="true"></span>${escapeHtml(p.toneLabel)}</span>` : "";
+  function extLinkHtml(lnk, cls = "text-link") {
+    return `<a class="${cls}" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}${ICONS.external}${NEW_TAB}</a>`;
   }
 
   // --- Home ---
-  const CAPABILITIES = [
-    {
-      no: "01",
-      title: "공간 음향 & AI 경량화",
-      en: "Spatial Audio · On-device AI",
-      body: "마이크 몇 개만으로 말하는 사람의 위치와 바라보는 방향을 알아내고, 139MB 모델을 4MB까지 줄여 기기 안에서 바로 돌아가게 만듭니다.",
-      projects: ["proj-soda", "proj-ksl", "proj-timeseries-ad"]
-    },
-    {
-      no: "02",
-      title: "음성 프라이버시 & 보안",
-      en: "Voice Privacy · Anti-Spoofing",
-      body: "AI가 내 목소리를 함부로 복제하지 못하게 '잊게 만드는' 기술과, 사람 목소리와 AI가 만든 가짜 음성을 가려내는 탐지 모델을 연구합니다.",
-      projects: ["proj-unlearning", "proj-speech-deepfake", "proj-network-traffic"]
-    },
-    {
-      no: "03",
-      title: "멀티모달 제품 & AI 워크플로",
-      en: "Multimodal Product · Agent Workflow",
-      body: "표정과 목소리로 답하는 캐릭터 AI, 실패 원인을 짚어 주는 인증 UX처럼 실제로 쓰는 서비스를 만들고, 여러 AI 에이전트를 한 팀처럼 운영합니다.",
-      projects: ["proj-song2", "proj-auth-flow", "proj-ai-workspace-hub"]
-    }
-  ];
-
   function renderHome() {
     const p = data.profile;
-    const pubs = data.publications || [];
-    const patents = data.patents || [];
     const projects = data.projects || [];
+    const prof = ed.profile || {};
 
     $("brand-name").textContent = p.nameKo;
-    $("brand-en").textContent = p.nameEn;
-    $("hero-headline").textContent = String(p.headline || "").replace(/\n/g, " ");
-    $("hero-lead").innerHTML =
-      `<strong>${escapeHtml(p.nameKo)}</strong> · ${escapeHtml(p.affiliation)}. ` +
-      `공간 음향 AI와 음성 프라이버시를 연구하고, 멀티모달 서비스 프로토타입까지 직접 만들어 검증합니다.`;
+    $("hero-name").textContent = p.nameKo;
+    if (prof.affiliation) $("hero-affil").textContent = prof.affiliation;
+    if (prof.fields) $("hero-fields").textContent = prof.fields.join(" · ");
 
-    const lead = pubs.find((pub) => pub.roleBadge === "제1저자") || pubs[0];
-    const icml = pubs.find((pub) => /ICML/.test(pub.venue));
-    const proofs = [];
-    if (lead) proofs.push({ value: lead.venue.split(" · ")[0], label: lead.roleBadge, href: "#/project/proj-soda" });
-    if (icml) proofs.push({ value: "ICML 2025", label: "NeurIPS 2025 WS 공저자", href: "#/project/proj-unlearning" });
-    if (patents.length) proofs.push({ value: `특허 ${patents.length}건`, label: "국내 출원", href: "#/research" });
-    proofs.push({ value: `프로젝트 ${projects.length}개`, label: `개인 ${projects.filter((x) => x.scope !== "academic").length} · 대학/산학 ${projects.filter((x) => x.scope === "academic").length}`, href: "#/projects" });
+    const gh = (p.links || []).find((l) => /github/i.test(l.url));
+    $("hero-ext-links").innerHTML = gh ? extLinkHtml(gh) : "";
+    $("home-work-all").textContent = `전체 프로젝트 ${projects.length}`;
 
-    $("proof-list").innerHTML = proofs
-      .map((pr) => `<li><a class="proof" href="${pr.href}"><span class="proof-value">${escapeHtml(pr.value)}</span><span class="proof-label">${escapeHtml(pr.label)}</span></a></li>`)
-      .join("");
+    $("footer-name").textContent = p.nameKo;
+    $("footer-meta").textContent = `최근 기록 ${data.logs[0]?.date || p.startedAt}`;
 
-    const heroCta = document.querySelector(".hero-actions .btn-solid");
-    if (heroCta) heroCta.firstChild.textContent = `프로젝트 ${projects.length}개 보기 `;
-
-    $("hero-ext-links").innerHTML = (p.links || []).map(linkHtml).join("");
-
-    const portrait = $("hero-portrait");
-    if (portrait && p.photo) {
-      portrait.alt = `${p.nameKo} 프로필 사진`;
-      portrait.src = p.photo;
-    }
-    const art = $("hero-art");
-    if (art && p.heroArt) art.src = p.heroArt;
-    $("author-name").innerHTML = `${escapeHtml(p.nameKo)} <em>${escapeHtml(p.nameEn)}</em>`;
-    $("author-affil").textContent = p.affiliation;
-    $("author-loc").textContent = p.location;
-
-    // 3-pillar capability strip
-    $("cap-list").innerHTML = CAPABILITIES.map((cap, i) => `
-      <li class="cap reveal" style="--d:${i * 90}ms">
-        <span class="cap-no" aria-hidden="true">${cap.no}</span>
-        <h3 class="cap-title">${escapeHtml(cap.title)}</h3>
-        <p class="cap-en">${escapeHtml(cap.en)}</p>
-        <p class="cap-body">${escapeHtml(cap.body)}</p>
-        <div class="cap-links">${cap.projects
-          .map((id) => projectById[id])
-          .filter(Boolean)
-          .map((proj) => `<a class="chip"${toneAttr(proj)} href="${projectHref(proj)}"><span class="chip-dot" aria-hidden="true"></span>${escapeHtml(shortName(proj))}</a>`)
-          .join("")}</div>
-      </li>`).join("");
-
-    $("footer-name").textContent = `${p.nameKo} (${p.nameEn})`;
-    $("footer-meta").textContent = `Last updated ${data.logs[0]?.date || p.startedAt}`;
-
-    renderFeaturedFigures();
-    renderHomeProjects();
+    renderHomeWork();
     renderHomeDays();
   }
 
-  function renderFeaturedFigures() {
-    const container = $("home-featured-figures");
-    if (!container || !data.featuredFigures?.length) return;
-
-    container.innerHTML = `<div class="gallery">${data.featuredFigures.map((figure, i) => {
-      const proj = projectById[(figure.href || "").replace("#/project/", "")];
+  function renderHomeWork() {
+    const list = (ed.featured || []).map((f) => ({ f, p: projectById[f.projectId] })).filter((x) => x.p);
+    if (!list.length) return;
+    $("home-work").innerHTML = `<div class="work-grid">${list.map(({ f, p }, i) => {
+      const c = projectCopy(p);
+      const fig = (p.figures || []).find((x) => x.src === f.image);
+      const alt = fig ? fig.alt : `${c.name} 대표 도판`;
+      const venue = p.scope === "academic" ? p.status : projectScopeLabel(p);
       return `
-      <figure class="gallery-item reveal${isPanorama(figure.src) ? " is-pano" : ""}" style="--d:${(i % 3) * 70}ms"${toneAttr(proj)}>
-        <button type="button" class="gallery-frame" ${figureTriggerAttributes(figure)}>
-          ${imgHtml(figure.src, figure.alt || figure.title, "gallery-img")}
-          <span class="fig-zoom">${ICONS.zoom}</span>
-        </button>
-        <figcaption class="gallery-meta">
-          <span class="fig-badge">${escapeHtml(figure.badge)}</span>
-          <strong>${escapeHtml(figure.title)}</strong>
-          ${figure.href ? `<a class="gallery-link" href="${escapeHtml(figure.href)}">${escapeHtml(figure.linkLabel || "프로젝트 보기")} ${ICONS.next}</a>` : ""}
-        </figcaption>
-      </figure>`;
-    }).join("")}</div>`;
-  }
-
-  const PROJECT_SCOPE_GROUPS = [
-    { key: "personal", label: "개인 프로젝트", desc: "직접 기획·제작해 운영하거나 개발 중인 작업물" },
-    { key: "academic", label: "대학 · 산학", desc: "성균관대학교 연구실·학부·기업 산학 협력 프로젝트" }
-  ];
-
-  function coverHtml(p, className, { eager = false } = {}) {
-    const src = p.cover || p.figures?.[0]?.src;
-    if (!src) return "";
-    const fig = (p.figures || []).find((f) => f.src === src);
-    const alt = fig ? fig.alt : `${p.title} 대표 이미지`;
-    return `<span class="${className}${isArt(src) ? " is-art" : ""}">${imgHtml(src, alt, "cover-img", { eager })}</span>`;
-  }
-
-  function projectCardHtml(p, { compact = false, index = 0 } = {}) {
-    const story = projectStory(p);
-    const relCount = logsForProject(p.id).length;
-    const quick = (p.links || []).slice(0, 3);
-    return `
-      <article class="pcard reveal${compact ? " pcard-compact" : ""}" id="card-${escapeHtml(p.id)}"${toneAttr(p)} style="--d:${(index % 3) * 80}ms">
-        ${coverHtml(p, "pcard-cover")}
-        <div class="pcard-body">
-          <p class="pcard-top">${toneLabelHtml(p)}</p>
-          <h3 class="pcard-title"><a href="${projectHref(p)}">${escapeHtml(p.title)}</a></h3>
-          ${story.oneLiner ? `<p class="pcard-hook">${escapeHtml(story.oneLiner)}</p>` : `<p class="pcard-hook">${escapeHtml(p.summary)}</p>`}
-          <p class="pcard-meta"><span class="mono tabular">${escapeHtml(p.period)}</span><span class="${statusClass(p.status)}">${escapeHtml(p.status)}</span></p>
-          ${!compact && quick.length ? `<div class="pcard-links">${quick.map((l) => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}${ICONS.external}${NEW_TAB}</a>`).join("")}</div>` : ""}
-          <span class="pcard-cta" aria-hidden="true">전용 페이지 열기${relCount ? ` · 일지 ${relCount}건` : ""} ${ICONS.next}</span>
+      <article class="work${i === 0 ? " is-lead" : ""}"${toneAttr(p)}>
+        <a class="work-media" href="${projectHref(p)}" tabindex="-1" aria-hidden="true">${imgHtml(f.image, alt, "work-img")}</a>
+        <div class="work-body">
+          <h3 class="work-title"><a href="${projectHref(p)}">${escapeHtml(c.name)}</a></h3>
+          <p class="work-subject">${escapeHtml(c.subject)}</p>
+          <p class="work-meta"><span>${escapeHtml(f.kind)}</span><span>${escapeHtml(venue)}</span><span class="tabular">${escapeHtml(periodLabel(p))}</span></p>
+          ${f.result ? `
+          <p class="work-result">
+            <span class="work-value tabular">${escapeHtml(f.result.value)}</span>
+            <span class="work-label">${escapeHtml(f.result.label)}<small>${escapeHtml(f.result.condition)}</small></span>
+          </p>` : ""}
+          <p class="work-links"><a class="text-link" href="${projectHref(p)}">상세</a>${(f.links || []).map((l) => extLinkHtml(l)).join("")}</p>
         </div>
       </article>`;
-  }
-
-  function renderHomeProjects() {
-    $("home-projects-list").innerHTML = `<div class="home-tracks">${PROJECT_SCOPE_GROUPS.map((sc) => {
-      const all = data.projects.filter((proj) => (proj.scope || "personal") === sc.key);
-      if (!all.length) return "";
-      const items = all.slice(0, 3);
-      return `
-        <section class="track" aria-labelledby="home-track-${sc.key}">
-          <header class="track-head">
-            <h3 id="home-track-${sc.key}">${escapeHtml(sc.label)}</h3>
-            <span class="track-count mono tabular">${items.length} / ${all.length}</span>
-          </header>
-          <div class="track-list">${items.map((proj, i) => projectCardHtml(proj, { compact: true, index: i })).join("")}</div>
-          <a class="track-more text-link" href="#/projects">${escapeHtml(sc.label)} ${all.length}개 모두 보기</a>
-        </section>`;
     }).join("")}</div>`;
   }
 
   function renderHomeDays() {
-    const dates = uniqueDates();
-    $("home-days-list").innerHTML = `
-      <div class="day-rows">
-        ${dates.slice(0, 5).map((dateStr, i) => {
-          const meta = formatDayMeta(dateStr);
-          const dayLogs = data.logs.filter((l) => l.date === dateStr);
-          const art = (data.dailyArticles || {})[dateStr];
-          const hasDiag = Boolean(art?.diagrams?.length);
-          const title = art ? art.title : dayLogs[0]?.title || dateStr;
-          const summary = art ? art.lead : dayLogs[0]?.summary || "";
-          return `
-          <a class="day-row reveal" style="--d:${i * 60}ms" href="#/day/${encodeURIComponent(dateStr)}">
-            <span class="day-row-date">
-              <time class="mono tabular" datetime="${escapeHtml(dateStr)}">${escapeHtml(dateStr)}</time>
-              <span>${escapeHtml(meta.weekday)} · 기록 ${dayLogs.length}건${hasDiag ? " · 다이어그램" : art ? " · 블로그" : ""}</span>
-            </span>
-            <span class="day-row-main">
-              <strong>${escapeHtml(title)}</strong>
-              <span>${escapeHtml(summary)}</span>
-            </span>
-            <span class="day-row-cta">${ICONS.next}<span class="visually-hidden">이날 기록 열기</span></span>
-          </a>`;
-        }).join("")}
-      </div>`;
+    const dates = uniqueDates().slice(0, 4);
+    $("home-days").innerHTML = `<ol class="day-cards">${dates.map((d) => {
+      const c = dayCopy(d);
+      const meta = formatDayMeta(d);
+      return `
+      <li>
+        <a class="day-card" href="#/day/${encodeURIComponent(d)}">
+          <time class="day-card-date tabular" datetime="${escapeHtml(d)}">${escapeHtml(shortDate(d))}<span>${escapeHtml(meta.weekday)}</span></time>
+          <strong class="day-card-title">${escapeHtml(c.title)}</strong>
+          ${c.changes.length ? `<span class="day-card-changes">${c.changes.slice(0, 3).map(escapeHtml).join(" · ")}</span>` : ""}
+        </a>
+      </li>`;
+    }).join("")}</ol>`;
   }
 
   // --- Research ---
-  function storyRowsHtml(story) {
-    const rows = [
-      ["왜", "Why", story.why],
-      ["어떻게", "How", story.how],
-      ["결과", "Result", story.result]
-    ].filter((r) => r[2]);
-    return rows
-      .map(([ko, en, text]) => `<div class="eli-row"><dt><span>${ko}</span><em>${en}</em></dt><dd>${escapeHtml(text)}</dd></div>`)
-      .join("");
+  function resultsHtml(results, cls = "results") {
+    if (!(results || []).length) return "";
+    return `<dl class="${cls}">${results.map((r) => `
+      <div class="result">
+        <dt>${escapeHtml(r.label)}</dt>
+        <dd><span class="result-value tabular">${escapeHtml(r.value)}</span>${r.condition ? `<span class="result-cond">${escapeHtml(r.condition)}</span>` : ""}</dd>
+      </div>`).join("")}</dl>`;
+  }
+
+  function termsHtml(terms) {
+    if (!(terms || []).length) return "";
+    return `<dl class="terms">${terms.map((t) => `<div><dt>${escapeHtml(t.term)}</dt><dd>${escapeHtml(t.def)}</dd></div>`).join("")}</dl>`;
+  }
+
+  function storyBlocksHtml(story) {
+    const rows = [["문제", story.why], ["접근", story.how], ["결과", story.result]].filter((r) => r[1]);
+    if (!rows.length) return "";
+    return `<dl class="story">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join("")}</dl>`;
+  }
+
+  function rawMetricsHtml(metrics) {
+    if (!(metrics || []).length) return "";
+    return `<dl class="raw-metrics">${metrics.map((m) => `
+      <div><dt>${escapeHtml(m.label)}</dt><dd><strong class="tabular">${escapeHtml(m.value)}</strong> ${escapeHtml(m.note || m.sub || "")}</dd></div>`).join("")}</dl>`;
+  }
+
+  function pubCopy(pub) {
+    return (ed.publications || {})[pub.id] || {};
   }
 
   function renderResearch() {
     const me = data.profile.nameEn;
-    $("pub-list").innerHTML = data.publications
-      .map((pub, i) => {
-        const proj = projectById[PUB_TO_PROJECT[pub.id]];
-        const story = pub.story || {};
-        return `
-        <li class="pub reveal" id="${escapeHtml(pub.id)}"${toneAttr(proj)}>
-          <article aria-labelledby="${escapeHtml(pub.id)}-title">
-            <div class="pub-rail">
-              <span class="pub-index mono tabular" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
-              <span class="pub-venue">${escapeHtml(pub.venue)}</span>
-              <span class="pub-month mono tabular">${escapeHtml(pub.month)}</span>
-              <span class="pub-role">${escapeHtml(pub.roleBadge)}</span>
+    const pubs = data.publications || [];
+    const patents = data.patents || [];
+    $("research-meta").textContent = `논문 ${pubs.length}편 · 특허 출원 ${patents.length}건`;
+
+    $("pub-list").innerHTML = pubs.map((pub) => {
+      const proj = projectById[PUB_TO_PROJECT[pub.id]];
+      const c = pubCopy(pub);
+      const story = pub.story || {};
+      const lead = (pub.figures || [])[0];
+      return `
+      <li class="pub" id="${escapeHtml(pub.id)}"${toneAttr(proj)}>
+        <article aria-labelledby="${escapeHtml(pub.id)}-title">
+          <h2 class="pub-topic" id="${escapeHtml(pub.id)}-title">${escapeHtml(c.topic || pub.title)}</h2>
+          <p class="pub-meta"><strong>${escapeHtml(pub.venue)}</strong><span>${escapeHtml(pub.roleBadge)}</span><span class="tabular">${escapeHtml(pub.month)}</span></p>
+          <p class="pub-title" lang="en">${escapeHtml(pub.title)}</p>
+          <div class="pub-grid">
+            <div class="pub-text">
+              ${termsHtml(c.terms)}
+              <section class="pub-block" aria-label="본인 기여">
+                <h3 class="block-label">본인 기여</h3>
+                ${(c.contribution || []).length
+                  ? `<ul class="dash-list">${c.contribution.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+                  : `<p>${escapeHtml(pub.contribution)}</p>`}
+              </section>
+              <section class="pub-block" aria-label="대표 결과">
+                <h3 class="block-label">대표 결과</h3>
+                ${c.results ? resultsHtml(c.results) : rawMetricsHtml(pub.metrics)}
+              </section>
+              <p class="action-row">
+                ${proj ? `<a class="btn btn-line btn-sm" href="${projectHref(proj)}">연구 상세 ${ICONS.next}</a>` : ""}
+                ${(pub.links || []).map((l) => extLinkHtml(l)).join("")}
+              </p>
             </div>
-            <div class="pub-main">
-              <h2 class="pub-title" id="${escapeHtml(pub.id)}-title">${escapeHtml(pub.title)}</h2>
-              <p class="pub-authors">${highlightAuthor(pub.authors, me)}</p>
-
-              ${story.oneLiner ? `
-              <section class="eli" aria-label="비전공자를 위한 3줄 요약">
-                <h3 class="eli-head">${ICONS.spark}비전공자를 위한 3줄 요약</h3>
-                <p class="eli-hook">${escapeHtml(story.oneLiner)}</p>
-                <dl class="eli-rows">${storyRowsHtml(story)}</dl>
-              </section>` : ""}
-
-              <p class="pub-summary">${escapeHtml(pub.summary)}</p>
-              <dl class="metric-row">
-                ${(pub.metrics || []).map((m) => `
-                  <div class="metric">
-                    <dt>${escapeHtml(m.label)}</dt>
-                    <dd><span class="metric-val">${escapeHtml(m.value)}</span><span class="metric-note">${escapeHtml(m.note)}</span></dd>
-                  </div>`).join("")}
-              </dl>
+            ${lead ? `
+            <figure class="pub-figure">
+              <button type="button" class="fig-mat" ${figureTriggerAttributes(lead)}>${imgHtml(lead.src, lead.alt || lead.title, "fig-img")}<span class="fig-zoom">${ICONS.zoom}</span></button>
+              <figcaption>${escapeHtml(lead.title)}</figcaption>
+            </figure>` : ""}
+          </div>
+          <details class="more">
+            <summary>논문 정보 · 전체 수치 · 도판</summary>
+            <div class="more-body">
+              <p class="more-row"><span class="block-label">저자</span><span>${highlightAuthor(pub.authors, me)}</span></p>
+              <p class="more-row"><span class="block-label">초록 요약</span><span>${escapeHtml(pub.summary)}</span></p>
+              ${storyBlocksHtml(story)}
+              <h3 class="block-label">논문 수치 원문</h3>
+              ${rawMetricsHtml(pub.metrics)}
               ${figureGalleryHtml(pub.figures)}
               ${diagramStackHtml(pub.diagramKey ? [pub.diagramKey] : pub.diagramKeys)}
-              <p class="pub-contrib"><span class="inline-label">담당 역할</span>${escapeHtml(pub.contribution)}</p>
-              <div class="pub-foot">
-                <div class="tag-row">${tagsHtml(pub.stack)}</div>
-                <div class="action-row">${(pub.links || []).map(actionLinkHtml).join("")}
-                  ${proj ? `<a class="action action-ghost" href="${projectHref(proj)}">프로젝트 페이지 ${ICONS.next}</a>` : ""}
-                </div>
-              </div>
+              ${(pub.stack || []).length ? `<p class="more-row"><span class="block-label">기술</span><span>${pub.stack.map(escapeHtml).join(", ")}</span></p>` : ""}
             </div>
-          </article>
-        </li>`;
-      })
-      .join("");
+          </details>
+        </article>
+      </li>`;
+    }).join("");
 
-    const patents = data.patents || [];
     const block = $("patent-block");
     if (!patents.length) {
       block.hidden = true;
       return;
     }
     block.innerHTML = `
-      <h2 class="group-head">특허 출원</h2>
+      <h2 class="group-head">특허</h2>
       ${patents.map((pt) => `
-        <div class="patent-body reveal">
-          <div>
-            <p class="patent-title">${escapeHtml(pt.title)}</p>
-            <p class="patent-meta">${highlightAuthor(pt.inventors, me)}</p>
-          </div>
-          <div class="patent-side">
-            <span class="patent-num mono tabular">${escapeHtml(pt.number)}</span>
-            <span class="patent-status">${escapeHtml(pt.status)}</span>
-          </div>
+        <div class="patent-row">
+          <p class="patent-title">${escapeHtml(pt.title)}</p>
+          <p class="patent-meta"><span class="tabular">${escapeHtml(pt.number)}</span><span>${escapeHtml(pt.status)}</span></p>
+          <p class="patent-inventors">발명자 ${highlightAuthor(pt.inventors, me)}</p>
         </div>`).join("")}`;
   }
 
@@ -936,7 +810,7 @@
       .map((cat) => `
         <button type="button" class="filter-btn" data-cat="${escapeHtml(cat)}" aria-pressed="${state[stateKey] === cat}">
           <span class="f-label">${escapeHtml(cat)}</span>
-          <span class="f-count mono tabular">${cat === ALL ? items.length : counts[cat]}</span>
+          <span class="f-count tabular">${cat === ALL ? items.length : counts[cat]}</span>
         </button>`)
       .join("");
 
@@ -956,53 +830,66 @@
       .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === state[stateKey])));
   }
 
-  // Projects index orders academic first and personal second so personal archival
-  // additions placed at the end of personal projects also appear last in the full view.
-  const PROJECTS_PAGE_GROUPS = [PROJECT_SCOPE_GROUPS[1], PROJECT_SCOPE_GROUPS[0]];
+  const PROJECT_SCOPE_GROUPS = [
+    { key: "academic", label: "대학 · 산학" },
+    { key: "personal", label: "개인 프로젝트" }
+  ];
 
   // --- Projects Index ---
+  function coverHtml(p, className) {
+    const src = p.cover || p.figures?.[0]?.src;
+    if (!src) return "";
+    const fig = (p.figures || []).find((f) => f.src === src);
+    const alt = fig ? fig.alt : `${projectCopy(p).name} 대표 이미지`;
+    return `<span class="${className}${isArt(src) ? " is-art" : ""}">${imgHtml(src, alt, "cover-img")}</span>`;
+  }
+
+  function projectCardHtml(p) {
+    const c = projectCopy(p);
+    return `
+      <article class="pcard" id="card-${escapeHtml(p.id)}"${toneAttr(p)}>
+        <a class="pcard-link" href="${projectHref(p)}">
+          ${coverHtml(p, "pcard-cover")}
+          <span class="pcard-body">
+            <span class="pcard-title">${escapeHtml(c.name)}</span>
+            <span class="pcard-subject">${escapeHtml(c.subject)}</span>
+            <span class="pcard-meta"><span class="tabular">${escapeHtml(periodLabel(p))}</span><span>${escapeHtml(projectStatus(p))}</span></span>
+          </span>
+        </a>
+      </article>`;
+  }
+
   function renderProjects() {
     const container = $("project-list");
+    const all = data.projects;
+    $("projects-meta").textContent = `${all.length}개 · 대학·산학 ${all.filter((p) => p.scope === "academic").length} · 개인 ${all.filter((p) => p.scope !== "academic").length}`;
     const list =
       state.projectCategory === ALL
-        ? data.projects
-        : data.projects.filter((p) => projectScopeLabel(p) === state.projectCategory);
+        ? all
+        : all.filter((p) => projectScopeLabel(p) === state.projectCategory);
 
     if (!list.length) {
-      container.innerHTML = `<div class="empty-state"><p>이 분류에는 아직 프로젝트가 없습니다.</p></div>`;
+      container.innerHTML = `<div class="empty-state"><p>해당 분류의 프로젝트 없음</p></div>`;
       return;
     }
 
-    container.innerHTML = PROJECTS_PAGE_GROUPS.map((group) => {
+    container.innerHTML = PROJECT_SCOPE_GROUPS.map((group) => {
       const items = list.filter((p) => (p.scope || "personal") === group.key);
       if (!items.length) return "";
       return `
         <section class="project-group" aria-labelledby="proj-group-${group.key}">
-          <header class="group-title-row">
-            <div>
-              <h2 class="group-title" id="proj-group-${group.key}">${escapeHtml(group.label)}</h2>
-              <p class="group-desc">${escapeHtml(group.desc)}</p>
-            </div>
-            <span class="group-count mono tabular">${items.length}개</span>
-          </header>
-          <div class="pcard-grid">${items.map((p, i) => projectCardHtml(p, { index: i })).join("")}</div>
+          <h2 class="group-title" id="proj-group-${group.key}">${escapeHtml(group.label)} <span class="count tabular">${items.length}</span></h2>
+          <div class="pcard-grid">${items.map((p) => projectCardHtml(p)).join("")}</div>
         </section>`;
     }).join("");
   }
 
   // --- Project Detail Page ---
-  const STORY_ACTS = [
-    { key: "why", no: "01", ko: "왜 했을까", en: "Why" },
-    { key: "how", no: "02", ko: "어떻게 풀었을까", en: "How" },
-    { key: "result", no: "03", ko: "어떤 결과가 나왔을까", en: "Result" }
-  ];
-
-  function bannerMotifSvg() {
-    const rings = [44, 88, 132, 176, 220, 264, 308];
-    return `<svg class="pd-motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-      ${rings.map((r, i) => `<circle cx="340" cy="320" r="${r}" class="${i % 2 ? "m-soft" : "m-ink"}"/>`).join("")}
-      <circle cx="340" cy="320" r="7" class="m-dot"/>
-    </svg>`;
+  function relatedLogRowsHtml(logs) {
+    return `<ol class="log-rows">${logs.map((l) => {
+      const c = logCopy(l);
+      return `<li><a href="#/day/${encodeURIComponent(l.date)}#${encodeURIComponent(l.id)}"><time class="tabular" datetime="${escapeHtml(l.date)}">${escapeHtml(l.date)}</time><span>${escapeHtml(c.title)}</span></a></li>`;
+    }).join("")}</ol>`;
   }
 
   function renderProjectDetail(projectId) {
@@ -1013,13 +900,16 @@
     if (!p) {
       rootEl.innerHTML = `
         <div class="empty-state">
-          <p>요청하신 프로젝트를 찾을 수 없습니다. 주소가 바뀌었을 수 있으니 목록에서 다시 골라 주세요.</p>
-          <a href="#/projects" class="btn btn-line">프로젝트 목록으로</a>
+          <p>프로젝트 없음 — 주소 확인 필요</p>
+          <a href="#/projects" class="btn btn-line">프로젝트 목록</a>
         </div>`;
       return;
     }
     if (p.tone) rootEl.setAttribute("data-tone", p.tone);
 
+    const c = projectCopy(p);
+    const pub = c.publicationId ? (data.publications || []).find((x) => x.id === c.publicationId) : null;
+    const pc = pub ? pubCopy(pub) : {};
     const story = projectStory(p);
     const relLogs = logsForProject(p.id);
     const prevP = idx > 0 ? data.projects[idx - 1] : null;
@@ -1027,140 +917,107 @@
     const figures = p.figures || [];
     const diagrams = diagramStackHtml(p.diagramKey ? [p.diagramKey] : p.diagramKeys);
     const coverSrc = p.cover || figures[0]?.src;
-    const coverFig = figures.find((f) => f.src === coverSrc) || (coverSrc ? { src: coverSrc, title: p.title, caption: p.summary, alt: `${p.title} 대표 이미지` } : null);
+    const coverFig = figures.find((f) => f.src === coverSrc) || (coverSrc ? { src: coverSrc, title: c.name, caption: p.summary, alt: `${c.name} 대표 이미지` } : null);
+    const keyResults = pc.results
+      ? resultsHtml(pc.results)
+      : resultsHtml((story.metrics || []).map((m) => ({ label: m.label, value: m.value, condition: m.sub })));
 
     rootEl.innerHTML = `
       <nav class="breadcrumb" aria-label="현재 위치">
-        <a href="#/home">홈</a>
-        <span aria-hidden="true">/</span>
         <a href="#/projects">프로젝트</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">${escapeHtml(shortName(p))}</span>
+        <span aria-current="page">${escapeHtml(c.name)}</span>
       </nav>
 
-      <header class="pd-hero">
-        <span class="pd-band" aria-hidden="true"></span>
-        ${bannerMotifSvg()}
-        <div class="pd-hero-grid">
-          <div class="pd-hero-copy">
-            <div class="pd-meta">
-              ${scopeBadgeHtml(p)}
-              ${toneLabelHtml(p)}
-              <span class="${statusClass(p.status)}">${escapeHtml(p.status)}</span>
-            </div>
-            <h1 class="pd-title">${escapeHtml(p.title)}</h1>
-            ${story.oneLiner ? `<p class="pd-hook">${escapeHtml(story.oneLiner)}</p>` : ""}
-            <p class="pd-summary">${escapeHtml(p.summary)}</p>
-            <dl class="pd-facts">
-              <div><dt>기간</dt><dd class="mono tabular">${escapeHtml(p.period)}</dd></div>
-              <div><dt>소속 · 역할</dt><dd>${escapeHtml(p.organization)}</dd></div>
-              <div><dt>분야</dt><dd>${escapeHtml(p.category)}</dd></div>
-            </dl>
-            ${(p.links || []).length ? `<div class="action-row pd-actions">${p.links.map(actionLinkHtml).join("")}</div>` : ""}
-          </div>
-          ${coverFig ? `
-          <figure class="pd-cover">
-            <button type="button" class="pd-cover-mat${isArt(coverFig.src) ? " is-art" : ""}" ${figureTriggerAttributes(coverFig)}>
-              ${imgHtml(coverFig.src, coverFig.alt || coverFig.title, "pd-cover-img", { eager: true })}
-              <span class="fig-zoom">${ICONS.zoom}</span>
-            </button>
-          </figure>` : ""}
+      <header class="pd-head">
+        <div class="pd-head-text">
+          <h1 class="pd-title">${escapeHtml(c.name)}</h1>
+          <p class="pd-subject">${escapeHtml(pc.topic || c.subject)}</p>
+          <dl class="facts">
+            <div><dt>기간</dt><dd class="tabular">${escapeHtml(periodLabel(p))}</dd></div>
+            <div><dt>구분</dt><dd>${escapeHtml(projectScopeLabel(p))} · ${escapeHtml(projectStatus(p))}</dd></div>
+            <div><dt>소속 · 기여</dt><dd>${escapeHtml(p.organization)}</dd></div>
+          </dl>
+          ${(p.links || []).length ? `<p class="action-row">${p.links.map((l) => extLinkHtml(l)).join("")}</p>` : ""}
         </div>
-        ${(story.metrics || []).length ? `
-        <dl class="kpi-row" aria-label="핵심 지표">
-          ${story.metrics.map((m) => `
-            <div class="kpi">
-              <dt class="kpi-label">${escapeHtml(m.label)}</dt>
-              <dd>
-                <span class="kpi-value tabular">${escapeHtml(m.value)}</span>
-                <span class="kpi-sub">${escapeHtml(m.sub)}</span>
-              </dd>
-            </div>`).join("")}
-        </dl>` : ""}
+        ${coverFig ? `
+        <figure class="pd-cover">
+          <button type="button" class="fig-mat${isArt(coverFig.src) ? " is-art" : ""}" ${figureTriggerAttributes(coverFig)}>
+            ${imgHtml(coverFig.src, coverFig.alt || coverFig.title, "fig-img", { eager: true })}
+            <span class="fig-zoom">${ICONS.zoom}</span>
+          </button>
+        </figure>` : ""}
       </header>
+
+      ${pc.terms ? `<section class="pd-section" aria-label="용어">${termsHtml(pc.terms)}</section>` : ""}
+
+      ${keyResults ? `
+      <section class="pd-section" aria-labelledby="pd-res-h">
+        <h2 class="sec-title" id="pd-res-h">대표 결과</h2>
+        ${keyResults}
+      </section>` : ""}
+
+      ${pc.contribution ? `
+      <section class="pd-section" aria-labelledby="pd-contrib-h">
+        <h2 class="sec-title" id="pd-contrib-h">본인 기여</h2>
+        <ul class="dash-list">${pc.contribution.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+      </section>` : ""}
 
       ${story.why || story.how || story.result ? `
       <section class="pd-section" aria-labelledby="pd-story-h">
-        <header class="pd-sec-head">
-          <h2 id="pd-story-h">한눈에 보는 이야기</h2>
-          <p>전공자가 아니어도 이해할 수 있도록, 문제에서 결과까지 세 단계로 풀었습니다.</p>
-        </header>
-        <ol class="acts">
-          ${STORY_ACTS.filter((a) => story[a.key]).map((a, i) => `
-            <li class="act reveal" style="--d:${i * 90}ms">
-              <span class="act-no tabular" aria-hidden="true">${a.no}</span>
-              <h3 class="act-title">${a.ko}<em>${a.en}</em></h3>
-              <p>${escapeHtml(story[a.key])}</p>
-            </li>`).join("")}
-        </ol>
-        ${story.takeaway ? `
-        <aside class="takeaway reveal" aria-label="핵심 인사이트">
-          <span class="takeaway-icon">${ICONS.spark}</span>
-          <div>
-            <p class="takeaway-label">핵심 인사이트 · Takeaway</p>
-            <p class="takeaway-text">${escapeHtml(story.takeaway)}</p>
-          </div>
-        </aside>` : ""}
+        <h2 class="sec-title" id="pd-story-h">개요</h2>
+        ${storyBlocksHtml(story)}
       </section>` : ""}
 
       ${figures.length || diagrams ? `
       <section class="pd-section" aria-labelledby="pd-fig-h">
-        <header class="pd-sec-head">
-          <h2 id="pd-fig-h">도판 · 구조</h2>
-          <p>그림을 누르면 원본 크기로 확대해 자세히 볼 수 있습니다.</p>
-        </header>
+        <h2 class="sec-title" id="pd-fig-h">도판</h2>
         ${figureGalleryHtml(figures)}
         ${diagrams}
       </section>` : ""}
 
-      <section class="pd-section pd-tech" aria-labelledby="pd-tech-h">
-        <header class="pd-sec-head">
-          <h2 id="pd-tech-h">기술 상세</h2>
-          <p>연구·구현 관점에서 실제로 한 일과 사용한 기술입니다.</p>
-        </header>
-        <div class="tech-grid">
-          <ol class="tech-list">
-            ${(p.highlights || []).map((h) => `<li class="reveal">${escapeHtml(h)}</li>`).join("")}
-          </ol>
-          <div class="tech-stack">
-            <p class="aside-label">Stack</p>
-            <div class="tag-row">${tagsHtml(p.stack)}</div>
+      <section class="pd-section" aria-labelledby="pd-tech-h">
+        <details class="more">
+          <summary id="pd-tech-h">기술 상세 · 원문 설명</summary>
+          <div class="more-body">
+            <p class="more-row"><span class="block-label">원제</span><span>${escapeHtml(p.title)}</span></p>
+            <p class="more-row"><span class="block-label">요약</span><span>${escapeHtml(p.summary)}</span></p>
+            ${story.oneLiner ? `<p class="more-row"><span class="block-label">한 줄 소개</span><span>${escapeHtml(story.oneLiner)}</span></p>` : ""}
+            ${(p.highlights || []).length ? `<ul class="dash-list">${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : ""}
+            ${story.takeaway ? `<p class="more-row"><span class="block-label">정리</span><span>${escapeHtml(story.takeaway)}</span></p>` : ""}
+            ${(p.stack || []).length ? `<p class="more-row"><span class="block-label">기술</span><span>${p.stack.map(escapeHtml).join(", ")}</span></p>` : ""}
           </div>
-        </div>
+        </details>
       </section>
 
+      ${relLogs.length ? `
       <section class="pd-section" aria-labelledby="pd-log-h">
-        <header class="pd-sec-head pd-sec-head-row">
-          <h2 id="pd-log-h">연결된 작업 기록 <span class="count mono tabular">${relLogs.length}</span></h2>
-          <a href="#/logs" class="text-link">날짜별 기록 전체</a>
-        </header>
-        ${relLogs.length
-          ? `<ol class="entries">${relLogs.map((log) => entryHtml(log, { showDateLink: true, searchable: false })).join("")}</ol>`
-          : `<div class="empty-state"><p>아직 이 프로젝트와 연결된 작업 기록이 없습니다. 작업 일지의 <code>projectIds</code>에 <code>${escapeHtml(p.id)}</code>를 넣으면 여기에 자동으로 모입니다.</p></div>`}
-      </section>
+        <h2 class="sec-title" id="pd-log-h">관련 기록 <span class="count tabular">${relLogs.length}</span></h2>
+        ${relatedLogRowsHtml(relLogs)}
+      </section>` : ""}
 
       <nav class="pager" aria-label="이전·다음 프로젝트">
         ${prevP ? pagerCardHtml(prevP, "prev") : `<span class="pager-spacer"></span>`}
         ${nextP ? pagerCardHtml(nextP, "next") : `<span class="pager-spacer"></span>`}
       </nav>
-      <p class="pager-back"><a href="#/projects" class="btn btn-line">${ICONS.back} 프로젝트 목록</a></p>
     `;
   }
 
   function pagerCardHtml(p, dir) {
+    const c = projectCopy(p);
     return `
-      <a class="pager-card pager-${dir}" href="${projectHref(p)}"${toneAttr(p)}>
-        <span class="pager-dir">${dir === "prev" ? `${ICONS.back} 이전 프로젝트` : `다음 프로젝트 ${ICONS.next}`}</span>
-        <strong>${escapeHtml(p.title)}</strong>
-        ${p.story?.oneLiner ? `<span class="pager-hook">${escapeHtml(p.story.oneLiner)}</span>` : ""}
+      <a class="pager-card pager-${dir}" href="${projectHref(p)}">
+        <span class="pager-dir">${dir === "prev" ? `${ICONS.back} 이전` : `다음 ${ICONS.next}`}</span>
+        <strong>${escapeHtml(c.name)}</strong>
+        <span class="pager-sub">${escapeHtml(c.subject)}</span>
       </a>`;
   }
 
   // --- CV ---
   function cvRow(period, title, org, detail) {
     return `
-      <div class="cv-row reveal">
-        <span class="cv-period mono tabular">${escapeHtml(period)}</span>
+      <div class="cv-row">
+        <span class="cv-period tabular">${escapeHtml(period)}</span>
         <div>
           <span class="cv-title">${escapeHtml(title)}</span>
           <span class="cv-org">${escapeHtml(org)}</span>
@@ -1176,60 +1033,76 @@
     $("cv-experience").innerHTML = experience.map((x) => cvRow(x.period, x.role, x.org, x.detail)).join("");
   }
 
-  // --- Daily Logs Index & Single Day Blog Page ---
+  // --- Daily Logs Index & Single Day Page ---
   function logMatches(log) {
     if (state.logCategory !== ALL && log.category !== state.logCategory) return false;
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return true;
-    return [log.date, log.title, log.summary, log.category, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
+    const c = logCopy(log);
+    const d = dayCopy(log.date);
+    const projNames = (log.projectIds || []).map((id) => projectById[id]).filter(Boolean).map((p) => projectCopy(p).name);
+    return [log.date, c.title, c.change, c.result, d.title, ...d.changes, ...projNames, log.title, log.summary, log.category, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
       .join(" ")
       .toLowerCase()
       .includes(q);
   }
 
-  function projectChipsHtml(projectIds) {
-    const chips = (projectIds || [])
-      .map((id) => projectById[id])
-      .filter(Boolean)
-      .map((p) => `<a class="chip"${toneAttr(p)} href="${projectHref(p)}"><span class="chip-dot" aria-hidden="true"></span>${escapeHtml(shortName(p))}</a>`);
-    return chips.length ? `<div class="chip-row">${chips.join("")}</div>` : "";
+  function projectLinksHtml(projectIds) {
+    const items = (projectIds || []).map((id) => projectById[id]).filter(Boolean);
+    return items.length
+      ? `<span class="entry-projects">${items.map((p) => `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>`).join("")}</span>`
+      : "";
   }
 
-  function entryHtml(log, { showDateLink = false, searchable = true } = {}) {
-    const fmt = searchable ? markText : escapeHtml;
+  function rawLogHtml(log) {
     return `
-      <li class="entry reveal" id="${escapeHtml(log.id)}">
+      <details class="more">
+        <summary>원문 기록</summary>
+        <div class="more-body">
+          <p class="raw-title">${escapeHtml(log.title)}</p>
+          <p>${escapeHtml(log.summary)}</p>
+          ${(log.done || []).length ? `<ul class="dash-list">${log.done.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>` : ""}
+          ${log.learned ? `<p class="more-row"><span class="block-label">배운 점</span><span>${escapeHtml(log.learned)}</span></p>` : ""}
+          ${log.next ? `<p class="more-row"><span class="block-label">다음</span><span>${escapeHtml(log.next)}</span></p>` : ""}
+          ${(log.tags || []).length ? `<p class="more-row"><span class="block-label">태그</span><span>${log.tags.map(escapeHtml).join(", ")}</span></p>` : ""}
+        </div>
+      </details>`;
+  }
+
+  // Compact row for the index: work name + key change.
+  function entryRowHtml(log) {
+    const c = logCopy(log);
+    return `
+      <li class="entry-row">
+        <a href="#/day/${encodeURIComponent(log.date)}#${encodeURIComponent(log.id)}">
+          <span class="entry-title">${markText(c.title)}</span>
+          ${c.change ? `<span class="entry-change">${markText(c.change)}</span>` : ""}
+        </a>
+      </li>`;
+  }
+
+  // Full entry for the day page: change → decision/result → original.
+  function entryHtml(log) {
+    const c = logCopy(log);
+    return `
+      <li class="entry" id="${escapeHtml(log.id)}">
         <article aria-labelledby="${escapeHtml(log.id)}-title">
-          <p class="entry-meta">
-            <span class="entry-cat">${fmt(log.category)}</span>
-            ${showDateLink ? `<a class="entry-date-link mono tabular" href="#/day/${encodeURIComponent(log.date)}">${escapeHtml(log.date)} 기록 페이지</a>` : ""}
-          </p>
-          <h3 class="entry-title" id="${escapeHtml(log.id)}-title">${fmt(log.title)}</h3>
-          <p class="entry-summary">${fmt(log.summary)}</p>
-          ${(log.done || []).length
-            ? `<ul class="done-list" aria-label="한 일">${log.done.map((d) => `<li>${ICONS.check}<span>${fmt(d)}</span></li>`).join("")}</ul>`
-            : ""}
-          ${log.learned ? `<div class="learned"><p class="learned-label">배운 점</p><p>${fmt(log.learned)}</p></div>` : ""}
-          ${log.next ? `<p class="next-note">${ICONS.next}<span><strong>다음</strong>${fmt(log.next)}</span></p>` : ""}
-          ${projectChipsHtml(log.projectIds)}
-          <div class="tag-row">${tagsHtml(log.tags, { prefix: "#", searchable })}</div>
+          <h3 class="entry-title" id="${escapeHtml(log.id)}-title">${escapeHtml(c.title)}</h3>
+          <dl class="story story-tight">
+            ${c.change ? `<div><dt>변경</dt><dd>${escapeHtml(c.change)}</dd></div>` : ""}
+            ${c.result ? `<div><dt>결정 · 결과</dt><dd>${escapeHtml(c.result)}</dd></div>` : ""}
+          </dl>
+          ${rawLogHtml(log)}
         </article>
       </li>`;
   }
 
   function renderDateJumpList() {
-    const dates = uniqueDates();
     const box = $("date-jump-list");
     if (!box) return;
     box.innerHTML = `
-      <p class="aside-label">날짜별 페이지</p>
-      <div class="date-jump-links">
-        ${dates.map((d) => {
-          const cnt = data.logs.filter((l) => l.date === d).length;
-          const hasArt = Boolean((data.dailyArticles || {})[d]);
-          return `<a class="date-jump-item" href="#/day/${encodeURIComponent(d)}"><span class="mono tabular">${escapeHtml(d)}</span><span class="f-count">${cnt}건${hasArt ? " · 글" : ""}</span></a>`;
-        }).join("")}
-      </div>`;
+      <p class="aside-label">날짜</p>
+      <ul>${uniqueDates().map((d) => `<li><a href="#/day/${encodeURIComponent(d)}"><span class="tabular">${escapeHtml(d)}</span><span class="f-count tabular">${data.logs.filter((l) => l.date === d).length}</span></a></li>`).join("")}</ul>`;
   }
 
   function renderLogs() {
@@ -1237,15 +1110,15 @@
     const total = data.logs.length;
     const filtered = data.logs.filter(logMatches);
     const narrowed = state.searchQuery.trim() || state.logCategory !== ALL;
+    const days = new Set(data.logs.map((l) => l.date)).size;
 
-    $("log-count").textContent = narrowed ? `${filtered.length}건 표시 · 전체 ${total}건` : `전체 ${total}건`;
+    $("log-count").textContent = narrowed ? `${filtered.length}건 표시 · 전체 ${total}건` : `${days}일 · ${total}건`;
 
     if (!filtered.length) {
       const q = state.searchQuery.trim();
       timeline.innerHTML = `
         <div class="empty-state">
-          <p>${q ? `<strong>“${escapeHtml(q)}”</strong>에 맞는 작업 일지가 없습니다.` : "이 분류에는 아직 작업 일지가 없습니다."}
-          다른 키워드로 검색하거나 조건을 초기화해 보세요.</p>
+          <p>${q ? `“${escapeHtml(q)}” 검색 결과 없음` : "해당 분류의 기록 없음"}</p>
           <button type="button" class="btn btn-line" id="log-reset">검색·필터 초기화</button>
         </div>`;
       return;
@@ -1258,25 +1131,19 @@
       else groups.push({ date: log.date, items: [log] });
     });
 
-    timeline.innerHTML = groups
-      .map((g) => {
-        const meta = formatDayMeta(g.date);
-        const art = (data.dailyArticles || {})[g.date];
-        const hasArt = Boolean(art);
-        const hasDiag = Boolean(art?.diagrams?.length);
-        return `
-          <section class="day" aria-labelledby="day-${escapeHtml(g.date)}">
-            <header class="day-head">
-              <h2 class="day-date" id="day-${escapeHtml(g.date)}">
-                <a href="#/day/${encodeURIComponent(g.date)}"><time datetime="${escapeHtml(g.date)}">${escapeHtml(meta.shortLabel || g.date)}</time></a>
-                <span class="day-sub mono tabular">${escapeHtml(meta.sub)}</span>
-              </h2>
-              <a class="btn btn-line btn-sm" href="#/day/${encodeURIComponent(g.date)}">${hasDiag ? "블로그·다이어그램 페이지" : hasArt ? "블로그 페이지" : "이날 페이지"} ${ICONS.next}</a>
-            </header>
-            <ol class="entries">${g.items.map((l) => entryHtml(l, { searchable: true })).join("")}</ol>
-          </section>`;
-      })
-      .join("");
+    timeline.innerHTML = groups.map((g) => {
+      const meta = formatDayMeta(g.date);
+      const d = dayCopy(g.date);
+      return `
+        <section class="day" aria-labelledby="day-${escapeHtml(g.date)}">
+          <header class="day-head">
+            <p class="day-date"><time class="tabular" datetime="${escapeHtml(g.date)}">${escapeHtml(g.date)}</time><span>${escapeHtml(meta.weekday)}</span></p>
+            <h2 class="day-title" id="day-${escapeHtml(g.date)}"><a href="#/day/${encodeURIComponent(g.date)}">${markText(d.title)}</a></h2>
+            ${d.changes.length ? `<p class="day-changes">${d.changes.map((x) => markText(x)).join(" · ")}</p>` : ""}
+          </header>
+          <ol class="entry-rows">${g.items.map(entryRowHtml).join("")}</ol>
+        </section>`;
+    }).join("");
   }
 
   function renderDayDetail(dateStr) {
@@ -1289,82 +1156,78 @@
     if (!dayLogs.length && !article) {
       rootEl.innerHTML = `
         <div class="empty-state">
-          <p><strong>${escapeHtml(dateStr)}</strong> 날짜의 기록이 없습니다. 날짜 목록에서 기록이 있는 날을 골라 주세요.</p>
-          <a href="#/logs" class="btn btn-line">날짜별 목록으로</a>
+          <p>${escapeHtml(dateStr)} 기록 없음</p>
+          <a href="#/logs" class="btn btn-line">날짜별 기록</a>
         </div>`;
       return;
     }
 
     const meta = formatDayMeta(dateStr);
+    const d = dayCopy(dateStr);
     const newerDate = idx > 0 ? dates[idx - 1] : null;
     const olderDate = idx >= 0 && idx < dates.length - 1 ? dates[idx + 1] : null;
     const figures = figureGalleryHtml(article?.figures);
     const diagrams = diagramStackHtml(article?.diagrams);
-    const relProjIds = [...new Set(dayLogs.flatMap((l) => l.projectIds || []))];
-    const relProjects = relProjIds.map((id) => projectById[id]).filter(Boolean);
+
+    // Group by the log's primary project so each project reads as one block.
+    const groups = [];
+    dayLogs.forEach((l) => {
+      const pid = (l.projectIds || [])[0] || "";
+      let g = groups.find((x) => x.pid === pid);
+      if (!g) groups.push((g = { pid, items: [] }));
+      g.items.push(l);
+    });
 
     rootEl.innerHTML = `
       <nav class="breadcrumb" aria-label="현재 위치">
-        <a href="#/home">홈</a>
-        <span aria-hidden="true">/</span>
         <a href="#/logs">날짜별 기록</a>
         <span aria-hidden="true">/</span>
-        <span class="mono tabular" aria-current="page">${escapeHtml(dateStr)}</span>
+        <span class="tabular" aria-current="page">${escapeHtml(dateStr)}</span>
       </nav>
 
-      <header class="pd-hero day-hero">
-        <span class="pd-band" aria-hidden="true"></span>
-        ${bannerMotifSvg()}
-        <div class="pd-hero-copy">
-          <div class="pd-meta">
-            <time class="status status-pub mono tabular" datetime="${escapeHtml(dateStr)}">${escapeHtml(meta.sub)}</time>
-            <span class="status">세부 기록 ${dayLogs.length}건</span>
-          </div>
-          <h1 class="pd-title">${escapeHtml(article ? article.title : dayLogs[0].title)}</h1>
-          <p class="pd-summary pd-summary-lg">${escapeHtml(article ? article.lead : dayLogs[0].summary)}</p>
-        </div>
-        ${article && article.kpis ? `
-          <dl class="kpi-row kpi-row-4">${article.kpis.map((k) => `
-            <div class="kpi"><dt class="kpi-label">${escapeHtml(k.label)}</dt><dd><span class="kpi-value kpi-value-sm">${escapeHtml(k.value)}</span></dd></div>`).join("")}
-          </dl>` : ""}
+      <header class="day-page-head">
+        <p class="day-date"><time class="tabular" datetime="${escapeHtml(dateStr)}">${escapeHtml(meta.label)}</time><span>${escapeHtml(meta.weekday)}</span></p>
+        <h1 class="pd-title pd-title-md">${escapeHtml(d.title)}</h1>
+        ${d.changes.length ? `
+        <section aria-labelledby="day-key-h">
+          <h2 class="block-label" id="day-key-h">핵심 변화</h2>
+          <ul class="key-changes">${d.changes.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+        </section>` : ""}
       </header>
 
+      ${groups.map((g) => {
+        const p = projectById[g.pid];
+        return `
+        <section class="pd-section day-project" aria-labelledby="day-p-${escapeHtml(g.pid || "etc")}">
+          <h2 class="sec-title" id="day-p-${escapeHtml(g.pid || "etc")}">${p ? `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>` : "기타"} <span class="count tabular">${g.items.length}</span></h2>
+          <ol class="entries">${g.items.map(entryHtml).join("")}</ol>
+        </section>`;
+      }).join("")}
+
       ${figures ? `
-        <section class="pd-section" aria-labelledby="day-fig-h">
-          <header class="pd-sec-head"><h2 id="day-fig-h">이날의 주요 도판</h2><p>그림을 누르면 원본 크기로 확대해 자세히 볼 수 있습니다.</p></header>
-          ${figures}
-        </section>` : ""}
+      <section class="pd-section" aria-labelledby="day-fig-h">
+        <h2 class="sec-title" id="day-fig-h">도판</h2>
+        ${figures}
+      </section>` : ""}
 
-      ${diagrams ? `
-        <section class="pd-section" aria-labelledby="day-diag-h">
-          <header class="pd-sec-head"><h2 id="day-diag-h">이날의 구조 &amp; 흐름</h2><p>그날 만든 시스템과 정리한 구조를 다이어그램으로 남겼습니다.</p></header>
-          ${diagrams}
-        </section>` : ""}
-
-      ${article && (article.insights || []).length ? `
-        <section class="pd-section" aria-labelledby="day-ins-h">
-          <header class="pd-sec-head"><h2 id="day-ins-h">핵심 인사이트</h2></header>
-          <div class="insight-grid">
-            ${article.insights.map((ins, i) => `<div class="insight reveal" style="--d:${i * 70}ms"><h3>${escapeHtml(ins.title)}</h3><p>${escapeHtml(ins.body)}</p></div>`).join("")}
+      ${article ? `
+      <section class="pd-section" aria-labelledby="day-raw-h">
+        <details class="more">
+          <summary id="day-raw-h">원문 글 · 수치 · 구조도</summary>
+          <div class="more-body">
+            <p class="raw-title">${escapeHtml(article.title)}</p>
+            <p>${escapeHtml(article.lead)}</p>
+            ${(article.kpis || []).length ? rawMetricsHtml(article.kpis.map((k) => ({ label: k.label, value: k.value }))) : ""}
+            ${(article.insights || []).map((ins) => `<div class="raw-insight"><p class="raw-title">${escapeHtml(ins.title)}</p><p>${escapeHtml(ins.body)}</p></div>`).join("")}
+            ${diagrams}
           </div>
-        </section>` : ""}
-
-      ${relProjects.length ? `
-        <section class="pd-section" aria-labelledby="day-proj-h">
-          <header class="pd-sec-head"><h2 id="day-proj-h">이날 작업한 프로젝트</h2></header>
-          <div class="pcard-grid pcard-grid-3">${relProjects.map((p, i) => projectCardHtml(p, { compact: true, index: i })).join("")}</div>
-        </section>` : ""}
-
-      <section class="pd-section" aria-labelledby="day-log-h">
-        <header class="pd-sec-head"><h2 id="day-log-h">상세 작업 로그 <span class="count mono tabular">${dayLogs.length}</span></h2></header>
-        <ol class="entries">${dayLogs.map((l) => entryHtml(l, { searchable: false })).join("")}</ol>
-      </section>
+        </details>
+      </section>` : diagrams ? `<section class="pd-section">${diagrams}</section>` : ""}
 
       <nav class="pager pager-dates" aria-label="이전·다음 날짜">
-        ${olderDate ? `<a class="pager-card pager-prev" href="#/day/${encodeURIComponent(olderDate)}"><span class="pager-dir">${ICONS.back} 이전 날짜</span><strong class="mono tabular">${escapeHtml(olderDate)}</strong></a>` : `<span class="pager-spacer"></span>`}
-        ${newerDate ? `<a class="pager-card pager-next" href="#/day/${encodeURIComponent(newerDate)}"><span class="pager-dir">다음 날짜 ${ICONS.next}</span><strong class="mono tabular">${escapeHtml(newerDate)}</strong></a>` : `<span class="pager-spacer"></span>`}
+        ${olderDate ? `<a class="pager-card pager-prev" href="#/day/${encodeURIComponent(olderDate)}"><span class="pager-dir">${ICONS.back} 이전 날짜</span><strong class="tabular">${escapeHtml(olderDate)}</strong><span class="pager-sub">${escapeHtml(dayCopy(olderDate).title)}</span></a>` : `<span class="pager-spacer"></span>`}
+        ${newerDate ? `<a class="pager-card pager-next" href="#/day/${encodeURIComponent(newerDate)}"><span class="pager-dir">다음 날짜 ${ICONS.next}</span><strong class="tabular">${escapeHtml(newerDate)}</strong><span class="pager-sub">${escapeHtml(dayCopy(newerDate).title)}</span></a>` : `<span class="pager-spacer"></span>`}
       </nav>
-      <p class="pager-back"><a href="#/logs" class="btn btn-line">${ICONS.back} 전체 날짜 목록</a></p>
     `;
   }
 
@@ -1519,249 +1382,340 @@
     nodes.forEach((n) => revealObserver.observe(n));
   }
 
-  // --- Reading progress + header state ---
+  // --- Header state ---
   function setupScrollChrome() {
     const header = $("site-header");
-    const bar = $("read-progress-bar");
     let ticking = false;
     const update = () => {
       ticking = false;
-      const y = window.scrollY;
-      header.classList.toggle("is-scrolled", y > 8);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
     };
-    const onScroll = () => {
+    window.addEventListener("scroll", () => {
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(update);
       }
-    };
+    }, { passive: true });
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
     return update;
   }
 
-  // --- Hero kinetic acoustic field ---
-  // The pointer acts as a speaker: its wavefronts travel to the sculpture's sensor,
-  // which answers with an estimated Direction-of-Arrival ray (a nod to SODA).
-  function setupHeroWaves() {
-    const hero = $("hero");
-    const canvas = $("hero-waves");
-    const art = $("hero-art");
-    const frame = art ? art.parentElement : null;
-    const readout = $("doa-readout");
-    if (!hero || !canvas || !art || !canvas.getContext) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  // --- SODA scene: speaker orientation (DOV) and direction of arrival (DOA) at once ---
+  // DOV is the direction the speaker faces (speaker frame): drawn as directional wavefronts.
+  // DOA is the direction of the source seen from the mic array (array frame): drawn as a needle.
+  // The loop isolates each variable: a head turn changes DOV only; an arc walk around the
+  // array with a fixed facing changes DOA only. Pointer, touch and keyboard drive both.
+  function setupSodaScene() {
+    const svgEl = $("soda-scene");
+    const frame = $("soda-frame");
+    const phaseEl = $("soda-phase");
+    const toggle = $("soda-toggle");
+    if (!svgEl || !frame) return null;
 
-    const ART_W = 1344;
-    const ART_H = 756;
-    const SENSOR = { x: 1080, y: 560 };
-    const PERIOD = 4600;
-    const RINGS = 4;
+    const copy = ed.hero || {};
+    const phases = copy.phases || { turn: "머리 회전 · 발화 방향만 변화", move: "원호 이동 · 도래 방향만 변화", manual: "직접 조작" };
+    const NS = "http://www.w3.org/2000/svg";
+    const D2R = Math.PI / 180;
+    const ARRAY = { x: 432, y: 300 };
+    const BOUNDS = { x0: 176, x1: 606, y0: 84, y1: 372 };
+    const BASE = { theta: -150, phi: 8, dist: 212 };
+    const PERIOD = 12;
+    const WAVE_MAX = 184;
+    const WAVE_N = 6;
+    const WAVE_SPAN = 40;
 
-    let w = 0, h = 0;
-    let base = { x: 0, y: 0 };
-    let origin = { x: 0, y: 0 };
-    let pointer = null;
-    let speaker = null;
-    let par = { x: 0, y: 0 };
-    let parTarget = { x: 0, y: 0 };
-    let inView = true;
+    const el = (tag, attrs, parent) => {
+      const n = document.createElementNS(NS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+      (parent || svgEl).appendChild(n);
+      return n;
+    };
+    const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * D2R), cy + r * Math.sin(deg * D2R)];
+    const norm = (deg) => ((deg % 360) + 540) % 360 - 180;
+    const f1 = (n) => n.toFixed(1);
+
+    // Static floor: range rings around the array, reference axis.
+    const floor = el("g", { class: "s-floor", "aria-hidden": "true" });
+    [120, 210, 300].forEach((r) => el("circle", { cx: ARRAY.x, cy: ARRAY.y, r }, floor));
+    el("line", { x1: ARRAY.x + 64, y1: ARRAY.y, x2: ARRAY.x + 168, y2: ARRAY.y, class: "s-axis" }, floor);
+
+    const waves = el("g", { class: "s-waves", "aria-hidden": "true" });
+    const wavePaths = Array.from({ length: WAVE_N }, () => el("path", {}, waves));
+
+    // DOA layer
+    const doa = el("g", { class: "s-doa", "aria-hidden": "true" });
+    const doaRay = el("line", { class: "s-doa-ray" }, doa);
+    const doaArc = el("path", { class: "s-doa-arc" }, doa);
+    const ring = el("g", { class: "s-ring" }, doa);
+    el("circle", { cx: ARRAY.x, cy: ARRAY.y, r: 60 }, ring);
+    for (let a = 0; a < 360; a += 15) {
+      const long = a % 90 === 0;
+      const [x1, y1] = pol(ARRAY.x, ARRAY.y, 60, a);
+      const [x2, y2] = pol(ARRAY.x, ARRAY.y, long ? 51 : 55, a);
+      el("line", { x1: f1(x1), y1: f1(y1), x2: f1(x2), y2: f1(y2), class: long ? "is-long" : "" }, ring);
+    }
+    const needle = el("g", { class: "s-needle" }, doa);
+    el("line", { x1: 0, y1: 0, x2: 68, y2: 0 }, needle);
+    el("path", { d: "M78 0 L64 -7 L64 7 Z" }, needle);
+    const doaLabel = el("text", { class: "s-label s-label-doa", "text-anchor": "middle" }, doa);
+    doaLabel.textContent = "DOA";
+
+    // Mic array (4 channels)
+    const arr = el("g", { class: "s-array", "aria-hidden": "true", transform: `translate(${ARRAY.x} ${ARRAY.y})` });
+    el("rect", { x: -18, y: -18, width: 36, height: 36, rx: 9 }, arr);
+    [[-8.5, -8.5], [8.5, -8.5], [-8.5, 8.5], [8.5, 8.5]].forEach(([x, y]) => el("circle", { cx: x, cy: y, r: 3.2, class: "s-mic" }, arr));
+
+    // Speaker
+    const spk = el("g", { class: "s-speaker", tabindex: "0", role: "slider", "aria-label": "화자 위치 · 마이크 배열 주위 이동", "aria-valuemin": "-180", "aria-valuemax": "180" });
+    el("circle", { r: 42, class: "s-hit" }, spk);
+    el("circle", { r: 38, class: "s-focus" }, spk);
+    const body = el("g", {}, spk);
+    el("ellipse", { cx: -3, cy: 0, rx: 15, ry: 27, class: "s-body" }, body);
+    el("circle", { cx: 2, cy: 0, r: 13.5, class: "s-head" }, body);
+    el("path", { d: "M14.5 -4.6 L21.5 0 L14.5 4.6 Z", class: "s-nose" }, body);
+
+    const dov = el("g", { class: "s-dov" });
+    const dovArrow = el("g", { "aria-hidden": "true" }, dov);
+    el("line", { x1: 24, y1: 0, x2: 62, y2: 0 }, dovArrow);
+    el("path", { d: "M71 0 L58 -6.5 L58 6.5 Z" }, dovArrow);
+    const handle = el("g", { class: "s-handle", tabindex: "0", role: "slider", "aria-label": "화자 발화 방향 회전", "aria-valuemin": "-180", "aria-valuemax": "180" }, dov);
+    el("circle", { r: 30, class: "s-hit" }, handle);
+    el("circle", { r: 17, class: "s-focus" }, handle);
+    el("circle", { r: 9, class: "s-knob" }, handle);
+    const dovLabel = el("text", { class: "s-label s-label-dov", "text-anchor": "middle", "aria-hidden": "true" });
+    dovLabel.textContent = "DOV";
+
+    const st = { theta: BASE.theta, phi: BASE.phi, dist: BASE.dist, t: 0, auto: true, playing: !prefersReducedMotion(), phase: "" };
     let raf = 0;
-    let colors = { ink: "11,27,59", accent: "29,78,216" };
-    let lastReadout = "";
-    let frameCount = 0;
+    let last = 0;
+    let visible = true;
 
-    function readColors() {
-      const cs = getComputedStyle(root);
-      colors = {
-        ink: cs.getPropertyValue("--wave-ink").trim() || "11,27,59",
-        accent: cs.getPropertyValue("--wave-accent").trim() || "29,78,216"
-      };
+    const speakerPos = () => pol(ARRAY.x, ARRAY.y, st.dist, st.theta);
+    const DIRS = ["오른쪽", "오른쪽 아래", "아래", "왼쪽 아래", "왼쪽", "왼쪽 위", "위", "오른쪽 위"];
+    const dirWord = (deg) => DIRS[((Math.round(((deg % 360) + 360) % 360 / 45)) % 8)];
+
+    function setPhase(text) {
+      if (st.phase === text) return;
+      st.phase = text;
+      phaseEl.textContent = text;
+      phaseEl.classList.toggle("is-on", Boolean(text));
     }
 
-    function objectPos() {
-      const cs = getComputedStyle(art);
-      const parts = cs.objectPosition.split(" ");
-      const pct = (v, fallback) => (v && v.endsWith("%") ? parseFloat(v) / 100 : fallback);
-      return { x: pct(parts[0], 0.5), y: pct(parts[1], 0.5) };
+    function draw(time) {
+      const [sx, sy] = speakerPos();
+      spk.setAttribute("transform", `translate(${f1(sx)} ${f1(sy)})`);
+      body.setAttribute("transform", `rotate(${f1(st.phi)})`);
+      dov.setAttribute("transform", `translate(${f1(sx)} ${f1(sy)}) rotate(${f1(st.phi)})`);
+      handle.setAttribute("transform", "translate(86 0)");
+      const [lx, ly] = pol(sx, sy, 92, st.phi + (norm(st.phi - st.theta) > 0 ? -22 : 22));
+      dovLabel.setAttribute("x", f1(lx));
+      dovLabel.setAttribute("y", f1(ly + 4));
+
+      // DOA: needle from the array toward the source, arc from the reference axis.
+      needle.setAttribute("transform", `translate(${ARRAY.x} ${ARRAY.y}) rotate(${f1(st.theta)})`);
+      const [rx1, ry1] = pol(ARRAY.x, ARRAY.y, 82, st.theta);
+      const [rx2, ry2] = pol(ARRAY.x, ARRAY.y, st.dist - 40, st.theta);
+      doaRay.setAttribute("x1", f1(rx1)); doaRay.setAttribute("y1", f1(ry1));
+      doaRay.setAttribute("x2", f1(rx2)); doaRay.setAttribute("y2", f1(ry2));
+      const th = norm(st.theta);
+      const [ax0, ay0] = pol(ARRAY.x, ARRAY.y, 38, 0);
+      const [ax1, ay1] = pol(ARRAY.x, ARRAY.y, 38, th);
+      doaArc.setAttribute("d", `M${f1(ax0)} ${f1(ay0)} A38 38 0 0 ${th >= 0 ? 1 : 0} ${f1(ax1)} ${f1(ay1)}`);
+      const [tx, ty] = pol(ARRAY.x, ARRAY.y, 100, st.theta + (norm(st.theta - st.phi) > 0 ? 14 : -14));
+      doaLabel.setAttribute("x", f1(tx));
+      doaLabel.setAttribute("y", f1(ty + 4));
+
+      // DOV: wavefronts leave the mouth and spread in the facing direction only.
+      const [mx, my] = pol(sx, sy, 18, st.phi);
+      const moving = st.playing && !prefersReducedMotion();
+      wavePaths.forEach((path, i) => {
+        const r = moving
+          ? ((time * 0.066 + (i * WAVE_MAX) / WAVE_N) % WAVE_MAX) + 18
+          : 40 + i * 28;
+        const life = moving ? (r - 18) / WAVE_MAX : i / WAVE_N;
+        const fadeIn = moving ? Math.min(1, (r - 18) / 22) : 1;
+        const op = Math.max(0, fadeIn * Math.pow(1 - life, 1.35));
+        const span = WAVE_SPAN + life * 8;
+        const [x1, y1] = pol(mx, my, r, st.phi - span);
+        const [x2, y2] = pol(mx, my, r, st.phi + span);
+        path.setAttribute("d", `M${f1(x1)} ${f1(y1)} A${f1(r)} ${f1(r)} 0 0 1 ${f1(x2)} ${f1(y2)}`);
+        path.setAttribute("opacity", op.toFixed(3));
+      });
+
+      spk.setAttribute("aria-valuenow", String(Math.round(th)));
+      spk.setAttribute("aria-valuetext", `마이크 배열의 ${dirWord(st.theta)}`);
+      const facing = Math.abs(norm(st.phi - (st.theta + 180))) < 20;
+      handle.setAttribute("aria-valuenow", String(Math.round(norm(st.phi))));
+      handle.setAttribute("aria-valuetext", facing ? "마이크 배열을 향함" : `${dirWord(st.phi)} 방향`);
     }
 
-    function layout() {
-      const hr = hero.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = hr.width;
-      h = hr.height;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // object-fit: cover math against the untransformed frame box
-      const fr = (frame || art).getBoundingClientRect();
-      const s = Math.max(fr.width / ART_W, fr.height / ART_H);
-      const pos = objectPos();
-      const ox = (fr.width - ART_W * s) * pos.x;
-      const oy = (fr.height - ART_H * s) * pos.y;
-      base = { x: fr.left - hr.left + ox + SENSOR.x * s, y: fr.top - hr.top + oy + SENSOR.y * s, cx: fr.left - hr.left + fr.width / 2, cy: fr.top - hr.top + fr.height / 2 };
-      if (!speaker) speaker = idleTarget(performance.now());
-    }
-
-    function idleTarget(t) {
-      const narrow = w < 768;
-      return {
-        x: w * (narrow ? 0.3 : 0.4) + Math.sin(t * 0.00021) * w * (narrow ? 0.16 : 0.12),
-        y: h * (narrow ? 0.62 : 0.3) + Math.cos(t * 0.00029) * h * 0.12
-      };
-    }
-
-    const ART_SCALE = 1.035;
-    function currentOrigin() {
-      return {
-        x: base.cx + (base.x - base.cx) * ART_SCALE + par.x,
-        y: base.cy + (base.y - base.cy) * ART_SCALE + par.y
-      };
-    }
-
-    function draw(t, animate) {
-      ctx.clearRect(0, 0, w, h);
-      origin = currentOrigin();
-      const target = pointer || idleTarget(t);
-      if (animate) {
-        speaker.x += (target.x - speaker.x) * 0.075;
-        speaker.y += (target.y - speaker.y) * 0.075;
+    // Choreography: hold → head turn (DOV only) → hold → arc walk (DOA only) → hold.
+    const swing = (k) => Math.sin(Math.PI * 2 * k) * Math.sin(Math.PI * k);
+    function choreograph(t) {
+      const u = t % PERIOD;
+      if (u < 1) {
+        setPhase("");
+      } else if (u < 4.6) {
+        const k = (u - 1) / 3.6;
+        st.phi = BASE.phi + 64 * swing(k);
+        st.theta = BASE.theta;
+        setPhase(phases.turn);
+      } else if (u < 5.6) {
+        st.phi = BASE.phi;
+        setPhase("");
+      } else if (u < 10.4) {
+        const k = (u - 5.6) / 4.8;
+        st.theta = BASE.theta + 46 * swing(k);
+        st.phi = BASE.phi;
+        setPhase(phases.move);
       } else {
-        speaker = { x: target.x, y: target.y };
-      }
-      const dx = origin.x - speaker.x;
-      const dy = origin.y - speaker.y;
-      const dist = Math.hypot(dx, dy);
-      const reach = Math.max(dist * 1.08, 160);
-
-      // Wavefronts expanding from the speaker
-      for (let i = 0; i < RINGS; i++) {
-        const phase = animate ? ((t / PERIOD + i / RINGS) % 1) : (i + 0.5) / RINGS;
-        const r = 10 + phase * reach;
-        const a = Math.pow(1 - phase, 1.6) * 0.26;
-        ctx.beginPath();
-        ctx.arc(speaker.x, speaker.y, r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${colors.ink},${a.toFixed(3)})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      // Estimated DOA ray from sensor to speaker
-      const ang = Math.atan2(-dy, -dx);
-      const inset = 26;
-      ctx.save();
-      ctx.setLineDash([2, 7]);
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(origin.x + Math.cos(ang) * inset, origin.y + Math.sin(ang) * inset);
-      ctx.lineTo(speaker.x - Math.cos(ang) * 12, speaker.y - Math.sin(ang) * 12);
-      ctx.strokeStyle = `rgba(${colors.accent},0.75)`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
-
-      // angle sweep at the sensor (0° = facing right, counter-clockwise positive)
-      let deg = (-ang * 180) / Math.PI;
-      if (deg < 0) deg += 360;
-      ctx.beginPath();
-      ctx.arc(origin.x, origin.y, inset + 10, 0, ang, ang > 0 ? false : true);
-      ctx.strokeStyle = `rgba(${colors.accent},0.55)`;
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
-
-      // speaker marker
-      ctx.beginPath();
-      ctx.arc(speaker.x, speaker.y, 9, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${colors.accent},0.14)`;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(speaker.x, speaker.y, 3.6, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${colors.accent},0.95)`;
-      ctx.fill();
-
-      if (readout && (frameCount++ % 4 === 0 || !animate)) {
-        const label = `DOA ${String(Math.round(deg)).padStart(3, "0")}°`;
-        if (label !== lastReadout) {
-          readout.textContent = label;
-          lastReadout = label;
-        }
-        readout.style.transform = `translate3d(${Math.round(origin.x - 40)}px, ${Math.round(origin.y - inset - 40)}px, 0)`;
+        st.theta = BASE.theta;
+        setPhase("");
       }
     }
 
-    function tick(t) {
+    function frameLoop(now) {
       raf = 0;
-      if (!inView || document.hidden || prefersReducedMotion()) return;
-      par.x += (parTarget.x - par.x) * 0.06;
-      par.y += (parTarget.y - par.y) * 0.06;
-      art.style.transform = `translate3d(${par.x.toFixed(2)}px, ${par.y.toFixed(2)}px, 0) scale(${ART_SCALE})`;
-      draw(t, true);
-      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      if (st.auto) {
+        st.t += dt;
+        choreograph(st.t);
+      }
+      draw(now);
+      schedule();
     }
 
-    function start() {
-      if (raf || prefersReducedMotion()) return;
-      raf = requestAnimationFrame(tick);
+    function schedule() {
+      if (raf || !st.playing || !visible || document.hidden || prefersReducedMotion()) return;
+      raf = requestAnimationFrame(frameLoop);
     }
 
-    function renderStatic() {
+    function stop() {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
-      par = { x: 0, y: 0 };
-      parTarget = { x: 0, y: 0 };
-      art.style.transform = `scale(${ART_SCALE})`;
-      layout();
-      draw(performance.now(), false);
+      last = 0;
     }
 
-    function refresh() {
-      readColors();
-      layout();
-      if (prefersReducedMotion()) renderStatic();
-      else start();
+    function syncToggle() {
+      if (!toggle) return;
+      toggle.hidden = prefersReducedMotion();
+      toggle.setAttribute("aria-pressed", String(!st.playing));
+      toggle.setAttribute("aria-label", st.playing ? "장면 일시정지" : "장면 재생");
+      frame.classList.toggle("is-paused", !st.playing);
     }
 
-    hero.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
-      const hr = hero.getBoundingClientRect();
-      pointer = { x: e.clientX - hr.left, y: e.clientY - hr.top };
-      parTarget = { x: ((pointer.x / w) - 0.5) * -14, y: ((pointer.y / h) - 0.5) * -10 };
-      if (prefersReducedMotion()) draw(performance.now(), false);
+    function takeOver() {
+      if (st.auto) {
+        st.auto = false;
+        setPhase(phases.manual);
+      }
+      if (!raf) draw(performance.now());
+    }
+
+    toggle?.addEventListener("click", () => {
+      st.playing = !st.playing;
+      if (st.playing && !st.auto) {
+        // Resume the loop from where the visitor left the scene.
+        BASE.theta = st.theta;
+        BASE.phi = st.phi;
+        BASE.dist = st.dist;
+        st.t = 0;
+        st.auto = true;
+      }
+      syncToggle();
+      if (st.playing) schedule();
+      else {
+        stop();
+        draw(performance.now());
+      }
     });
-    hero.addEventListener("pointerleave", () => {
-      pointer = null;
-      parTarget = { x: 0, y: 0 };
+
+    // Pointer: drag the speaker (DOA changes), drag the ring handle (DOV changes).
+    const toSvg = (e) => {
+      const m = svgEl.getScreenCTM();
+      if (!m) return null;
+      const pt = svgEl.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      return pt.matrixTransform(m.inverse());
+    };
+    function bindDrag(target, onMove) {
+      let activeId = null;
+      target.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        activeId = e.pointerId;
+        try { target.setPointerCapture(e.pointerId); } catch (_) {}
+        target.classList.add("is-dragging");
+        takeOver();
+        target.focus({ preventScroll: true });
+      });
+      target.addEventListener("pointermove", (e) => {
+        if (activeId !== e.pointerId) return;
+        const p = toSvg(e);
+        if (p) onMove(p);
+        if (!raf) draw(performance.now());
+      });
+      const end = (e) => {
+        if (activeId !== e.pointerId) return;
+        activeId = null;
+        try { target.releasePointerCapture(e.pointerId); } catch (_) {}
+        target.classList.remove("is-dragging");
+      };
+      target.addEventListener("pointerup", end);
+      target.addEventListener("pointercancel", end);
+      target.addEventListener("lostpointercapture", end);
+    }
+    bindDrag(spk, (p) => {
+      const x = Math.min(BOUNDS.x1, Math.max(BOUNDS.x0, p.x));
+      const y = Math.min(BOUNDS.y1, Math.max(BOUNDS.y0, p.y));
+      st.theta = Math.atan2(y - ARRAY.y, x - ARRAY.x) / D2R;
+      st.dist = Math.max(120, Math.hypot(x - ARRAY.x, y - ARRAY.y));
     });
+    bindDrag(handle, (p) => {
+      const [sx, sy] = speakerPos();
+      st.phi = Math.atan2(p.y - sy, p.x - sx) / D2R;
+    });
+
+    function keyStep(e, apply) {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      takeOver();
+      apply(step);
+      draw(performance.now());
+    }
+    spk.addEventListener("keydown", (e) => keyStep(e, (s) => {
+      st.theta += s * 6;
+      const [x, y] = speakerPos();
+      if (x < BOUNDS.x0 || x > BOUNDS.x1 || y < BOUNDS.y0 || y > BOUNDS.y1) st.theta -= s * 6;
+    }));
+    handle.addEventListener("keydown", (e) => keyStep(e, (s) => { st.phi += s * 10; }));
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
-        inView = entries.some((en) => en.isIntersecting);
-        if (inView) refresh();
-      }).observe(hero);
+        visible = entries.some((en) => en.isIntersecting);
+        if (visible) schedule();
+        else stop();
+      }).observe(frame);
     }
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) start();
-    });
-    if ("ResizeObserver" in window) new ResizeObserver(() => refresh()).observe(hero);
-    else window.addEventListener("resize", refresh);
-    if (reduceMotionMq && reduceMotionMq.addEventListener) reduceMotionMq.addEventListener("change", refresh);
-    if (!art.complete) art.addEventListener("load", refresh, { once: true });
-    themeListeners.push(() => {
-      readColors();
-      if (prefersReducedMotion()) renderStatic();
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : schedule()));
+    reduceMotionMq?.addEventListener?.("change", () => {
+      st.playing = !prefersReducedMotion();
+      stop();
+      syncToggle();
+      draw(performance.now());
+      schedule();
     });
 
-    refresh();
-    return refresh;
+    syncToggle();
+    draw(0);
+    schedule();
+    return () => {
+      draw(performance.now());
+      schedule();
+    };
   }
 
   // --- Hash Router (zero-server, file:// compatible) ---
@@ -1772,21 +1726,25 @@
   let firstRoute = true;
 
   function parseRoute() {
-    const raw = (window.location.hash || "#/home").replace(/^#\/?/, "");
+    const full = (window.location.hash || "#/home").replace(/^#\/?/, "").replace(/%23/gi, "#");
+    const cut = full.indexOf("#");
+    const raw = cut >= 0 ? full.slice(0, cut) : full;
+    const anchor = cut >= 0 ? full.slice(cut + 1) : "";
     let parts;
     try {
       parts = raw.split("/").filter(Boolean).map(decodeURIComponent);
     } catch (_) {
       return { page: "home", nav: "home" };
     }
-    if (!parts.length || parts[0] === "home" || parts[0] === "top") return { page: "home", nav: "home" };
-    if (parts[0] === "logs") return { page: "logs", nav: "logs" };
-    if (parts[0] === "day" && parts[1]) return { page: "day", param: parts[1], nav: "logs" };
-    if (parts[0] === "projects") return { page: "projects", nav: "projects" };
-    if (parts[0] === "project" && parts[1]) return { page: "project", param: parts[1], nav: "projects" };
-    if (parts[0] === "research") return { page: "research", nav: "research" };
-    if (parts[0] === "cv") return { page: "cv", nav: "cv" };
-    return { page: "home", nav: "home" };
+    const r = (o) => ({ ...o, anchor });
+    if (!parts.length || parts[0] === "home" || parts[0] === "top") return r({ page: "home", nav: "home" });
+    if (parts[0] === "logs") return r({ page: "logs", nav: "logs" });
+    if (parts[0] === "day" && parts[1]) return r({ page: "day", param: parts[1], nav: "logs" });
+    if (parts[0] === "projects") return r({ page: "projects", nav: "projects" });
+    if (parts[0] === "project" && parts[1]) return r({ page: "project", param: parts[1], nav: "projects" });
+    if (parts[0] === "research") return r({ page: "research", nav: "research" });
+    if (parts[0] === "cv") return r({ page: "cv", nav: "cv" });
+    return r({ page: "home", nav: "home" });
   }
 
   function applyRoute() {
@@ -1801,7 +1759,7 @@
     } else if (route.page === "project") {
       renderProjectDetail(route.param);
       const proj = projectById[route.param];
-      document.title = `${proj ? shortName(proj) : "프로젝트"} — ${p.nameKo}`;
+      document.title = `${proj ? projectCopy(proj).name : "프로젝트"} — ${p.nameKo}`;
     } else if (route.page === "logs") {
       document.title = `날짜별 기록 — ${p.nameKo}`;
     } else if (route.page === "projects") {
@@ -1811,7 +1769,7 @@
     } else if (route.page === "cv") {
       document.title = `이력 — ${p.nameKo}`;
     } else {
-      document.title = `${p.nameKo} (${p.nameEn}) — Audio · Spatial AI Research & Engineering`;
+      document.title = `${p.nameKo} — ${((ed.profile || {}).fields || []).join(" · ") || "연구 포트폴리오"}`;
     }
 
     let activeView = null;
@@ -1826,7 +1784,16 @@
       else a.removeAttribute("aria-current");
     });
 
-    window.scrollTo({ top: 0, behavior: "auto" });
+    let target = null;
+    if (route.anchor && activeView) {
+      try { target = activeView.querySelector(`#${CSS.escape(route.anchor)}`); } catch (_) {}
+    }
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+      target.classList.add("is-target");
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
     if (activeView) {
       if (!firstRoute && !prefersReducedMotion()) {
         void activeView.offsetWidth;
@@ -1857,7 +1824,7 @@
   setupLightbox();
   setupMobileNav();
   updateScrollChrome = setupScrollChrome();
-  refreshHero = setupHeroWaves() || null;
+  refreshHero = setupSodaScene();
 
   window.addEventListener("hashchange", applyRoute);
   applyRoute();

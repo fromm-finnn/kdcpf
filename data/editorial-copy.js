@@ -1,0 +1,281 @@
+// 화면 표시용 편집 문구 레이어입니다.
+// 원본 기록·수치·논문 정보는 data/portfolio-data.js에 그대로 두고, 이 파일은 방문자가 읽는
+// 짧은 제목·주제·핵심 변화만 덧씌웁니다. 항목이 없으면 화면은 원본 문구를 그대로 씁니다.
+// 원문 기록은 각 상세 페이지의 "원문 기록" 펼침에서 모두 열람할 수 있습니다.
+// 수치는 원본에 있는 값과 조건만 옮기며, 다른 모델·실험의 수치를 섞지 않습니다.
+
+window.PORTFOLIO_EDITORIAL = {
+  profile: {
+    fields: ["공간 음향", "음성 프라이버시", "멀티모달 AI"],
+    affiliation: "성균관대학교 IRIS Lab · 전기컴퓨터공학 석사"
+  },
+
+  // 홈 첫 화면의 SODA 개념 장면 문구
+  hero: {
+    projectId: "proj-soda",
+    title: "SODA",
+    subject: "화자 발화 방향·소리 도래 방향 동시 추정",
+    venue: "ICASSP 2026 · 제1저자",
+    dov: { abbr: "DOV", name: "발화 방향", basis: "화자 기준" },
+    doa: { abbr: "DOA", name: "도래 방향", basis: "마이크 배열 기준" },
+    phases: {
+      turn: "머리 회전 · 발화 방향만 변화",
+      move: "원호 이동 · 도래 방향만 변화",
+      manual: "직접 조작"
+    },
+    hint: "화자 끌기 · 방향 고리 회전",
+    description:
+      "SODA 개념 장면. 화자 한 명과 4채널 마이크 배열. 청록 파면은 화자가 바라보며 말하는 발화 방향, 주황 바늘은 마이크 배열에서 본 소리 도래 방향."
+  },
+
+  // 홈 대표 작업 (연구 2 · 구현 1)
+  featured: [
+    {
+      projectId: "proj-soda",
+      kind: "연구",
+      image: "assets/fig-soda-scenario.png",
+      result: { value: "7.2° → 5.8°", label: "발화 방향 각도 오차", condition: "4채널 · 단일 과제 대비 공동 학습" },
+      links: [{ label: "IEEE 논문", url: "https://doi.org/10.1109/ICASSP55912.2026.11460456" }]
+    },
+    {
+      projectId: "proj-unlearning",
+      kind: "연구",
+      image: "assets/fig-unlearning-concept.png",
+      result: { value: "0.169", label: "망각 대상 화자 유사도", condition: "LibriHeavy 10명 · 팀 결과 · 유지 대상 0.631" },
+      links: [{ label: "데모", url: "https://speechunlearn.github.io/" }]
+    },
+    {
+      projectId: "proj-song2",
+      kind: "구현",
+      image: "assets/fig-song2-demo.png",
+      result: { value: "18.05초 → 15.49초", label: "로컬 음성 합성 처리 시간", condition: "warm 5회 평균" },
+      links: [
+        { label: "프로젝트 페이지", url: "https://fromm-finnn.github.io/song2/" },
+        { label: "GitHub", url: "https://github.com/fromm-finnn/song2" }
+      ]
+    }
+  ],
+
+  // 프로젝트 이름·주제 (목록·상세·기록 공통)
+  projects: {
+    "proj-song2": { name: "SONG2", subject: "개인화 멀티모달 캐릭터 AI" },
+    "proj-auth-flow": { name: "AUTH FLOW", subject: "비대면 신분증 인증 UX · 운영 대시보드" },
+    "proj-my-portfolio": { name: "포트폴리오 아카이브", subject: "연구 포트폴리오 · 날짜별 작업 기록" },
+    "proj-ai-workspace-hub": { name: "AI 작업 허브", subject: "멀티 에이전트 공통 작업 환경" },
+    "proj-srpg": { name: "SRPG 프로토타입", subject: "인디 전략 RPG 프로토타입" },
+    "proj-soda": {
+      name: "SODA",
+      subject: "화자 발화 방향·소리 도래 방향 동시 추정",
+      publicationId: "pub-soda"
+    },
+    "proj-unlearning": {
+      name: "화자 언러닝",
+      subject: "제로샷 음성 합성의 특정 화자 복제 차단",
+      publicationId: "pub-unlearning"
+    },
+    "proj-speech-deepfake": { name: "음성 딥페이크 탐지", subject: "생성 음성 위변조 탐지" },
+    "proj-timeseries-ad": { name: "혼합형 시계열 이상 탐지", subject: "연속·이진·범주형 다변량 시계열 이상 탐지" },
+    "proj-network-traffic": {
+      name: "트래픽 공격 예측",
+      subject: "네트워크 트래픽 예측 · 사이버 공격 유형 분류",
+      publicationId: "pub-traffic"
+    },
+    "proj-industrial-ad": { name: "산업 결함 검출", subject: "산업 결함 검출 · 결함 이미지 합성" },
+    "proj-ksl": { name: "한국수어 인식", subject: "한국수어 실시간 인식 · GPU 웹 서빙" },
+    "proj-ai-scanner": { name: "무인결제 상품 인식", subject: "다중 시점 카메라 상품 인식" },
+    "proj-fruit": { name: "Project Fruit", subject: "생존 카드 게임 · Godot 4", status: "개발 중" }
+  },
+
+  // 논문: 쉬운 주제 → 학회·역할 → 본인 기여 → 대표 결과(비교 조건)
+  publications: {
+    "pub-soda": {
+      topic: "화자가 바라보는 방향과 소리가 들어오는 방향의 동시 추정",
+      terms: [
+        { term: "발화 방향 (DOV, Direction of Voice)", def: "화자가 바라보며 말하는 방향. 화자 기준." },
+        { term: "도래 방향 (DOA, Direction of Arrival)", def: "마이크 배열에서 본 소리가 들어오는 방향. 배열 기준." }
+      ],
+      contribution: [
+        "3D 위치 좌표 기반 도래 방향 라벨 생성 (추가 녹음 없음)",
+        "공유 백본(CNN–LSTM–Attention)과 위치 조건부 2방향 추정 헤드 설계",
+        "단계별 경량화 및 정량 검증"
+      ],
+      results: [
+        { label: "발화 방향 각도 오차", value: "7.2° → 5.8°", condition: "4채널 · 단일 과제 학습 대비 공동 학습 · 논문 Table 1" },
+        { label: "도래 방향 각도 오차", value: "9.5° → 6.1°", condition: "4채널 · 단일 과제 학습 대비 공동 학습 · 논문 Table 1" },
+        { label: "화자 위치 거리 오차", value: "0.43 m → 0.13 m", condition: "4채널 · 재현한 기존 방법(Soundr) 대비 SODA 단일 과제 모델 · 논문 Table 1" },
+        { label: "모델 크기", value: "139 MB → 4 MB", condition: "4단계 경량화(INT8 양자화 포함) · 파라미터 3.8M" }
+      ]
+    },
+    "pub-unlearning": {
+      topic: "음성 합성 모델에서 특정 화자의 목소리만 잊게 하는 기술",
+      terms: [
+        { term: "제로샷 음성 합성 (Zero-Shot TTS)", def: "몇 초 분량의 음성만으로 새 화자의 목소리를 합성하는 모델." },
+        { term: "머신 언러닝 (Machine Unlearning)", def: "학습된 모델에서 특정 데이터의 영향만 제거하는 기법." }
+      ],
+      contribution: [
+        "선행 문헌 조사",
+        "기준 방법 재현 (Negative Gradient, KL-divergence)",
+        "망각 효과와 합성 품질의 균형 평가"
+      ],
+      results: [
+        { label: "망각 대상 화자 유사도 (SIM-F)", value: "0.169", condition: "LibriHeavy 망각 대상 10명 · 제안 방법(TGU) · 팀 결과 · 낮을수록 복제 억제" },
+        { label: "유지 대상 화자 유사도 (SIM-R)", value: "0.649 → 0.631", condition: "원본 모델 대비 · 같은 실험 · 변화 2.8%" }
+      ]
+    },
+    "pub-traffic": {
+      topic: "네트워크 트래픽 예측과 사이버 공격 유형 분류",
+      terms: [
+        { term: "ConvLSTM", def: "시간 흐름과 공간 패턴을 함께 학습하는 순환 신경망." },
+        { term: "GAT (Graph Attention Network)", def: "서비스·포트 사이 연결 관계를 학습하는 그래프 신경망." }
+      ],
+      contribution: ["ConvLSTM + GAT 하이브리드 모델 연구 참여"],
+      results: [
+        { label: "공격 유형 분류 Macro F1", value: "0.5008 → 0.5675", condition: "CICIDS2018 · ConvLSTM 단독 대비 하이브리드 · 논문 Table II" },
+        { label: "공격 유형 분류 Weighted F1", value: "0.8417 → 0.8805", condition: "같은 비교" },
+        { label: "트래픽 예측 오차 (MAE)", value: "0.0506 → 0.0597", condition: "같은 비교 · 분류 향상과 예측 오차 증가의 상충" }
+      ]
+    }
+  },
+
+  // 날짜별 기록: 날짜 제목 + 핵심 변화
+  days: {
+    "2026-12-13": {
+      title: "Project Fruit — 출시 빌드 마감 및 10개 영역 교차 검수",
+      changes: [
+        "배경음악 19곡 · 효과음 12종 정비",
+        "9마녀 캐릭터 프레임 · 카드 그림 마감",
+        "외해 8개 섬 규칙 데이터 분리",
+        "Windows 실행 파일 빌드"
+      ]
+    },
+    "2026-12-12": {
+      title: "Project Fruit — 캐릭터 그래픽 개편 및 2D 방식 확정",
+      changes: [
+        "9마녀 캐릭터 재설계 · HD 그래픽 211종",
+        "외부 상업성 점검 후 핵심 결함 수정",
+        "마녀 수첩 화면 재설계",
+        "3D 시안 비교 후 2D 픽셀 방식 유지"
+      ]
+    },
+    "2026-12-11": {
+      title: "Project Fruit — 세계관·지도·UI 방향 재설계",
+      changes: [
+        "랜덤 카드팩 폐지 · 9마녀 이야기 도입",
+        "UI 시안 4종 비교 · 천구의 안 채택",
+        "섬 격자 → 하나의 대륙 지도",
+        "픽셀 그래픽 정제 파이프라인"
+      ]
+    },
+    "2026-12-10": {
+      title: "Project Fruit — 9개 섬 데모 완성 및 초반 경험 재설계",
+      changes: [
+        "타이틀부터 엔딩까지 Windows 데모",
+        "안개 속 카드 2장 오프닝",
+        "일꾼 인형 대 식량 경제",
+        "에이전트 사용 한도 대응"
+      ]
+    },
+    "2026-12-09": {
+      title: "AI 작업 환경 구축 및 포트폴리오 첫 버전",
+      changes: [
+        "Orca 기반 에이전트 병렬 작업",
+        "MCP 4종 연결 · 작업 폴더 정리",
+        "포트폴리오 웹사이트 첫 버전"
+      ]
+    }
+  },
+
+  // 개별 기록: 작업명 · 변경 내용 · 결정/결과
+  logs: {
+    "log-20261213-02": {
+      title: "출시 빌드 마감: 음악·캐릭터·섬 구성·실행 파일",
+      change: "배경음악 19곡과 효과음 12종, 9마녀 캐릭터 프레임 1,638장, 카드 그림 226종 정비. 외해 8개 섬의 규칙을 코드에서 데이터로 분리.",
+      result: "1섬 중반 공백 시간 561.6초 → 173.9초. Windows 실행 파일(214.45MB) 빌드."
+    },
+    "log-20261213-01": {
+      title: "10개 영역 49개 항목 품질 기준 및 AI 2종 교차 검수",
+      change: "기능·재미·스토리·음악·애니메이션·연출·아트·UI/UX·캐릭터·게임 설계를 49개 항목으로 분해. 항목별 95점 이상을 기준으로 설정.",
+      result: "구현은 GPT-6.3-Astra, 검수는 Gemini 4 Neon과 Claude Code가 각각 담당. 4라운드 만에 49개 항목 모두 기준 충족."
+    },
+    "log-20261212-05": {
+      title: "3D 카툰 렌더링 시안 비교 및 2D 픽셀 방식 확정",
+      change: "본편과 분리한 3D 시안(WebGL2)과 카툰 렌더링 비교 보드 3종 제작.",
+      result: "9마녀 × 의상 13벌 조합의 제작 확장성을 기준으로 2D 픽셀 방식 유지. 3D 시안은 별도 보관."
+    },
+    "log-20261212-04": {
+      title: "플레이 피드백 4건 반영 및 마녀 수첩 화면 재설계",
+      change: "첫 3분 이동 안내, 초반 카드 수 조정, 식사 상태 표시, 2쪽 양피지 형식 수첩 화면.",
+      result: "Claude Code 2차 검수 70점 중 44점으로 기준 충족. 54일 식량 경제 시뮬레이션 확인."
+    },
+    "log-20261212-03": {
+      title: "축소 화면 이름표 및 상업성 점검 후 핵심 결함 5건 수정",
+      change: "화면을 축소해도 읽히는 한글 카드 이름표.",
+      result: "외부 AI 상업성 점검(70점 중 31점, 출시 보류 판정)이 지적한 치명 결함 5건 수정: 배식 경고, 일시정지, 보스 공격 예고, 저장 대기열."
+    },
+    "log-20261212-02": {
+      title: "HD 그래픽 품질 검수 및 Windows 빌드",
+      change: "독립 품질 검수(60점 만점) 39점 → 49점 → 54점.",
+      result: "자동 테스트 24종 전체 통과. Windows 실행 파일(167.87MB) 빌드, 개발일지 영상 3·4화 보관."
+    },
+    "log-20261212-01": {
+      title: "9마녀 캐릭터 재설계 및 HD 그래픽 211종 제작",
+      change: "캐릭터 9명 전원을 40° 내려다보는 시점과 개별 표정으로 재설계. 걷기·작업·대기 동작 21종 연결.",
+      result: "캐릭터·카드 아이콘·UI·지형 그래픽 211종 완성. 픽셀 자동 검사 오류 0건."
+    },
+    "log-20261211-04": {
+      title: "픽셀 그래픽 정제 파이프라인 및 아트 스타일 확정",
+      change: "AI 생성 도트를 4단계로 정리하는 자동 후처리: 색 압축, 잡티 제거, 외곽선 정리, 투명도 정리.",
+      result: "후보 3종 비교 후 동화풍 Style A 확정. 외곽선 꺾임 0건."
+    },
+    "log-20261211-03": {
+      title: "섬 격자를 하나의 대륙 지도로 통합",
+      change: "큰 대륙 하나를 조각으로 나눠 섬 해금 시 맞물리는 구조. 확대·축소 17단계, 순차 온보딩 7단계.",
+      result: "9개 섬이 모두 이어진 상태에서도 60fps 유지."
+    },
+    "log-20261211-02": {
+      title: "UI 시안 4종 비교 및 천구의·책갈피 안 채택",
+      change: "천구의, 목재 작업대, 마법진 링, 봉랍 두루마리 4종을 같은 해상도에서 비교.",
+      result: "보드를 가장 넓게 남기는 천구의·책갈피 안(시안 A) 채택. 텍스트 버튼·바닥 간판 제거."
+    },
+    "log-20261211-01": {
+      title: "9마녀 세계관 개편 및 1섬 본편 완성",
+      change: "랜덤 카드팩 대신 9마녀 이야기, 공방 화면, 낮·밤 조명, 정착 집, 5일 주기 방어전과 보스전.",
+      result: "1섬 출항까지 플레이 시간 약 2시간 22분."
+    },
+    "log-20261210-03": {
+      title: "에이전트 사용 한도 대응 및 기록 정리",
+      change: "Claude Code 한도 소진 시 설계·검수는 Antigravity, 코어·빌드는 Codex로 역할 이전.",
+      result: "공통 규칙·상태 문서로 작업 중단 없이 진행. 포트폴리오에 Project Fruit 기록 추가."
+    },
+    "log-20261210-02": {
+      title: "초반 3분 경험 및 게임 경제 재설계",
+      change: "퀘스트 7개 대신 안개 속 카드 2장으로 시작. 수첩을 주우면 메뉴가 열리는 구조, 역할별 카드 색.",
+      result: "일꾼 인형을 늘릴수록 밤마다 식량 부담이 커지는 경제 구조. 메인 컨트롤러 1,052줄 → 377줄 + 모듈 5개."
+    },
+    "log-20261210-01": {
+      title: "9개 섬 완주 데모 및 성능 개선",
+      change: "타이틀부터 9개 섬, 최종 보스, 엔딩까지 이어지는 Windows 빌드.",
+      result: "치명 결함 15건 수정. 카드 자동 정리 199.4ms → 4.332ms."
+    },
+    "log-20261209-04": {
+      title: "에이전트 병렬 작업 환경 및 PC 폴더 정리",
+      change: "Claude Code·Codex·Antigravity 병렬 실행, 매니저 봇, MCP 4종(GitHub·Google Drive·Notion·Figma) 연결.",
+      result: "작업 폴더 3구역 통합. C 드라이브 여유 공간 201.9GB 확보."
+    },
+    "log-20261209-03": {
+      title: "이력·논문 반영 및 디자인 개선",
+      change: "논문 3편·특허·학력·수상 정리. 비공개 수치 제외.",
+      result: "디자인 스킬 3종 적용 화면 개편, main 병합."
+    },
+    "log-20261209-02": {
+      title: "포트폴리오 웹사이트 첫 버전",
+      change: "데이터 파일과 화면 분리, 로컬에서 바로 열리는 구조.",
+      result: "기록 추가용 add-work-log 스킬 작성, 첫 커밋."
+    },
+    "log-20261209-01": {
+      title: "작업 환경 인수인계 및 첫 Git 커밋",
+      change: "Orca에서 공통 규칙·상태 문서로 인수인계. GitHub CLI 연결.",
+      result: "Worktree 브랜치에서 첫 커밋. 작업 흐름 다이어그램 작성."
+    }
+  }
+};

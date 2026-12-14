@@ -1,6 +1,7 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-13 (Antigravity — Project Fruit 2026-12-12 후반 Wave 1·2·3D R&D + 2026-12-13 49/49 이중 만장일치 PASS 제작일지 · 신규 도판 6종 · Fig. F~G 누적 및 GitHub Pages 라이브 배포 완료)
+> 마지막 업데이트: 2026-12-15 (Claude Code Opus 5.5 — `fromm-finnn/portfolio-design-clarity` 화면 정리·SODA DOV/DOA 히어로·기록/연구 재편집, 미커밋·미배포)
+> 이전 업데이트: 2026-12-13 (Antigravity — Project Fruit 2026-12-12 후반 Wave 1·2·3D R&D + 2026-12-13 49/49 이중 만장일치 PASS 제작일지 · 신규 도판 6종 · Fig. F~G 누적 및 GitHub Pages 라이브 배포 완료)
 
 ## 1. 프로젝트 목표
 - **목적**: 성균관대학교 IRIS Lab 김동찬의 **AI 연구 포트폴리오(논문·특허·이력·프로젝트 14개)**와 **날짜별·프로젝트별 작업 블로그**를 비전공자도 직관적으로 이해할 수 있게 축적하는 플래그십 아카이브 웹사이트
@@ -32,11 +33,18 @@
   - 기존 `2026-12-10~12` 기록을 100% 보존한 채 `2026-12-12` 후반 3편(줌아웃 1:1 픽셀 이름표 & GPT-6.3-Astra 7축 감사 `31/70`→Wave 1 P0 5건 / 실플레이 4건 & 시안 A 2쪽 양피지 수첩 & Claude Code `44/70 PASS` / 3D WebGL2 `59.97fps` R&D→2D 재확정 · 도판 2종 · Fig. F)과 `2026-12-13` 신규 날짜 섹션(10대 영역 49개 세부 항목 95점 자율 마라톤 — Gemini 4 Neon & Claude Code Opus 5.5 4라운드 `49/49` 이중 만장일치 PASS · 48kHz 19곡 · 1,638 프레임 · V5 226카드 · 8섬 데이터 주도화 · `25/25` 테스트 `22,685 checks` · `ProjectFruit.exe 214.45MB` · 도판 4종 · Fig. G) 누적
   - `Project Fruit` 상세 KPI를 최신 상업 마감 지표(`49 / 49 PASS`, `22,685 checks`, `19곡 · V5 226+`)로 동기화하되 홈 `대표 프로젝트` 제외 및 `프로젝트 전체 보기` 맨 마지막(14번째) 위치·`noindex` 가드·특허 `"출원"` 표기 100% 유지
 
+- [x] **2026-12-15 화면 정리 작업 (브랜치 `fromm-finnn/portfolio-design-clarity`, 푸시·배포 전)**
+  - 디자인 스킬 3종 설치: `.claude/skills/emil-design-eng`, `impeccable`, `design-taste-frontend` (고정 커밋, 각 폴더 `SOURCE.md`에 출처·라이선스 기록, `.gitignore`의 `.claude/`로 공개 산출물 제외)
+  - `data/editorial-copy.js` 신규: 원본 데이터는 그대로 두고 화면용 짧은 명사구 문구(프로젝트 주제, 논문 쉬운 주제·용어·기여·조건 명시 결과, 날짜/로그 제목·변화·결과)를 덮어쓰는 레이어. 항목이 없으면 원문 표시
+  - 홈 히어로: 이름·분야 + SODA 인터랙티브 장면(DOV=화자 기준 파면, DOA=마이크 배열 기준 방위 바늘, 머리 회전/원호 이동 시퀀스, 포인터·터치·키보드 조작, 감속 모드 정지 화면)
+  - `index.html`·`styles.css`·`app.js` 전면 정리(Pretendard 단일 서체, 장식 번호·eyebrow 제거, `#/day/날짜#로그id` 딥링크)
+
 ## 3. 앞으로 확장할 로드맵
 - [ ] 매일 한 일 기록 습관화 (`"오늘 한 일 포트폴리오 날짜별 페이지로 기록해줘"` → `portfolio-data.js` 갱신 → 커밋 & `kdcpf` 백업)
 - [ ] Chrome/Edge 바로가기("창으로 열기")로 Windows 작업 표시줄 고정
 - [ ] 추후 `SRPG` 실제 플레이 스크린샷·영상이나 신규 프로젝트 진행 시 `portfolio-data.js`에 추가
 
 ## 4. 다음 액션
+0. `portfolio-design-clarity` 브랜치 결과를 검토한 뒤 main 병합·배포 여부를 결정합니다. 새 기록을 추가할 때는 `data/editorial-copy.js`에도 문구를 넣습니다.
 1. 라이브 URL(`https://fromm-finnn.github.io/kdcpf/`)에서 홈 대표 프로젝트(Project Fruit 제외), 프로젝트 전체 보기 맨 마지막(14번째) `Project Fruit` 상세, `날짜별 기록` 2026-12-13 · 2026-12-12 · 2026-12-11 · 2026-12-10 아티클을 확인합니다.
 2. 이후 작업도 `add-work-log` 절차에 따라 날짜별 기록에 꾸준히 누적합니다.
