@@ -2,48 +2,64 @@
 window.BRIEFING_ISSUES = [
   {
     "date": "2026-12-16",
-    "edition": "새벽판",
-    "time": "01:26",
-    "title": "AI 비서가 예약하고,\n개발 도구가 앱을 눌러 본다",
-    "intro": "오늘 오전에는 네이버 버드가 국내 예약·쇼핑 경쟁에 합류할 예정이다. 밤사이 GitHub Copilot은 클라우드에서 앱을 조작하고 그 과정을 영상으로 보여주는 기능을 공개했다. 두 서비스 모두 사용자가 작업 결과를 어떻게 확인할지가 중요해졌다.",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "후렴만 고치는 음악 AI,\n예약까지 돕는 네이버 버드",
+    "intro": "구글이 곡의 일부만 다시 편집하는 Lyria 4를 공개했다. 한국에선 ‘모두의 AI’ 세 서비스가 출시 첫날인 15일 오후 정상화됐고, 네이버는 오늘 오전 지도·쇼핑·예약을 연결하는 ‘버드’를 내놓을 예정이다. 밤사이 공개된 G20 도럴 선언에는 각국이 AI 정책을 스스로 정한다는 원칙이 담겼다.",
     "introSources": [
       [
-        "네이버 버드",
-        "https://www.yna.co.kr/view/AKR20261215161700017"
+        "Google Lyria 4",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
       ],
       [
-        "GitHub Copilot",
-        "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+        "모두의 AI 복구",
+        "https://www.yna.co.kr/view/AKR20261215072252017"
+      ],
+      [
+        "버드 출시 일정",
+        "https://www.etnews.com/20261215000447"
+      ],
+      [
+        "도럴 선언",
+        "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
       ]
     ],
     "followups": [
+      "lyria-four",
+      "decision-two",
       "naver-bird",
-      "copilot"
+      "g20"
     ],
     "rail": [
       {
-        "title": "새 릴리스",
+        "title": "밤사이 달라진 것",
         "entries": [
-          "pr-artifacts",
-          "deepseek",
-          "gemini-agent"
+          "everyone-ai",
+          "kimi-copilot",
+          "wall-street",
+          "gangwon-snow"
         ]
       },
       {
-        "title": "개발자 반응",
+        "title": "직접 써본 사람들",
         "entries": [
+          "lyria-review",
           "hyperframes-review",
-          "skydive-review"
+          "everyone-ai-review"
         ]
       }
     ],
     "experiment": {
-      "title": "Project Fruit 15초 조합 영상",
-      "body": "재료 두 장이 결과 카드 한 장으로 바뀌는 장면을 Native Screen으로 녹화하고 HyperFrames로 편집한다. 처음 보는 사람이 음소거 상태에서도 어떤 재료가 소모됐는지 맞히면 조합 규칙이 화면에 드러난 셈이다.",
-      "sequence": "재료 선택 3초 → 조합 7초 → 결과 5초",
+      "title": "소리가 오는 쪽과 말하는 쪽, 15초 안에 구별할 수 있을까",
+      "body": "SODA 시연에서 화자가 제자리에 서서 고개만 돌리는 장면과 마이크 주변을 이동하는 장면을 녹화한다. 같은 영상에 발화 방향은 화살표, 도래 방향은 원호로 표시해 자막이 있는 버전과 없는 버전을 만든다. 처음 보는 사람에게 두 버전 중 하나만 보여주고, 첫 장면에서 변한 방향을 맞힌 비율을 비교해 보자.",
+      "sequence": "기준 자세 3초 → 제자리 회전 6초 → 위치 이동 6초",
       "sources": [
         [
-          "Native Screen",
+          "SODA",
+          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+        ],
+        [
+          "NativeScreen",
           "https://github.com/maitrungduc1410/NativeScreen"
         ],
         [
@@ -53,8 +69,8 @@ window.BRIEFING_ISSUES = [
       ]
     },
     "notes": {
-      "git": "누적 스타는 원본 조회 시점 기준입니다. 당일 증가는 GitHub Trending 일간에서 확인된 6개에 표시했습니다.",
-      "talk": "12월 9~15일 공개된 글과 댓글에서 고른 개별 사례입니다. 이용자 전체의 의견이나 장애 빈도를 보여주는 자료는 아닙니다."
+      "git": "누적 스타는 12월 16일 07:19 KST에 GitHub 저장소에서 조회했다. 당일 증가는 같은 아침 GitHub Trending 일간의 ‘stars today’ 값이 확인된 6곳에만 표시했다. 나머지 4곳은 공개 프로젝트에 활용할 만한 도구다.",
+      "talk": "국내외 공개 게시글과 댓글에서 고른 개별 경험과 의견이다. 사용 환경과 시점이 달라 전체 만족도나 오류 빈도를 추정할 수 없다."
     },
     "sectionSources": {
       "git": [
@@ -64,18 +80,153 @@ window.BRIEFING_ISSUES = [
         ]
       ]
     },
-    "footer": "한국시간 12월 16일 01:26 기준 · 공식·언론·개발 커뮤니티 RSS 10곳의 24시간 게시물 187건과 네이버 뉴스, GitHub, 공식 발표를 대조했다. 최근 며칠간의 주요 출시도 포함했다. 프로젝트 활용법은 실험 제안이다.",
+    "footer": "한국시간 2026년 12월 16일 07:27 기준 · 직전 24시간의 공식 발표와 RSS, 네이버 뉴스, 국내외 보도를 대조했다. 최근 주요 출시와 관련 커뮤니티 후기도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이며 프로젝트 적용과 실험은 제안이다.",
     "entries": [
+      {
+        "id": "lyria-four",
+        "section": "tech",
+        "title": "Lyria 4, 곡 전체를 다시 만들지 않고 후렴과 악기를 고친다",
+        "tag": "음악 · 서비스별 순차 공개",
+        "body": "Google Flow Music에서는 흥얼거린 멜로디를 악기 소리로 바꾸거나 최대 5분짜리 곡에서 원하는 구간과 악기 트랙만 수정할 수 있다. 구글은 복잡한 박자 전환과 여러 소리가 겹친 짧은 구간의 편집은 아직 어렵다고 설명했다.",
+        "sources": [
+          [
+            "DeepMind 발표",
+            "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+          ],
+          [
+            "Flow Music 사용 예시",
+            "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+          ],
+          [
+            "Ultra 이용 조건",
+            "https://support.google.com/googleone/answer/16286513"
+          ]
+        ],
+        "notes": [
+          [
+            "어디서 써볼까",
+            "Google AI Studio의 Music Playground는 연주 음원 업로드와 편집을 지원한다. Gemini 앱은 일부 Google AI Ultra 가입자부터 미리 볼 수 있고 편집은 추후 제공된다. Ultra에 포함된 Flow Music 월 3만 크레딧은 일반 Google AI 크레딧과 따로 계산한다."
+          ]
+        ],
+        "related": "lyria-review"
+      },
+      {
+        "id": "decision-two",
+        "section": "tech",
+        "title": "Gemini Decision 2, 녹음 하나로 여러 질문에 대한 확률을 계산한다",
+        "tag": "분류 모델 · API 공개",
+        "body": "텍스트·이미지·음성·영상·PDF에 미리 정한 질문과 선택지를 붙이면 각 보기의 확률을 돌려준다. 가령 녹음 하나에 말소리가 있는지, 배경 음악이 있는지를 함께 물을 수 있다. 같은 요청에 담긴 공통 자료는 한 번만 과금한다.",
+        "sources": [
+          [
+            "Google 발표·요금",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+          ]
+        ],
+        "notes": [
+          [
+            "체험과 비용",
+            "Google AI Studio의 Decisions API Playground에 무료 실험 구간이 있다. 유료 요금은 입력 100만 토큰당 0.10달러이며 출력 요금은 없다. 모델명은 gemini-decision-2다. 먼저 정답을 아는 짧은 녹음으로 오분류를 확인해 보자."
+          ]
+        ]
+      },
+      {
+        "id": "kimi-copilot",
+        "section": "tech",
+        "title": "Copilot에 Kimi K3.1 Pro 정식 추가, 기존 K3는 18일 지원 종료 예정",
+        "tag": "코딩 · 사용량 기반 과금",
+        "body": "여러 단계로 코드를 수정하는 공개 가중치 모델이다. 사용량 기반 결제를 쓰는 Pro·Pro+·Max·Business·Enterprise 계정에 순차 적용된다. VS Code나 Copilot CLI에서 고를 수 있고 기업용은 관리자가 먼저 허용해야 한다.",
+        "sources": [
+          [
+            "GitHub 지원 범위",
+            "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+          ],
+          [
+            "K3 종료 일정",
+            "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+          ],
+          [
+            "Moonshot 모델 카드",
+            "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+          ]
+        ],
+        "notes": [
+          [
+            "비용과 라이선스",
+            "Moonshot의 토큰별 공시 단가에 따라 GitHub AI Credits가 차감된다. 기존 프리미엄 요청 방식의 연간 구독은 제외된다. 직접 내려받는 가중치에는 Kimi K3.1 Pro 전용 라이선스가 적용된다."
+          ]
+        ]
+      },
+      {
+        "id": "diffusers-js",
+        "section": "tech",
+        "title": "Diffusers.js, 브라우저에서 내 GPU로 이미지·영상·음악을 만든다",
+        "tag": "오픈소스 · Apache 2.0",
+        "body": "허깅페이스가 웹브라우저에서 확산 모델을 실행하는 자바스크립트 라이브러리를 공개했다. WebGPU를 지원하는 기기에서는 추론 서버나 API 키 없이 생성할 수 있다. 처음 한 번은 모델 파일을 내려받아 저장해야 한다.",
+        "sources": [
+          [
+            "지원 목록·예제",
+            "https://huggingface.co/blog/diffusersjs"
+          ],
+          [
+            "코드·라이선스",
+            "https://github.com/huggingface/diffusers.js"
+          ]
+        ],
+        "notes": [
+          [
+            "실행 환경",
+            "개발팀은 Chrome이나 Edge를 권장한다. 음악 생성용 ACE-Step 1.5 XL Turbo의 기본 다운로드는 10.8GB다. 라이브러리는 Apache 2.0, 이 모델은 MIT이며 다른 모델을 선택하면 그 모델의 조건을 따로 확인해야 한다."
+          ]
+        ]
+      },
+      {
+        "id": "chatgpt-dot",
+        "section": "tech",
+        "title": "ChatGPT Plus에서도 메일을 전달해 개인 비서에게 일을 맡긴다",
+        "tag": "이메일 · 순차 배포",
+        "body": "개인 비서인 닷(dot)이 전용 이메일 주소를 받는 기능이 Plus에 순차적으로 열린다. 받은편지함 전체를 연결하지 않고 견적서와 청구서만 전달해 금액 차이를 물을 수 있다. Plus·Pro·Business에서는 닷이 자기 주소로 상대에게 메일을 보내고 답을 모을 수도 있다.",
+        "sources": [
+          [
+            "OpenAI 12월 15일 변경 기록",
+            "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+          ]
+        ],
+        "notes": [
+          [
+            "발송 전 확인",
+            "받는 사람과 보낼 내용을 이미 승인했다면 다시 묻지 않고 전송할 수 있다. 전달한 문서에서 비교표만 만들고 싶다면 요청 범위를 초안 작성까지로 정해 두자."
+          ]
+        ]
+      },
+      {
+        "id": "flow-agent",
+        "section": "tech",
+        "title": "Google Flow, 장면 계획부터 내레이션과 음악까지 한 대화에서 편집",
+        "tag": "영상 · 실험 단계",
+        "body": "참고 이미지와 제작 의도를 주면 에이전트가 장면 목록을 짜고 영상 전환 시점에 맞춰 음성과 음악을 배치한다. 예를 들어 연구 소개 영상에서 설명이 길어진 장면만 골라 길이를 조정할 수 있다.",
+        "sources": [
+          [
+            "Google Labs",
+            "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+          ]
+        ],
+        "notes": [
+          [
+            "이용 조건",
+            "데스크톱 웹에서 만 18세 이상 Google AI Ultra 가입자 중 대상 계정에 순차 제공한다. 미리보기 기간에 기획과 코드 실행은 추가 요금이 없고 이미지·영상 생성에는 기존 Flow 크레딧이 든다."
+          ]
+        ]
+      },
       {
         "id": "copilot",
         "section": "tech",
         "title": "Copilot이 앱을 실행하고 테스트 영상까지 남긴다",
         "tag": "개발 · 클라우드",
-        "body": "GitHub의 클라우드 작업 환경에서 에이전트가 브라우저와 데스크톱 앱을 직접 조작한다. 테스트 과정을 스크린샷과 영상으로 돌려받을 수 있다.",
+        "body": "GitHub Copilot이 클라우드에서 데스크톱 앱과 브라우저를 직접 조작하고, 실행 과정을 스크린샷이나 영상으로 남긴다. GitHub 앱과 VS Code, 웹, 모바일 등 클라우드 세션을 지원하는 곳에서 요청할 수 있다.",
         "notes": [
           [
             "포트폴리오 적용",
-            "클라우드 세션에서 “모바일 폭 390px로 프로젝트 상세 페이지를 열고, 뒤로 가기 후 스크롤 위치가 유지되는지 영상으로 남겨줘”라고 요청해 볼 만하다. 내 기기에서 실행 중인 웹 앱을 확인하는 포트 전달 기능은 12월 중 순차 배포된다."
+            "폭 390픽셀에서 프로젝트 상세 페이지를 열었다가 돌아올 때 목록 위치가 유지되는지 영상으로 확인해 보자. 클라우드에서 실행 중인 웹 앱을 내 기기로 열어보는 포트 전달 기능은 12월 중 순차 배포된다."
           ]
         ],
         "sources": [
@@ -115,13 +266,13 @@ window.BRIEFING_ISSUES = [
       {
         "id": "phonon",
         "section": "tech",
-        "title": "Phonon 영어 음성 모델 3종, 최소 11.5MB",
+        "title": "Phonon 영어 음성 모델 3종 공개, 가장 작은 파일은 11.5MB",
         "tag": "음성 · 비상업용",
-        "body": "작은 모델도 기기에서 오프라인으로 문장을 읽는다. 4.5M 버전은 음성 9개를 내장했다. 영어 게임 대사를 빠르게 들어보기에 적합하다.",
+        "body": "Gradium의 450만 매개변수 모델은 아홉 가지 목소리로 영어 문장을 읽는다. 8비트로 압축한 파일이 11.5MB다. 모델을 내려받은 뒤에는 네트워크 없이 기기에서 음성을 만들 수 있다.",
         "notes": [
           [
-            "Project Fruit",
-            "공식 글의 오디오 샘플부터 들어보고, 캐릭터별 영어 대사 한 줄을 비교한다. 세 모델 모두 CC BY-NC 4.0이다. 판매용 게임에 넣으려면 별도 상업 이용 허락이 필요하다."
+            "실험과 이용 조건",
+            "공식 음성 샘플을 먼저 듣고, 같은 문장을 목소리별로 합성해 음성 딥페이크 탐지기의 판정이 바뀌는지 살펴보자. 가중치 다운로드에는 허깅페이스 계정 정보 공유 동의가 필요하다. 세 모델은 비상업용 CC BY-NC 4.0이고 실행 도구는 MIT 또는 Apache 2.0이다."
           ]
         ],
         "sources": [
@@ -140,11 +291,11 @@ window.BRIEFING_ISSUES = [
         "section": "tech",
         "title": "DeepSeek V4.1 Flash 1214, 여러 도구를 병렬로 호출",
         "tag": "모델 · MIT · 12월 14일",
-        "body": "긴 작업에서 여러 도구를 동시에 써서 대기 시간을 줄이도록 업데이트했다. 웹·앱에서 체험할 수 있고 API 모델명은 deepseek-flash다.",
+        "body": "여러 도구를 병렬로 호출해 긴 작업에서 대기 시간을 줄이도록 개선했다. 웹·앱에서 써볼 수 있으며 API 모델명은 deepseek-flash로 유지된다. 공개 가중치의 라이선스는 MIT다.",
         "notes": [
           [
-            "비용 예시",
-            "캐시 미적중 입력 10만 토큰과 출력 1만 토큰이면 비혼잡 시간 0.021달러, 혼잡 시간 0.042달러다. 도구 사용 등 별도 비용을 제외한 토큰 요금이다. 한 번에 여러 채용 공고에서 마감일을 뽑을 때 누락률과 시간을 비교해 볼 만하다."
+            "토큰 비용 계산",
+            "캐시를 쓰지 않은 입력 10만 토큰과 출력 1만 토큰을 합하면 비혼잡 시간에 0.021달러, 혼잡 시간에 0.042달러다. 검색 도구 요금은 별도다. 평일 혼잡 시간은 한국시간 10~13시와 15~19시이며 중국 공휴일은 제외된다."
           ]
         ],
         "sources": [
@@ -165,13 +316,13 @@ window.BRIEFING_ISSUES = [
       {
         "id": "gemini-agent",
         "section": "tech",
-        "title": "Gemini Agent, 한국이 첫 배포 4개국에 포함",
+        "title": "Gemini Agent, 한국 등 4개국부터 무료로 순차 배포",
         "tag": "한국 순차 배포 · 무료",
-        "body": "웹과 Windows에서도 대상 계정에 Agent 탭이 열린다. 연결한 앱에서 마감을 찾거나 이메일 초안을 준비하고, 조사 결과를 한 대화에서 이어받을 수 있다.",
+        "body": "미국·캐나다·호주·한국에서 대상 계정에 무료로 배포 중이다. 안드로이드·iOS·웹·macOS·Windows에서 한 대화로 자료 조사와 후속 작업을 이어갈 수 있다.",
         "notes": [
           [
-            "career-hub",
-            "공개 공고 3개를 주고 필수 요건·우대 조건·근거 문장을 나눠 달라고 해보자. 모바일 Gemini Live는 통화가 끝난 뒤에도 맡긴 일을 이어가는 기능을 순차 배포 중이다."
+            "체험 경로",
+            "Gemini의 Agent 탭에 공개 논문 두 편을 주고 평가 데이터와 단위를 나란히 정리해 달라고 해보자. 모바일 Gemini Live에서는 자료를 찾는 동안에도 대화를 이어갈 수 있다."
           ]
         ],
         "sources": [
@@ -190,7 +341,7 @@ window.BRIEFING_ISSUES = [
         "section": "tech",
         "title": "Skydive, 말로 앱을 조작하고 중간에 방향을 바꾼다",
         "tag": "Mac 우선 · 유료",
-        "body": "ChatGPT가 Mac 화면에서 클릭할 위치를 알려주거나 직접 조작한다. 한국에서는 Pro 또는 Business Premium 좌석이 대상이며 Windows 지원은 예고 단계다.",
+        "body": "Mac용 ChatGPT가 말이나 글로 받은 지시에 따라 클릭할 위치를 짚어 주거나 앱을 직접 조작한다. 한국에서는 macOS 26 이상과 ChatGPT Pro 또는 Business의 Premium 좌석이 필요하다. Windows 버전은 아직 준비 중이다.",
         "notes": [
           [
             "체험 경로",
@@ -210,47 +361,272 @@ window.BRIEFING_ISSUES = [
         "related": "skydive-review"
       },
       {
-        "id": "naver-bird",
-        "section": "kr-ai",
-        "title": "네이버 버드, 검색 결과를 예약까지 연결할까",
-        "tag": "오늘 오전 예정",
-        "body": "네이버가 16일 개인용 AI 앱을 출시할 예정이다. 지도·검색·쇼핑·예약·결제를 연결한다는 계획이다. 첫날에는 조건에 맞는 장소를 찾은 뒤 실제 예약 가능한 시간까지 정확히 확인하는지가 관전 포인트다.",
+        "id": "hyperframes",
+        "section": "git",
+        "title": "heygen-com/hyperframes",
+        "body": "HTML로 장면을 구성해 MP4로 출력한다. 12월 15일 공개한 v0.10.46은 화면 밖 영상의 디코더를 해제하고 대규모 출력 때 동시 파일 검사를 제한한다. SODA 시연을 여러 해상도로 내보낼 때 메모리 사용량을 비교해 보자.",
         "sources": [
           [
-            "연합뉴스",
-            "https://www.yna.co.kr/view/AKR20261215161700017"
+            "heygen-com/hyperframes",
+            "https://github.com/heygen-com/hyperframes"
           ],
           [
-            "이데일리",
-            "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04421446645678848"
+            "v0.10.46",
+            "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.46"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
           ]
         ],
-        "related": "bird-discussion"
+        "stars": 106568,
+        "growth": 3188,
+        "related": "hyperframes-review",
+        "tag": "영상 · Apache 2.0"
+      },
+      {
+        "id": "context-mode",
+        "section": "git",
+        "title": "mksglu/context-mode",
+        "body": "긴 도구 출력을 로컬 SQLite에 저장해 필요한 부분만 찾아 읽는다. v2.2.20은 프로젝트 정리 중 사용 중인 저장소를 보존하는 동작을 고쳤다. 음성 실험 로그에서 첫 오류와 그 직전 설정을 함께 찾아내는지 확인해 보자.",
+        "sources": [
+          [
+            "mksglu/context-mode",
+            "https://github.com/mksglu/context-mode"
+          ],
+          [
+            "v2.2.20",
+            "https://github.com/mksglu/context-mode/releases/tag/v2.2.20"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 41117,
+        "growth": 970,
+        "tag": "개발 · 로그 검색"
+      },
+      {
+        "id": "skills",
+        "section": "git",
+        "title": "mattpocock/skills",
+        "body": "grill-me는 요구사항을 구체화하는 질문을 던진다. SODA 시연을 만들기 전에 화자가 제자리에서 고개를 돌릴 때 어떤 표시가 움직여야 하는지 질문 목록으로 정리해 볼 수 있다.",
+        "sources": [
+          [
+            "mattpocock/skills",
+            "https://github.com/mattpocock/skills"
+          ],
+          [
+            "v1.3.2",
+            "https://github.com/mattpocock/skills/releases/tag/v1.3.2"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 348185,
+        "growth": 904,
+        "tag": "설계 · MIT"
+      },
+      {
+        "id": "hermes-agent",
+        "section": "git",
+        "title": "NousResearch/hermes-agent",
+        "body": "지난 대화를 검색하고 반복 작업의 절차를 기억한다. 논문별로 평가 단위를 기록한 뒤, 다음 대화에서 서로 다른 논문의 단위를 뒤섞지 않고 불러오는지 살펴보자. 15일 빌드는 시험 배포판이다.",
+        "sources": [
+          [
+            "NousResearch/hermes-agent",
+            "https://github.com/NousResearch/hermes-agent"
+          ],
+          [
+            "12월 15일 시험판",
+            "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261215T065603Z-v1.0.4"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 272965,
+        "growth": 671,
+        "tag": "개인 에이전트"
+      },
+      {
+        "id": "superpowers",
+        "section": "git",
+        "title": "obra/superpowers",
+        "body": "기능 구상부터 계획과 테스트까지 이어 주는 개발 도구 모음이다. v7.1.0에서는 작은 변경을 대화에서 바로 승인할 수 있다. 포트폴리오의 뒤로 가기 동작 한 가지만 고칠 때 절차가 얼마나 짧아지는지 비교해 보자.",
+        "sources": [
+          [
+            "obra/superpowers",
+            "https://github.com/obra/superpowers"
+          ],
+          [
+            "v7.1.0",
+            "https://github.com/obra/superpowers/releases/tag/v7.1.0"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 338462,
+        "growth": 589,
+        "tag": "개발 절차 · MIT"
+      },
+      {
+        "id": "plugins",
+        "section": "git",
+        "title": "openai/plugins",
+        "body": "스킬과 외부 도구 연결 설정을 한 플러그인에 넣는 Codex 예제 모음이다. 논문 표의 숫자와 소개 페이지의 수치를 대조하는 작업에 필요한 기능만 추려 보는 데 참고할 수 있다.",
+        "sources": [
+          [
+            "openai/plugins",
+            "https://github.com/openai/plugins"
+          ],
+          [
+            "Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 9133,
+        "growth": 232,
+        "tag": "Codex · 플러그인"
+      },
+      {
+        "id": "gut",
+        "section": "git",
+        "title": "bitwes/Gut",
+        "body": "Godot용 단위 테스트 도구다. 방향 표시를 Godot으로 구현한다면 359도에서 1도로 넘어갈 때 각도 차이를 2도로 계산하는지 검사해 보자. Godot 4.7에는 GUT 9.7.1, 4.6에는 9.6.1이 대응한다.",
+        "sources": [
+          [
+            "bitwes/Gut",
+            "https://github.com/bitwes/Gut"
+          ],
+          [
+            "v9.7.1",
+            "https://github.com/bitwes/Gut/releases/tag/v9.7.1"
+          ]
+        ],
+        "stars": 2814,
+        "tag": "Godot · MIT"
+      },
+      {
+        "id": "nativescreen",
+        "section": "git",
+        "title": "maitrungduc1410/NativeScreen",
+        "body": "Windows 10·11 x64와 macOS에서 화면을 녹화하고 커서 움직임을 다듬을 수 있다. SODA 시연은 자동 확대를 켰을 때 마이크 위치가 화면 밖으로 잘리지 않는지 먼저 확인하자.",
+        "sources": [
+          [
+            "maitrungduc1410/NativeScreen",
+            "https://github.com/maitrungduc1410/NativeScreen"
+          ],
+          [
+            "v1.0.14",
+            "https://github.com/maitrungduc1410/NativeScreen/releases/tag/v1.0.14"
+          ]
+        ],
+        "stars": 46,
+        "tag": "화면 녹화 · MIT"
+      },
+      {
+        "id": "graphify",
+        "section": "git",
+        "title": "Graphify-Labs/graphify",
+        "body": "코드와 설명 자료의 관계를 그래프로 보여준다. v0.9.130은 파이썬에서 반복 호출을 추출하는 방식 등을 고쳤다. 음성 전처리 함수에서 평가 지표 계산까지 연결이 실제 실행 순서와 일치하는지 대조해 보자.",
+        "sources": [
+          [
+            "Graphify-Labs/graphify",
+            "https://github.com/Graphify-Labs/graphify"
+          ],
+          [
+            "v0.9.130",
+            "https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.130"
+          ]
+        ],
+        "stars": 161368,
+        "tag": "문서 분석 · Apache 2.0"
+      },
+      {
+        "id": "qalt",
+        "section": "git",
+        "title": "kea9997/QALT",
+        "body": "대형 모델을 GPU 메모리·RAM·SSD에 나눠 올린다. 개발팀이 DeepSeek V4.1 Flash 1214에 사용한 장비는 GPU 메모리 24GB, RAM 64GB, NVMe 드라이브 2개다. 공개된 가속용 파일과 모델 본체는 따로 받아야 한다.",
+        "sources": [
+          [
+            "kea9997/QALT",
+            "https://github.com/kea9997/QALT"
+          ],
+          [
+            "1214 가속 파일",
+            "https://github.com/kea9997/QALT/releases/tag/assets-1214-v1.0.0"
+          ]
+        ],
+        "stars": 5,
+        "tag": "로컬 추론 · MIT"
+      },
+      {
+        "id": "naver-bird",
+        "section": "kr-ai",
+        "title": "네이버 버드 오늘 오전 출시 예정, 지도에서 예약까지 연결",
+        "tag": "12월 16일 · 출시 예고",
+        "body": "네이버가 오늘 오전 애플 앱스토어와 구글 플레이에 AI 비서 ‘버드’를 출시할 예정이다. 전자신문에 따르면 이용 대상은 실명 인증을 마친 19세 이상 네이버 회원이다. 네이버는 지도·쇼핑·예약·결제를 연결하고 외부 플랫폼과의 연동도 확대할 계획이다.",
+        "sources": [
+          [
+            "전자신문 · 이용 대상",
+            "https://www.etnews.com/20261215000447"
+          ],
+          [
+            "YTN · 오늘 일정",
+            "https://www.ytn.co.kr/_ln/0102_202612160532488794"
+          ],
+          [
+            "연합뉴스 · 연동 계획",
+            "https://www.yna.co.kr/view/AKR20261215161700017"
+          ]
+        ],
+        "related": "bird-discussion",
+        "notes": [
+          [
+            "첫날 확인할 점",
+            "지도에 저장한 식당에서 약속을 잡을 때 원하는 인원과 시간에 맞는 빈자리를 보여 주는지, 예약을 확정하기 전에 날짜와 비용을 확인할 수 있는지 살펴보자."
+          ]
+        ]
       },
       {
         "id": "everyone-ai",
         "section": "kr-ai",
-        "title": "모두의 AI, 등본 발급과 실시간 검색의 차이",
-        "tag": "출시 첫날",
-        "body": "중앙일보는 전화로 주민등록등본을 발급받은 사례를 전했다. 한국경제는 출시 직후 톡톡박사에서 뉴스 검색이 일시적으로 실패한 사례를 보도했다. 서비스별·시간대별 체험 결과다.",
+        "title": "‘모두의 AI’ 첫날 오전 오류, 오후에 3사 모두 정상화",
+        "tag": "공공 서비스 · 15일 출시",
+        "body": "15일 오전 10시 개통 직후 이음큐브는 답변 생성, 톡톡박사는 검색, 에이닷올은 접속과 응답에 차질을 빚었다. 세 서비스는 오후에 정상화됐다. 중앙일보 기자는 톡톡박사에서 주민등록등본을 발급받았고, 한국경제는 개통 직후 같은 서비스에서 경제 뉴스 검색이 실패한 사례를 전했다.",
         "notes": [
           [
-            "써볼 때",
-            "에이닷올·이음큐브·톡톡박사에 같은 최신 정보 질문을 넣고 출처와 날짜가 맞는지 비교하면, 익숙한 업무와 실시간 검색의 차이를 가려볼 수 있다."
+            "대화는 얼마나 남을까",
+            "16일 연합뉴스가 비교한 일반 대화 보관 기간은 에이닷올 180일, 이음큐브 12개월, 톡톡박사 최대 1년이다. 모델 학습에 동의한 자료에는 별도 기간이 적용된다."
           ]
         ],
         "sources": [
           [
-            "제공 범위",
+            "정부 안내",
             "https://www.korea.kr/news/policyNewsView.do?newsId=148977912"
           ],
           [
-            "중앙일보",
+            "복구 경과",
+            "https://www.yna.co.kr/view/AKR20261215072252017"
+          ],
+          [
+            "중앙일보 체험",
             "https://www.joongang.co.kr/article/25487782"
           ],
           [
-            "한국경제",
+            "한국경제 체험",
             "https://www.hankyung.com/article/2026121519121"
+          ],
+          [
+            "연합뉴스 약관 비교",
+            "https://www.yna.co.kr/view/AKR20261215160800017"
           ]
         ],
         "related": "everyone-ai-review"
@@ -260,24 +636,71 @@ window.BRIEFING_ISSUES = [
         "section": "kr-ai",
         "title": "메타 뮤즈, 카카오페이 결제 연동 예고",
         "tag": "제휴 발표",
-        "body": "메타는 수일 안에 적용할 계획이라고 밝혔다. AI가 예산과 취향에 맞는 상품을 찾으면 사용자가 주문 내용을 확인하고 결제 승인과 인증을 마치는 방식이다.",
+        "body": "메타가 15일 카카오페이와 제휴를 발표했다. 수일 안에 뮤즈 앱의 지갑에 카카오페이를 연결할 수 있게 할 계획이다. 예산에 맞춰 상품을 찾는 일은 AI가 맡고, 주문 내역 확인과 결제 승인·인증은 이용자가 직접 한다.",
         "sources": [
           [
             "연합뉴스",
             "https://www.yna.co.kr/view/AKR20261215175400017"
+          ],
+          [
+            "벤처스퀘어",
+            "https://www.venturesquare.net/1137399/"
+          ]
+        ]
+      },
+      {
+        "id": "chatgpt-work",
+        "section": "global-ai",
+        "title": "ChatGPT, 대화와 업무 탭 통합…Codex와 사용량 한도 공유",
+        "tag": "제품 정책 · 한국 포함",
+        "body": "OpenAI가 14일 일반 대화에서 파일 편집과 웹 작업까지 이어서 맡길 수 있도록 Chat과 Work 탭을 합치기 시작했다. 한국을 포함해 Plus·Pro·Business 이용자의 웹·모바일·데스크톱에 순차 적용한다.",
+        "sources": [
+          [
+            "OpenAI 12월 14일 변경 기록",
+            "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+          ],
+          [
+            "이데일리",
+            "https://www.edaily.co.kr/News/Read?newsId=01226726645679176&mediaCodeNo=257"
+          ]
+        ],
+        "notes": [
+          [
+            "사용량 확인",
+            "ChatGPT와 Codex가 한도를 공유하므로 코딩 작업이 길었다면 설정의 사용량 메뉴에서 남은 양과 초기화 시간을 확인할 수 있다. 한도에 도달해도 Instant의 텍스트 대화는 계속 이용할 수 있다."
+          ]
+        ],
+        "related": "chatgpt-dot"
+      },
+      {
+        "id": "culture-seeds",
+        "section": "global-ai",
+        "title": "번역으로 놓치기 쉬운 문화 차이, 현지 연구자가 AI 평가에 반영한다",
+        "tag": "Google.org · 연구 지원",
+        "body": "Google.org가 아프리카·아시아태평양·중남미의 10개 기관이 참여하는 CultureSEEDS에 100만 달러를 지원한다. 현지 전문가가 몸짓의 의미나 존댓말을 쓰는 상황처럼 번역에서 놓치기 쉬운 사례를 모으면 AI가 평가 문항으로 바꾸고 해당 언어 연구자가 검토한다.",
+        "sources": [
+          [
+            "Google.org 발표",
+            "https://blog.google/company-news/outreach-and-initiatives/google-org/cultureseeds/"
+          ]
+        ],
+        "notes": [
+          [
+            "평가 예시",
+            "한국어 비서라면 친구에게 보낼 약속 변경 문자와 처음 만나는 거래처에 보낼 안내문을 구분하는지도 시험해 볼 수 있다."
           ]
         ]
       },
       {
         "id": "openai-enterprise",
         "section": "global-ai",
-        "title": "기업 간 AI 사용량 격차가 4.9배에서 8.1배로",
+        "title": "기업용 ChatGPT 사용량, 상위권과 중간 그룹 격차가 8.1배로",
         "tag": "기업 · OpenAI",
-        "body": "OpenAI 기업 고객의 활성 사용자당 출력 토큰을 비교한 결과다. 상위 10%와 중간 10%의 격차가 5월에서 11월 사이 벌어졌다. 실제 업무 성과는 별도로 측정해야 한다.",
+        "body": "OpenAI는 ChatGPT Enterprise 고객사를 활성 사용자 한 명당 월간 출력 토큰 수로 나눴다. 상위 10% 기업과 중간 그룹인 45~55백분위 기업 사이의 격차는 2026년 5월 4.9배에서 11월 8.1배로 커졌다.",
         "notes": [
           [
-            "우리 작업에 대입하면",
-            "자료 조사와 표 작성까지 맡기는 팀은 사용량도 커진다. 브리핑 품질은 토큰 수보다 주요 발표 누락 건수, 잘못된 링크 수, 검토 시간으로 평가할 수 있다."
+            "어떻게 읽을까",
+            "긴 보고서를 여러 번 고쳐도 출력량은 늘어난다. 같은 작업에서 누락 건수와 사람이 검토하는 데 든 시간을 함께 재야 실제 효과를 알 수 있다."
           ]
         ],
         "sources": [
@@ -290,9 +713,9 @@ window.BRIEFING_ISSUES = [
       {
         "id": "anthropic",
         "section": "global-ai",
-        "title": "Claude로 게임·애니메이션을 만드는 세션 증가",
+        "title": "Claude로 영상과 게임을 만드는 대화 비중이 늘었다",
         "tag": "창작 · Anthropic",
-        "body": "Anthropic은 Opus 5.5 공개 뒤 영상·애니메이션·게임이 주된 결과물인 세션의 비중이 늘었다고 보고했다. 제작 도구를 고를 때 짧은 시제품을 완성하는 데 필요한 수정 횟수를 비교해 볼 만하다.",
+        "body": "앤트로픽 경제지수 보고서에 따르면 Opus 5.5 공개 이후 영상·애니메이션·게임이 주된 결과물인 대화의 비중이 높아졌다. 연구진은 대규모 제작에서 예산 조율과 시사회 같은 단계가 오래 걸리면 일부 작업을 자동화해도 전체 일정이 크게 줄지 않을 수 있다고 설명했다.",
         "sources": [
           [
             "경제지수 보고서",
@@ -305,7 +728,7 @@ window.BRIEFING_ISSUES = [
         "section": "global-ai",
         "title": "AI를 쓰는 과학자들이 보고한 절약 시간은 주당 평균 8시간",
         "tag": "과학 · Google·MIT",
-        "body": "연구진은 과학자 1,600여 명의 설문과 100만 건 이상의 과학 분야 AI 상호작용 등을 분석했다. AI 사용자의 약 3분의 2는 예전에는 시도하기 어려웠던 질문에 도전할 수 있다고 답했다. 시간 절약은 설문 응답값이다.",
+        "body": "구글·딥마인드·MIT FutureTech 연구진이 과학자 1,600여 명에게 설문하고 과학 분야 AI 상호작용 100만 건 이상을 분석했다. AI 사용자의 주당 평균 절약 시간은 설문에서 나온 수치다. 약 3분의 2는 전에는 시도하기 어려웠던 질문을 연구할 수 있게 됐다고 답했다.",
         "sources": [
           [
             "연구 요약",
@@ -314,11 +737,49 @@ window.BRIEFING_ISSUES = [
         ]
       },
       {
+        "id": "gangwon-snow",
+        "section": "dom",
+        "title": "전국 대부분 지역에 비…강원 북부 산지엔 15㎝ 이상 더 쌓이는 곳도",
+        "tag": "날씨 · 16~17일",
+        "body": "16~17일 수도권에 5~20㎜, 제주에 10~60㎜의 비가 예상된다. 강원 산지에는 3~10㎝, 북부 산지 일부에는 15㎝ 이상 눈이 더 쌓일 전망이다. 13~15일 향로봉 누적 적설량은 이미 76.8㎝다. 기상청은 도로 살얼음에 주의를 당부했다.",
+        "sources": [
+          [
+            "한겨레 전국 예보",
+            "https://www.hani.co.kr/arti/science/science_general/1292206.html"
+          ],
+          [
+            "연합뉴스 강원 예보",
+            "https://www.yna.co.kr/view/AKR20261216012000062"
+          ],
+          [
+            "세계일보",
+            "https://www.segye.com/newsView/20261216502731"
+          ]
+        ]
+      },
+      {
+        "id": "korea-china",
+        "section": "dom",
+        "title": "한중 정상, 한반도 평화와 수교 35주년 교류 논의",
+        "tag": "외교 · 마이애미",
+        "body": "이재명 대통령과 시진핑 중국 국가주석이 현지 15일 G20 회의장에서 약 16분간 따로 만났다. 이 대통령은 한반도 평화를 위한 중국의 역할을 요청했고 시 주석은 긴밀히 협력하겠다고 답했다. 두 정상은 내년 수교 35주년에 맞춰 교류를 넓히자는 데 뜻을 모았다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261216008751001"
+          ],
+          [
+            "부산일보",
+            "https://www.busan.com/view/busan/view.php?code=2026121607112291573"
+          ]
+        ]
+      },
+      {
         "id": "kospi",
         "section": "dom",
-        "title": "코스피 5,010.04 마감, 원·달러 환율 22.1원 상승",
-        "tag": "금융시장",
-        "body": "15일 코스피는 2.36% 내렸고 외국인은 약 2조 8천억 원을 순매도했다. 오후 3시 30분 환율은 1,344.4원. 같은 100달러짜리 해외 구독을 결제하면 기준환율로 전 거래일보다 2,210원 더 든다.",
+        "title": "코스피 5,010.04로 마감, 원·달러 환율은 22.1원 상승",
+        "tag": "15일 서울 시장",
+        "body": "15일 코스피는 전 거래일보다 2.36% 내렸다. 외국인이 약 2조 8천억 원어치를 순매도했다. 오후 3시 30분 원·달러 환율은 1,344.4원이었다. 100달러짜리 구독료를 이 시점의 환율로 환산하면 전 거래일보다 2,210원 비싸다. 실제 청구액은 결제 환율과 수수료에 따라 달라진다.",
         "sources": [
           [
             "연합뉴스",
@@ -330,9 +791,9 @@ window.BRIEFING_ISSUES = [
       {
         "id": "courts",
         "section": "dom",
-        "title": "대법원장 탄핵소추를 두고 법원과 여당이 입장 표명",
+        "title": "조희대 대법원장 탄핵소추, 서울회생법원 판사들과 민주당 입장 갈려",
         "tag": "사법",
-        "body": "서울회생법원 판사들은 재판 진행이나 결과를 이유로 한 탄핵이 재판 독립을 훼손할 수 있다고 밝혔다. 민주당은 외신 설명회에서 탄핵소추의 정당성을 설명했다. 탄핵을 의결한 국회의 판단과 헌법재판소의 최종 판단은 구분해야 한다.",
+        "body": "국회가 10일 탄핵소추안을 의결한 뒤 15일 서울회생법원 판사들은 재판 진행이나 결과를 이유로 법관을 탄핵하면 재판 독립이 훼손될 수 있다고 밝혔다. 같은 날 더불어민주당은 외신 설명회를 열어 소추가 정당하다고 주장했다. 파면 여부는 헌법재판소가 판단한다.",
         "sources": [
           [
             "법원 입장",
@@ -349,8 +810,12 @@ window.BRIEFING_ISSUES = [
         "section": "dom",
         "title": "납품대금 지급 기한을 60일에서 30일로 줄이는 방안 논의",
         "tag": "중소기업",
-        "body": "당정이 업종 전반에 적용하는 법 개정 방향에 공감했다. 시행되면 납품업체가 인건비와 재료비를 먼저 부담한 뒤 대금을 기다리는 기간이 짧아진다. 아직 입법 논의 단계다.",
+        "body": "더불어민주당과 중소벤처기업부가 15일 납품대금 지급 기한을 업종 전반에 걸쳐 줄이는 방향으로 의견을 모았다. 법 개정이 이뤄지면 납품업체가 원재료비와 인건비를 먼저 낸 뒤 대금을 기다리는 기간이 짧아진다. 아직 시행일은 정해지지 않았다.",
         "sources": [
+          [
+            "국민일보",
+            "https://www.kmib.co.kr/article/20261215501986"
+          ],
           [
             "연합뉴스",
             "https://www.yna.co.kr/view/AKR20261215058551001"
@@ -362,7 +827,7 @@ window.BRIEFING_ISSUES = [
         "section": "dom",
         "title": "청년 일경험 사업 우수 지자체에 43억 원 지원",
         "tag": "청년 일자리",
-        "body": "행정안전부가 지역 기업에서 청년에게 5개월간 실무 경험을 제공한 사업의 성과를 발표했다. 43억 원은 지자체 지원금이다. 취업 준비생은 관심 지역의 후속 참여 기업과 모집 공고를 살펴볼 만하다.",
+        "body": "행정안전부가 미취업 청년에게 마을기업과 협동조합 등에서 5개월 동안 일할 기회를 제공한 지자체에 특별교부세를 준다. 사업 성과 우수 지역에 39억 원, 청년과 기업을 잘 연결한 지역에 4억 원을 배정했다. 경북 안동에선 한옥 숙소를 홍보한 청년 두 명이 운영 조합에 채용됐다.",
         "sources": [
           [
             "행정안전부",
@@ -373,56 +838,109 @@ window.BRIEFING_ISSUES = [
       {
         "id": "airline",
         "section": "dom",
-        "title": "청주~제주 좌석 공급 의무 위반에 107억 원",
+        "title": "청주~제주 좌석 공급 의무 위반, 진에어에 이행강제금 약 107억 원",
         "tag": "항공",
-        "body": "공정위가 진에어에 이행강제금을 부과했다. 대한항공·아시아나 결합 승인 조건으로 계열 항공사도 이 노선에서 2019년 같은 기간 대비 좌석의 90% 이상을 유지해야 했다. 진에어는 법적 대응을 검토 중이다.",
+        "body": "대한항공과 아시아나항공의 결합 승인 조건에 따라 계열 항공사도 청주~제주 노선에서 2019년 같은 기간 좌석의 90% 이상을 공급해야 한다. 공정위는 진에어가 이 조건을 어겼다고 판단했다. 진에어는 내년 1월 15일까지 납부할 예정이며 법적 대응도 검토 중이라고 밝혔다.",
         "sources": [
           [
             "연합뉴스",
             "https://www.yna.co.kr/view/AKR20261215174600003"
-          ]
-        ]
-      },
-      {
-        "id": "prisoner-exchange",
-        "section": "world",
-        "title": "러시아와 우크라이나, 포로 500명씩 교환",
-        "tag": "유럽",
-        "body": "벨라루스에서 양측이 총 1,000명을 돌려보냈다. 양측 합계 3,000명 규모로 계획된 교환의 첫 단계다. 우크라이나 측은 중상자와 장기 억류자도 포함됐다고 밝혔다.",
-        "sources": [
-          [
-            "AP",
-            "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142"
           ],
           [
-            "BBC",
-            "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo?at_medium=RSS&at_campaign=rss"
-          ]
-        ]
-      },
-      {
-        "id": "us-prices",
-        "section": "world",
-        "title": "휘발유 가격이 떨어져도 서비스 물가 압력은 남았다",
-        "tag": "미국 물가",
-        "body": "미국 11월 생산자물가는 전월보다 0.1% 내렸다. 휘발유 가격이 15.6% 급락한 영향이 컸다. 식품·에너지를 빼면 0.4% 올라, 전체 지수만으로 물가 압력이 고르게 약해졌다고 보기 어렵다.",
-        "sources": [
-          [
-            "연합뉴스",
-            "https://www.yna.co.kr/view/AKR20261215188951072"
+            "아시아경제",
+            "https://view.asiae.co.kr/article/2026121519300865917"
           ]
         ]
       },
       {
         "id": "g20",
         "section": "world",
-        "title": "미국, 에너지 증산과 AI를 정상회의 의제로",
-        "tag": "G20",
-        "body": "마이애미 인근에서 열린 G20 둘째 날 미국은 에너지 생산 확대와 AI 발전을 논의할 계획을 밝혔다. 대규모 데이터센터에 전력을 어떻게 공급할지가 두 의제의 접점이다.",
+        "title": "G20 도럴 선언, AI 정책은 각국이 정하고 협력은 자율로",
+        "tag": "정상회의 폐막 · 미국",
+        "body": "미국 백악관이 현지 15일 공개한 도럴 선언은 각국이 신기술 정책을 스스로 정하되, 우수 사례 공유와 역량 강화에 자발적으로 협력하자는 내용을 담았다. 여러 나라에 AI 서비스를 내놓는 기업은 여전히 국가별 요건을 따로 살펴야 한다.",
         "sources": [
           [
-            "AP",
+            "백악관 선언문",
+            "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261216010500071"
+          ],
+          [
+            "CBS",
+            "https://www.nocutnews.co.kr/news/6622402"
+          ],
+          [
+            "AP · 폐막 회견",
             "https://apnews.com/article/352bf4ae9f84a5f7ffdd1d71f727cd84"
+          ],
+          [
+            "뉴스핌 · 미중 회담 의제",
+            "https://www.newspim.com/news/view/20261216000061"
+          ]
+        ],
+        "notes": [
+          [
+            "미중 회담 의제",
+            "트럼프 미국 대통령은 폐막 기자회견에서 시진핑 중국 국가주석과 AI 안전장치를 논의할 수 있다고 밝혔다. 양국의 구체적인 합의 내용은 아직 발표되지 않았다."
+          ],
+          [
+            "기후변화 문구 빠져",
+            "선언문은 기후변화를 직접 언급하지 않았다. CBS는 브라질이 기후변화와 노동권 관련 이견으로 서명하지 않았다고 보도했다."
+          ]
+        ]
+      },
+      {
+        "id": "wall-street",
+        "section": "world",
+        "title": "뉴욕증시 동반 하락, 다우는 올해 상승분 반납",
+        "tag": "미국 · 15일 종가",
+        "body": "다우지수는 전 거래일보다 1.62% 내린 47,713.51, S&P 500은 1.30% 내린 6,893.46으로 마쳤다. 나스닥은 0.87% 하락한 23,106.43이었다. AI 투자로 수익을 얼마나 낼 수 있을지에 대한 의문과 추가 금리 인상 우려가 겹쳤다.",
+        "sources": [
+          [
+            "AP 종가 집계",
+            "https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc"
+          ],
+          [
+            "연합뉴스 뉴욕 마감",
+            "https://www.yna.co.kr/view/AKR20261216011251072"
+          ],
+          [
+            "뉴욕 연은 총재 발언",
+            "https://www.yna.co.kr/view/AKR20261216007300072"
+          ]
+        ],
+        "related": "us-prices"
+      },
+      {
+        "id": "us-prices",
+        "section": "world",
+        "title": "미국 11월 생산자물가 0.1% 하락, 서비스는 0.5% 올라",
+        "tag": "미국 물가",
+        "body": "미 노동통계국에 따르면 11월 최종수요 생산자물가는 전월보다 0.1% 내렸다. 휘발유가 15.6% 떨어지면서 상품 가격은 1.4% 하락했지만 서비스 가격은 0.5% 상승했다. 1년 전과 비교하면 전체 지수는 여전히 5.7% 높다.",
+        "sources": [
+          [
+            "미 노동통계국 최신 월보",
+            "https://www.bls.gov/news.release/ppi.htm"
+          ],
+          [
+            "연합뉴스 · 11월 통계",
+            "https://www.yna.co.kr/view/AKR20261215188951072"
+          ]
+        ],
+        "related": "wall-street"
+      },
+      {
+        "id": "prisoner-exchange",
+        "section": "world",
+        "title": "러시아와 우크라이나, 포로 500명씩 교환",
+        "tag": "유럽",
+        "body": "러시아와 우크라이나가 현지 15일 벨라루스에서 양측 500명씩 총 1,000명을 돌려보냈다. 우크라이나 측은 중환자와 중상자도 포함됐다고 밝혔다. BBC에 따르면 양측은 16일에도 교환을 이어갈 예정이며 전체 계획은 3,000명이 넘는 규모다.",
+        "sources": [
+          [
+            "BBC 현장 보도",
+            "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
           ]
         ]
       },
@@ -442,27 +960,56 @@ window.BRIEFING_ISSUES = [
       {
         "id": "tesla",
         "section": "world",
-        "title": "테슬라 주행 보조 시스템, EU 전역으로 확대 승인",
+        "title": "테슬라 주행 보조 시스템, 15일부터 EU 전역에서 사용 승인",
         "tag": "모빌리티",
-        "body": "일부 유럽 국가에서만 허용되던 기능을 EU 전역에 출시할 수 있게 됐다. 운전자는 계속 도로를 주시하고 필요할 때 즉시 운전을 넘겨받아야 한다.",
+        "body": "네덜란드 차량 당국 RDW는 유럽연합 집행위원회 결정으로 테슬라 주행 보조 시스템(TAD)의 승인 범위가 EU 전역으로 넓어졌다고 밝혔다. 운전자가 계속 도로를 살피고 필요할 때 즉시 운전을 넘겨받아야 한다. 차량별 배포 시점은 다를 수 있다.",
         "sources": [
           [
+            "RDW 설명",
+            "https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving"
+          ],
+          [
             "BBC",
-            "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo?at_medium=RSS&at_campaign=rss"
+            "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo"
           ]
         ],
         "related": "tesla-review"
       },
       {
-        "id": "hyperframes-review",
+        "id": "lyria-review",
         "section": "talk",
-        "title": "HyperFrames는 같은 영상을 여러 버전으로 만들 때 어땠나",
-        "tag": "GitHub · 제작 후기",
-        "body": "한 개발팀은 HTML 파일 한 개에서 날짜만 바꿔 인트로 24개를 만들었다. 다른 사용자는 완성한 영상은 마음에 들었지만 화면이 복잡하고 편집이 느리며 토큰도 많이 들었다고 썼다.",
+        "title": "Lyria 4를 써보니 음질은 깨끗해졌는데, 박자는 어땠을까",
+        "tag": "해외 · 음악 제작 후기",
+        "body": "레딧의 한 이용자는 이전 버전에서 자주 들리던 잡음이 줄었지만 자동 작사 때 행 길이가 들쭉날쭉해 리듬이 어색했다고 썼다. 다른 취미 음악가는 변박을 주문해도 익숙한 4분의 4박자가 나왔다고 보고했다.",
+        "sources": [
+          [
+            "Reddit · r/Bard 댓글",
+            "https://www.reddit.com/r/Bard/comments/1yln6uy/lyria_4_evolving_music_generation_into/"
+          ],
+          [
+            "Google이 밝힌 한계",
+            "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+          ]
+        ],
         "notes": [
           [
             "Editor's Note",
-            "Project Fruit은 15초 영상 한 편을 먼저 만들고, 같은 틀로 카드 조합만 바꿔 두 번째 영상을 만들어 보자. 수정 시간과 토큰 사용량이 얼마나 줄어드는지 보면 반복 제작에 쓸 가치가 드러난다."
+            "같은 멜로디에서 악기만 바꾸는 작업과 박자를 바꾸는 작업을 나눠 들어보자. 음질이 좋아졌는지, 지시한 부분만 바뀌었는지를 각각 판단할 수 있다."
+          ]
+        ],
+        "related": "lyria-four",
+        "bodyLabel": "직접 사용 후기"
+      },
+      {
+        "id": "hyperframes-review",
+        "section": "talk",
+        "title": "HyperFrames, 날짜만 바꿔 24편 제작…복잡한 장면에서는 렌더링 오류도",
+        "tag": "GitHub · 제작 후기",
+        "body": "한 제작팀은 HTML 파일 하나에서 날짜 숫자만 바꿔 영상 도입부 24개를 만들었다. 다른 편집자는 수정 과정이 느리고 토큰이 많이 든다고 했다. 15일 GitHub에서는 특정 캔버스 장면을 불러올 때 같은 시점을 반복해서 그리다가 출력에 실패하는 문제를 개발팀이 확인했다.",
+        "notes": [
+          [
+            "Editor's Note",
+            "반복 제작의 이점은 두 번째 영상부터 측정할 수 있다. 같은 틀에서 자막만 바꿨을 때와 3D 장면까지 바꿨을 때의 수정 시간과 출력 성공 여부를 따로 기록해 보자."
           ]
         ],
         "sources": [
@@ -475,12 +1022,45 @@ window.BRIEFING_ISSUES = [
             "https://www.reddit.com/r/heygen/comments/1ykc3pz/this_dang_hyperframes_app_is_driving_me_nuts_any/"
           ],
           [
-            "GitHub · 특정 장면 렌더링 오류 제보",
+            "GitHub 재현 기록",
             "https://github.com/heygen-com/hyperframes/issues/10287"
+          ],
+          [
+            "개발팀 답변",
+            "https://github.com/heygen-com/hyperframes/issues/10287#issuecomment-7732456570"
           ]
         ],
         "related": "hyperframes",
         "bodyLabel": "직접 제작 후기"
+      },
+      {
+        "id": "everyone-ai-review",
+        "section": "talk",
+        "title": "‘모두의 AI’ 웹에서 코드는 받았지만 요청한 파일은 없었다",
+        "tag": "국내 AI · 실사용",
+        "body": "15일 세 서비스를 웹에서 비교한 클리앙 이용자는 이음큐브가 계산과 검산은 정확히 했지만 프로그램을 만들 때 소스 코드만 제시하고 요청한 실행 파일과 압축 파일은 주지 못했다고 썼다. 다른 이용자는 에이닷올과 짧게 대화한 뒤 몇 분간 답이 없었다고 했다.",
+        "notes": [
+          [
+            "Editor's Note",
+            "첫 사례는 요청한 파일까지 완성했는지, 두 번째는 대화를 이어갈 수 있었는지에 관한 경험이다. 접속 지연은 15일 오후 정상화 보도가 나오기 전의 상황이다."
+          ]
+        ],
+        "sources": [
+          [
+            "클리앙 · 웹 3종 비교",
+            "https://www.clien.net/service/board/park/19308554"
+          ],
+          [
+            "클리앙 · 접속 경험",
+            "https://www.clien.net/service/board/park/19308463"
+          ],
+          [
+            "정상화 보도",
+            "https://www.yna.co.kr/view/AKR20261215072252017"
+          ]
+        ],
+        "related": "everyone-ai",
+        "bodyLabel": "직접 사용 후기"
       },
       {
         "id": "skydive-review",
@@ -508,31 +1088,6 @@ window.BRIEFING_ISSUES = [
         "bodyLabel": "직접 사용 후기"
       },
       {
-        "id": "everyone-ai-review",
-        "section": "talk",
-        "title": "모두의 AI, 답변은 친절해도 접속이 불안했다는 후기",
-        "tag": "국내 AI · 실사용",
-        "body": "클리앙의 한 사용자는 세 서비스를 비교한 뒤 에이닷올이 원하는 결과를 얻기 가장 편했다고 평가했다. 다른 사용자는 에이닷올이 두 번 대화한 후 몇 분간 응답하지 않았다고 썼다.",
-        "notes": [
-          [
-            "Editor's Note",
-            "출시 첫날에는 질문에 얼마나 잘 답했는지와 서비스를 계속 쓸 수 있었는지에 따라 평가가 갈렸다. 두 사례로 평소 장애 빈도를 추정하기는 어렵다."
-          ]
-        ],
-        "sources": [
-          [
-            "클리앙 · 3종 비교",
-            "https://www.clien.net/service/board/park/19308562"
-          ],
-          [
-            "응답 지연",
-            "https://www.clien.net/service/board/park/19308463"
-          ]
-        ],
-        "related": "everyone-ai",
-        "bodyLabel": "직접 사용 후기"
-      },
-      {
         "id": "bird-discussion",
         "section": "talk",
         "title": "버드가 네이버 밖의 서비스도 연결할 수 있을까",
@@ -546,11 +1101,11 @@ window.BRIEFING_ISSUES = [
         ],
         "sources": [
           [
-            "클리앙 · 출시 전 토론",
-            "https://m.clien.net/service/board/news/19306662?category=0&groupCd=&od=T31&po=0"
+            "클리앙 · 출시 전 댓글",
+            "https://m.clien.net/service/board/news/19306662"
           ],
           [
-            "연합뉴스 · 출시 계획",
+            "연합뉴스 · 연동 계획",
             "https://www.yna.co.kr/view/AKR20261215161700017"
           ]
         ],
@@ -560,13 +1115,13 @@ window.BRIEFING_ISSUES = [
       {
         "id": "currency-discussion",
         "section": "talk",
-        "title": "원·달러 환율이 오르자 반긴 사람도 있었다",
+        "title": "같은 환율 상승에도 해외 주식 보유자와 매수자의 반응이 달랐다",
         "tag": "국내 경제 · 투자자 반응",
-        "body": "에펨코리아 주식 게시판에서 하루 사이 환율 상승 폭에 놀랐다는 댓글과, 미국 주가지수가 하락했어도 본인의 원화 계좌 수익률은 플러스로 돌아섰다는 댓글이 달렸다.",
+        "body": "15일 저녁 에펨코리아 게시판에서 한 이용자는 나스닥과 S&P 500이 내렸는데도 자신의 개인종합자산관리계좌(ISA) 수익률은 플러스로 돌아섰다고 썼다. 다른 이용자는 새로 매수하기에 가격 부담이 커졌다고 했다.",
         "notes": [
           [
             "Editor's Note",
-            "달러로 지출할 때와 달러 자산을 원화로 환산할 때는 같은 환율 상승의 영향이 다르다."
+            "달러 가격이 같아도 원화로 환산한 금액은 환율에 따라 달라진다. 각 댓글만으로는 계좌의 보유 종목이나 환율이 수익률에 기여한 정도를 알 수 없다."
           ]
         ],
         "sources": [
@@ -587,15 +1142,11 @@ window.BRIEFING_ISSUES = [
         "section": "talk",
         "title": "EU 승인 소식 뒤에 나온 질문은 “내 차에는 언제?”",
         "tag": "세계 · 차주 반응",
-        "body": "Reddit의 테슬라 커뮤니티에서 연말 이동 때 써보고 싶다는 의견이 나왔다.",
+        "body": "레딧의 한 이용자는 연말 이동 때 주행 보조 기능을 쓰고 싶다고 기대했다. 다른 게시판에서는 아직 이용할 수 없다는 앱 안내가 무슨 뜻인지 묻는 글이 올라왔다.",
         "notes": [
           [
-            "앱에서 확인",
-            "다른 이용자는 앱에 아직 이용할 수 없다고 표시된다고 썼다."
-          ],
-          [
-            "공식 확인",
-            "네덜란드 차량 당국 RDW는 12월 15일부터 EU 전역 사용 승인을 확인했다. 개별 차량의 기능 활성화 시점은 해당 공지만으로 알 수 없다."
+            "Editor's Note",
+            "RDW가 확인한 날짜는 EU 전역에서 사용이 승인된 12월 15일이다. 개별 차량에서 기능이 켜지는 날짜까지 정한 공지는 아니다."
           ]
         ],
         "sources": [
@@ -613,144 +1164,7 @@ window.BRIEFING_ISSUES = [
           ]
         ],
         "related": "tesla",
-        "bodyLabel": "이용 기대"
-      },
-      {
-        "id": "hyperframes",
-        "section": "git",
-        "title": "heygen-com/hyperframes",
-        "body": "HTML로 영상을 만들고 MP4로 출력한다. my-portfolio의 시연 영상에 자막과 전환을 넣기 좋다. Apache 2.0.",
-        "sources": [
-          [
-            "heygen-com/hyperframes",
-            "https://github.com/heygen-com/hyperframes"
-          ]
-        ],
-        "stars": 106180,
-        "growth": 3188,
-        "related": "hyperframes-review"
-      },
-      {
-        "id": "context-mode",
-        "section": "git",
-        "title": "mksglu/context-mode",
-        "body": "긴 도구 출력을 로컬에서 검색해 필요한 부분만 꺼낸다. ai-workspace-hub의 긴 로그에서 오류 위치를 찾을 때 유용하다.",
-        "sources": [
-          [
-            "mksglu/context-mode",
-            "https://github.com/mksglu/context-mode"
-          ]
-        ],
-        "stars": 40957,
-        "growth": 970
-      },
-      {
-        "id": "skills",
-        "section": "git",
-        "title": "mattpocock/skills",
-        "body": "기획의 빈틈을 질문으로 찾는 grill-me 등 개발 스킬 모음. 게임 규칙을 확정하기 전 예외 상황을 점검해 볼 수 있다.",
-        "sources": [
-          [
-            "mattpocock/skills",
-            "https://github.com/mattpocock/skills"
-          ]
-        ],
-        "stars": 347964,
-        "growth": 904
-      },
-      {
-        "id": "hermes-agent",
-        "section": "git",
-        "title": "NousResearch/hermes-agent",
-        "body": "대화 경험을 재사용하는 개인 에이전트. 프로젝트별 기억을 어떻게 관리하는지 비교할 때 참고할 수 있다.",
-        "sources": [
-          [
-            "NousResearch/hermes-agent",
-            "https://github.com/NousResearch/hermes-agent"
-          ]
-        ],
-        "stars": 272774,
-        "growth": 671
-      },
-      {
-        "id": "superpowers",
-        "section": "git",
-        "title": "obra/superpowers",
-        "body": "기획·작업 계획·테스트를 순서대로 진행하는 개발 스킬 모음. 카드 조합 한 가지를 구현할 때 적용 범위를 좁혀 시험하기 좋다.",
-        "sources": [
-          [
-            "obra/superpowers",
-            "https://github.com/obra/superpowers"
-          ]
-        ],
-        "stars": 338288,
-        "growth": 589
-      },
-      {
-        "id": "plugins",
-        "section": "git",
-        "title": "openai/plugins",
-        "body": "Codex 플러그인 예제 모음. 스킬과 MCP를 함께 묶어 여러 작업에서 재사용하는 구조를 볼 수 있다.",
-        "sources": [
-          [
-            "openai/plugins",
-            "https://github.com/openai/plugins"
-          ]
-        ],
-        "stars": 8996,
-        "growth": 62
-      },
-      {
-        "id": "gut",
-        "section": "git",
-        "title": "bitwes/Gut",
-        "body": "Project Fruit에 우선 추천. 두 장을 합치면 재료가 사라지고 결과 카드가 한 장만 생기는지 검증한다. Godot 4.6은 GUT 9.6.1, 4.5는 9.5.0에 대응한다.",
-        "sources": [
-          [
-            "bitwes/Gut",
-            "https://github.com/bitwes/Gut"
-          ]
-        ],
-        "stars": 2814
-      },
-      {
-        "id": "nativescreen",
-        "section": "git",
-        "title": "maitrungduc1410/NativeScreen",
-        "body": "my-portfolio 화면 녹화용. Windows 10·11 x64와 Mac 지원. 자동 확대와 커서 보정으로 클릭 과정을 보여준다. MIT.",
-        "sources": [
-          [
-            "maitrungduc1410/NativeScreen",
-            "https://github.com/maitrungduc1410/NativeScreen"
-          ]
-        ],
-        "stars": 46
-      },
-      {
-        "id": "graphify",
-        "section": "git",
-        "title": "Graphify-Labs/graphify",
-        "body": "ai-workspace-hub 코드와 문서의 연결 관계를 그린다. 새로 들어온 사람이 기능 하나의 시작점을 찾을 수 있는지 시험해 볼 만하다.",
-        "sources": [
-          [
-            "Graphify-Labs/graphify",
-            "https://github.com/Graphify-Labs/graphify"
-          ]
-        ],
-        "stars": 161261
-      },
-      {
-        "id": "qalt",
-        "section": "git",
-        "title": "kea9997/QALT",
-        "body": "대형 모델을 GPU·메모리·SSD에 나눠 올린다. 개발자 시연은 GPU 메모리 24GB, RAM 64GB, NVMe 두 개 구성이다. 같은 사양에서도 작업에 따라 속도가 달라지므로 로컬 모델 실험에서 응답 시간과 GPU 메모리 사용량을 함께 비교해 볼 만하다.",
-        "sources": [
-          [
-            "kea9997/QALT",
-            "https://github.com/kea9997/QALT"
-          ]
-        ],
-        "stars": 4
+        "bodyLabel": "기대와 앱 표시 확인"
       }
     ]
   },
