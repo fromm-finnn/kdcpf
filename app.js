@@ -142,6 +142,10 @@
   }
 
   const projectById = Object.fromEntries(data.projects.map((p) => [p.id, p]));
+  // Sub-studies (parentId) keep their own detail pages and URLs but are presented from the parent
+  // project's "Further Research" band, so lists, filters, counts and pagers use LISTED only.
+  const LISTED = data.projects.filter((p) => !p.parentId);
+  const childrenOf = (id) => data.projects.filter((p) => p.parentId === id);
   const PUB_TO_PROJECT = { "pub-soda": "proj-soda", "pub-unlearning": "proj-unlearning", "pub-traffic": "proj-network-traffic" };
 
   function logsForProject(projectId) {
@@ -671,7 +675,6 @@
   // --- Home ---
   function renderHome() {
     const p = data.profile;
-    const projects = data.projects || [];
     const prof = ed.profile || {};
 
     const brandName = $("brand-name");
@@ -687,7 +690,7 @@
 
     const gh = (p.links || []).find((l) => /github/i.test(l.url));
     $("hero-ext-links").innerHTML = `<a class="text-link" href="#/cv">이력</a><a class="text-link" href="#/research">연구 · 논문</a>${gh ? extLinkHtml(gh) : ""}`;
-    $("home-work-all").textContent = `전체 프로젝트 ${projects.length}`;
+    $("home-work-all").textContent = `전체 프로젝트 ${LISTED.length}`;
 
     $("footer-name").textContent = p.nameKo;
     if ($("logs-id-name")) {
@@ -947,7 +950,7 @@
 
   function renderProjects() {
     const container = $("project-list");
-    const all = data.projects;
+    const all = LISTED;
     const typeCounts = PROJECT_TYPES.map((t) => `${t.label} ${all.filter((p) => projectType(p) === t.key).length}`).join(" · ");
     $("projects-meta").textContent = `${all.length}개 · 연구 분야 ${PROJECT_FIELDS.length} · ${typeCounts}`;
     const list = all.filter((p) =>
@@ -1025,11 +1028,55 @@
       </section>`;
   }
 
+  // Typographic thumbnails for sub-studies (no screenshots exist): drawn with theme colors.
+  const FURTHER_THUMBS = {
+    "proj-soundr-orientation": `
+      <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+        <rect x="0" y="0" width="320" height="200" class="ft-bg"/>
+        <path d="M24 150H296" class="ft-rule"/>
+        <path d="M40 40H150V150" class="ft-room"/><path d="M170 40H280V150" class="ft-room is-new"/>
+        <text x="40" y="30" class="ft-label">기존 방</text><text x="170" y="30" class="ft-label">새 방</text>
+        <circle cx="80" cy="110" r="11" class="ft-speaker"/><path d="M92 104l40-22M124 78l8 4-6 7" class="ft-dov"/>
+        <circle cx="210" cy="110" r="11" class="ft-speaker"/><path d="M222 104l40-22M254 78l8 4-6 7" class="ft-dov"/>
+        <rect x="128" y="132" width="10" height="10" rx="2" class="ft-mic"/><rect x="258" y="132" width="10" height="10" rx="2" class="ft-mic"/>
+      </svg>`,
+    "proj-cmu-dov-audit": `
+      <svg viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+        <rect x="0" y="0" width="320" height="200" class="ft-bg"/>
+        <path d="M24 150H296" class="ft-rule"/>
+        ${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M40 ${44 + i * 17}${Array.from({ length: 22 }, (_, k) => ` l8 ${((k * 7 + i * 5) % 9) - 4}`).join("")}" class="ft-wave${i === 0 ? " is-pick" : ""}"/>`).join("")}
+        <path d="M232 64l10 10 20-22" class="ft-check"/><path d="M232 104l10 10 20-22" class="ft-check"/>
+        <text x="222" y="146" class="ft-label">WAV 검사</text>
+      </svg>`
+  };
+  const FURTHER_DESC = {
+    "proj-soundr-orientation": "단일 마이크 발화 방향 판별과 새 환경(새 방) 일반화 실험",
+    "proj-cmu-dov-audit": "CMU 공개 데이터셋의 방향 라벨·신호 품질 검증"
+  };
+  function furtherResearchHtml(items) {
+    return `<ul class="further-list">${items.map((child) => {
+      const cc = projectCopy(child);
+      return `
+        <li>
+          <a class="further-card" href="${projectHref(child)}">
+            <span class="further-thumb">${FURTHER_THUMBS[child.id] || ""}</span>
+            <span class="further-text">
+              <span class="further-kicker">하위 실험 · ${escapeHtml(projectStatus(child))}</span>
+              <strong class="further-name">${escapeHtml(cc.name)}</strong>
+              <span class="further-sub">${escapeHtml(FURTHER_DESC[child.id] || cc.subject)}</span>
+              <span class="further-more">상세 보기 ${ICONS.next}</span>
+            </span>
+          </a>
+        </li>`;
+    }).join("")}</ul>`;
+  }
+
   let sodaCtl = null;
   function renderProjectDetail(projectId) {
     const rootEl = $("project-detail-root");
-    const idx = data.projects.findIndex((p) => p.id === projectId);
-    const p = data.projects[idx];
+    const p = projectById[projectId];
+    const idx = LISTED.indexOf(p);
+    const parentP = p && p.parentId ? projectById[p.parentId] : null;
     rootEl.removeAttribute("data-tone");
     rootEl.removeAttribute("data-kind");
     if (!p) {
@@ -1049,8 +1096,10 @@
     const pc = pub ? pubCopy(pub) : {};
     const story = { ...projectStory(p), ...(c.story || {}) };
     const relLogs = logsForProject(p.id);
-    const prevP = idx > 0 ? data.projects[idx - 1] : null;
-    const nextP = idx < data.projects.length - 1 ? data.projects[idx + 1] : null;
+    const prevP = idx > 0 ? LISTED[idx - 1] : null;
+    const nextP = idx >= 0 && idx < LISTED.length - 1 ? LISTED[idx + 1] : null;
+    const siblings = parentP ? childrenOf(parentP.id) : [];
+    const sibling = parentP ? siblings[(siblings.indexOf(p) + 1) % siblings.length] : null;
     const figures = p.figures || [];
     const diagrams = diagramStackHtml(p.diagramKey ? [p.diagramKey] : p.diagramKeys);
     const coverSrc = coverSrcOf(p);
@@ -1143,6 +1192,21 @@
       ? bandHtml("pd-log-h", "관련 기록", "Daily Log", relatedLogRowsHtml(relLogs), { count: relLogs.length })
       : "";
 
+    const children = childrenOf(p.id);
+    const furtherBand = children.length
+      ? bandHtml("pd-further-h", "후속 연구", "Further Research", furtherResearchHtml(children), {
+          count: children.length,
+          note: "SODA 논문 이후 진행한 하위 실험입니다. 측정 조건과 데이터가 달라 위의 논문 결과와 별도로 기록합니다."
+        })
+      : "";
+    const parentC = parentP ? projectCopy(parentP) : null;
+    const parentNotice = parentP ? `
+      <aside class="pd-parent" aria-label="상위 연구">
+        <p class="pd-parent-kicker">${escapeHtml(parentC.name)} 후속 연구 <em lang="en">Further Research</em></p>
+        <p class="pd-parent-body">${escapeHtml(parentC.name)} 논문(ICASSP 2026) 이후 진행한 하위 실험입니다. 아래 수치는 논문과 다른 조건에서 측정한 결과이며, 논문에 보고한 결과와 구분합니다.</p>
+        <a class="btn btn-line btn-sm" href="${projectHref(parentP)}">${ICONS.back} ${escapeHtml(parentC.name)} 연구로 돌아가기</a>
+      </aside>` : "";
+
     const me = data.profile.nameEn;
     const appendixHtml = `
       <details class="more">
@@ -1164,13 +1228,14 @@
       ? [updateBand, resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
       : kind === "product"
         ? [updateBand, resultsBand, storyBand, mediaBand, logsBand, appendixBand]
-        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, appendixBand];
+        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, furtherBand, appendixBand];
 
     rootEl.innerHTML = `
       <div class="pd-topbar">
         <nav class="breadcrumb" aria-label="현재 위치">
           <a href="#/projects">${ICONS.back} 프로젝트</a>
           <span aria-hidden="true">/</span>
+          ${parentP ? `<a href="${projectHref(parentP)}">${escapeHtml(parentC.name)}</a><span aria-hidden="true">/</span>` : ""}
           <span aria-current="page">${escapeHtml(c.name)}</span>
         </nav>
         <p class="pd-archetype">${escapeHtml(archetypeMeta.ko)} <em lang="en">${escapeHtml(archetypeMeta.en)}</em></p>
@@ -1193,22 +1258,29 @@
         ${showcaseHtml}
       </header>
 
+      ${parentNotice}
+
       ${bodyOrder.join("")}
 
+      ${parentP ? `
+      <nav class="pager" aria-label="상위 연구와 다른 후속 연구">
+        ${pagerCardHtml(parentP, "prev", "상위 연구")}
+        ${sibling && sibling !== p ? pagerCardHtml(sibling, "next", "다른 후속 연구") : `<span class="pager-spacer"></span>`}
+      </nav>` : `
       <nav class="pager" aria-label="이전·다음 프로젝트">
         ${prevP ? pagerCardHtml(prevP, "prev") : `<span class="pager-spacer"></span>`}
         ${nextP ? pagerCardHtml(nextP, "next") : `<span class="pager-spacer"></span>`}
-      </nav>
+      </nav>`}
     `;
     if (sodaCtl) { sodaCtl.destroy(); sodaCtl = null; }
     if (p.id === "proj-soda") sodaCtl = setupSodaScene();
   }
 
-  function pagerCardHtml(p, dir) {
+  function pagerCardHtml(p, dir, label) {
     const c = projectCopy(p);
     return `
       <a class="pager-card pager-${dir}" href="${projectHref(p)}">
-        <span class="pager-dir">${dir === "prev" ? `${ICONS.back} 이전` : `다음 ${ICONS.next}`}</span>
+        <span class="pager-dir">${dir === "prev" ? `${ICONS.back} ${label || "이전"}` : `${label || "다음"} ${ICONS.next}`}</span>
         <span class="pager-title-row">${typeBadge(p)}<strong>${escapeHtml(c.name)}</strong></span>
         <span class="pager-sub">${escapeHtml(c.subject)}</span>
       </a>`;
@@ -1463,6 +1535,7 @@
     lightbox.hidden = true;
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImage.removeAttribute("src");
+    lightboxImage.parentElement?.classList.remove("is-actual");
     if (trigger.isConnected) trigger.focus({ preventScroll: true });
   }
 
@@ -1490,6 +1563,14 @@
     });
 
     lightboxClose.addEventListener("click", closeLightbox);
+    // Tap the image to toggle actual-size view (scrollable), so dense screenshots stay legible on phones.
+    lightboxImage.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const mat = lightboxImage.parentElement;
+      if (!mat) return;
+      const on = mat.classList.toggle("is-actual");
+      if (on) mat.scrollTo({ left: 0, top: 0 });
+    });
     backdrop?.addEventListener("click", closeLightbox);
     document.addEventListener("keydown", (e) => {
       if (!lightboxTrigger) return;
@@ -2206,8 +2287,8 @@
   // --- Init ---
   renderHome();
   renderResearch();
-  setupGroupedFilter("project-filters", [{ label: "분야", options: PROJECT_FIELDS.map((f) => ({ key: f.key, label: f.label, count: data.projects.filter((p) => projectField(p) === f.key).length })) }], data.projects.length, "projectCategory", renderProjects);
-  setupGroupedFilter("project-type-filters", [{ label: "유형", options: PROJECT_TYPES.map((t) => ({ key: t.key, label: t.label, count: data.projects.filter((p) => projectType(p) === t.key).length })) }], data.projects.length, "projectType", renderProjects);
+  setupGroupedFilter("project-filters", [{ label: "분야", options: PROJECT_FIELDS.map((f) => ({ key: f.key, label: f.label, count: LISTED.filter((p) => projectField(p) === f.key).length })) }], LISTED.length, "projectCategory", renderProjects);
+  setupGroupedFilter("project-type-filters", [{ label: "유형", options: PROJECT_TYPES.map((t) => ({ key: t.key, label: t.label, count: LISTED.filter((p) => projectType(p) === t.key).length })) }], LISTED.length, "projectType", renderProjects);
   renderProjects();
   renderCV();
   setupGroupedFilter("log-filters", ["연구", "구현"].map((g) => ({

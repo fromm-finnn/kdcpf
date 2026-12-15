@@ -306,6 +306,58 @@ const axMonitorFigure = {
   title: "로컬 자원 관측과 자동 문맥 전달",
   caption: "자원 수집은 계속하고, 네 조건의 실험에 사용한 자동 문맥과 외부 연동은 정지했습니다."
 };
+// AX Monitor 화면 캡처: 원본은 로컬 기록 폴더에 보존하고, 공개 사본은 작업 ID 등 식별자를 불투명하게 가린 뒤 메타데이터 없이 저장했습니다.
+const axWorkloadFigure = {
+  src: "assets/fig-ax-workload.png",
+  alt: "AX Monitor 업무 대시보드. 선택 표본 145개, 평균 PC CPU 40.5%, 평균 GPU 전력 95.6W와 업무 유형별 작업 수·기록 수·토큰 표가 보입니다.",
+  badge: "업무 대시보드",
+  title: "업무 유형별 토큰과 PC 자원",
+  caption: "1분 단위 표본을 업무 유형으로 묶어 작업 수, 총 토큰, 캐시 입력, 새로 처리한 입력과 출력을 함께 봅니다."
+};
+const axResourcesFigure = {
+  src: "assets/fig-ax-resources.png",
+  alt: "AX Monitor 자원 모니터링 화면. 대표 업무와 시스템별 평균 CPU, 평균·최대 메모리, 토큰 사용량 표가 보입니다. 한 업무 항목 이름은 가렸습니다.",
+  badge: "자원 모니터링",
+  title: "업무별 CPU·메모리 사용",
+  caption: "작업이 함께 쓰는 CPU와 메모리를 대표 업무, 수집기, 앱 단위로 나눠 봅니다. 공개본에서는 업무 항목 이름 하나를 가렸습니다."
+};
+const axDiagnosticsFigure = {
+  src: "assets/fig-ax-diagnostics.png",
+  alt: "AX Monitor 비효율 탐지 화면. 검토 신호, 첫 표본과 마지막 표본 시각, 관측값, 우선순위가 표로 보이며 작업 ID 열은 회색 막대로 가렸습니다.",
+  badge: "비효율 탐지",
+  title: "검토할 비효율 후보",
+  caption: "동종 작업 대비 급증과 동일 요청 반복을 후보로 표시하고 확인 방법을 안내합니다. 후보 수는 낭비량이나 절감액을 뜻하지 않습니다. 공개본에서는 작업 ID를 모두 가렸습니다."
+};
+const axAutoPausedFigure = {
+  src: "assets/fig-ax-auto-paused.png",
+  alt: "AX Monitor 자동 문맥 화면. 일시 중지 상태와 22건 확인, 15건 추가, 7건 생략 기록, 요청별 주제와 처리 시간 표가 보입니다.",
+  badge: "자동 문맥 중지",
+  title: "자동 문맥 일시 중지와 처리 이력",
+  caption: "요청마다 관련 요약을 붙였는지, 생략했는지와 처리 시간을 남깁니다. 비교 실험 뒤 자동 문맥은 일시 중지했고 자원 수집은 계속합니다."
+};
+const axContextFigure = {
+  src: "assets/fig-ax-context.png",
+  alt: "AX Monitor 문맥 설정 화면. 새 요청 입력란, 기존 대화 유지 선택, 전송 미리보기와 보내기 버튼이 보입니다.",
+  badge: "문맥 설정",
+  title: "요청 전 문맥 확인",
+  caption: "보낼 요청과 추가될 문맥을 미리 보고, 기존 대화를 유지할지 고른 뒤 전송합니다."
+};
+const axComparisonFigure = {
+  src: "assets/fig-ax-comparison.png",
+  alt: "4개 환경에서 같은 과제 5개를 수행한 비교 표. 환경별 전체 토큰, 새로 처리한 입력과 출력, 기본 대비 변화율, 경과 시간, 모델 호출, 도구 실패 횟수가 보입니다.",
+  badge: "4조건 비교 실험",
+  title: "문맥 관리 방식 4조건 비교",
+  caption: "환경마다 과제 5개를 한 번씩 수행한 단일 실측입니다. 캐시와 도구 재시도의 영향이 섞여 있어 절감 효과로 단정하지 않습니다."
+};
+const axMonitorFigures = [
+  axWorkloadFigure,
+  axResourcesFigure,
+  axDiagnosticsFigure,
+  axAutoPausedFigure,
+  axContextFigure,
+  axComparisonFigure,
+  axMonitorFigure
+];
 const fruitProjectFigures = [
   fruitTitleHdFigure,
   fruitCourtyardFigure,
@@ -925,7 +977,7 @@ window.PORTFOLIO_DATA = {
       id: "proj-ax-monitor",
       scope: "personal",
       tone: "command",
-      cover: axMonitorFigure.src,
+      cover: axWorkloadFigure.src,
       title: "AX Monitor",
       category: "AI 시스템 · 개발 도구",
       status: "관측 중",
@@ -940,12 +992,13 @@ window.PORTFOLIO_DATA = {
           { value: "4개 조건", label: "문맥 전달 방식 비교", sub: "캐시된 입력과 새로 처리한 입력을 구분해 집계" }
         ]
       },
-      figures: [axMonitorFigure],
+      figures: axMonitorFigures,
       stack: ["Python", "Windows", "로컬 자원 계측", "토큰 집계"],
       links: []
     },
     {
       id: "proj-soundr-orientation",
+      parentId: "proj-soda",
       scope: "personal",
       tone: "acoustic",
       title: "Soundr 발화 방향 실험",
@@ -967,6 +1020,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "proj-cmu-dov-audit",
+      parentId: "proj-soda",
       scope: "personal",
       title: "CMU 발화 방향 데이터 점검",
       category: "공간 음향 · 데이터 검증",

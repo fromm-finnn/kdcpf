@@ -1,6 +1,7 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-16 (Codex · 12월 15일 개발일지와 16일 새벽 기록)
+> 마지막 업데이트: 2026-12-16 (Claude Code Opus 5.5 · SODA 후속 연구 묶음 · AX Monitor 기능별 화면 도판)
+> 이전 업데이트: 2026-12-16 (Codex · 12월 15일 개발일지와 16일 새벽 기록)
 > 이전 업데이트: 2026-12-16 (Codex · 포트폴리오와 Daily Brief 연결 및 Editor's Note 적용)
 > 이전 업데이트: 2026-12-15 (Gemini 4 Neon — 시안 C(마루 부리 + Instrument Serif + IBM Plex Sans KR) 기본 타이포, 프로젝트 14개 상세 에디토리얼 개편, 한글 자간 근본 수정, 공통 헤더 `Dongchan Kim / R&D Portfolio` 적용 및 GitHub Pages `main` 배포)
 > 이전 업데이트: 2026-12-15 (Claude Code Opus 5.5 — 첫 화면 조형물 안전 간격, 기록·프로젝트 연구 분야 중심 재분류와 개인·대학·산학 배지, GitHub Pages 배포)
@@ -11,6 +12,11 @@
 - **디자인 시스템**: **Crisp Pure White (`#FFFFFF`) × Deep Midnight Navy (`#0B1B3B`)** + Obsidian Navy 다크 모드 (`#071124`) + 14종 프로젝트별 맞춤 `data-tone` 무드 팔레트 (`frontend-design`, `web-design-guidelines`, `design-taste-frontend`, `impeccable`, `ui-ux-pro-max` 5종 스킬 + Claude Code Opus 적용)
 
 ## 2. 현재 완료된 항목
+- [x] **2026-12-16 · SODA 후속 연구 묶음과 AX Monitor 화면 도판**
+  - Soundr 발화 방향 실험과 CMU 데이터 점검에 `parentId: "proj-soda"`를 지정했습니다. 두 항목은 목록·필터·건수·홈·이전/다음 이동에서 빠져 프로젝트는 17개로 표시됩니다. SODA 상세 하단의 `후속 연구 · Further Research`에서 가로형 썸네일 링크 2개(모바일 1열)로 엽니다.
+  - 두 상세 페이지는 기존 URL을 유지하고 상위 연구 안내, SODA 복귀 링크, 원 논문 결과와 구분한다는 문구, 상위/형제 연구로 가는 이동 카드를 표시합니다. 일지의 링크도 그대로 동작합니다.
+  - AX Monitor는 원본 6장(`Documents/AX-Records/2026-12-16/screenshots/`, 저장소 밖에 보존)에서 공개용 사본 `assets/fig-ax-*.png`를 만들었습니다. 03의 작업 ID 열 전체와 하단 ID, 02의 업무 항목 이름 하나를 불투명하게 가렸고 메타데이터 없이 다시 저장했습니다. 01 업무 대시보드를 대표 이미지로 쓰고, 기존 흐름도를 포함해 기능별 도판으로 구성했습니다.
+  - 라이트박스에서 그림을 누르면 원본 크기로 보며 스크롤할 수 있어 모바일에서도 확대할 수 있습니다.
 - [x] **2026-12-15 · 개발일지와 16일 새벽 작업 정리**
   - 기록 10건을 날짜 안의 두 구간으로 나눴습니다. 독립 프로젝트 5개(AX Monitor, Soundr 발화 방향 실험, CMU 발화 방향 데이터 점검, 한국어 대화 분기 검증, Daily Brief)를 등록해 총 19개 프로젝트를 탐색할 수 있습니다.
   - AX Monitor는 로컬 자원 수집과 문맥 관리 비교를 기록했습니다. Project Fruit에는 이동·금실·카메라 실험의 게임 캡처를, SONG2 Studio에는 로컬 통화와 합성 비교를 반영했습니다. SODA와 포트폴리오 상세에도 관련 기록을 연결했습니다.
@@ -65,7 +71,7 @@
 - [ ] 추후 `SRPG` 실제 플레이 스크린샷·영상이나 신규 프로젝트 진행 시 `portfolio-data.js`에 추가
 
 ## 4. 다음 액션
-0. 새 기록을 추가할 때는 `data/editorial-copy.js`에 화면용 문구와 기록 분야(`logArea`)를, 새 프로젝트는 `projectMeta`(분야·유형·근거)를 넣습니다. 홈에는 완성작만 노출합니다(`app.js`의 `ATLAS`·`HOME_HIDDEN`, SONG2·Project Fruit 제외). 진행 중 프로젝트 표지는 `editorial-copy.js`의 `projects[id].cover`로 덮어씁니다.
+0. 하위 연구는 프로젝트 데이터에 `parentId`를 지정하면 목록에서 빠지고 상위 상세의 Further Research에 표시됩니다. 썸네일은 `app.js`의 `FURTHER_THUMBS`에서 관리합니다. 새 기록을 추가할 때는 `data/editorial-copy.js`에 화면용 문구와 기록 분야(`logArea`)를, 새 프로젝트는 `projectMeta`(분야·유형·근거)를 넣습니다. 홈에는 완성작만 노출합니다(`app.js`의 `ATLAS`·`HOME_HIDDEN`, SONG2·Project Fruit 제외). 진행 중 프로젝트 표지는 `editorial-copy.js`의 `projects[id].cover`로 덮어씁니다.
 1. 라이브 [`2026-12-14 개발일지`](https://fromm-finnn.github.io/kdcpf/#/day/2026-12-14)에서 날짜별 목록 연결과 가이드 도판을 확인할 수 있습니다.
 2. [`2026-12-15 개발일지`](https://fromm-finnn.github.io/kdcpf/#/day/2026-12-15)는 자정을 넘긴 작업을 별도 구간으로 표시합니다. 새 구간에는 날짜 아티클의 `periods`와 기록의 `periodKey`를 맞춥니다.
 3. 이후 작업도 `add-work-log` 절차에 따라 날짜별 기록에 꾸준히 누적합니다.
