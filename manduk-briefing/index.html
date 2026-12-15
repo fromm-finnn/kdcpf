@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>만덕이 브리핑 · Daily Brief</title>
+  <script>
+    let theme;
+    try { theme = localStorage.getItem('portfolio-theme') || localStorage.getItem('manduk-briefing.theme'); } catch {}
+    document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+      ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/briefings.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#/" aria-label="Dongchan Kim / Daily Brief 홈">
+        <em lang="en">Dongchan Kim</em><span class="wordmark-divider" aria-hidden="true">/</span><span lang="en">Daily Brief</span>
+      </a>
+      <nav class="header-actions" aria-label="브리핑 메뉴">
+        <a id="portfolio-link" href="../">포트폴리오</a>
+        <a id="archive-link" href="#/archive">이전 호</a>
+        <a id="saved-link" href="#/saved"><span class="icon-bookmark" aria-hidden="true"></span>보관함<span id="saved-count" class="saved-count" hidden></span></a>
+        <button id="theme-button" class="theme-button" type="button"><span class="icon-theme" aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="shell toolbar-inner">
+      <div class="date-control">
+        <label class="sr-only" for="issue-date">브리핑 날짜</label>
+        <select id="issue-date"></select>
+        <span aria-hidden="true" class="chevron"></span>
+      </div>
+      <nav id="sections" class="sections" aria-label="분야별 보기"></nav>
+    </div>
+  </div>
+
+  <main class="shell" id="main" tabindex="-1">
+    <div class="masthead">
+      <div>
+        <p id="dateline" class="dateline"></p>
+        <h1 id="page-title" class="page-title" tabindex="-1">오늘의 브리핑</h1>
+      </div>
+      <form class="search" role="search" aria-label="전체 날짜 검색">
+        <span class="icon-search" aria-hidden="true"></span>
+        <label class="sr-only" for="query">브리핑 전체 날짜 검색</label>
+        <input type="search" id="query" placeholder="전체 날짜 검색" autocomplete="off" spellcheck="false">
+      </form>
+    </div>
+    <div id="content"></div>
+    <noscript><p>브리핑을 보려면 브라우저에서 JavaScript를 활성화해 주세요.</p></noscript>
+  </main>
+
+  <footer class="shell site-footer" id="site-footer"></footer>
+  <p class="sr-only" id="announcer" role="status"></p>
+  <p class="storage-notice" id="storage-notice" role="status" hidden>이 브라우저에서 파일 저장을 사용할 수 없습니다. 닫기 전까지 보관함을 이용할 수 있습니다.</p>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <button type="button" class="detail-close" aria-label="기사 상세 닫기" autofocus>×</button>
+      <div id="detail-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,6 +1,7 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-15 (Gemini 4 Neon — 시안 C(마루 부리 + Instrument Serif + IBM Plex Sans KR) 기본 타이포, 프로젝트 14개 상세 에디토리얼 개편, 한글 자간 근본 수정, 공통 헤더 `Dongchan Kim / R&D Portfolio` 적용 및 GitHub Pages `main` 배포)
+> 마지막 업데이트: 2026-12-16 (Codex · 포트폴리오와 Daily Brief 연결 및 Editor's Note 적용)
+> 이전 업데이트: 2026-12-15 (Gemini 4 Neon — 시안 C(마루 부리 + Instrument Serif + IBM Plex Sans KR) 기본 타이포, 프로젝트 14개 상세 에디토리얼 개편, 한글 자간 근본 수정, 공통 헤더 `Dongchan Kim / R&D Portfolio` 적용 및 GitHub Pages `main` 배포)
 > 이전 업데이트: 2026-12-15 (Claude Code Opus 5.5 — 첫 화면 조형물 안전 간격, 기록·프로젝트 연구 분야 중심 재분류와 개인·대학·산학 배지, GitHub Pages 배포)
 
 ## 1. 프로젝트 목표
@@ -9,6 +10,9 @@
 - **디자인 시스템**: **Crisp Pure White (`#FFFFFF`) × Deep Midnight Navy (`#0B1B3B`)** + Obsidian Navy 다크 모드 (`#071124`) + 14종 프로젝트별 맞춤 `data-tone` 무드 팔레트 (`frontend-design`, `web-design-guidelines`, `design-taste-frontend`, `impeccable`, `ui-ux-pro-max` 5종 스킬 + Claude Code Opus 적용)
 
 ## 2. 현재 완료된 항목
+- [x] **2026-12-16 · [Daily Brief](../manduk-briefing/README.md) 연동**
+  - 상단 메뉴로 두 화면을 오갈 수 있고 테마를 공유합니다. 16일 새벽판 38건과 15일 시안 10건을 수록하고 커뮤니티 해설 5곳에 Editor's Note를 적용했습니다.
+  - 320~1440px에서 헤더와 모바일 메뉴 이동을 확인했습니다. 정적 페이지로 운영하며 다음 호는 공개용 원고를 검토한 뒤 `manduk-briefing/data/briefings.js`에 추가합니다.
 - [x] **2026-12-14 날짜별 개발일지 작성**
   - 여행 가이드와 한국어 대화·음성 실험을 14일 기록으로 수록했습니다. 15일 새벽 03:47까지의 3D 음향 포트폴리오 미리보기, Project Fruit 실험판, Soundr 평가와 인수인계 갱신도 같은 날짜 페이지에 구분해 담았습니다.
 - [x] `ai-workspace-hub` 표준 구조 및 스킬 적용 (`AGENTS.md`, `CLAUDE.md`, `docs/STATUS.md`, `handoff`, `add-work-log`)
