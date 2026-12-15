@@ -1003,7 +1003,10 @@
         </figure>`;
   }
 
-  const PRODUCT_IDS = new Set(["proj-song2", "proj-auth-flow", "proj-my-portfolio", "proj-ai-workspace-hub"]);
+  const PRODUCT_IDS = new Set([
+    "proj-song2", "proj-auth-flow", "proj-my-portfolio", "proj-ai-workspace-hub",
+    "proj-ax-monitor", "proj-dialogue-qa", "proj-daily-brief"
+  ]);
   function projectArchetype(p) {
     if (projectField(p) === "game") return "game";
     if (PRODUCT_IDS.has(p.id)) return "product";
@@ -1116,6 +1119,15 @@
       : "";
     const storyContent = storyBlocksHtml(story);
     const storyBand = storyContent ? bandHtml("pd-story-h", "개요", "Overview", storyContent) : "";
+    const update = p.update;
+    const updateBand = update
+      ? bandHtml("pd-update-h", "최근 기록", "Update", `
+          <div class="raw-insight">
+            <p class="raw-title">${escapeHtml(update.title)}</p>
+            <p>${escapeHtml(update.body)}</p>
+          </div>
+        `)
+      : "";
 
     const plateStyle = kind === "game" ? "game" : kind === "product" ? "edge" : "";
     const extraFigsHtml = extraFigures.length ? figureGalleryHtml(extraFigures, { plateStyle }) : "";
@@ -1149,10 +1161,10 @@
     const appendixBand = bandHtml("pd-appendix-h", "기술 상세", "Appendix", appendixHtml);
 
     const bodyOrder = kind === "game"
-      ? [resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
+      ? [updateBand, resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
       : kind === "product"
-        ? [resultsBand, storyBand, mediaBand, logsBand, appendixBand]
-        : [resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, appendixBand];
+        ? [updateBand, resultsBand, storyBand, mediaBand, logsBand, appendixBand]
+        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, appendixBand];
 
     rootEl.innerHTML = `
       <div class="pd-topbar">
@@ -1272,13 +1284,13 @@
   }
 
   // Full entry for the day page: change → decision/result → original.
-  function entryHtml(log) {
+  function entryHtml(log, heading = "h3") {
     const c = logCopy(log);
     return `
       <li class="entry" id="${escapeHtml(log.id)}">
         <article aria-labelledby="${escapeHtml(log.id)}-title">
           <p class="entry-area">${escapeHtml(AREA[log.area]?.label || "")}</p>
-          <h3 class="entry-title" id="${escapeHtml(log.id)}-title">${escapeHtml(c.title)}</h3>
+          <${heading} class="entry-title" id="${escapeHtml(log.id)}-title">${escapeHtml(c.title)}</${heading}>
           <dl class="story story-tight">
             ${c.change ? `<div><dt>변경</dt><dd>${escapeHtml(c.change)}</dd></div>` : ""}
             ${c.result ? `<div><dt>결정 · 결과</dt><dd>${escapeHtml(c.result)}</dd></div>` : ""}
@@ -1360,14 +1372,34 @@
     const figures = figureGalleryHtml(article?.figures);
     const diagrams = diagramStackHtml(article?.diagrams);
 
-    // Group by the log's primary project so each project reads as one block.
-    const groups = [];
+    const periods = new Map(Object.entries(article?.periods || {}).map(([key, title]) => [key, { title, projects: new Map() }]));
     dayLogs.forEach((l) => {
+      const key = periods.has(l.periodKey) ? l.periodKey : "";
+      if (!periods.has(key)) periods.set(key, { title: "", projects: new Map() });
+      const { projects } = periods.get(key);
       const pid = (l.projectIds || [])[0] || "";
-      let g = groups.find((x) => x.pid === pid);
-      if (!g) groups.push((g = { pid, items: [] }));
-      g.items.push(l);
+      if (!projects.has(pid)) projects.set(pid, []);
+      projects.get(pid).push(l);
     });
+    const periodHtml = [...periods].map(([key, { title, projects }]) => {
+      if (!projects.size) return "";
+      const heading = title ? "h3" : "h2";
+      const projectHtml = [...projects].map(([pid, items]) => {
+        const p = projectById[pid];
+        const id = escapeHtml(["day-p", key, pid || "etc"].filter(Boolean).join("-"));
+        return `
+        <section class="pd-section day-project" aria-labelledby="${id}">
+          <${heading} class="sec-title" id="${id}">${p ? `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>` : "개별 작업"} <span class="count tabular">${items.length}</span></${heading}>
+          <ol class="entries">${items.map((item) => entryHtml(item, title ? "h4" : "h3")).join("")}</ol>
+        </section>`;
+      }).join("");
+      if (!title) return projectHtml;
+      const id = `day-period-${escapeHtml(key)}`;
+      return `<section class="day-period" aria-labelledby="${id}">
+        <h2 id="${id}" class="sec-title day-period-title">${escapeHtml(title)}</h2>
+        ${projectHtml}
+      </section>`;
+    }).join("");
 
     rootEl.innerHTML = `
       <nav class="breadcrumb" aria-label="현재 위치">
@@ -1386,14 +1418,7 @@
         </section>` : ""}
       </header>
 
-      ${groups.map((g) => {
-        const p = projectById[g.pid];
-        return `
-        <section class="pd-section day-project" aria-labelledby="day-p-${escapeHtml(g.pid || "etc")}">
-          <h2 class="sec-title" id="day-p-${escapeHtml(g.pid || "etc")}">${p ? `<a href="${projectHref(p)}">${escapeHtml(projectCopy(p).name)}</a>` : "개별 작업"} <span class="count tabular">${g.items.length}</span></h2>
-          <ol class="entries">${g.items.map(entryHtml).join("")}</ol>
-        </section>`;
-      }).join("")}
+      ${periodHtml}
 
       ${figures ? `
       <section class="pd-section" aria-labelledby="day-fig-h">

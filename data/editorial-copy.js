@@ -59,7 +59,7 @@ window.PORTFOLIO_EDITORIAL = {
   // 프로젝트 이름·주제 (목록·상세·기록 공통)
   projects: {
     // cover: 캐릭터 없는 실제 대화 UI + 음성 파형 표지 (원본 figures는 그대로 보존)
-    "proj-song2": { name: "SONG2", subject: "개인화 멀티모달 캐릭터 AI", cover: "assets/cover-song2-ui.png" },
+    "proj-song2": { name: "SONG2 Studio", subject: "로컬 한국어 음성 대화 · 합성 평가", cover: "assets/cover-song2-ui.png" },
     "proj-auth-flow": { name: "AUTH FLOW", subject: "비대면 신분증 인증 UX · 운영 대시보드" },
     "proj-my-portfolio": { name: "포트폴리오 아카이브", subject: "연구 포트폴리오 · 날짜별 작업 기록" },
     "proj-ai-workspace-hub": { name: "AI 작업 허브", subject: "멀티 에이전트 공통 작업 환경" },
@@ -88,6 +88,11 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-industrial-ad": { name: "산업 결함 검출", subject: "산업 결함 검출 · 결함 이미지 합성" },
     "proj-ksl": { name: "한국수어 인식", subject: "한국수어 실시간 인식 · GPU 웹 서빙" },
     "proj-ai-scanner": { name: "무인결제 상품 인식", subject: "다중 시점 카메라 상품 인식" },
+    "proj-ax-monitor": { name: "AX Monitor", subject: "AI 업무 분류 · 토큰과 PC 자원 계측" },
+    "proj-soundr-orientation": { name: "Soundr 발화 방향 실험", subject: "4채널 발화 방향 추정 · 새 방 평가" },
+    "proj-cmu-dov-audit": { name: "CMU 발화 방향 데이터 점검", subject: "공개 음성 자료의 라벨·신호 품질 검증" },
+    "proj-dialogue-qa": { name: "한국어 대화 분기 검증", subject: "로컬 모델의 문맥 유지·종료 요청 검사" },
+    "proj-daily-brief": { name: "Daily Brief", subject: "발행일별 정적 브리핑 · 검색과 북마크" },
     "proj-fruit": { name: "Project Fruit", subject: "생존 카드 게임 · Godot 4", status: "개발 중" }
   },
 
@@ -151,6 +156,15 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 날짜별 기록: 날짜 제목 + 핵심 변화
   days: {
+    "2026-12-15": {
+      title: "발화 방향 검증과 로컬 도구 개발",
+      changes: [
+        "공개 음향 데이터와 4채널 방향 추정 검증",
+        "로컬 한국어 통화와 대화 분기 시험",
+        "AX Monitor 첫날 계측과 문맥 조건 비교",
+        "Project Fruit 이동·금실 조작 실험"
+      ]
+    },
     "2026-12-14": {
       title: "오프라인 여행 가이드 · 음향 조형물 · 첫 맵 실험",
       changes: [
@@ -207,6 +221,56 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 개별 기록: 작업명 · 변경 내용 · 결정/결과
   logs: {
+    "log-20261215-01": {
+      title: "한글 상세 화면과 분야별 탐색 개편",
+      change: "한글 제목 자간·행간 조정, 유형별 대표 도판 배치, 기록 분야 필터 적용.",
+      result: "3D 조형물과 소개 열의 안전 간격, 모바일 헤더, 기록 항목 직접 링크 확인."
+    },
+    "log-20261215-02": {
+      title: "정면 발화 판별과 방향 좌표 교정",
+      change: "단일 마이크의 새 음향 특징을 비교하고, 4채널 실험의 발화각과 도래각을 같은 물리 좌표로 평가.",
+      result: "4채널 재학습에서 도래각 오차 감소. 단일 마이크는 정면 통과율과 측면 오판율 목표를 함께 달성하지 못함."
+    },
+    "log-20261215-03": {
+      title: "공개 발화 방향 데이터 전수 점검",
+      change: "WAV 69,120개 형식·채널 정합성 검증. 발화 방향과 화자 위치 라벨 구분.",
+      result: "1초 이상 발화 10,776개를 외부 평가 후보로 확보. 지시 각도를 기준으로 사용."
+    },
+    "log-20261215-04": {
+      title: "실시간 통화의 발화 경계와 재생 제어",
+      change: "맞장구와 중단 요청을 구분하고, 끝까지 재생된 답변만 다음 대화 문맥에 반영.",
+      result: "첫 소리와 재생 샘플 대조 완료. 짧은 화자 전환의 지연은 추가 재현이 필요."
+    },
+    "log-20261215-05": {
+      title: "로컬 모델의 대화 분기 재현 시험",
+      change: "같은 문맥에서 입력 한 턴만 바꾸고, 대기·종료 요청을 따르는지 비교.",
+      result: "9개 사례의 32개 응답에서 잘림 0건. 일부 종료 요청에 추가 질문을 붙이는 오류 확인."
+    },
+    "log-20261215-06": {
+      title: "Daily Brief와 포트폴리오 탐색 연동",
+      change: "정적 브리핑에 발행일별 아카이브, 검색, 북마크, 편집자 해설 적용.",
+      result: "320~1440px에서 양방향 메뉴 이동 확인. 두 사이트가 같은 테마 설정 사용."
+    },
+    "log-20261215-07": {
+      title: "AX Monitor 첫날 수집과 문맥 조건 비교",
+      change: "1분 자원 수집, 업무 자동 분류, 비효율 후보 표시, 요청 시 관련 요약 전달 구현.",
+      result: "네 조건에서 같은 과제 5개씩 비교. 자동 문맥 단독의 미캐시 입력과 출력 합계는 기본보다 1.77% 증가. 자동 문맥은 일시 정지하고 외부 연동 해제."
+    },
+    "log-20261215-08": {
+      title: "동일한 한국어 문장으로 세 합성 엔진 비교",
+      change: "2개 문장과 6개 표현의 합성 결과를 모아 음높이·쉼·전사를 비교.",
+      result: "36개 음성에서 발음과 파형 차이 확인. 자연스러움은 청취 평가가 필요."
+    },
+    "log-20261215-09": {
+      title: "마당 실험판의 이동·금실·카메라",
+      change: "충돌 후 이동 거리에 맞춘 8방향 걷기, 이동 시 중단되는 금실 동작, 두 카메라 시점 구현.",
+      result: "Windows 실행본에서 금실 완료, 시점 전환, 메뉴 복귀 확인. 마당 진행은 본편 저장과 분리."
+    },
+    "log-20261215-10": {
+      title: "Soundr 4채널 발화 방향 추정 비교",
+      change: "음량을 바꿔 학습하고 방향을 확률로 출력. 기존 방과 새 방을 나눠 재평가.",
+      result: "기존 방과 새 방 평균 오차가 각각 3.40°·2.60° 감소. 새 방 오차는 51.48°로, 후속 비교에서도 이 모델을 기준으로 유지."
+    },
     "log-20261213-02": {
       title: "출시 빌드 마감: 음악·캐릭터·섬 구성·실행 파일",
       change: "배경음악 19곡과 효과음 12종, 9마녀 캐릭터 프레임 1,638장, 카드 그림 226종 정비. 외해 8개 섬의 규칙을 코드에서 데이터로 분리.",
@@ -328,6 +392,11 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-auth-flow": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
     "proj-my-portfolio": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
     "proj-ai-workspace-hub": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
+    "proj-ax-monitor": { field: "ai-systems-web", type: "personal", basis: "개인 AX 프로젝트" },
+    "proj-soundr-orientation": { field: "spatial-audio", type: "personal", basis: "독립 음향 실험" },
+    "proj-cmu-dov-audit": { field: "spatial-audio", type: "personal", basis: "공개 데이터 독립 검증" },
+    "proj-dialogue-qa": { field: "ai-systems-web", type: "personal", basis: "독립 대화 모델 평가" },
+    "proj-daily-brief": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
     "proj-srpg": { field: "game", type: "personal", basis: "개인 프로젝트" },
     "proj-fruit": { field: "game", type: "personal", basis: "개인 프로젝트" }
   },
@@ -346,6 +415,16 @@ window.PORTFOLIO_EDITORIAL = {
     { key: "ai-infra", label: "AI 개발 인프라", group: "구현" }
   ],
   logArea: {
+    "log-20261215-01": "web",
+    "log-20261215-02": "spatial-audio",
+    "log-20261215-03": "spatial-audio",
+    "log-20261215-04": "voice-ai",
+    "log-20261215-05": "ai-infra",
+    "log-20261215-06": "web",
+    "log-20261215-07": "ai-infra",
+    "log-20261215-08": "voice-ai",
+    "log-20261215-09": "game",
+    "log-20261215-10": "spatial-audio",
     "log-20261214-01": "web",            // 여행 가이드 웹 · 오프라인 열람
     "log-20261214-02": "web",            // 포트폴리오 3D 조형물 홈
     "log-20261214-03": "game",           // Project Fruit 첫 맵

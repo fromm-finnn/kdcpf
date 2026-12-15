@@ -1,6 +1,7 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-16 (Codex · 포트폴리오와 Daily Brief 연결 및 Editor's Note 적용)
+> 마지막 업데이트: 2026-12-16 (Codex · 12월 15일 개발일지와 16일 새벽 기록)
+> 이전 업데이트: 2026-12-16 (Codex · 포트폴리오와 Daily Brief 연결 및 Editor's Note 적용)
 > 이전 업데이트: 2026-12-15 (Gemini 4 Neon — 시안 C(마루 부리 + Instrument Serif + IBM Plex Sans KR) 기본 타이포, 프로젝트 14개 상세 에디토리얼 개편, 한글 자간 근본 수정, 공통 헤더 `Dongchan Kim / R&D Portfolio` 적용 및 GitHub Pages `main` 배포)
 > 이전 업데이트: 2026-12-15 (Claude Code Opus 5.5 — 첫 화면 조형물 안전 간격, 기록·프로젝트 연구 분야 중심 재분류와 개인·대학·산학 배지, GitHub Pages 배포)
 
@@ -10,6 +11,10 @@
 - **디자인 시스템**: **Crisp Pure White (`#FFFFFF`) × Deep Midnight Navy (`#0B1B3B`)** + Obsidian Navy 다크 모드 (`#071124`) + 14종 프로젝트별 맞춤 `data-tone` 무드 팔레트 (`frontend-design`, `web-design-guidelines`, `design-taste-frontend`, `impeccable`, `ui-ux-pro-max` 5종 스킬 + Claude Code Opus 적용)
 
 ## 2. 현재 완료된 항목
+- [x] **2026-12-15 · 개발일지와 16일 새벽 작업 정리**
+  - 기록 10건을 날짜 안의 두 구간으로 나눴습니다. 독립 프로젝트 5개(AX Monitor, Soundr 발화 방향 실험, CMU 발화 방향 데이터 점검, 한국어 대화 분기 검증, Daily Brief)를 등록해 총 19개 프로젝트를 탐색할 수 있습니다.
+  - AX Monitor는 로컬 자원 수집과 문맥 관리 비교를 기록했습니다. Project Fruit에는 이동·금실·카메라 실험의 게임 캡처를, SONG2 Studio에는 로컬 통화와 합성 비교를 반영했습니다. SODA와 포트폴리오 상세에도 관련 기록을 연결했습니다.
+  - 여행 가이드는 해당 기간의 후속 변경이 없었고, AI 작업 허브에서는 인수인계 문서 갱신만 확인했습니다. 두 프로젝트의 기존 기록을 이어서 열 수 있습니다.
 - [x] **2026-12-16 · [Daily Brief](../manduk-briefing/README.md) 연동**
   - 상단 메뉴로 두 화면을 오갈 수 있고 테마를 공유합니다. 16일 새벽판 38건과 15일 시안 10건을 수록하고 커뮤니티 해설 5곳에 Editor's Note를 적용했습니다.
   - 320~1440px에서 헤더와 모바일 메뉴 이동을 확인했습니다. 정적 페이지로 운영하며 다음 호는 공개용 원고를 검토한 뒤 `manduk-briefing/data/briefings.js`에 추가합니다.
@@ -62,4 +67,5 @@
 ## 4. 다음 액션
 0. 새 기록을 추가할 때는 `data/editorial-copy.js`에 화면용 문구와 기록 분야(`logArea`)를, 새 프로젝트는 `projectMeta`(분야·유형·근거)를 넣습니다. 홈에는 완성작만 노출합니다(`app.js`의 `ATLAS`·`HOME_HIDDEN`, SONG2·Project Fruit 제외). 진행 중 프로젝트 표지는 `editorial-copy.js`의 `projects[id].cover`로 덮어씁니다.
 1. 라이브 [`2026-12-14 개발일지`](https://fromm-finnn.github.io/kdcpf/#/day/2026-12-14)에서 날짜별 목록 연결과 가이드 도판을 확인할 수 있습니다.
-2. 이후 작업도 `add-work-log` 절차에 따라 날짜별 기록에 꾸준히 누적합니다.
+2. [`2026-12-15 개발일지`](https://fromm-finnn.github.io/kdcpf/#/day/2026-12-15)는 자정을 넘긴 작업을 별도 구간으로 표시합니다. 새 구간에는 날짜 아티클의 `periods`와 기록의 `periodKey`를 맞춥니다.
+3. 이후 작업도 `add-work-log` 절차에 따라 날짜별 기록에 꾸준히 누적합니다.

@@ -292,8 +292,23 @@ const fruitTarget95Figures = [
   fruitBossArenaFigure,
   fruitV5EndingFigure
 ];
+const fruitCourtyardFigure = {
+  src: "assets/fig-fruit-courtyard-gameplay.png",
+  alt: "게임에서 물레로 금실을 당겨 두 판자를 움직이는 화면. 아래에 이동과 시점 조작 안내가 보입니다.",
+  badge: "게임 캡처",
+  title: "근거리 금실 상호작용",
+  caption: "물레 근처에서 입력하면 판자 두 장을 당깁니다. 동작 중 이동하면 취소되고, 카메라는 근접 보기와 전체 보기 사이를 전환합니다."
+};
+const axMonitorFigure = {
+  src: "assets/fig-ax-monitor-flow.png",
+  alt: "AX Monitor 구조도. 1분마다 자원과 토큰 사용량을 수집해 업무를 분류하고 비효율 후보를 표시합니다. 자동 문맥 연동은 비교 후 일시 정지했습니다.",
+  badge: "시스템 구조",
+  title: "로컬 자원 관측과 자동 문맥 전달",
+  caption: "자원 수집은 계속하고, 네 조건의 실험에 사용한 자동 문맥과 외부 연동은 정지했습니다."
+};
 const fruitProjectFigures = [
   fruitTitleHdFigure,
+  fruitCourtyardFigure,
   fruitDayVillageFigure,
   fruitParchmentBookFigure,
   fruitNightHearthFigure,
@@ -435,14 +450,14 @@ window.PORTFOLIO_DATA = {
   ],
 
   projects: [
-    // --- 개인 프로젝트 (6개 — 대표 3개 우선, Project Fruit은 배열·전체 보기 맨 마지막 배치) ---
+    // --- 개인 프로젝트 ---
     {
       id: "proj-song2",
       scope: "personal",
       scopeLabel: "개인 프로젝트",
       tone: "studio",
       toneLabel: "Multimodal Character AI · Voice UX",
-      cover: "assets/fig-song2-demo.png",
+      cover: "assets/cover-song2-ui.png",
       title: "SONG2: 개인화 멀티모달 캐릭터 AI (Multimodal Character AI)",
       category: "멀티모달 AI · 음성",
       status: "진행 중",
@@ -461,7 +476,11 @@ window.PORTFOLIO_DATA = {
         ],
         takeaway: "음성 모델 최적화뿐 아니라 '기다림을 덜 느끼게 하는 UX'와 '윤리적 음성 동의 체계'까지 제품 단위로 설계했습니다."
       },
-      figures: song2Figures,
+      update: {
+        title: "12월 15~16일 · 로컬 통화와 한국어 합성 비교",
+        body: "발화 종료와 끼어들기를 감지하고, 끝까지 재생된 답변만 대화에 반영했습니다. 같은 문장과 가상 음성을 기준으로 세 합성 엔진을 비교해 발음과 파형 차이를 확인했습니다. 자연스러움은 별도 청취 평가 과제입니다."
+      },
+      figures: [song2Figures[1]],
       highlights: [
         "Gemini LLM 구조화 출력(대사·감정·발화 스타일)과 음성 합성 대기 중 텍스트·표정을 먼저 보여주는 순차 응답 UX 설계",
         "pyannote.audio · Faster-Whisper 기반 동의 검증 참조 음성 후보 검토·비교 파이프라인 구축",
@@ -525,14 +544,18 @@ window.PORTFOLIO_DATA = {
       period: "2026.12 — 현재",
       organization: "Personal Project",
       summary: "연구 이력과 매일의 개발·자동화·창작 기록을 날짜별·프로젝트별 개별 페이지로 연동해 쌓아가는 정적 웹사이트입니다.",
+      update: {
+        title: "12월 15~16일 · 한글 상세 화면과 브리프 연동",
+        body: "한글 제목의 자간·행간을 따로 조정하고 프로젝트 상세의 대표 도판과 본문 레이아웃을 정리했습니다. 날짜별 기록에는 연구·구현 분야 필터와 항목별 링크를 두고, Daily Brief와는 메뉴와 테마를 연결했습니다."
+      },
       figures: [portfolioArtFigure],
       story: {
         oneLiner: "논문·프로젝트 이력과 매일의 성장 기록을 서버 없이 한눈에 탐색하는 나만의 에디토리얼 웹 아카이브",
         why: "PDF 이력서는 정적이고, 매일 진행하는 실험과 개발 기록은 노트에 흩어져 '내가 무엇을 꾸준히 만들어왔는지' 한곳에서 보여주기 어려웠습니다.",
         how: "데이터 파일 1개(portfolio-data.js)만 갱신하면 홈·날짜별 블로그·프로젝트 전용 페이지·연구·이력이 양방향으로 자동 연결되는 무설치 정적 멀티페이지 웹을 설계하고, Claude Code Opus와 Codex 협업으로 디자인을 고도화했습니다.",
-        result: "개인 6개·대학/산학 8개 총 14개 프로젝트와 32종 고해상도 도판, 날짜별 다이어그램 기록이 서버 없이 로컬 클릭 한 번으로 즉시 열리고 Private GitHub에 안전하게 백업됩니다.",
+        result: "프로젝트 19개와 날짜별 기록을 분야·유형으로 탐색할 수 있고, 개별 프로젝트와 관련 개발일지를 오갈 수 있습니다. 정적 사이트는 서버 설치 없이 브라우저에서 열립니다.",
         metrics: [
-          { value: "14개", label: "수록 프로젝트", sub: "개인 6 · 대학/산학 8 분리" },
+          { value: "19개", label: "수록 프로젝트", sub: "개인 11 · 대학·산학 8" },
           { value: "7개", label: "전용 페이지 라우트", sub: "날짜별 · 프로젝트별 양방향 연동" },
           { value: "0초", label: "서버 설치 비용", sub: "로컬 즉시 실행 · Private 백업" }
         ],
@@ -617,6 +640,10 @@ window.PORTFOLIO_DATA = {
     // --- 대학 · 산학 프로젝트 (CV 기준 8개 전체) ---
     {
       id: "proj-soda",
+      update: {
+        title: "12월 15일 · 독립 평가에서 발화각과 도래각 분리",
+        body: "Soundr 후속 실험에서 화자 기준 발화 방향과 마이크 기준 도래 방향을 같은 물리 좌표로 환산했습니다. 4채널 재학습에서 도래각 오차는 낮아졌고, 측면 발화를 정면으로 오판하는 문제는 남았습니다."
+      },
       scope: "academic",
       scopeLabel: "대학 · 산학",
       tone: "acoustic",
@@ -893,6 +920,110 @@ window.PORTFOLIO_DATA = {
       ],
       stack: ["OpenCV", "Detectron2", "Mask R-CNN", "Multi-View Ensemble", "PyTorch"]
     },
+    // --- 독립 연구 및 구현 ---
+    {
+      id: "proj-ax-monitor",
+      scope: "personal",
+      tone: "command",
+      cover: axMonitorFigure.src,
+      title: "AX Monitor",
+      category: "AI 시스템 · 개발 도구",
+      status: "관측 중",
+      period: "2026.12 — 현재",
+      summary: "AI 작업에서 쓰는 토큰과 PC 자원을 로컬에서 관측하고, 검토할 비효율 후보를 찾는 개인 AX 프로젝트입니다.",
+      story: {
+        why: "AI 작업량과 PC 자원 변화가 따로 기록돼 어떤 업무에 사용량이 집중되는지 비교하기 어려웠습니다.",
+        how: "CPU·메모리·GPU 전력과 토큰 사용량을 1분 단위로 모았습니다. 작업을 자동 분류하고, 분류가 어려운 작업은 별도로 남겼습니다. 자원 사용과 토큰 급증을 후보로 표시하고, 요청에 관련 요약을 붙이는 자동 문맥 연동도 시험했습니다.",
+        result: "기본 환경, AX 자동 문맥, 외부 문맥 도구, 두 기능을 함께 쓴 환경에서 같은 과제 5개씩을 비교했습니다. 답변 20개는 모두 정답과 일치했지만 캐시와 도구 재시도의 영향이 섞였습니다. 자동 문맥은 일시 정지하고 외부 연동을 해제한 뒤 로컬 수집을 계속했습니다.",
+        metrics: [
+          { value: "1분", label: "자원 수집 주기", sub: "첫날 중간 집계 145개 표본" },
+          { value: "4개 조건", label: "문맥 전달 방식 비교", sub: "캐시된 입력과 새로 처리한 입력을 구분해 집계" }
+        ]
+      },
+      figures: [axMonitorFigure],
+      stack: ["Python", "Windows", "로컬 자원 계측", "토큰 집계"],
+      links: []
+    },
+    {
+      id: "proj-soundr-orientation",
+      scope: "personal",
+      tone: "acoustic",
+      title: "Soundr 발화 방향 실험",
+      category: "공간 음향",
+      status: "실험 중",
+      period: "2026.12 — 현재",
+      summary: "마이크 배열의 위치 정보와 독립적으로, 화자가 바라보며 말하는 방향을 음성에서 얼마나 추정할 수 있는지 평가했습니다.",
+      story: {
+        why: "소리가 들어오는 방향은 마이크 기준으로 비교적 잘 잡혀도, 화자가 어느 쪽을 향해 말하는지는 새 방에서 추정하기 어려웠습니다.",
+        how: "4채널의 공통 음량을 바꾸는 학습 증강과 구면 방향의 확률 분포를 적용했습니다. 기존 방과 새 방을 분리하고 여러 초기값에서 3차원 발화 방향 각도 오차를 비교했습니다.",
+        result: "비교 기준 대비 평균 각도 오차가 기존 방 3.40°, 새 방 2.60° 줄었습니다. 새 방 오차는 51.48°였고, 후속 수평·수직 분리 방식은 전체 3차원 오차를 개선하지 못해 기준 모델을 유지했습니다.",
+        metrics: [
+          { value: "50.80°", label: "기존 방 평균 오차", sub: "4채널 1초 입력 · 3개 초기값" },
+          { value: "51.48°", label: "새 방 평균 오차", sub: "머리 앞축을 참값으로 사용한 3차원 발화 방향" }
+        ]
+      },
+      stack: ["4채널 음성", "다중 과제 학습", "방 분리 평가"],
+      links: []
+    },
+    {
+      id: "proj-cmu-dov-audit",
+      scope: "personal",
+      title: "CMU 발화 방향 데이터 점검",
+      category: "공간 음향 · 데이터 검증",
+      status: "검증 완료",
+      period: "2026.12",
+      summary: "공개 CMU 음성 자료의 방향 라벨과 신호 품질을 점검해 단일 마이크 방향 판별의 외부 평가 후보를 정했습니다.",
+      story: {
+        why: "별도 자료에서 방향 판별을 평가하려면 화자가 바라보는 각도와 마이크를 기준으로 한 위치 각도를 먼저 구분해야 했습니다.",
+        how: "방향 라벨과 채널 역할을 공개 자료의 설명과 대조하고, WAV를 전수 디코딩해 길이·무음·채널 정합성을 확인했습니다.",
+        result: "발화 11,520개 중 1초 미만 744개를 제외해 원시 마이크 한 채널에서 10,776개를 확보했습니다. 방향은 실험에서 지시한 각도이며 독립 자세 센서 참값은 제공되지 않았습니다.",
+        metrics: [
+          { value: "69,120개", label: "WAV 디코딩 검사", sub: "발화별 6채널 모두 포함" },
+          { value: "10,776개", label: "외부 평가 후보 발화", sub: "고정 원시 마이크 채널 · 1초 이상" }
+        ]
+      },
+      stack: ["Python", "WAV·PCM 검사", "발화 방향 라벨 검증"],
+      links: [{ label: "공개 데이터 출처", url: "https://github.com/FIGLAB/DirectionOfVoice" }]
+    },
+    {
+      id: "proj-dialogue-qa",
+      scope: "personal",
+      tone: "studio",
+      title: "한국어 대화 분기 검증",
+      category: "생성형 AI · 평가 도구",
+      status: "실험 중",
+      period: "2026.12",
+      summary: "로컬 언어 모델이 대화에서 맥락을 유지하고 종료 요청을 따르는지 재현 가능한 테스트로 검증했습니다.",
+      story: {
+        why: "잘 나온 단일 답변만으로는 입력 하나가 달라졌을 때와 여러 턴이 지난 뒤에도 맥락을 지킬지 알기 어려웠습니다.",
+        how: "동일한 앞선 턴에서 다음 입력만 바꾼 사례와 대기·종료 요청을 포함한 시험을 구성했습니다. 모델과 생성 조건을 고정하고 요청 이력과 응답 종료 상태를 비교했습니다.",
+        result: "9개 사례의 응답 32개에 잘림이 없었습니다. 일부 종료 요청에 질문을 덧붙인 사례가 있어 중단 의사 준수는 과제로 남겼습니다.",
+        metrics: [
+          { value: "9개", label: "대화 분기 사례", sub: "같은 문맥에서 후속 입력을 바꿔 비교" },
+          { value: "32개", label: "응답 종료 상태 확인", sub: "잘림 0건 · 맥락 유지 및 종료 요청 별도 판정" }
+        ]
+      },
+      stack: ["Python", "로컬 언어 모델", "회귀 테스트"],
+      links: []
+    },
+    {
+      id: "proj-daily-brief",
+      scope: "personal",
+      tone: "editorial",
+      title: "Daily Brief",
+      category: "웹 애플리케이션",
+      status: "운영 중",
+      period: "2026.12 — 현재",
+      summary: "발행일별 자료를 탐색할 수 있는 정적 브리핑 사이트입니다.",
+      story: {
+        why: "브리핑이 쌓여도 과거 호와 개별 항목으로 바로 이동하고, 포트폴리오에서도 같은 탐색 경험을 유지할 필요가 있었습니다.",
+        how: "발행일·분류·항목을 주소로 구분하고 검색, 아카이브, 북마크를 구현했습니다. 편집자 해설은 분리한 데이터로 표시하고 포트폴리오와 공통 테마를 사용했습니다.",
+        result: "데스크톱과 모바일에서 두 사이트 사이의 메뉴 이동을 확인했습니다. 브리핑은 정적 데이터와 브라우저 기능으로 동작합니다."
+      },
+      stack: ["HTML", "CSS", "JavaScript", "브라우저 저장소"],
+      links: [{ label: "Daily Brief 열기", url: "./manduk-briefing/index.html" }]
+    },
+
     // --- 개인 프로젝트 (전체 보기 맨 마지막 배치) ---
     {
       id: "proj-fruit",
@@ -907,6 +1038,10 @@ window.PORTFOLIO_DATA = {
       period: "2026.12 — 현재",
       organization: "Personal Project · Game Directing, Core Engineering & HD Pixel Pipeline",
       summary: "9명의 과일 마녀 합동 마법 대폭발 서사를 중심으로 판게아 V4 심리스 대륙(10,240×7,680px 보로노이 퍼즐 도킹), 시안 A(별빛 천구의·3색 책갈피·2쪽 양피지 마녀 수첩) 고유 UI, 60fps 32광원 낮·밤 셰이더, V5 Style A 226+ 카드·48kHz 다성부 BGM 19곡을 완결한 Godot 4 테이블탑 생존 게임입니다. 10대 영역 49개 세부 항목 95점 자율 마라톤에서 Gemini 4 Neon·Claude Code Opus 5.5 4라운드 이중 만장일치 PASS(49/49)와 25/25 테스트(22,685 checks, 0 failures)를 통과해 공식 Windows 실행 파일(ProjectFruit.exe, 214.45MB)로 빌드했습니다.",
+      update: {
+        title: "12월 16일 새벽 · 이동과 금실 상호작용 실험",
+        body: "카드 보드와 분리한 마당에서 충돌을 반영한 이동 거리를 걷기 애니메이션에 연결했습니다. 물레 근처의 고정 입력으로 금실을 당기고, 이동하면 중단됩니다. Windows 실행본에서 금실 동작 완료와 두 카메라 시점, 메뉴 복귀를 확인했습니다."
+      },
       story: {
         oneLiner: "9명의 과일 마녀가 흩어진 보로노이 심리스 대륙을 봉합해 나가는 V5 칼도트·48kHz 19곡 상업 마감 테이블탑 생존 게임",
         why: "초기 프로토타입은 부스터 팩 뽑기·직사각형 바둑판 섬·웹 폼형 HUD와 0° 평면 도트 때문에 상업 인디 게임 기준에 미달했고, HD 리마스터 직후에도 GPT-6.3-Astra 7축 독설 감사(31/70)에서 배식 규칙·줌아웃 가독성·실플레이 마찰·외해 섬 반복 구조 등 냉정한 상업성 한계가 드러났습니다.",
@@ -961,6 +1096,15 @@ window.PORTFOLIO_DATA = {
 
   // 날짜별 대표 블로그 아티클 (날짜별 개별 페이지 #/day/YYYY-MM-DD 상단에 다이어그램과 함께 표시)
   dailyArticles: {
+    "2026-12-15": {
+      title: "발화 방향 검증과 로컬 도구 개발",
+      lead: "12월 15일에는 공간 음향 모델과 외부 평가 자료를 검증하고, 웹 화면과 로컬 음성·대화 도구를 다듬었습니다. 16일 새벽에는 자원 관측 도구와 정적 브리핑을 확인하고, 4채널 음향 모델과 Windows 게임 실험판을 비교했습니다.",
+      periods: {
+        daytime: "12월 15일",
+        overnight: "12월 16일 새벽"
+      },
+      figures: [axMonitorFigure, fruitCourtyardFigure]
+    },
     "2026-12-14": {
       title: "오프라인 여행 가이드 제작과 음향·게임 실험",
       lead: "14일에는 연결 없이도 열 수 있는 여행 가이드를 만들었습니다. 15일 새벽에는 3D 음향 포트폴리오 미리보기, 단일 마이크 방향 판별, Project Fruit의 첫 맵을 실험했습니다.",
@@ -1159,6 +1303,157 @@ window.PORTFOLIO_DATA = {
   },
 
   logs: [
+    {
+      id: "log-20261215-01",
+      date: "2026-12-15",
+      periodKey: "daytime",
+      title: "포트폴리오 상세 화면과 분류 개편",
+      category: "웹 개발",
+      projectIds: ["proj-my-portfolio"],
+      tags: ["타이포그래피", "분야 필터", "딥링크", "반응형"],
+      summary: "한글 제목의 획 겹침을 해소하고, 프로젝트와 기록을 분야별로 탐색하도록 정리했습니다.",
+      done: [
+        "한글 제목의 자간과 행간을 분리하고 상세의 도판 배치를 프로젝트 유형별로 구성했습니다.",
+        "3D 조형물과 홈 소개 열 사이의 간격을 보정하고, 프로젝트와 날짜별 기록에 분야 필터를 적용했습니다."
+      ],
+      learned: "레이아웃 변경 뒤에도 항목별 직접 링크와 모바일 헤더를 확인했습니다."
+    },
+    {
+      id: "log-20261215-02",
+      date: "2026-12-15",
+      periodKey: "daytime",
+      title: "발화 방향 평가에서 마이크 채널과 좌표 검증",
+      category: "학습",
+      projectIds: ["proj-soundr-orientation", "proj-soda"],
+      tags: ["Soundr", "단일 마이크", "발화 방향", "도래 방향"],
+      summary: "정면 발화 판별의 임계값을 고정하고 검증 세트와 시험 세트를 분리했습니다. 4채널 재학습에서 좌표 변환을 교정해 발화각과 도래각을 같은 조건으로 채점했습니다.",
+      done: [
+        "단일 마이크에서 기존 음량 특징과 주파수·시간 특징을 비교했습니다.",
+        "4채널 실험에서 화자의 전방과 마이크에서 본 소리 방향을 분리했습니다."
+      ],
+      learned: "시험 세트에서 정면 통과율 90% 이상과 측면 오판율 20% 이하를 동시에 충족한 조건은 없었습니다."
+    },
+    {
+      id: "log-20261215-03",
+      date: "2026-12-15",
+      periodKey: "daytime",
+      title: "공개 발화 방향 데이터의 라벨과 신호 검증",
+      category: "학습",
+      projectIds: ["proj-cmu-dov-audit", "proj-soundr-orientation"],
+      tags: ["CMU", "WAV", "원시 마이크", "외부 검증"],
+      summary: "외부 자료에서 위치각과 발화각을 구분하고, 원시 마이크와 후처리·재생 참조 채널을 식별했습니다.",
+      done: [
+        "WAV 69,120개를 디코딩해 형식과 채널 정합성을 점검했습니다.",
+        "원시 마이크 한 채널을 고정하고, 1초 미만의 발화 744개를 제외했습니다."
+      ],
+      learned: "10,776개 발화가 품질 조건을 충족했습니다. 각도 라벨은 실험에서 지시한 방향입니다."
+    },
+    {
+      id: "log-20261215-04",
+      date: "2026-12-15",
+      periodKey: "daytime",
+      title: "SONG2 Studio 실시간 통화와 재생 제어",
+      category: "창작",
+      projectIds: ["proj-song2"],
+      tags: ["음성 통화", "발화 경계", "스트리밍", "Web Audio"],
+      summary: "수동 녹음과 실시간 통화를 분리하고, 발화 종료와 끼어들기를 감지하도록 통화 처리를 정리했습니다.",
+      done: [
+        "짧은 맞장구에는 재생을 유지하고 중단 요청에는 현재 음성 스트림을 정지합니다.",
+        "음성이 끝까지 재생된 답변만 다음 대화 문맥에 반영합니다."
+      ],
+      learned: "로컬 실측에서 재생 블록·수신 샘플과 첫 소리까지 걸린 시간을 대조했습니다. 짧은 화자 전환의 지연은 추가 재현이 필요합니다."
+    },
+    {
+      id: "log-20261215-05",
+      date: "2026-12-15",
+      periodKey: "daytime",
+      title: "로컬 언어 모델의 대화 분기 재현 시험",
+      category: "학습",
+      projectIds: ["proj-dialogue-qa"],
+      tags: ["멀티턴", "대화 분기", "회귀 테스트"],
+      summary: "같은 대화 이력에서 다음 입력만 바꾸고, 대기·종료 신호에 응답하는 방식을 비교했습니다.",
+      done: [
+        "로컬 실행기의 모델과 생성 파라미터를 고정했습니다.",
+        "9개 사례에서 32개 응답의 이력 순서와 잘림 여부를 확인했습니다."
+      ],
+      learned: "응답 잘림은 없었습니다. 일부 종료 요청에서 대화를 이어가는 실패가 나타났습니다."
+    },
+    {
+      id: "log-20261215-06",
+      date: "2026-12-15",
+      periodKey: "overnight",
+      title: "Daily Brief 정적 탐색과 포트폴리오 연결",
+      category: "웹 개발",
+      projectIds: ["proj-daily-brief", "proj-my-portfolio"],
+      tags: ["정적 웹", "검색", "북마크", "테마"],
+      summary: "브리핑의 발행일과 항목을 주소로 열 수 있게 하고, 두 사이트의 메뉴와 테마를 연결했습니다.",
+      done: [
+        "시간순 아카이브와 검색, 브라우저에 저장되는 북마크를 구성했습니다.",
+        "정적 데이터의 편집자 해설을 본문과 구분했습니다."
+      ],
+      learned: "320~1440px에서 헤더와 모바일 메뉴를 통한 양방향 이동을 확인했습니다."
+    },
+    {
+      id: "log-20261215-07",
+      date: "2026-12-15",
+      periodKey: "overnight",
+      title: "AX Monitor 첫날 수집과 네 가지 문맥 조건 비교",
+      category: "자동화",
+      projectIds: ["proj-ax-monitor"],
+      tags: ["AX Monitor", "자원 수집", "업무 분류", "토큰 계측", "문맥 관리"],
+      summary: "1분 수집기에 업무 자동 분류와 비효율 후보 표시를 붙이고, 요청 시 요약을 추가하는 자동 문맥 연동을 시험했습니다.",
+      done: [
+        "첫날 중간 집계에서 1분 단위 자원 표본 145개를 기록했습니다.",
+        "기본, 자동 문맥, 외부 문맥 도구, 두 기능 결합의 네 환경에서 동일한 5개 과제를 비교했습니다."
+      ],
+      learned: "답변 20개는 정답과 일치했습니다. 캐시와 재시도의 영향을 분리하기 어려워 자동 문맥을 일시 정지하고 외부 연동을 해제했습니다."
+    },
+    {
+      id: "log-20261215-08",
+      date: "2026-12-15",
+      periodKey: "overnight",
+      title: "SONG2 한국어 음성 엔진 비교",
+      category: "학습",
+      projectIds: ["proj-song2"],
+      tags: ["한국어 합성", "가상 음성", "발음", "음높이"],
+      summary: "같은 가상 음성과 문장을 바탕으로 세 합성 엔진의 발음·음높이·쉼을 비교하는 도구를 만들었습니다.",
+      done: [
+        "2개 문장과 6개 표현으로 36개 합성 결과를 수집했습니다.",
+        "파형에서 음높이와 쉼을 비교하고, 두 음성 인식기의 전사 차이를 표시했습니다."
+      ],
+      learned: "발음과 표현에 대한 자동 지표를 분리했습니다. 자연스러움과 같은 화자로 들리는지는 청취 평가가 필요합니다."
+    },
+    {
+      id: "log-20261215-09",
+      date: "2026-12-15",
+      periodKey: "overnight",
+      title: "Project Fruit 마당에서 이동·금실·시점 조작 검증",
+      category: "창작",
+      projectIds: ["proj-fruit"],
+      tags: ["Godot", "충돌", "카메라", "8방향 걷기", "Windows 빌드"],
+      summary: "본편 저장과 분리한 마당에서 직접 이동, 금실 상호작용, 시점 전환을 구현했습니다.",
+      done: [
+        "충돌 처리 후 실제 이동 거리로 8방향 걷기 프레임을 진행합니다.",
+        "물레 근처에서 금실로 판자 두 장을 당기고, 동작 중 이동하면 취소합니다.",
+        "캐릭터를 따라가는 근접 시점과 섬 전체 보기의 전환을 제공합니다."
+      ],
+      learned: "Windows 실행본의 입력 기록에서 이동, 금실 완료, 시점 전환과 본편 메뉴 복귀를 확인했습니다."
+    },
+    {
+      id: "log-20261215-10",
+      date: "2026-12-15",
+      periodKey: "overnight",
+      title: "Soundr 4채널 발화 방향 추정의 새 방 검증",
+      category: "학습",
+      projectIds: ["proj-soundr-orientation", "proj-soda"],
+      tags: ["4채널", "증강", "확률 분포", "새 방 평가"],
+      summary: "음량 증강과 방향 확률 출력을 결합하고, 수평·수직 분리 및 여러 방향 후보를 내는 방식과 대조했습니다.",
+      done: [
+        "기존 방과 새 방을 나누고 동일한 4채널 1초 입력에서 평균 각도 오차를 비교했습니다.",
+        "수평·수직 분리 방식과 여러 후보 중 하나를 고르는 방식의 전체 3차원 오차를 점검했습니다."
+      ],
+      learned: "음량 증강과 확률 출력을 결합한 모델의 기존 방·새 방 오차가 3.40°·2.60° 줄었습니다. 전체 3차원 오차가 더 낮은 기존 기준을 후속 실험에서도 유지했습니다."
+    },
     {
       id: "log-20261214-01",
       date: "2026-12-14",
