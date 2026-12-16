@@ -1,6 +1,7 @@
 # 프로젝트 상태 및 인수인계 노트 (STATUS)
 
-> 마지막 업데이트: 2026-12-16 (Claude Code Opus 5.5 · SODA 후속 연구 묶음 · AX Monitor 기능별 화면 도판)
+> 마지막 업데이트: 2026-12-17 (Codex · 12월 16일 일지와 SODA 후속 실험 시각화)
+> 이전 업데이트: 2026-12-16 (Claude Code Opus 5.5 · SODA 후속 연구 묶음 · AX Monitor 기능별 화면 도판)
 > 이전 업데이트: 2026-12-16 (Codex · 12월 15일 개발일지와 16일 새벽 기록)
 > 이전 업데이트: 2026-12-16 (Codex · 포트폴리오와 Daily Brief 연결 및 Editor's Note 적용)
 > 이전 업데이트: 2026-12-15 (Gemini 4 Neon — 시안 C(마루 부리 + Instrument Serif + IBM Plex Sans KR) 기본 타이포, 프로젝트 14개 상세 에디토리얼 개편, 한글 자간 근본 수정, 공통 헤더 `Dongchan Kim / R&D Portfolio` 적용 및 GitHub Pages `main` 배포)
@@ -12,6 +13,10 @@
 - **디자인 시스템**: **Crisp Pure White (`#FFFFFF`) × Deep Midnight Navy (`#0B1B3B`)** + Obsidian Navy 다크 모드 (`#071124`) + 14종 프로젝트별 맞춤 `data-tone` 무드 팔레트 (`frontend-design`, `web-design-guidelines`, `design-taste-frontend`, `impeccable`, `ui-ux-pro-max` 5종 스킬 + Claude Code Opus 적용)
 
 ## 2. 현재 완료된 항목
+- [x] **2026-12-16 05:10 이후~17일 03:29 KST 작업 일지와 프로젝트 상세**
+  - 16일 일지에 17일 새벽 구간을 나누고, 요약·항목·프로젝트 상세를 연결했습니다. AX Monitor는 해당 기간의 자동 수집 표본 수와 범위만 공개했습니다. SONG2는 음높이 계측과 기존 장면음 시제품을, Project Fruit는 정면 보행 프레임 분석과 브라우저 시제품을 기록했습니다.
+  - Soundr·CMU 두 후속 연구에 조건별 비교 그래프, 방향별 오차 분포, 방법 표를 추가했습니다. CMU 22.41%→47.81%와 Soundr E2→H2 42.75°→40.35°는 동일 시험 내 비교입니다. Soundr 새 방 기준선은 V10 40.26°이고 20°는 목표입니다. 근거는 두 연구 폴더의 원보고서와 비교·분포 CSV, 랑지 항목 186·189·191·192입니다.
+  - SODA 논문 성과와 후속 연구 URL 2개, 전체 프로젝트 목록 17개, 시안 C·3D 조형물을 유지했습니다. V45의 마감 시점에는 개별 학습 이력만 있어 최종 점수를 게시하지 않았습니다.
 - [x] **2026-12-16 · SODA 후속 연구 묶음과 AX Monitor 화면 도판**
   - Soundr 발화 방향 실험과 CMU 데이터 점검에 `parentId: "proj-soda"`를 지정했습니다. 두 항목은 목록·필터·건수·홈·이전/다음 이동에서 빠져 프로젝트는 17개로 표시됩니다. SODA 상세 하단의 `후속 연구 · Further Research`에서 가로형 썸네일 링크 2개(모바일 1열)로 엽니다.
   - 두 상세 페이지는 기존 URL을 유지하고 상위 연구 안내, SODA 복귀 링크, 원 논문 결과와 구분한다는 문구, 상위/형제 연구로 가는 이동 카드를 표시합니다. 일지의 링크도 그대로 동작합니다.

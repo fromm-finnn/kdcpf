@@ -169,6 +169,10 @@
     const first = data.logs.find((l) => l.date === date);
     return { title: art ? art.title : first ? first.title : date, changes: [] };
   }
+  function dayChangeText(change) {
+    if (typeof change === "string") return change;
+    return (change.links || [change]).map((item) => item.text).join(" · ");
+  }
   // --- Record areas: research first, implementation next (editorial mapping, raw category kept) ---
   const LOG_AREAS = (ed.logAreas || []).concat([{ key: "etc", label: "기타", group: "구현" }]);
   const AREA = Object.fromEntries(LOG_AREAS.map((a) => [a.key, a]));
@@ -754,7 +758,7 @@
         <a class="day-card" href="#/day/${encodeURIComponent(d)}">
           <time class="day-card-date tabular" datetime="${escapeHtml(d)}">${escapeHtml(shortDate(d))}<span>${escapeHtml(meta.weekday)}</span></time>
           <strong class="day-card-title">${escapeHtml(c.title)}</strong>
-          ${c.changes.length ? `<span class="day-card-changes">${c.changes.slice(0, 3).map(escapeHtml).join(" · ")}</span>` : ""}
+          ${c.changes.length ? `<span class="day-card-changes">${c.changes.slice(0, 3).map(dayChangeText).map(escapeHtml).join(" · ")}</span>` : ""}
         </a>
       </li>`;
     }).join("")}</ol>`;
@@ -1050,8 +1054,8 @@
       </svg>`
   };
   const FURTHER_DESC = {
-    "proj-soundr-orientation": "단일 마이크 발화 방향 판별과 새 환경(새 방) 일반화 실험",
-    "proj-cmu-dov-audit": "CMU 공개 데이터셋의 방향 라벨·신호 품질 검증"
+    "proj-soundr-orientation": "4채널 발화 방향 추정과 새 방 일반화 실험",
+    "proj-cmu-dov-audit": "공개 음성 4채널로 학습한 8방향 추정 모델과 화자·문장 분리 평가"
   };
   function furtherResearchHtml(items) {
     return `<ul class="further-list">${items.map((child) => {
@@ -1072,6 +1076,70 @@
   }
 
   let sodaCtl = null;
+  function renderExperimentPanels(container, experiments) {
+    container.querySelectorAll(".experiment-chart").forEach((chart, index) => {
+      const experiment = experiments.charts[index];
+      const selector = chart.querySelector("select");
+      const plot = chart.querySelector(".experiment-plot");
+      const context = chart.querySelector(".experiment-context");
+      const detail = chart.querySelector(".experiment-detail");
+      const format = (value) => `${value.toFixed(2)}${experiment.unit}`;
+
+      function draw() {
+        const view = experiment.views[Number(selector?.value || 0)];
+        context.textContent = view.context;
+        detail.textContent = "";
+        plot.innerHTML = `
+          <div class="experiment-scale tabular" aria-hidden="true"><span>0${experiment.unit}</span><span>${experiment.max}${experiment.unit}</span></div>
+          ${experiment.goal ? `<p class="experiment-goal">${experiment.goal}${experiment.unit} 목표선</p>` : ""}
+          <ul>${view.rows.map(([label, value, , role, segments], rowIndex) => `
+            <li><button class="experiment-row" type="button" data-row="${rowIndex}" aria-pressed="false">
+              <span>${escapeHtml(label)}${role ? ` <small>${escapeHtml(role)}</small>` : ""}</span>
+              <strong class="tabular">${format(value)}</strong>
+              <span class="experiment-track" aria-hidden="true">
+                ${segments
+                  ? segments.map((width, i) => `<span class="experiment-segment experiment-bin-${i}" style="width:${width}%"></span>`).join("")
+                  : `<span class="experiment-fill" style="width:${100 * value / experiment.max}%"></span>`}
+                ${experiment.goal ? `<span class="experiment-marker" style="left:${100 * experiment.goal / experiment.max}%"></span>` : ""}
+              </span>
+            </button></li>`).join("")}</ul>`;
+      }
+
+      selector?.addEventListener("change", draw);
+      plot.addEventListener("click", (event) => {
+        const button = event.target.closest(".experiment-row");
+        if (!button) return;
+        const view = experiment.views[Number(selector?.value || 0)];
+        const [label, value, note] = view.rows[Number(button.dataset.row)];
+        plot.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-pressed", "true");
+        detail.textContent = `${label} · ${format(value)}. ${note}`;
+      });
+      draw();
+    });
+  }
+
+  function experimentPanelsHtml(experiments) {
+    return `${experiments.charts.map((chart, index) => `
+      <figure class="experiment-chart" aria-labelledby="experiment-title-${index}">
+        <figcaption id="experiment-title-${index}">${escapeHtml(chart.title)}</figcaption>
+        ${chart.views.length > 1 ? `<label class="experiment-select">${escapeHtml(chart.selector)}
+          <select>${chart.views.map((view, i) => `<option value="${i}">${escapeHtml(view.label)}</option>`).join("")}</select>
+        </label>` : ""}
+        <p class="experiment-context" role="status"></p>
+        ${chart.legend ? `<ul class="experiment-legend">${chart.legend.map((item, i) => `<li><span class="experiment-bin-${i}" aria-hidden="true"></span>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
+        <div class="experiment-plot"></div>
+        <p class="experiment-detail" role="status"></p>
+      </figure>`).join("")}
+      <table class="experiment-methods">
+        <caption>방법 비교</caption>
+        <thead><tr><th scope="col">버전</th><th scope="col">입력과 학습 방식</th></tr></thead>
+        <tbody>${experiments.methods.map(([version, description]) => `
+          <tr><th scope="row">${escapeHtml(version)}</th><td>${escapeHtml(description)}</td></tr>`).join("")}</tbody>
+      </table>
+      <p class="experiment-source">${escapeHtml(experiments.source)}</p>`;
+  }
+
   function renderProjectDetail(projectId) {
     const rootEl = $("project-detail-root");
     const p = projectById[projectId];
@@ -1168,14 +1236,16 @@
       : "";
     const storyContent = storyBlocksHtml(story);
     const storyBand = storyContent ? bandHtml("pd-story-h", "개요", "Overview", storyContent) : "";
-    const update = p.update;
-    const updateBand = update
-      ? bandHtml("pd-update-h", "최근 기록", "Update", `
-          <div class="raw-insight">
-            <p class="raw-title">${escapeHtml(update.title)}</p>
-            <p>${escapeHtml(update.body)}</p>
-          </div>
-        `)
+    const experimentsBand = p.experiments
+      ? bandHtml("pd-experiments-h", "실험 결과", "Experiments", experimentPanelsHtml(p.experiments), { note: "그래프의 항목을 선택하면 세부 지표를 볼 수 있습니다." })
+      : "";
+    const updates = [p.followUp, p.update].filter(Boolean);
+    const updateBand = updates.length
+      ? bandHtml("pd-update-h", "최근 기록", "Update", updates.map((update) => `
+        <div class="raw-insight">
+          <p class="raw-title">${escapeHtml(update.title)}</p>
+          <p>${escapeHtml(update.body)}</p>
+        </div>`).join(""))
       : "";
 
     const plateStyle = kind === "game" ? "game" : kind === "product" ? "edge" : "";
@@ -1228,7 +1298,7 @@
       ? [updateBand, resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
       : kind === "product"
         ? [updateBand, resultsBand, storyBand, mediaBand, logsBand, appendixBand]
-        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, mediaBand, logsBand, furtherBand, appendixBand];
+        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, experimentsBand, mediaBand, logsBand, furtherBand, appendixBand];
 
     rootEl.innerHTML = `
       <div class="pd-topbar">
@@ -1273,6 +1343,7 @@
       </nav>`}
     `;
     if (sodaCtl) { sodaCtl.destroy(); sodaCtl = null; }
+    if (p.experiments) renderExperimentPanels(rootEl, p.experiments);
     if (p.id === "proj-soda") sodaCtl = setupSodaScene();
   }
 
@@ -1314,7 +1385,7 @@
     const c = logCopy(log);
     const d = dayCopy(log.date);
     const projNames = (log.projectIds || []).map((id) => projectById[id]).filter(Boolean).map((p) => projectCopy(p).name);
-    return [log.date, c.title, c.change, c.result, d.title, ...d.changes, ...projNames, log.title, log.summary, AREA[log.area]?.label, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
+    return [log.date, c.title, c.change, c.result, d.title, ...d.changes.map(dayChangeText), ...projNames, log.title, log.summary, AREA[log.area]?.label, ...(log.done || []), log.learned, log.next, ...(log.tags || [])]
       .join(" ")
       .toLowerCase()
       .includes(q);
@@ -1367,6 +1438,8 @@
             ${c.change ? `<div><dt>변경</dt><dd>${escapeHtml(c.change)}</dd></div>` : ""}
             ${c.result ? `<div><dt>결정 · 결과</dt><dd>${escapeHtml(c.result)}</dd></div>` : ""}
           </dl>
+          ${log.projectLinks ? `${projectLinksHtml(log.projectIds)}
+            <a class="entry-summary-link" href="#/day/${encodeURIComponent(log.date)}#day-key-h">핵심 변화로 돌아가기</a>` : ""}
           ${rawLogHtml(log)}
         </article>
       </li>`;
@@ -1414,7 +1487,7 @@
           <header class="day-head">
             <p class="day-date"><time class="tabular" datetime="${escapeHtml(g.date)}">${escapeHtml(g.date)}</time><span>${escapeHtml(meta.weekday)}</span></p>
             <h2 class="day-title" id="day-${escapeHtml(g.date)}"><a href="#/day/${encodeURIComponent(g.date)}">${markText(d.title)}</a></h2>
-            ${d.changes.length ? `<p class="day-changes">${d.changes.map((x) => markText(x)).join(" · ")}</p>` : ""}
+            ${d.changes.length ? `<p class="day-changes">${d.changes.map(dayChangeText).map((x) => markText(x)).join(" · ")}</p>` : ""}
           </header>
           <ol class="entry-rows">${g.items.map(entryRowHtml).join("")}</ol>
         </section>`;
@@ -1486,7 +1559,11 @@
         ${d.changes.length ? `
         <section aria-labelledby="day-key-h">
           <h2 class="block-label" id="day-key-h">핵심 변화</h2>
-          <ul class="key-changes">${d.changes.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+          <ul class="key-changes">${d.changes.map((change) => {
+            if (typeof change === "string") return `<li>${escapeHtml(change)}</li>`;
+            const items = change.links || [change];
+            return `<li>${items.map((item) => `<a href="#/day/${encodeURIComponent(dateStr)}#${encodeURIComponent(item.logId)}">${escapeHtml(item.text)}</a>`).join(" · ")}</li>`;
+          }).join("")}</ul>
         </section>` : ""}
       </header>
 
@@ -2185,6 +2262,10 @@
   function navigate() {
     if (!document.startViewTransition || prefersReducedMotion() || firstRoute) { applyRoute(); return; }
     const vt = document.startViewTransition(() => applyRoute({ transition: true }));
+    // A viewport resize can cancel the animation even though navigation completed.
+    vt.ready.catch((error) => {
+      if (error.name !== "InvalidStateError" && error.name !== "AbortError") reportError(error);
+    });
     vt.finished.finally(() => { if (vtMedia) { vtMedia.style.viewTransitionName = ""; vtMedia = null; } });
   }
 

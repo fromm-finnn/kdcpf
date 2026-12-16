@@ -839,6 +839,122 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
 }
 .pd-band-note { color: var(--ink-3); font-size: 13.5px; line-height: 1.55; max-width: 24ch; }
 .pd-band-body { min-width: 0; display: grid; gap: 28px; }
+.experiment-chart {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--rule-2);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.experiment-chart figcaption, .experiment-methods caption {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+.experiment-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  font-size: var(--t-meta);
+  color: var(--ink-2);
+}
+.experiment-select select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.experiment-context, .experiment-detail, .experiment-goal, .experiment-source {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--t-meta);
+}
+.experiment-scale {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 8px 0;
+  font-size: var(--t-meta);
+  color: var(--ink-3);
+}
+.experiment-goal { margin: 0 8px 4px; }
+.experiment-plot ul { margin: 0; padding: 0; list-style: none; }
+.experiment-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.experiment-row small { color: var(--ink-3); }
+.experiment-row:hover, .experiment-row[aria-pressed="true"] { background: var(--accent-tint); }
+.experiment-track {
+  position: relative;
+  display: flex;
+  grid-column: 1 / -1;
+  height: 8px;
+  background: var(--porcelain);
+  border-radius: 4px;
+}
+.experiment-fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.experiment-segment { height: 100%; }
+.experiment-bin-0 { background: var(--accent); }
+.experiment-bin-1 { background: var(--ink-3); }
+.experiment-bin-2 { background: repeating-linear-gradient(135deg, var(--ink) 0 2px, var(--surface) 2px 4px); }
+.experiment-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-meta);
+}
+.experiment-legend li { display: flex; align-items: center; gap: 5px; }
+.experiment-legend span { width: 12px; height: 8px; }
+.experiment-marker {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  border-left: 2px dashed var(--ink);
+}
+.experiment-detail { min-height: 2.7em; margin-top: 12px; }
+.experiment-methods { width: 100%; border-collapse: collapse; font-size: var(--t-meta); }
+.experiment-methods th, .experiment-methods td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--rule-2);
+  text-align: left;
+  vertical-align: top;
+}
+.experiment-methods th { color: var(--ink); }
+.key-changes a { text-decoration: underline; text-underline-offset: 0.2em; }
+.entry-projects { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.entry-projects a, .entry-summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: var(--t-meta);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#day-key-h { scroll-margin-top: 90px; }
 
 /* Parent notice on sub-study pages + "Further Research" thumbnail links on the parent page */
 .pd-parent {

@@ -90,7 +90,7 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-ai-scanner": { name: "무인결제 상품 인식", subject: "다중 시점 카메라 상품 인식" },
     "proj-ax-monitor": { name: "AX Monitor", subject: "AI 업무 분류 · 토큰과 PC 자원 계측" },
     "proj-soundr-orientation": { name: "Soundr 발화 방향 실험", subject: "4채널 발화 방향 추정 · 새 방 평가" },
-    "proj-cmu-dov-audit": { name: "CMU 발화 방향 데이터 점검", subject: "공개 음성 자료의 라벨·신호 품질 검증" },
+    "proj-cmu-dov-audit": { name: "CMU 발화 방향 추정 모델 연구", subject: "공개 4채널 음성 · 8방향 추정 · 새 화자와 문장 평가" },
     "proj-dialogue-qa": { name: "한국어 대화 분기 검증", subject: "로컬 모델의 문맥 유지·종료 요청 검사" },
     "proj-daily-brief": { name: "Daily Brief", subject: "발행일별 정적 브리핑 · 검색과 북마크" },
     "proj-fruit": { name: "Project Fruit", subject: "생존 카드 게임 · Godot 4", status: "개발 중" }
@@ -156,6 +156,18 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 날짜별 기록: 날짜 제목 + 핵심 변화
   days: {
+    "2026-12-16": {
+      title: "발화 방향 모델 검증과 로컬 시제품 실험",
+      changes: [
+        { text: "CMU 8방향 모델의 화자·문장 일반화", logId: "log-20261216-02" },
+        { text: "Soundr 새 방 오차와 잔향 분리", logId: "log-20261216-06" },
+        { text: "AX Monitor 1분 자동 수집 관측", logId: "log-20261216-03" },
+        { links: [
+          { text: "SONG2 음높이·장면음", logId: "log-20261216-04" },
+          { text: "Project Fruit 보행 분석", logId: "log-20261216-05" }
+        ] }
+      ]
+    },
     "2026-12-15": {
       title: "발화 방향 검증과 로컬 도구 개발",
       changes: [
@@ -221,6 +233,36 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 개별 기록: 작업명 · 변경 내용 · 결정/결과
   logs: {
+    "log-20261216-01": {
+      title: "Soundr 학습 이력과 통제 짝으로 본 발화 방향",
+      change: "V9–V17의 30에포크 학습 이력과 V43 위치 통제 시험 검산",
+      result: "새 방 통제 짝 5,722개에서 E2 구별률 94.83%"
+    },
+    "log-20261216-02": {
+      title: "CMU 4채널 발화 방향 모델 비교",
+      change: "화자·문장·세션을 분리한 8방향 평가",
+      result: "동일한 새 화자·새 문장 시험에서 V42 대비 C3 균형 정확도 22.41% → 47.81%"
+    },
+    "log-20261216-03": {
+      title: "AX Monitor 로컬 자동 수집 관측",
+      change: "일지 마감 이후의 1분 시스템 자원 계측 지속 여부 확인",
+      result: "12월 16일 05:10:25~17일 03:28:49 KST, 표본 1,338개"
+    },
+    "log-20261216-04": {
+      title: "SONG2 음높이 계측과 합성 실험 재개",
+      change: "기본 발화 대비 음높이 차이 집계와 단계별 실험 재개",
+      result: "단계별 실행 기록 확인. 장면음은 기존 청취 시제품으로 비교"
+    },
+    "log-20261216-05": {
+      title: "Project Fruit 정면 보행 프레임 분석",
+      change: "정면 걷기 24프레임의 지지발 위치 확인과 브라우저 시제품 제작",
+      result: "왼발과 오른발의 각 12프레임 구간에서 기준 발 좌표 고정"
+    },
+    "log-20261216-06": {
+      title: "Soundr 새 방 잔향 분리와 후속 학습",
+      change: "V44 잔향 분리 비교와 V45 방향 기준 좌표 실험 착수",
+      result: "E2 42.75° → H2 40.35°. 같은 새 방에서 기존 V10은 40.26°, 연구 목표는 20°"
+    },
     "log-20261215-01": {
       title: "한글 상세 화면과 분야별 탐색 개편",
       change: "한글 제목 자간·행간 조정, 유형별 대표 도판 배치, 기록 분야 필터 적용.",
@@ -394,7 +436,7 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-ai-workspace-hub": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
     "proj-ax-monitor": { field: "ai-systems-web", type: "personal", basis: "개인 AX 프로젝트" },
     "proj-soundr-orientation": { field: "spatial-audio", type: "personal", basis: "독립 음향 실험" },
-    "proj-cmu-dov-audit": { field: "spatial-audio", type: "personal", basis: "공개 데이터 독립 검증" },
+    "proj-cmu-dov-audit": { field: "spatial-audio", type: "personal", basis: "공개 데이터 기반 독립 연구" },
     "proj-dialogue-qa": { field: "ai-systems-web", type: "personal", basis: "독립 대화 모델 평가" },
     "proj-daily-brief": { field: "ai-systems-web", type: "personal", basis: "개인 프로젝트" },
     "proj-srpg": { field: "game", type: "personal", basis: "개인 프로젝트" },
@@ -415,6 +457,12 @@ window.PORTFOLIO_EDITORIAL = {
     { key: "ai-infra", label: "AI 개발 인프라", group: "구현" }
   ],
   logArea: {
+    "log-20261216-01": "spatial-audio",
+    "log-20261216-02": "spatial-audio",
+    "log-20261216-03": "ai-infra",
+    "log-20261216-04": "voice-ai",
+    "log-20261216-05": "game",
+    "log-20261216-06": "spatial-audio",
     "log-20261215-01": "web",
     "log-20261215-02": "spatial-audio",
     "log-20261215-03": "spatial-audio",
