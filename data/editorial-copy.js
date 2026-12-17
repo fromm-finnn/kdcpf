@@ -59,7 +59,7 @@ window.PORTFOLIO_EDITORIAL = {
   // 프로젝트 이름·주제 (목록·상세·기록 공통)
   projects: {
     // cover: 캐릭터 없는 실제 대화 UI + 음성 파형 표지 (원본 figures는 그대로 보존)
-    "proj-song2": { name: "SONG2 Studio", subject: "로컬 한국어 음성 대화 · 합성 평가", cover: "assets/cover-song2-ui.png" },
+    "proj-song2": { name: "SONG2 Studio", subject: "서사형 대화 분기 · 로컬 한국어 대사 합성", cover: "assets/cover-song2-ui.png" },
     "proj-auth-flow": { name: "AUTH FLOW", subject: "비대면 신분증 인증 UX · 운영 대시보드" },
     "proj-my-portfolio": { name: "포트폴리오 아카이브", subject: "연구 포트폴리오 · 날짜별 작업 기록" },
     "proj-ai-workspace-hub": { name: "AI 작업 허브", subject: "멀티 에이전트 공통 작업 환경" },
@@ -88,8 +88,8 @@ window.PORTFOLIO_EDITORIAL = {
     "proj-industrial-ad": { name: "산업 결함 검출", subject: "산업 결함 검출 · 결함 이미지 합성" },
     "proj-ksl": { name: "한국수어 인식", subject: "한국수어 실시간 인식 · GPU 웹 서빙" },
     "proj-ai-scanner": { name: "무인결제 상품 인식", subject: "다중 시점 카메라 상품 인식" },
-    "proj-ax-monitor": { name: "AX Monitor", subject: "AI 업무 분류 · 토큰과 PC 자원 계측" },
-    "proj-soundr-orientation": { name: "Soundr 발화 방향 실험", subject: "4채널 발화 방향 추정 · 새 방 평가" },
+    "proj-ax-monitor": { name: "AX Monitor", subject: "AI 업무 분류 · PC 자원 계측 · 로컬 진단" },
+    "proj-soundr-orientation": { name: "Soundr 발화 방향 실험", subject: "4채널 연속 발화 방향 추적 · 새 방 평가" },
     "proj-cmu-dov-audit": { name: "CMU 발화 방향 추정 모델 연구", subject: "공개 4채널 음성 · 8방향 추정 · 새 화자와 문장 평가" },
     "proj-dialogue-qa": { name: "한국어 대화 분기 검증", subject: "로컬 모델의 문맥 유지·종료 요청 검사" },
     "proj-daily-brief": { name: "Daily Brief", subject: "발행일별 정적 브리핑 · 검색과 북마크" },
@@ -156,6 +156,21 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 날짜별 기록: 날짜 제목 + 핵심 변화
   days: {
+    "2026-12-17": {
+      title: "새 방 발화 방향 추적과 로컬 진단 검증",
+      changes: [
+        { links: [
+          { text: "Soundr 4채널 연속 추적", logId: "log-20261217-02" },
+          { text: "새벽 방향 전환 대조", logId: "log-20261217-07" }
+        ] },
+        { text: "CMU 발화 방향 특징의 전이 평가", logId: "log-20261217-03" },
+        { text: "AX Guard 로컬 진단", logId: "log-20261217-04" },
+        { links: [
+          { text: "ECHO 대화 분기 검증", logId: "log-20261217-06" },
+          { text: "한국어 대사 로컬 합성", logId: "log-20261217-05" }
+        ] }
+      ]
+    },
     "2026-12-16": {
       title: "발화 방향 모델 검증과 로컬 시제품 실험",
       changes: [
@@ -233,6 +248,41 @@ window.PORTFOLIO_EDITORIAL = {
 
   // 개별 기록: 작업명 · 변경 내용 · 결정/결과
   logs: {
+    "log-20261217-01": {
+      title: "기존 발화 시점에서 추적 방식 비교",
+      change: "V45–V47의 방향별 신호 처리와 방 교차검증",
+      result: "새 방 1,598개에서 V45 추적 38.47°, V46 보조 결합 37.96°, V47 보조 결합 40.97°"
+    },
+    "log-20261217-02": {
+      title: "4채널 음향 단독 연속 방향 추적",
+      change: "발화 시점 표시 없이 연속 녹음으로 V48·V49 비교",
+      result: "새 방 DOV 39.58° → 37.20°. 개발 검증에서 V49를 공통 기준으로 선정"
+    },
+    "log-20261217-03": {
+      title: "CMU 발화 방향 특징의 Soundr 전이",
+      change: "다른 마이크 배열에서 학습한 상대 각도 특징의 효과 검증",
+      result: "Soundr 기존 방 27.08°·새 방 39.11°로 V49보다 오차 증가"
+    },
+    "log-20261217-04": {
+      title: "AX Guard v1 실시간 진단 검증",
+      change: "읽기 전용 관측 데이터에서 사용량·문맥·자원 이상 판별",
+      result: "단위 테스트 15건과 48시간 기록 재검증 완료"
+    },
+    "log-20261217-05": {
+      title: "한국어 대사 로컬 합성 비교",
+      change: "발화 지시와 참조 운율을 바꿔 같은 두 문장 합성",
+      result: "네 모델의 파형 16개와 자동 전사 대조"
+    },
+    "log-20261217-06": {
+      title: "ECHO 서사형 대화 분기 검증",
+      change: "같은 맥락에서 사용자 지시 하나를 바꾼 두 분기 평가",
+      result: "시험 240쌍에서 추가 지도학습의 동시 성공 증가. 로컬 분기와 복귀 확인"
+    },
+    "log-20261217-07": {
+      title: "방향 전환 추적과 고정 결합 대조",
+      change: "새벽 고정 시험에서 기존 방과 새 방의 V60 후보 비교",
+      result: "기존 방 24.21°·새 방 37.00°. 새 방 개선 불확실로 V49 유지"
+    },
     "log-20261216-01": {
       title: "Soundr 학습 이력과 통제 짝으로 본 발화 방향",
       change: "V9–V17의 30에포크 학습 이력과 V43 위치 통제 시험 검산",
@@ -457,6 +507,13 @@ window.PORTFOLIO_EDITORIAL = {
     { key: "ai-infra", label: "AI 개발 인프라", group: "구현" }
   ],
   logArea: {
+    "log-20261217-01": "spatial-audio",
+    "log-20261217-02": "spatial-audio",
+    "log-20261217-03": "spatial-audio",
+    "log-20261217-04": "ai-infra",
+    "log-20261217-05": "voice-ai",
+    "log-20261217-06": "multimodal-ai",
+    "log-20261217-07": "spatial-audio",
     "log-20261216-01": "spatial-audio",
     "log-20261216-02": "spatial-audio",
     "log-20261216-03": "ai-infra",

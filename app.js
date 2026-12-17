@@ -1239,7 +1239,7 @@
     const experimentsBand = p.experiments
       ? bandHtml("pd-experiments-h", "실험 결과", "Experiments", experimentPanelsHtml(p.experiments), { note: "그래프의 항목을 선택하면 세부 지표를 볼 수 있습니다." })
       : "";
-    const updates = [p.followUp, p.update].filter(Boolean);
+    const updates = [...(p.recentUpdates || []), p.followUp, p.update].filter(Boolean);
     const updateBand = updates.length
       ? bandHtml("pd-update-h", "최근 기록", "Update", updates.map((update) => `
         <div class="raw-insight">
