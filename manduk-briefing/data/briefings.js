@@ -4,43 +4,51 @@ window.BRIEFING_ISSUES = [
     "date": "2026-12-17",
     "edition": "아침판",
     "time": "08:00",
-    "title": "EU·인도 자유무역협정 서명,\n자동차·의약품 관세 인하 예고",
-    "intro": "인도가 EU에서 들여오는 상품 가운데 수입액 기준 96.6%가 관세 인하·철폐 대상이다. 자동차와 의약품이 포함됐고, 실제 적용까지는 양측의 국내 절차가 남았다. 반도체 공급망에도 변화가 예고됐다. 삼성전자는 미국 텍사스주에 공장 세 곳을 추가로 짓는 데 약 750억 달러를 투자할 계획이다.",
+    "title": "말하면서도 듣는 음성 AI,\nGemini Live Duplex 1 공개",
+    "intro": "Gemini Live Duplex 1은 답하는 도중에도 사용자의 말과 공유 화면을 계속 받아들인다. 구글 시연에선 그림을 보고 답을 말하다가 새로 그은 선을 보고 추측을 바꿨다. 누군가 화면을 보며 작업을 설명할 때, AI의 답이 끝나기 전에 잘못 짚은 부분을 바로잡을 수 있다.",
     "introSources": [
       [
-        "EU·인도 공동 발표",
-        "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859"
+        "Google DeepMind 발표",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
       ],
       [
-        "EU 이사회 · 품목별 관세와 절차",
-        "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
+        "Duplex 1 모델 카드",
+        "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
       ],
       [
-        "삼성전자 발표",
-        "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
+        "AI Studio에서 Duplex 1 체험",
+        "https://aistudio.google.com/live?model=gemini-live-duplex-1"
       ]
     ],
     "followups": [
-      "india-eu",
-      "texas",
+      "live-duplex",
       "school",
-      "oil"
+      "states",
+      "texas"
     ],
     "rail": [
       {
-        "title": "국제 현안",
+        "title": "음성 AI가 대화에 끼어들 때",
         "entries": [
-          "syria",
-          "un-vote",
-          "states"
+          "three-words",
+          "magenta",
+          "local-voice"
         ]
       },
       {
-        "title": "기술과 산업",
+        "title": "AI 연구와 개발",
         "entries": [
-          "live-duplex",
-          "micron",
-          "gh-login"
+          "open-eval",
+          "loom",
+          "mcp-apps"
+        ]
+      },
+      {
+        "title": "국제 현안",
+        "entries": [
+          "india-eu",
+          "syria",
+          "oil"
         ]
       },
       {
@@ -49,14 +57,6 @@ window.BRIEFING_ISSUES = [
           "one-air",
           "hiring",
           "arrears"
-        ]
-      },
-      {
-        "title": "음성 AI가 대화에 끼어들 때",
-        "entries": [
-          "three-words",
-          "magenta",
-          "local-voice"
         ]
       }
     ],
@@ -91,7 +91,7 @@ window.BRIEFING_ISSUES = [
         ]
       ]
     },
-    "footer": "한국시간 2026년 12월 17일 07:33 기준 · 직전 24시간의 공식 발표와 국내외 보도를 중심으로 RSS와 네이버 뉴스, 모델 카드, 저장소, 커뮤니티 원문을 대조했다. 최근 출시의 후속 소식과 앞서 발표된 통계도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이다. · 12월 17일 국제 현안을 중심으로 제목과 기사 구성을 수정했다.",
+    "footer": "한국시간 2026년 12월 17일 07:33 기준 · 직전 24시간의 공식 발표와 국내외 보도를 중심으로 RSS와 네이버 뉴스, 모델 카드, 저장소, 커뮤니티 원문을 대조했다. 최근 출시의 후속 소식과 앞서 발표된 통계도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이다. · 12월 17일 AI 기술을 중심으로 제목과 주요 기사 구성을 수정했다.",
     "entries": [
       {
         "id": "live-duplex",
@@ -1123,43 +1123,31 @@ window.BRIEFING_ISSUES = [
     "date": "2026-12-16",
     "edition": "아침판",
     "time": "08:00",
-    "title": "G20, AI 규칙은 각국이 정하고\n핵심 광물 공급망은 다변화",
-    "intro": "도럴 선언은 AI 정책을 각국이 정하고 국제 협력에는 자발적으로 참여한다는 원칙을 담았다. 같은 날 캐나다·브라질·멕시코는 핵심 광물을 생산국에서 가공하는 비중을 높이기로 했다. 벨라루스 국경에서는 러시아와 우크라이나가 전쟁 포로 500명씩을 돌려보냈다.",
+    "title": "구글 음악 AI Lyria 4,\n후렴이나 악기 하나만 골라 편집",
+    "intro": "구글이 공개한 Lyria 4는 최대 5분 길이의 곡에서 원하는 구간이나 악기만 바꿀 수 있다. 보컬과 멜로디가 마음에 든다면 그대로 두고 드럼만 교체하는 식이다. 음악 제작자는 같은 녹음을 바탕으로 여러 편곡을 비교할 수 있다.",
     "introSources": [
       [
-        "도럴 선언문",
-        "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
+        "구글 딥마인드 · Lyria 4",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
       ],
       [
-        "3국 정상 공동성명",
-        "https://www.pm.gc.ca/en/news/statements/2026/12/15/statement-prime-minister-carney-president-lula-and-president-sheinbaum"
-      ],
-      [
-        "로이터 · 교환 현장",
-        "https://ca.marketscreener.com/news/ukraine-russia-exchange-500-prisoners-each-in-belarus-as-part-of-two-day-swap-ce7850dfda8bf127"
+        "Flow Music 사용 예시",
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
       ]
     ],
     "followups": [
-      "g20",
-      "prisoner-exchange",
-      "americas-minerals",
-      "us-vietnam"
+      "lyria-four",
+      "decision-two",
+      "openai-enterprise",
+      "g20"
     ],
     "rail": [
       {
-        "title": "세계 경제",
+        "title": "AI 개발과 활용",
         "entries": [
-          "us-prices",
-          "wall-street",
-          "kospi"
-        ]
-      },
-      {
-        "title": "AI 기술과 개발 도구",
-        "entries": [
-          "lyria-four",
-          "decision-two",
-          "kimi-copilot"
+          "diffusers-js",
+          "kimi-copilot",
+          "skydive"
         ]
       },
       {
@@ -1169,24 +1157,36 @@ window.BRIEFING_ISSUES = [
           "hyperframes-review",
           "everyone-ai-review"
         ]
+      },
+      {
+        "title": "국제 현안",
+        "entries": [
+          "prisoner-exchange",
+          "americas-minerals",
+          "us-vietnam"
+        ]
+      },
+      {
+        "title": "세계 경제",
+        "entries": [
+          "us-prices",
+          "wall-street",
+          "kospi"
+        ]
       }
     ],
     "experiment": {
-      "title": "소리가 오는 쪽과 말하는 쪽, 15초 안에 구별할 수 있을까",
-      "body": "SODA 시연에서 화자가 제자리에 서서 고개만 돌리는 장면과 마이크 주변을 이동하는 장면을 녹화한다. 같은 영상에 발화 방향은 화살표, 도래 방향은 원호로 표시해 자막이 있는 버전과 없는 버전을 만든다. 처음 보는 사람에게 두 버전 중 하나만 보여주고, 첫 장면에서 변한 방향을 맞힌 비율을 비교해 보자.",
-      "sequence": "기준 자세 3초 → 제자리 회전 6초 → 위치 이동 6초",
+      "title": "드럼만 바꾸면 보컬은 그대로일까",
+      "body": "직접 녹음한 짧은 기타 연주를 Flow Music에 넣고 보컬과 드럼을 추가한다. 이어서 드럼만 다른 리듬으로 바꿔 본다. 두 버전에서 보컬이 시작되는 시점과 기타의 박자가 얼마나 달라졌는지 비교하면 편집 범위를 확인할 수 있다.",
+      "sequence": "기타 연주 업로드 → 드럼 교체 → 보컬과 기타 비교",
       "sources": [
         [
-          "SODA",
-          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+          "구글 딥마인드 · Lyria 4",
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
         ],
         [
-          "NativeScreen",
-          "https://github.com/maitrungduc1410/NativeScreen"
-        ],
-        [
-          "HyperFrames",
-          "https://github.com/heygen-com/hyperframes"
+          "Flow Music 사용 예시",
+          "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
         ]
       ]
     },
@@ -1202,7 +1202,7 @@ window.BRIEFING_ISSUES = [
         ]
       ]
     },
-    "footer": "한국시간 2026년 12월 16일 07:27 기준 · 직전 24시간의 공식 발표와 RSS, 네이버 뉴스, 국내외 보도를 대조했다. 최근 주요 출시와 관련 커뮤니티 후기도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이며 프로젝트 적용과 실험은 제안이다. · 12월 17일 국제 현안을 중심으로 제목과 기사 구성을 수정했다.",
+    "footer": "한국시간 2026년 12월 16일 07:27 기준 · 직전 24시간의 공식 발표와 RSS, 네이버 뉴스, 국내외 보도를 대조했다. 최근 주요 출시와 관련 커뮤니티 후기도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이며 프로젝트 적용과 실험은 제안이다. · 12월 17일 AI 기술을 중심으로 제목과 주요 기사 구성을 수정했다.",
     "entries": [
       {
         "id": "lyria-four",
