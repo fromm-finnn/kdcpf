@@ -4,36 +4,51 @@ window.BRIEFING_ISSUES = [
     "date": "2026-12-17",
     "edition": "아침판",
     "time": "08:00",
-    "title": "말하면서도 듣는 구글 AI,\n예약까지 맡는 네이버 버드",
-    "intro": "구글의 Gemini Live Duplex 1은 대답하는 중에도 화면에 새로 그려진 선을 보고 무엇을 그리는지 다시 추측한다. 어제 나온 네이버 버드는 식당의 빈자리를 찾고 이용자 승인을 받아 예약까지 진행한다. 아시아나항공을 예약한 승객은 오늘부터 대한항공 카운터에서 기존 예약번호를 그대로 쓸 수 있다.",
+    "title": "EU·인도 자유무역협정 서명,\n자동차·의약품 관세 인하 예고",
+    "intro": "인도가 EU에서 들여오는 상품 가운데 수입액 기준 96.6%가 관세 인하·철폐 대상이다. 자동차와 의약품이 포함됐고, 실제 적용까지는 양측의 국내 절차가 남았다. 반도체 공급망에도 변화가 예고됐다. 삼성전자는 미국 텍사스주에 공장 세 곳을 추가로 짓는 데 약 750억 달러를 투자할 계획이다.",
     "introSources": [
       [
-        "Google DeepMind 발표",
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        "EU·인도 공동 발표",
+        "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859"
       ],
       [
-        "네이버 출시 공지",
-        "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002"
+        "EU 이사회 · 품목별 관세와 절차",
+        "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
       ],
       [
-        "연합뉴스 · 통합 출범",
-        "https://www.yna.co.kr/view/AKR20261216154000003"
+        "삼성전자 발표",
+        "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
       ]
     ],
     "followups": [
-      "live-duplex",
-      "bird",
-      "one-air",
-      "school"
+      "india-eu",
+      "texas",
+      "school",
+      "oil"
     ],
     "rail": [
       {
-        "title": "오늘 달라지는 것",
+        "title": "국제 현안",
+        "entries": [
+          "syria",
+          "un-vote",
+          "states"
+        ]
+      },
+      {
+        "title": "기술과 산업",
+        "entries": [
+          "live-duplex",
+          "micron",
+          "gh-login"
+        ]
+      },
+      {
+        "title": "한국 경제와 생활",
         "entries": [
           "one-air",
-          "snow",
-          "dots",
-          "gh-login"
+          "hiring",
+          "arrears"
         ]
       },
       {
@@ -43,25 +58,13 @@ window.BRIEFING_ISSUES = [
           "magenta",
           "local-voice"
         ]
-      },
-      {
-        "title": "모델 성능을 읽는 법",
-        "entries": [
-          "loom",
-          "loom-lab",
-          "bench-talk"
-        ]
       }
     ],
     "experiment": {
-      "title": "발화 방향과 도래 방향, 질문을 중간에 바꿔도 구분할까",
-      "body": "SODA에서 화자가 제자리에 서서 고개만 돌리면 말하는 방향은 바뀌고 마이크에 소리가 들어오는 방향은 그대로다. 공개 그림을 Duplex 1에 보여 주고 어느 각도가 변하는지 묻는다. 답변 도중 짧게 맞장구치는 경우와 도래 방향만 설명해 달라고 정정하는 경우를 세 번씩 시험한다. 맞장구 뒤에 설명을 이어간 횟수와 정정 뒤에 도래 방향은 그대로라고 답한 횟수를 따로 센다.",
-      "sequence": "같은 그림 공유 → 맞장구와 질문 정정 각 3회 → 두 결과 비교",
+      "title": "음성 비서는 회의 시간 정정을 알아들을까",
+      "body": "Gemini Live Duplex 1에 가상의 회의 일정을 읽어 주고, 답변 도중 “오후 세 시를 다섯 시로 바꿔 줘”라고 말한다. 이번에는 같은 시점에 “응”이라고만 해 본다. 시간을 정정했을 때만 요약이 바뀌는지 비교하면 음성 비서가 맞장구와 지시를 구별하는지 확인할 수 있다.",
+      "sequence": "가상 일정 제시 → 답변 중 정정 또는 맞장구 → 최종 시간 비교",
       "sources": [
-        [
-          "SODA 연구 소개",
-          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
-        ],
         [
           "Duplex 1 모델 카드",
           "https://deepmind.google/models/model-cards/gemini-live-duplex-1/"
@@ -88,7 +91,7 @@ window.BRIEFING_ISSUES = [
         ]
       ]
     },
-    "footer": "한국시간 2026년 12월 17일 07:33 기준 · 직전 24시간의 공식 발표와 국내외 보도를 중심으로 RSS와 네이버 뉴스, 모델 카드, 저장소, 커뮤니티 원문을 대조했다. 최근 출시의 후속 소식과 앞서 발표된 통계도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이다.",
+    "footer": "한국시간 2026년 12월 17일 07:33 기준 · 직전 24시간의 공식 발표와 국내외 보도를 중심으로 RSS와 네이버 뉴스, 모델 카드, 저장소, 커뮤니티 원문을 대조했다. 최근 출시의 후속 소식과 앞서 발표된 통계도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이다. · 12월 17일 국제 현안을 중심으로 제목과 기사 구성을 수정했다.",
     "entries": [
       {
         "id": "live-duplex",
@@ -469,50 +472,39 @@ window.BRIEFING_ISSUES = [
         "growth": 124
       },
       {
-        "id": "bird",
+        "id": "texas",
         "section": "kr-ai",
-        "title": "네이버 버드 출시, 예약 확정과 결제는 이용자가 승인한다",
-        "tag": "개인 비서 · 친구 초대로 순차 확대",
-        "body": "네이버가 16일 구글 플레이와 애플 앱스토어에 버드 앱을 내놨다. 대화창에서 예약 가능한 시간을 찾고 예약을 승인하면 캘린더에 일정을 넣고 지도에서 길을 안내받을 수 있다. 만 19세 이상 네이버 회원이 실명과 휴대전화 본인 인증을 거쳐 이용한다. 결제 직전에도 이용자의 승인을 받는다.",
+        "title": "삼성전자, 미국 텍사스 반도체 투자 계획 최대 1,330억 달러로 확대",
+        "tag": "AI 반도체 · 텍사스 투자 계획",
+        "body": "삼성전자가 미국 텍사스주 투자 계획 총액을 최대 1,330억 달러로 확대한다. 이 가운데 약 750억 달러를 테일러의 신규 공장 세 곳에 배정했다. 고대역폭 메모리(HBM) 밑에서 데이터 흐름을 담당하는 베이스 다이 등을 2나노 이하 공정으로 생산할 계획이다. 메모리와 연산용 칩을 함께 묶는 첨단 패키징 인프라도 확충한다.",
         "sources": [
           [
-            "네이버 출시 공지",
-            "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002"
+            "삼성전자 발표",
+            "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
           ],
           [
-            "이데일리 사용기",
-            "https://www.edaily.co.kr/News/Read?newsId=01282486645679504&mediaCodeNo=257"
-          ],
-          [
-            "테크M 체험기",
-            "https://www.techm.kr/news/articleView.html?idxno=158421"
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261217004000075"
           ]
         ],
-        "related": "bird-field",
-        "notes": [
-          [
-            "첫날 시험해 보니",
-            "이데일리 기자는 처음엔 찾지 못한 예약을 매장 이름과 예약 경로를 알려 준 뒤 변경할 수 있었다. 저녁 메뉴에 맞춰 장바구니를 구성하는 데는 약 5분이 걸렸다고 전했다. 서비스 속도는 맡기는 일에 따라 다를 수 있다."
-          ]
-        ]
+        "related": "micron"
       },
       {
-        "id": "kanana",
+        "id": "fire",
         "section": "kr-ai",
-        "title": "카카오톡 채널에서 상품 추천부터 주문까지, 14개사가 연동 준비",
-        "tag": "카나나 비즈니스 커넥트 · 사업자용",
-        "body": "카카오는 16일 사업자가 기존 쇼핑몰과 카카오톡 채널을 연결하는 플랫폼을 공개했다. 이용자가 계정을 연결하면 채팅방에서 추천받은 상품을 주문하고, 금액을 확인한 뒤 카카오페이로 직접 승인할 수 있다. 주문 내역은 쇼핑몰에도 남는다. 파트너 14개사가 20여 개 브랜드 채널에 적용할 준비를 하고 있다.",
+        "title": "소방 무전은 상황판에, 구급대원의 말은 일지에",
+        "tag": "소방청 · 2027~2030년 계획안",
+        "body": "소방청이 15일 보고회에서 논의한 AI 과제 18개를 공개했다. 지휘관이 무전을 들으면서 상황판에 같은 내용을 다시 적는 부담을 줄이고, 구급대원이 말로 남긴 기록을 일지에 반영하는 방안이 포함됐다. 시도별로 흩어진 기록을 표준화하고 현장에서 검증한 기능부터 내년에 단계적으로 도입할 계획이다. 최종 판단은 담당자가 맡는다.",
         "sources": [
           [
-            "카카오 발표",
-            "https://www.kakaocorp.com/page/detail/12231"
+            "소방청 보도자료",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794158"
           ],
           [
-            "서울경제",
-            "https://www.sedaily.com/article/20127524"
+            "이데일리",
+            "https://www.edaily.co.kr/News/Read?newsId=03040566645679176&mediaCodeNo=257"
           ]
-        ],
-        "related": "bird"
+        ]
       },
       {
         "id": "pickle",
@@ -532,19 +524,19 @@ window.BRIEFING_ISSUES = [
         ]
       },
       {
-        "id": "fire",
+        "id": "kanana",
         "section": "kr-ai",
-        "title": "소방 무전은 상황판에, 구급대원의 말은 일지에",
-        "tag": "소방청 · 2027~2030년 계획안",
-        "body": "소방청이 15일 보고회에서 논의한 AI 과제 18개를 공개했다. 지휘관이 무전을 들으면서 상황판에 같은 내용을 다시 적는 부담을 줄이고, 구급대원이 말로 남긴 기록을 일지에 반영하는 방안이 포함됐다. 시도별로 흩어진 기록을 표준화하고 현장에서 검증한 기능부터 내년에 단계적으로 도입할 계획이다. 최종 판단은 담당자가 맡는다.",
+        "title": "카카오톡 채널에서 상품 추천부터 주문까지, 14개사가 연동 준비",
+        "tag": "카나나 비즈니스 커넥트 · 사업자용",
+        "body": "카카오는 16일 사업자가 기존 쇼핑몰과 카카오톡 채널을 연결하는 플랫폼을 공개했다. 이용자가 계정을 연결하면 채팅방에서 추천받은 상품을 주문하고, 금액을 확인한 뒤 카카오페이로 직접 승인할 수 있다. 주문 내역은 쇼핑몰에도 남는다. 파트너 14개사가 20여 개 브랜드 채널에 적용할 준비를 하고 있다.",
         "sources": [
           [
-            "소방청 보도자료",
-            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794158"
+            "카카오 발표",
+            "https://www.kakaocorp.com/page/detail/12231"
           ],
           [
-            "이데일리",
-            "https://www.edaily.co.kr/News/Read?newsId=03040566645679176&mediaCodeNo=257"
+            "서울경제",
+            "https://www.sedaily.com/article/20127524"
           ]
         ]
       },
@@ -566,30 +558,29 @@ window.BRIEFING_ISSUES = [
         ]
       },
       {
-        "id": "texas",
+        "id": "bird",
         "section": "kr-ai",
-        "title": "삼성전자, 미국 테일러에 반도체 공장 세 곳 더 짓는다",
-        "tag": "AI 반도체 · 텍사스 투자 계획",
-        "body": "삼성전자가 미국 텍사스주 투자 계획 총액을 최대 1,330억 달러로 확대한다. 이 가운데 약 750억 달러를 테일러의 신규 공장 세 곳에 배정했다. 고대역폭 메모리(HBM) 밑에서 데이터 흐름을 담당하는 베이스 다이 등을 2나노 이하 공정으로 생산할 계획이다. 메모리와 연산용 칩을 함께 묶는 첨단 패키징 인프라도 확충한다.",
+        "title": "네이버, AI 비서 버드 출시",
+        "tag": "국내 AI · 단신",
+        "body": "네이버가 16일 버드를 출시했다. 식당 예약 확정과 결제에는 이용자 승인이 필요하다.",
         "sources": [
           [
-            "삼성전자 발표",
-            "https://semiconductor.samsung.com/sas/local-news/samsung-electronics-to-expand-advanced-semiconductor-manufacturing-investment-in-texas-to-us133-billion/"
-          ],
-          [
-            "연합뉴스",
-            "https://www.yna.co.kr/view/AKR20261217004000075"
+            "네이버 출시 공지",
+            "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002"
           ]
-        ],
-        "related": "micron"
+        ]
       },
       {
         "id": "school",
         "section": "global-ai",
-        "title": "구글, 아동 계정 AI 기본 설정 문제로 미 FTC와 10억 달러에 합의",
+        "title": "아동 계정에 AI 기본 활성화한 구글, 미 FTC와 10억 달러 합의안 제출",
         "tag": "아동 개인정보 · 법원 승인 절차",
-        "body": "미 연방거래위원회는 구글이 부모에게 충분히 알리거나 동의를 받지 않고 아동 계정에 Gemini 등을 기본으로 켰다고 주장했다. 양측이 16일 법원에 제출한 합의안에는 구글이 10억 달러를 내는 내용이 담겼다. 법원이 승인하면 효력이 생긴다.",
+        "body": "미 연방거래위원회는 구글이 부모에게 충분히 알리거나 동의를 받지 않고 13세 미만 아동 계정에 Gemini 등을 기본으로 켰다고 주장했다. 양측이 16일 법원에 제출한 합의안에는 구글이 10억 달러를 내는 내용이 담겼다. 법원이 승인하면 효력이 생긴다.",
         "sources": [
+          [
+            "미 연방거래위원회 발표",
+            "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+          ],
           [
             "Google · 학교와 보호자용 설정",
             "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
@@ -836,8 +827,7 @@ window.BRIEFING_ISSUES = [
             "연합뉴스",
             "https://www.yna.co.kr/view/AKR20261216167000008"
           ]
-        ],
-        "related": "bird"
+        ]
       },
       {
         "id": "jeju",
@@ -853,6 +843,41 @@ window.BRIEFING_ISSUES = [
           [
             "연합뉴스",
             "https://www.yna.co.kr/view/AKR20261216165400530"
+          ]
+        ]
+      },
+      {
+        "id": "india-eu",
+        "section": "world",
+        "title": "EU·인도 FTA 서명, 인도 수입차 관세는 어떻게 바뀌나",
+        "tag": "통상 · 유럽의회 동의 남아",
+        "body": "유럽연합과 인도가 16일 브뤼셀에서 자유무역협정에 서명했다. 인도가 관세를 없애거나 낮추기로 한 품목은 수입액 기준으로 EU산 상품의 96.6%를 차지한다. EU산 자동차는 연간 25만 대 한도에서 최고 110%인 관세를 10%로 낮추는 조건이 담겼다.",
+        "sources": [
+          [
+            "EU·인도 공동 발표",
+            "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859"
+          ],
+          [
+            "EU 이사회 · 품목별 관세와 절차",
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
+          ],
+          [
+            "유럽연합 집행위원회",
+            "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261217003800098"
+          ],
+          [
+            "YTN",
+            "https://www.ytn.co.kr/_ln/0104_202612170454175115"
+          ]
+        ],
+        "notes": [
+          [
+            "관세가 바뀌는 시점",
+            "서명 당일에는 기존 관세가 유지된다. 협정을 잠정 적용하려면 양측이 필요한 국내 절차를 마쳤다고 서로 통보해야 한다. 정식 발효까지는 유럽의회 동의와 EU 이사회의 최종 결정 등이 남았다."
           ]
         ]
       },
@@ -878,23 +903,19 @@ window.BRIEFING_ISSUES = [
         ]
       },
       {
-        "id": "india-eu",
+        "id": "oil",
         "section": "world",
-        "title": "EU와 인도, 인구 20억 명 시장 잇는 자유무역협정 서명",
-        "tag": "통상 · 유럽의회 동의 남아",
-        "body": "유럽연합과 인도가 1월에 협상을 타결한 자유무역협정에 16일 브뤼셀에서 서명했다. EU 집행위원회는 인도에 수출하는 EU 상품의 96.6%에 대해 관세가 없어지거나 낮아질 것으로 설명했다. 유럽의회 동의 등 후속 절차가 남아 있어 서명 당일부터 관세가 바뀌지는 않는다.",
+        "title": "미국 재고 감소에 유조선 피격 소식 겹쳐, 브렌트유 3.62% 상승",
+        "tag": "원유 선물 · 16일 종가",
+        "body": "브렌트유 내년 2월물은 전 거래일보다 3.62% 오른 배럴당 86.18달러, 미국 서부텍사스산 원유 1월물은 2.97% 오른 78.34달러에 마감했다. 중동의 원유 운송에 차질이 생길 수 있다는 우려가 커진 가운데 미국의 원유 재고도 11일까지 한 주 동안 약 210만 배럴 줄었다.",
         "sources": [
           [
-            "유럽연합 집행위원회",
-            "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838"
-          ],
-          [
             "연합뉴스",
-            "https://www.yna.co.kr/view/AKR20261217003800098"
+            "https://www.yna.co.kr/view/AKR20261217008600072"
           ],
           [
-            "YTN",
-            "https://www.ytn.co.kr/_ln/0104_202612170454175115"
+            "MBC",
+            "https://imnews.imbc.com/news/2026/world/article/10001191_36925.html"
           ]
         ]
       },
@@ -956,23 +977,6 @@ window.BRIEFING_ISSUES = [
         "related": "micron"
       },
       {
-        "id": "oil",
-        "section": "world",
-        "title": "미국 재고 감소에 유조선 피격 소식 겹쳐, 브렌트유 3.62% 상승",
-        "tag": "원유 선물 · 16일 종가",
-        "body": "브렌트유 내년 2월물은 전 거래일보다 3.62% 오른 배럴당 86.18달러, 미국 서부텍사스산 원유 1월물은 2.97% 오른 78.34달러에 마감했다. 중동의 원유 운송에 차질이 생길 수 있다는 우려가 커진 가운데 미국의 원유 재고도 11일까지 한 주 동안 약 210만 배럴 줄었다.",
-        "sources": [
-          [
-            "연합뉴스",
-            "https://www.yna.co.kr/view/AKR20261217008600072"
-          ],
-          [
-            "MBC",
-            "https://imnews.imbc.com/news/2026/world/article/10001191_36925.html"
-          ]
-        ]
-      },
-      {
         "id": "three-words",
         "section": "talk",
         "title": "세 단어로 답해 달랬더니, 답 뒤에 자꾸 설명이 붙었다",
@@ -1000,35 +1004,6 @@ window.BRIEFING_ISSUES = [
           ]
         ],
         "bodyLabel": "직접 사용 기록과 시연 반응"
-      },
-      {
-        "id": "bird-field",
-        "section": "talk",
-        "title": "버드가 식당 세 곳을 찾았다. 예약 버튼은 누가 눌렀을까",
-        "tag": "국내 · 네이버 블로그 두 편",
-        "body": "한 이용자는 크리스마스 저녁에 두 명이 갈 식당을 물어 세 곳의 메뉴와 가격, 빈 시간을 받고 지도 링크로 직접 예약했다. 다른 이용자가 외부 커피 주문 앱을 지정했을 때는 웹 주문을 지원해야 진행할 수 있다는 안내가 돌아왔다.",
-        "sources": [
-          [
-            "네이버 블로그 · 식당 예약",
-            "https://m.blog.naver.com/newchk610/224519706769"
-          ],
-          [
-            "네이버 블로그 · 커피 주문",
-            "https://m.blog.naver.com/gungganemaketing/224519702096"
-          ],
-          [
-            "네이버 출시 공지",
-            "https://www.navercorp.com/media/pressReleasesDetail?seq=10035002"
-          ]
-        ],
-        "related": "bird",
-        "notes": [
-          [
-            "Editor's Note",
-            "후기에서 ‘예약이 됐다’는 표현을 보면 마지막으로 누가 무엇을 눌렀는지 확인해 보자. 빈자리 조회, 주문서 작성, 승인 후 확정은 각각 다른 단계다."
-          ]
-        ],
-        "bodyLabel": "직접 사용 후기"
       },
       {
         "id": "loom-lab",
@@ -1148,40 +1123,43 @@ window.BRIEFING_ISSUES = [
     "date": "2026-12-16",
     "edition": "아침판",
     "time": "08:00",
-    "title": "후렴만 고치는 음악 AI,\n예약까지 돕는 네이버 버드",
-    "intro": "구글이 곡의 일부만 다시 편집하는 Lyria 4를 공개했다. 한국에선 ‘모두의 AI’ 세 서비스가 출시 첫날인 15일 오후 정상화됐고, 네이버는 오늘 오전 지도·쇼핑·예약을 연결하는 ‘버드’를 내놓을 예정이다. 밤사이 공개된 G20 도럴 선언에는 각국이 AI 정책을 스스로 정한다는 원칙이 담겼다.",
+    "title": "G20, AI 규칙은 각국이 정하고\n핵심 광물 공급망은 다변화",
+    "intro": "도럴 선언은 AI 정책을 각국이 정하고 국제 협력에는 자발적으로 참여한다는 원칙을 담았다. 같은 날 캐나다·브라질·멕시코는 핵심 광물을 생산국에서 가공하는 비중을 높이기로 했다. 벨라루스 국경에서는 러시아와 우크라이나가 전쟁 포로 500명씩을 돌려보냈다.",
     "introSources": [
       [
-        "Google Lyria 4",
-        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
-      ],
-      [
-        "모두의 AI 복구",
-        "https://www.yna.co.kr/view/AKR20261215072252017"
-      ],
-      [
-        "버드 출시 일정",
-        "https://www.etnews.com/20261215000447"
-      ],
-      [
-        "도럴 선언",
+        "도럴 선언문",
         "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
+      ],
+      [
+        "3국 정상 공동성명",
+        "https://www.pm.gc.ca/en/news/statements/2026/12/15/statement-prime-minister-carney-president-lula-and-president-sheinbaum"
+      ],
+      [
+        "로이터 · 교환 현장",
+        "https://ca.marketscreener.com/news/ukraine-russia-exchange-500-prisoners-each-in-belarus-as-part-of-two-day-swap-ce7850dfda8bf127"
       ]
     ],
     "followups": [
-      "lyria-four",
-      "decision-two",
-      "naver-bird",
-      "g20"
+      "g20",
+      "prisoner-exchange",
+      "americas-minerals",
+      "us-vietnam"
     ],
     "rail": [
       {
-        "title": "밤사이 달라진 것",
+        "title": "세계 경제",
         "entries": [
-          "everyone-ai",
-          "kimi-copilot",
+          "us-prices",
           "wall-street",
-          "gangwon-snow"
+          "kospi"
+        ]
+      },
+      {
+        "title": "AI 기술과 개발 도구",
+        "entries": [
+          "lyria-four",
+          "decision-two",
+          "kimi-copilot"
         ]
       },
       {
@@ -1224,7 +1202,7 @@ window.BRIEFING_ISSUES = [
         ]
       ]
     },
-    "footer": "한국시간 2026년 12월 16일 07:27 기준 · 직전 24시간의 공식 발표와 RSS, 네이버 뉴스, 국내외 보도를 대조했다. 최근 주요 출시와 관련 커뮤니티 후기도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이며 프로젝트 적용과 실험은 제안이다.",
+    "footer": "한국시간 2026년 12월 16일 07:27 기준 · 직전 24시간의 공식 발표와 RSS, 네이버 뉴스, 국내외 보도를 대조했다. 최근 주요 출시와 관련 커뮤니티 후기도 포함했다. GitHub 수치는 별도 표기한 조회 시점 기준이며 프로젝트 적용과 실험은 제안이다. · 12월 17일 국제 현안을 중심으로 제목과 기사 구성을 수정했다.",
     "entries": [
       {
         "id": "lyria-four",
@@ -1712,34 +1690,6 @@ window.BRIEFING_ISSUES = [
         "tag": "로컬 추론 · MIT"
       },
       {
-        "id": "naver-bird",
-        "section": "kr-ai",
-        "title": "네이버 버드 오늘 오전 출시 예정, 지도에서 예약까지 연결",
-        "tag": "12월 16일 · 출시 예고",
-        "body": "네이버가 오늘 오전 애플 앱스토어와 구글 플레이에 AI 비서 ‘버드’를 출시할 예정이다. 전자신문에 따르면 이용 대상은 실명 인증을 마친 19세 이상 네이버 회원이다. 네이버는 지도·쇼핑·예약·결제를 연결하고 외부 플랫폼과의 연동도 확대할 계획이다.",
-        "sources": [
-          [
-            "전자신문 · 이용 대상",
-            "https://www.etnews.com/20261215000447"
-          ],
-          [
-            "YTN · 오늘 일정",
-            "https://www.ytn.co.kr/_ln/0102_202612160532488794"
-          ],
-          [
-            "연합뉴스 · 연동 계획",
-            "https://www.yna.co.kr/view/AKR20261215161700017"
-          ]
-        ],
-        "related": "bird-discussion",
-        "notes": [
-          [
-            "첫날 확인할 점",
-            "지도에 저장한 식당에서 약속을 잡을 때 원하는 인원과 시간에 맞는 빈자리를 보여 주는지, 예약을 확정하기 전에 날짜와 비용을 확인할 수 있는지 살펴보자."
-          ]
-        ]
-      },
-      {
         "id": "everyone-ai",
         "section": "kr-ai",
         "title": "‘모두의 AI’ 첫날 오전 오류, 오후에 3사 모두 정상화",
@@ -1999,9 +1949,9 @@ window.BRIEFING_ISSUES = [
       {
         "id": "g20",
         "section": "world",
-        "title": "G20 도럴 선언, AI 정책은 각국이 정하고 협력은 자율로",
+        "title": "G20 도럴 선언, AI 정책은 각국이 정하고 핵심 광물 공급처는 다변화",
         "tag": "정상회의 폐막 · 미국",
-        "body": "미국 백악관이 현지 15일 공개한 도럴 선언은 각국이 신기술 정책을 스스로 정하되, 우수 사례 공유와 역량 강화에 자발적으로 협력하자는 내용을 담았다. 여러 나라에 AI 서비스를 내놓는 기업은 여전히 국가별 요건을 따로 살펴야 한다.",
+        "body": "15일 공개된 도럴 선언은 AI를 비롯한 신기술의 규칙을 각국이 정하고, 정책 사례와 기술 역량은 자발적으로 나누자는 원칙을 담았다. 에너지와 디지털 인프라에 필요한 핵심 광물은 채굴부터 가공까지 공급망을 다변화하기로 했다.",
         "sources": [
           [
             "백악관 선언문",
@@ -2026,6 +1976,10 @@ window.BRIEFING_ISSUES = [
         ],
         "notes": [
           [
+            "해외 서비스에 미칠 영향",
+            "같은 AI 기능을 여러 나라에 출시할 때 기업은 여전히 시장별 규정을 확인해야 한다. 선언은 기존 제도로 다루기 어려운 새 문제에 규제를 집중하자는 방향도 제시했다."
+          ],
+          [
             "미중 회담 의제",
             "트럼프 미국 대통령은 폐막 기자회견에서 시진핑 중국 국가주석과 AI 안전장치를 논의할 수 있다고 밝혔다. 양국의 구체적인 합의 내용은 아직 발표되지 않았다."
           ],
@@ -2034,6 +1988,76 @@ window.BRIEFING_ISSUES = [
             "선언문은 기후변화를 직접 언급하지 않았다. CBS는 브라질이 기후변화와 노동권 관련 이견으로 서명하지 않았다고 보도했다."
           ]
         ]
+      },
+      {
+        "id": "prisoner-exchange",
+        "section": "world",
+        "title": "러시아·우크라이나, 첫날 포로 500명씩 교환",
+        "tag": "유럽",
+        "body": "러시아와 우크라이나가 15일 벨라루스 국경에서 포로 500명씩 총 1,000명을 돌려보냈다. 젤렌스키 우크라이나 대통령은 이번 교환이 첫 단계이며 16일 두 번째 교환을 예상한다고 밝혔다.",
+        "sources": [
+          [
+            "우크라이나 대통령실",
+            "https://www.president.gov.ua/en/news/zavtra-ochikuyemo-na-drugij-etap-obminu-zvernennya-prezident-107837"
+          ],
+          [
+            "로이터 · 교환 현장",
+            "https://ca.marketscreener.com/news/ukraine-russia-exchange-500-prisoners-each-in-belarus-as-part-of-two-day-swap-ce7850dfda8bf127"
+          ],
+          [
+            "BBC 현장 보도",
+            "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
+          ]
+        ]
+      },
+      {
+        "id": "americas-minerals",
+        "section": "world",
+        "title": "캐나다·브라질·멕시코, 핵심 광물 채굴부터 가공까지 협력",
+        "tag": "미주 3국 · 공급망 협력",
+        "body": "세 나라 정상은 15일 미국 도럴에서 핵심 광물 공급망을 함께 구축하기로 했다. 광물을 캐는 나라에서 가공과 제조까지 맡아 수익과 기술을 더 많이 남기자는 취지다. 광산 복구와 자원 재활용 기술도 공유한다.",
+        "sources": [
+          [
+            "3국 정상 공동성명",
+            "https://www.pm.gc.ca/en/news/statements/2026/12/15/statement-prime-minister-carney-president-lula-and-president-sheinbaum"
+          ],
+          [
+            "로이터",
+            "https://www.investing.com/news/world-news/trump-xi-take-centre-stage-at-g20-as-trade-truce-nears-expiry-5086557"
+          ]
+        ],
+        "related": "g20"
+      },
+      {
+        "id": "us-vietnam",
+        "section": "world",
+        "title": "미국·베트남, 무역협정 주요 협상 마무리",
+        "tag": "통상",
+        "body": "양국은 현지 14일 공동성명에서 협상에 실질적인 합의를 이뤘다고 밝혔다. 협정의 정식 서명과 발효를 위한 국내 절차가 남아 있어, 기업이 확인할 다음 정보는 품목별 조건과 실제 적용일이다.",
+        "sources": [
+          [
+            "공동성명",
+            "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/"
+          ]
+        ]
+      },
+      {
+        "id": "us-prices",
+        "section": "world",
+        "title": "미국 11월 생산자물가 0.1% 하락, 서비스는 0.5% 올라",
+        "tag": "미국 물가",
+        "body": "미 노동통계국에 따르면 11월 최종수요 생산자물가는 전월보다 0.1% 내렸다. 휘발유가 15.6% 떨어지면서 상품 가격은 1.4% 하락했지만 서비스 가격은 0.5% 상승했다. 1년 전과 비교하면 전체 지수는 여전히 5.7% 높다.",
+        "sources": [
+          [
+            "미 노동통계국 최신 월보",
+            "https://www.bls.gov/news.release/ppi.htm"
+          ],
+          [
+            "연합뉴스 · 11월 통계",
+            "https://www.yna.co.kr/view/AKR20261215188951072"
+          ]
+        ],
+        "related": "wall-street"
       },
       {
         "id": "wall-street",
@@ -2056,68 +2080,6 @@ window.BRIEFING_ISSUES = [
           ]
         ],
         "related": "us-prices"
-      },
-      {
-        "id": "us-prices",
-        "section": "world",
-        "title": "미국 11월 생산자물가 0.1% 하락, 서비스는 0.5% 올라",
-        "tag": "미국 물가",
-        "body": "미 노동통계국에 따르면 11월 최종수요 생산자물가는 전월보다 0.1% 내렸다. 휘발유가 15.6% 떨어지면서 상품 가격은 1.4% 하락했지만 서비스 가격은 0.5% 상승했다. 1년 전과 비교하면 전체 지수는 여전히 5.7% 높다.",
-        "sources": [
-          [
-            "미 노동통계국 최신 월보",
-            "https://www.bls.gov/news.release/ppi.htm"
-          ],
-          [
-            "연합뉴스 · 11월 통계",
-            "https://www.yna.co.kr/view/AKR20261215188951072"
-          ]
-        ],
-        "related": "wall-street"
-      },
-      {
-        "id": "prisoner-exchange",
-        "section": "world",
-        "title": "러시아와 우크라이나, 포로 500명씩 교환",
-        "tag": "유럽",
-        "body": "러시아와 우크라이나가 현지 15일 벨라루스에서 양측 500명씩 총 1,000명을 돌려보냈다. 우크라이나 측은 중환자와 중상자도 포함됐다고 밝혔다. BBC에 따르면 양측은 16일에도 교환을 이어갈 예정이며 전체 계획은 3,000명이 넘는 규모다.",
-        "sources": [
-          [
-            "BBC 현장 보도",
-            "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
-          ]
-        ]
-      },
-      {
-        "id": "us-vietnam",
-        "section": "world",
-        "title": "미국·베트남, 무역협정 주요 협상 마무리",
-        "tag": "통상",
-        "body": "양국은 현지 14일 공동성명에서 협상에 실질적인 합의를 이뤘다고 밝혔다. 협정의 정식 서명과 발효를 위한 국내 절차가 남아 있어, 기업이 확인할 다음 정보는 품목별 조건과 실제 적용일이다.",
-        "sources": [
-          [
-            "공동성명",
-            "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/"
-          ]
-        ]
-      },
-      {
-        "id": "tesla",
-        "section": "world",
-        "title": "테슬라 주행 보조 시스템, 15일부터 EU 전역에서 사용 승인",
-        "tag": "모빌리티",
-        "body": "네덜란드 차량 당국 RDW는 유럽연합 집행위원회 결정으로 테슬라 주행 보조 시스템(TAD)의 승인 범위가 EU 전역으로 넓어졌다고 밝혔다. 운전자가 계속 도로를 살피고 필요할 때 즉시 운전을 넘겨받아야 한다. 차량별 배포 시점은 다를 수 있다.",
-        "sources": [
-          [
-            "RDW 설명",
-            "https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving"
-          ],
-          [
-            "BBC",
-            "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo"
-          ]
-        ],
-        "related": "tesla-review"
       },
       {
         "id": "lyria-review",
@@ -2232,31 +2194,6 @@ window.BRIEFING_ISSUES = [
         "bodyLabel": "직접 사용 후기"
       },
       {
-        "id": "bird-discussion",
-        "section": "talk",
-        "title": "버드가 네이버 밖의 서비스도 연결할 수 있을까",
-        "tag": "국내 AI · 출시 전",
-        "body": "12월 12일 클리앙 토론에서 기존 검색의 광고 비중을 걱정하는 댓글과, 회사마다 별도 AI 앱을 내놓으면 서비스끼리 연결하기 어려워질 수 있다는 의견이 나왔다.",
-        "notes": [
-          [
-            "Editor's Note",
-            "출시 전 우려다. 공개 후에는 같은 식당을 검색해 광고 표시가 명확한지, 외부 예약처도 안내하는지 확인할 만하다."
-          ]
-        ],
-        "sources": [
-          [
-            "클리앙 · 출시 전 댓글",
-            "https://m.clien.net/service/board/news/19306662"
-          ],
-          [
-            "연합뉴스 · 연동 계획",
-            "https://www.yna.co.kr/view/AKR20261215161700017"
-          ]
-        ],
-        "related": "naver-bird",
-        "bodyLabel": "출시 전 우려"
-      },
-      {
         "id": "currency-discussion",
         "section": "talk",
         "title": "같은 환율 상승에도 해외 주식 보유자와 매수자의 반응이 달랐다",
@@ -2309,6 +2246,24 @@ window.BRIEFING_ISSUES = [
         ],
         "related": "tesla",
         "bodyLabel": "기대와 앱 표시 확인"
+      },
+      {
+        "id": "tesla",
+        "section": "world",
+        "title": "테슬라 주행 보조 시스템, 15일부터 EU 전역에서 사용 승인",
+        "tag": "모빌리티",
+        "body": "네덜란드 차량 당국 RDW는 유럽연합 집행위원회 결정으로 테슬라 주행 보조 시스템(TAD)의 승인 범위가 EU 전역으로 넓어졌다고 밝혔다. 운전자가 계속 도로를 살피고 필요할 때 즉시 운전을 넘겨받아야 한다. 차량별 배포 시점은 다를 수 있다.",
+        "sources": [
+          [
+            "RDW 설명",
+            "https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving"
+          ],
+          [
+            "BBC",
+            "https://www.bbc.co.uk/news/articles/cmd61d5d6dvxo"
+          ]
+        ],
+        "related": "tesla-review"
       }
     ]
   },
