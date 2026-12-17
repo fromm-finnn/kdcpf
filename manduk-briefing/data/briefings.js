@@ -1,6 +1,1132 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-18",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "미스트랄, 100만 토큰 읽는 AI 두 종 공개\n나노는 H100 한 장으로 구동",
+    "intro": "미스트랄이 엔비디아와 함께 개발한 Mistral 5 나노와 플래시의 가중치를 사전 공개했다. 두 모델 모두 글과 이미지를 합쳐 최대 100만 토큰을 한 번에 읽는다. 연구팀은 API로 성능을 먼저 확인한 뒤 외부로 보내기 어려운 자료를 자체 서버에서 처리할 수 있다. 미스트랄이 제시한 나노의 실행 환경은 엔비디아 H100 한 장이다.",
+    "introSources": [
+      [
+        "미스트랄 발표·API 요금",
+        "https://mistral.ai/news/mistral-5/"
+      ],
+      [
+        "나노 모델 카드",
+        "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      ],
+      [
+        "플래시 모델 카드",
+        "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      ]
+    ],
+    "followups": [
+      "mistral-five",
+      "science-fund",
+      "micron-hbm",
+      "cctv"
+    ],
+    "rail": [
+      {
+        "title": "개발자가 바로 써볼 도구",
+        "entries": [
+          "tinyasr",
+          "granite",
+          "molmo"
+        ]
+      },
+      {
+        "title": "커뮤니티에서 나온 질문",
+        "entries": [
+          "rumor",
+          "terminal",
+          "access"
+        ]
+      },
+      {
+        "title": "한국 경제와 생활",
+        "entries": [
+          "peru",
+          "pension",
+          "hipass"
+        ]
+      },
+      {
+        "title": "국제 현안",
+        "entries": [
+          "rates",
+          "tiktok",
+          "climate"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "발화 방향과 도래 방향을 뒤바꾼 문장을 찾을까",
+      "body": "SODA 연구 소개에서 ‘화자가 말하는 방향’과 ‘소리가 마이크에 도달하는 방향’을 설명하는 대목을 고른다. 발화 방향과 도래 방향이라는 용어만 맞바꾼 사본을 만든다. 나노와 플래시에 연구 소개를 근거로 주고, 원본과 사본 중 어느 쪽에 오류가 있는지 물어보자. 두 글의 순서를 바꿔도 같은 판정과 근거를 내놓는지 비교한다.",
+      "sequence": "공개 자료 준비 → 용어를 바꾼 사본 작성 → 두 모델의 판정과 근거 대조",
+      "sources": [
+        [
+          "SODA 연구 소개",
+          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+        ],
+        [
+          "Mistral Playground",
+          "https://console.mistral.ai/build/playground"
+        ],
+        [
+          "나노 개발 문서",
+          "https://docs.mistral.ai/models/mistral-5-nano"
+        ],
+        [
+          "플래시 개발 문서",
+          "https://docs.mistral.ai/models/mistral-5-flash"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "12월 18일 07:39 KST에 GitHub 저장소에서 누적 스타를 확인했다. 당일 증가는 같은 시각 GitHub Trending 일간에 표시된 수치다. 목록 밖에서 고른 프로젝트는 누적치만 실었다. 활용 예시는 공개 연구를 바탕으로 제안한 실험이다.",
+      "talk": "12월 15~18일 클리앙, Hacker News, Reddit에 공개된 글과 댓글에서 직접 해본 일과 기대, 우려를 구분했다. 각 사례는 작성자 개인이나 한 팀의 경험이다."
+    },
+    "sectionSources": {
+      "git": [
+        [
+          "GitHub Trending 일간",
+          "https://github.com/trending?since=daily"
+        ]
+      ]
+    },
+    "footer": "한국시간 2026년 12월 18일 07:44 기준 · 직전 24시간의 공식 발표와 국내외 보도를 중심으로 네이버 뉴스, RSS, 모델 카드, GitHub 저장소, 커뮤니티 원문을 대조했다. 최근 공개된 도구와 선행 실험도 포함했다. 해외 발표와 시장 종가는 현지 날짜, GitHub 수치는 별도 표기한 조회 시각 기준이다.",
+    "entries": [
+      {
+        "id": "mistral-five",
+        "section": "tech",
+        "title": "Mistral 5 프리뷰, 나노와 플래시의 구동 환경과 API 요금",
+        "tag": "공개 가중치 · 프리뷰",
+        "body": "나노는 전체 매개변수 952억 개 중 토큰 하나를 처리할 때 약 67억 개를 활성화한다. 공식 모델 카드에 따르면 나노는 H100 한 장에서 돌아간다. 플래시의 구동 예시는 H100 여덟 장 또는 B200 두 장이다. 두 모델 모두 글과 이미지를 받아 글로 답한다. GPU가 없어도 미스트랄 계정으로 Playground에서 시험할 수 있다. 프리뷰 API에서 나노는 100만 토큰당 일반 입력 0.105달러, 출력 0.30달러다. 플래시는 각각 0.21달러와 0.60달러다.",
+        "sources": [
+          [
+            "미스트랄 공식 발표",
+            "https://mistral.ai/news/mistral-5/"
+          ],
+          [
+            "나노 가중치·구동 환경",
+            "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+          ],
+          [
+            "플래시 가중치·구동 환경",
+            "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+          ],
+          [
+            "Mistral 5 라이선스",
+            "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+          ],
+          [
+            "Playground",
+            "https://console.mistral.ai/build/playground"
+          ]
+        ],
+        "notes": [
+          [
+            "이용료 예시",
+            "한 번에 일반 입력 1만 토큰, 출력 1천 토큰을 쓰는 요청 100건이라면 나노는 0.135달러, 플래시는 0.27달러다. 프리뷰 단가로 토큰 비용만 계산했다."
+          ],
+          [
+            "사용 조건",
+            "가중치는 MIT 라이선스를 수정한 Mistral 5 Ecosystem Open-Weight 라이선스로 배포한다. 이용자나 계열사가 모델 자체를 서비스로 제공하거나 계열사 합산 매출이 연속 12개월 동안 10억 달러를 넘으면 원칙적으로 별도 계약이 필요하다. 외부에 제공하지 않는 일시적 내부 시험·평가와 미스트랄 공식 제품을 통한 이용은 예외다."
+          ]
+        ],
+        "related": "rfc"
+      },
+      {
+        "id": "tinyasr",
+        "section": "tech",
+        "title": "34.2MiB 한국어 받아쓰기 모델, 브라우저에서 바로 시험한다",
+        "tag": "TinyASR · GPL 3.0 이상",
+        "body": "텔레그램의 허깅페이스 계정에 TinyASR의 4비트 모델과 32비트 가중치가 공개됐다. 한국어용 압축 파일은 34.2MiB다. 말하는 동안 자막을 보여 주고 녹음이 끝나면 전체 문맥을 보고 다시 받아쓴다. 개발팀이 공개한 한국어 FLEURS 평가에서 문자 오류율은 5.51%였다. 같은 기기에서 조용한 방과 거리 녹음을 비교하면 주변 소음 때문에 빠지는 단어를 따로 확인할 수 있다.",
+        "sources": [
+          [
+            "TelegramMessenger 모델 카드",
+            "https://huggingface.co/TelegramMessenger/TinyASR"
+          ],
+          [
+            "기기 내 실행 데모",
+            "https://dkaraush.github.io/tinyasr/web/"
+          ],
+          [
+            "언어별 평가표",
+            "https://dkaraush.github.io/tinyasr/benchmark.html"
+          ],
+          [
+            "코드와 라이선스",
+            "https://github.com/dkaraush/tinyasr"
+          ],
+          [
+            "17일 저장소 업데이트",
+            "https://github.com/dkaraush/tinyasr/commit/fcb04d3b46fde69a6f73461a75567f94d613f0f9"
+          ]
+        ],
+        "related": "asr-test",
+        "notes": [
+          [
+            "직접 써보기",
+            "데모 페이지의 녹음 버튼을 누르거나 짧은 음성 파일을 열면 된다. 개발팀 설명에 따르면 모델을 내려받은 뒤 브라우저에서 처리해 녹음이 기기 밖으로 나가지 않는다."
+          ]
+        ]
+      },
+      {
+        "id": "granite",
+        "section": "tech",
+        "title": "IBM, 답할지 되물을지 선택지마다 확률을 매긴다",
+        "tag": "Granite Switch 4.1.2 · Apache 2.0",
+        "body": "IBM이 Granite 4.1의 8B와 30B 모델에 붙이는 판단용 어댑터를 개선했다. 하나의 요청에 문맥과 여러 질문을 담으면 각 선택지의 확률을 돌려준다. 예를 들어 고객 문의를 보고 바로 답할지, 추가 정보를 요청할지, 담당자에게 보낼지 나눌 수 있다. IBM에 따르면 8B 모델용 LoRA 어댑터의 선택형 평가 점수(Jev Decision Index)가 48.2점에서 64.4점으로 올랐다. 공개 버전은 vLLM이나 Transformers에서 쓸 수 있다.",
+        "sources": [
+          [
+            "IBM 연구진 설명",
+            "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+          ],
+          [
+            "8B 모델·설치 요건",
+            "https://huggingface.co/ibm-granite/granite-switch-4.1-8b"
+          ]
+        ]
+      },
+      {
+        "id": "smolswarm",
+        "section": "tech",
+        "title": "협업을 배운 AI 4개, 수학 문제에서 기본 모델 16개와 비슷한 정답률",
+        "tag": "Hugging Face · Apache 2.0",
+        "body": "허깅페이스는 Qwen3.5-9B 에이전트들이 게시판에서 풀이를 나누고 정답을 찾은 과정을 다시 학습시켰다. 두 가지 수학 평가에서 협업을 훈련한 에이전트 4개가 기본 모델 16개와 비슷한 정확도를 내면서 토큰을 덜 썼다. 혼자 푼 정답으로만 학습하면 개인 점수는 올라도 팀 점수는 떨어졌다. SmolSwarm-9B 가중치와 학습 자료, 평가 코드가 공개됐다. llama.cpp로 로컬에서 돌릴 수 있다. 다른 업무에서도 같은 효과가 나는지는 별도 검증이 필요하다.",
+        "sources": [
+          [
+            "허깅페이스 실험",
+            "https://huggingface.co/blog/smolswarm"
+          ],
+          [
+            "SmolSwarm-9B 모델 카드",
+            "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+          ]
+        ]
+      },
+      {
+        "id": "caramel",
+        "section": "tech",
+        "title": "영어 대본에 웃음과 머뭇거림을 더하는 맥용 음성 모델",
+        "tag": "Caramel-2 · Apache 2.0",
+        "body": "Caramel-2는 영어 문장을 두 가지 목소리로 읽고 중간에 웃거나 말을 더듬는 소리도 낸다. 애플 실리콘 맥에서 한 번 내려받으면 오프라인으로 합성할 수 있다. 가중치는 약 2.4GB로, 개발자는 도구 설치를 포함해 여유 공간 약 4GB를 권한다. 소스와 가중치를 모두 공개했으며 제작자가 시험한 환경은 맥이다.",
+        "sources": [
+          [
+            "Caramel-2 사용법",
+            "https://github.com/naklecha/caramel-2"
+          ],
+          [
+            "음성 모델 카드",
+            "https://huggingface.co/naklecha/caramel-2"
+          ]
+        ]
+      },
+      {
+        "id": "opencode",
+        "section": "tech",
+        "title": "OpenCode, 데스크톱 앱을 열 때 크로미움을 띄우지 않는다",
+        "tag": "OpenCode 2.6 · MIT",
+        "body": "코딩 도구 OpenCode가 일렉트론에서 러스트 기반 Rune으로 옮겨 갔다. 웹에서는 같은 화면을 WebAssembly로 실행한다. 데스크톱에서 내장 브라우저를 켜 두면 실행 후 약 134~186MB를 추가로 내려받는다. 데스크톱은 윈도우 10 버전 1803 이상, macOS 13 이상, 리눅스 glibc 2.31 이상을 지원한다. 뒤이어 나온 2.6.3은 프로젝트별 세션을 날짜순으로 보는 홈 화면을 복원했다.",
+        "sources": [
+          [
+            "OpenCode 2.6 전환 안내",
+            "https://opencode.ai/changelog/v2.6.0"
+          ],
+          [
+            "2.6.3 릴리스",
+            "https://github.com/anomalyco/opencode/releases/tag/v2.6.3"
+          ],
+          [
+            "소스·MIT 라이선스",
+            "https://github.com/anomalyco/opencode"
+          ]
+        ],
+        "related": "access"
+      },
+      {
+        "id": "xcode-copilot",
+        "section": "tech",
+        "title": "Xcode 정식판의 코딩 도우미에서 Copilot을 고른다",
+        "tag": "GitHub · Xcode 27.3",
+        "body": "맥에서 Xcode 27.3을 쓰면 설정의 Intelligence에서 GitHub Copilot을 연결할 수 있다. 베타 설치 없이 프로젝트 구조를 질문하거나 여러 파일을 함께 수정하는 작업을 맡길 수 있다. 모든 Copilot 요금제를 지원하며 기존 확장 기능도 별도로 남는다.",
+        "sources": [
+          [
+            "GitHub 정식 제공 공지",
+            "https://github.blog/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"
+          ]
+        ]
+      },
+      {
+        "id": "dotfiles",
+        "section": "tech",
+        "title": "휴대폰에서 시작한 Copilot 작업에도 내 검토 지침이 따라간다",
+        "tag": "GitHub · 클라우드 설정",
+        "body": "이전에는 개인 컴퓨터에 둔 작업 지침과 에이전트 설정을 다른 기기에서 시작한 클라우드 작업에 그대로 쓰기 어려웠다. 이제 개인 설정 저장소(dotfiles)에 지침과 스킬을 넣고 Copilot 클라우드 설정에서 동기화를 켜면 웹과 모바일에서 시작한 세션이 함께 읽는다. 여러 프로젝트에 공통으로 적용할 규칙을 한곳에서 관리할 수 있다.",
+        "sources": [
+          [
+            "GitHub 설정 안내",
+            "https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/"
+          ]
+        ]
+      },
+      {
+        "id": "code-quality",
+        "section": "tech",
+        "title": "저장소에 쌓인 코드 품질 경고, 번호를 몰라도 AI가 찾아준다",
+        "tag": "GitHub MCP · Team 및 Enterprise Cloud",
+        "body": "GitHub MCP 서버에서 코드 품질 도구를 켜면 에이전트가 미해결 경고와 무시한 경고를 구분해 최신순으로 조회할 수 있다. 최근 경고 열 건을 파일별로 묶어 달라고 한 뒤 하나를 골라 세부 내용을 확인하는 식이다. 저장소에 Code Quality를 활성화하고 조회 권한을 갖춰야 한다. 자체 설치형 Enterprise Server는 지원하지 않는다.",
+        "sources": [
+          [
+            "GitHub MCP 변경 사항",
+            "https://github.blog/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/"
+          ]
+        ]
+      },
+      {
+        "id": "gemini-skills",
+        "section": "git",
+        "title": "google-gemini/gemini-skills",
+        "tag": "문서 검색 · Apache 2.0",
+        "body": "17일 추가한 검색 지침은 문서를 나누는 방법부터 임베딩, 출처 표시까지 다룬다. 공개 논문을 대상으로 제목과 초록만 색인한 경우와 본문까지 잘게 나눈 경우를 비교해 보자. ‘특정 화자의 복제를 막는 연구’라는 질문을 넣고, 음성 딥페이크 탐지 논문보다 화자 언러닝 논문이 앞에 나오는지 보면 된다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/google-gemini/gemini-skills"
+          ],
+          [
+            "검색 지침 추가 내역",
+            "https://github.com/google-gemini/gemini-skills/pull/109"
+          ],
+          [
+            "임베딩·검색 가이드",
+            "https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-embeddings-rag/SKILL.md"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 목록",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 5907,
+        "growth": 242
+      },
+      {
+        "id": "llama-cpp",
+        "section": "git",
+        "title": "ggml-org/llama.cpp",
+        "tag": "로컬 음성 인식 · MIT",
+        "body": "16일 나온 1.2.0은 한국어를 지원하는 Cohere Transcribe 2.0을 추가했다. 직접 읽은 한국어 문장 열 개에 ‘발화각’이나 ‘도래각’ 같은 용어를 섞어 보자. 같은 파일을 TinyASR에도 넣고 전문용어를 제대로 쓴 횟수와 음성 1분당 처리 시간을 함께 적으면 작은 모델로 충분한지 가늠할 수 있다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/ggml-org/llama.cpp"
+          ],
+          [
+            "1.2.0 릴리스",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+          ],
+          [
+            "음성 인식 구현",
+            "https://github.com/ggml-org/llama.cpp/pull/34034"
+          ],
+          [
+            "Cohere 공식 모델 카드",
+            "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+          ],
+          [
+            "TinyASR 데모",
+            "https://dkaraush.github.io/tinyasr/web/"
+          ]
+        ],
+        "stars": 139590
+      },
+      {
+        "id": "trivy",
+        "section": "git",
+        "title": "aquasecurity/trivy",
+        "tag": "연구 환경 재현 · Apache 2.0",
+        "body": "Trivy는 컨테이너에 어떤 소프트웨어가 들어 있는지 목록으로 뽑아 준다. 12월 1일 공개된 0.77.0은 한 패키지에 여러 해시값과 각 값의 출처, 계산 대상을 기록한다. 음성 실험 환경을 두 번 빌드하고 목록을 비교할 때 같은 범위를 계산한 해시끼리 대조하면 버전은 같아도 내용이 달라진 패키지를 찾을 수 있다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/aquasecurity/trivy"
+          ],
+          [
+            "0.77.0 변경점",
+            "https://github.com/aquasecurity/trivy/discussions/11808"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 40793,
+        "growth": 366
+      },
+      {
+        "id": "claude-guide",
+        "section": "git",
+        "title": "shanraisshan/claude-code-best-practice",
+        "tag": "코딩 에이전트 문서 · MIT",
+        "body": "Claude Code의 명령과 설정 예시를 모은 커뮤니티 문서다. 16일에는 보조 에이전트 설정 항목 세 개와 내장 에이전트 두 개를 문서 반영 보류로 표시했다. 이 방식을 연구용 도구 설명서에 적용해 실제 설치 버전에서 확인한 옵션과 아직 시험하지 않은 옵션을 구분해 보자.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/shanraisshan/claude-code-best-practice"
+          ],
+          [
+            "12월 16일 대조 기록",
+            "https://github.com/shanraisshan/claude-code-best-practice/commit/fd80d836c39b8d78b11c7cc622fbd9cba595dac8"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 72429,
+        "growth": 1270
+      },
+      {
+        "id": "openpilot",
+        "section": "git",
+        "title": "commaai/openpilot",
+        "tag": "운전 보조 · MIT",
+        "body": "1.0부터 지원 차량에서 도로 상황에 따라 속도를 조절하는 기능이 기본으로 켜진다. 설정 속도는 상한으로 쓰인다. 공개 주행 영상에서 신호등과 곡선 구간을 나눠 감속이 시작되는 시점을 표시해 보면 장면 변화에 대한 반응을 비교할 수 있다. 운전자가 계속 감독하는 보조 시스템이다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/commaai/openpilot"
+          ],
+          [
+            "1.0 릴리스",
+            "https://github.com/commaai/openpilot/releases/tag/v1.0"
+          ],
+          [
+            "개발팀 설명",
+            "https://blog.comma.ai/1.0release/"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 65271,
+        "growth": 264
+      },
+      {
+        "id": "molmo",
+        "section": "git",
+        "title": "allenai/molmo3-vllm",
+        "tag": "이미지 좌표와 영역 · Apache 2.0",
+        "body": "AI2가 17일 공개한 구현 해설에 따르면 Molmo 3를 vLLM-Omni와 연결해 물체의 좌표와 영역을 바로 받을 수 있다. SODA 설명 그림에서 마이크 배열과 화자 위치를 각각 찾게 한 뒤 사람이 찍은 점과의 거리를 픽셀 단위로 재 보자. 현재 플러그인은 같은 입력 앞부분의 계산 결과를 재사용하는 기능을 지원하지 않는다.",
+        "sources": [
+          [
+            "플러그인",
+            "https://github.com/allenai/molmo3-vllm"
+          ],
+          [
+            "AI2 구현 해설",
+            "https://huggingface.co/blog/allenai/molmo3-vllm"
+          ],
+          [
+            "SODA 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+          ]
+        ],
+        "stars": 7
+      },
+      {
+        "id": "volvox",
+        "section": "git",
+        "title": "ivere27/volvoxcode",
+        "tag": "터미널 코딩 도구 · Apache 2.0",
+        "body": "변경된 줄과 함께 그 줄을 감싼 함수 전체와 한 단계 연결된 참조를 추려 모델에 전달한다. Ollama 등으로 로컬 모델을 연결할 수 있다. 각도를 도에서 라디안으로 바꾼 예제에서 수정한 줄만 보여줄 때와 호출부를 함께 보여줄 때 단위 불일치를 더 잘 찾아내는지 비교해 보자.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/ivere27/volvoxcode"
+          ],
+          [
+            "0.9.8 야간 시험판",
+            "https://github.com/ivere27/volvoxcode/releases/tag/nightly"
+          ]
+        ],
+        "stars": 2,
+        "related": "terminal"
+      },
+      {
+        "id": "cctv",
+        "section": "kr-ai",
+        "title": "경남·울산·도로공사, CCTV 1만 7천여 대 영상 분석에 국산 AI 반도체 도입",
+        "tag": "과기정통부 · 공공 안전",
+        "body": "경남과 울산, 한국도로공사가 관제센터에 국산 신경망처리장치(NPU) 서버와 영상 분석 AI를 도입했다. 울산 8,942대, 경남 4,503대, 한국도로공사 4,171대 등 모두 1만 7,616대의 영상이 대상이다. 사고 징후를 발견하면 AI가 상황을 분석해 관제요원에게 대응 방안을 제시한다. 실제 효과를 보려면 도입 대수와 함께 오경보 건수와 사고 확인에 걸린 시간이 어떻게 달라지는지도 살펴야 한다.",
+        "sources": [
+          [
+            "과기정통부 성과보고회",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794260"
+          ],
+          [
+            "머니투데이 현장별 집계",
+            "https://www.mt.co.kr/tech/2026/12/18/2026121719570820380"
+          ]
+        ]
+      },
+      {
+        "id": "robo-taxi",
+        "section": "kr-ai",
+        "title": "광주 등 실증도시에 자율주행차 3천 대 투입 계획",
+        "tag": "국토교통부 · 자율주행",
+        "body": "국토교통부가 17일 발표한 계획은 광주에 1천 대, 추가 실증도시에 2천 대를 투입해 실제 도로에서 주행 데이터를 모으는 것이다. 2027년 무인 주행 기술을 확보한 뒤 2028년부터 시험 차량을 로보택시 등으로 순차 전환한다는 목표다. 2029년까지 누적 주행거리 목표는 5억 km 이상이다.",
+        "sources": [
+          [
+            "국토교통부 로드맵",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978229"
+          ],
+          [
+            "뉴시안 실도로 취재",
+            "https://www.newsian.co.kr/news/articleView.html?idxno=103395"
+          ]
+        ]
+      },
+      {
+        "id": "chat-break",
+        "section": "kr-ai",
+        "title": "청소년에 3시간마다 휴식 안내…제타·크랙에 자율 지침 우선 적용",
+        "tag": "한국인터넷자율정책기구 · 자율규제",
+        "body": "이데일리에 따르면 한국인터넷자율정책기구가 공개한 캐릭터 챗봇 지침은 참여를 약속한 두 서비스에 우선 적용된다. 하루 누적 이용 시간이 3시간에 이를 때마다 청소년에게 이용 시간과 대화 상대가 AI라는 사실을 알리고 휴식을 권한다. 운영사가 앞서 예고한 하루 기본 이용 시간 제한과는 별개의 조치다. 사업자는 대화를 AI 학습에 쓰는지와 사용 범위도 밝혀야 한다.",
+        "sources": [
+          [
+            "이데일리 지침 보도",
+            "https://www.edaily.co.kr/News/Read?newsId=01558006645679832&mediaCodeNo=257"
+          ],
+          [
+            "경향신문 이용 실태와 기존 대책",
+            "https://www.khan.co.kr/article/202612161009011"
+          ]
+        ]
+      },
+      {
+        "id": "shopping",
+        "section": "kr-ai",
+        "title": "AI에 옷 고르기는 맡겨도 반품 상담은 직접 해야 하는 이유",
+        "tag": "패션 플랫폼 · 고객 확인",
+        "body": "에이블리는 외부 AI가 고객을 대신해 상담을 요청하면 이용을 제한한다고 공지했다. 지그재그 역시 본인 확인을 요구해 AI 대리 상담을 지원하지 않는다. 상품 추천과 구매를 연결한 W컨셉도 대리 상담은 제한할 예정이다. 환불이나 주소 변경 과정에서 개인정보가 노출되거나 고객이 원치 않는 처리가 이뤄질 수 있기 때문이다.",
+        "sources": [
+          [
+            "연합뉴스 플랫폼별 취재",
+            "https://www.yna.co.kr/view/AKR20261217150700030"
+          ]
+        ]
+      },
+      {
+        "id": "learning",
+        "section": "kr-ai",
+        "title": "서울시 일대일 AI·디지털 수업, 수강생 평균 75.3세",
+        "tag": "서울AI재단 · 디지털 교육",
+        "body": "서울AI재단이 올해 25개 자치구 127개 기관에서 시민 10,306명에게 맞춤 교육을 제공했다. 약 80%가 70세 이상이었다. 98세 수강생이 챗GPT로 그림을 만들어 지인에게 공유한 사례도 소개했다. 강사가 개인의 속도에 맞춰 가르치고, 이동형 교실이 경로당과 도서관을 찾았다.",
+        "sources": [
+          [
+            "서울시 사업 소개",
+            "https://news.seoul.go.kr/gov/archives/527994"
+          ],
+          [
+            "연합뉴스 올해 운영 결과",
+            "https://www.yna.co.kr/view/AKR20261217172700004"
+          ],
+          [
+            "한국강사신문 교육 현장",
+            "https://www.lecturernews.com/news/articleView.html?idxno=215594"
+          ]
+        ]
+      },
+      {
+        "id": "school-ai",
+        "section": "kr-ai",
+        "title": "학생이 쓰는 AI와 교사가 쓰는 AI, 기준을 나누자는 교총",
+        "tag": "교육부 시안 · 현장 의견",
+        "body": "교육부가 16일 공개한 AI 윤리원칙 시안은 학습자·교사·공급자의 역할을 구분했다. 교총은 교사가 수업 준비에 쓰는 경우와 학생이 직접 쓰는 경우를 더 명확히 나누고 발달 단계별 지침을 마련해 달라고 요청했다. 학교에서 자율적으로 적용할 원칙으로, 교육부는 현장 의견을 수렴해 신학기 전에 확정할 계획이다.",
+        "sources": [
+          [
+            "교육부 시안 설명",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978135"
+          ],
+          [
+            "투데이코리아 교총 입장",
+            "https://www.todaykorea.co.kr/news/articleView.html?idxno=410514"
+          ]
+        ]
+      },
+      {
+        "id": "science-fund",
+        "section": "global-ai",
+        "title": "앤트로픽, AI가 제안한 가설 검증에 최대 1억 달러 지원",
+        "tag": "Claude Conjectures · 연구비",
+        "body": "앤트로픽은 과학자와 클로드가 공개 생물학 자료에서 찾은 연구 가설 수만 건 가운데 수백 건을 추려 근거와 함께 공개했다. 각 가설이 맞는지는 독립적인 검증이 필요하다. 학술기관·비영리기관 소속 연구자는 기관 승인을 받고 Claude Team 또는 Enterprise를 쓸 수 있으면 연구비를 신청할 수 있다. 구글도 같은 날 별도 기금을 통해 연구기관 아홉 곳에 실험비와 연산 자원을 지원한다고 밝혔다.",
+        "sources": [
+          [
+            "앤트로픽 발표·신청 조건",
+            "https://www.anthropic.com/conjectures"
+          ],
+          [
+            "Google.org 연구 지원 기금",
+            "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/"
+          ]
+        ],
+        "related": "open-science"
+      },
+      {
+        "id": "micron-hbm",
+        "section": "global-ai",
+        "title": "마이크론 분기 매출 636억 달러, 내년 HBM 물량은 사실상 완판",
+        "tag": "AI 메모리 · 실적",
+        "body": "마이크론이 17일 발표한 2027회계연도 1분기(12월 3일 마감) 매출은 636억 1천만 달러로 전년 동기보다 약 366% 늘었다. 회사는 AI 가속기에 쓰이는 내년 고대역폭메모리(HBM)의 가격과 판매량이 사실상 확정됐다고 밝혔다. 미국 뉴욕주 마시에 250억 달러를 투자해 2031년부터 HBM 생산을 뒷받침할 첨단 패키징 시설을 마련한다는 계획도 내놨다.",
+        "sources": [
+          [
+            "마이크론 실적 발표",
+            "https://micron.gcs-web.com/node/51311"
+          ],
+          [
+            "마이크론 미국 투자 계획",
+            "https://micron.gcs-web.com/news-releases/news-release-details/micron-invest-25-billion-marcy-new-york-its-first-us-advanced"
+          ],
+          [
+            "연합뉴스 경영진 발언",
+            "https://www.yna.co.kr/view/AKR20261218016700009"
+          ]
+        ]
+      },
+      {
+        "id": "chips",
+        "section": "global-ai",
+        "title": "미 상원, AI 칩 중국 유입 추궁…엔비디아는 해외 임대 조건 제안",
+        "tag": "미국 · 수출 통제",
+        "body": "17일 미국 상원 은행위원회는 싱가포르 기업 메가스피드에 대한 수출 제한이 늦어진 이유를 러트닉 상무장관에게 물었다. 장관은 밀반입이 발생한다고 인정하면서도 자신이 통제를 늦췄다는 의혹은 부인했다. 엔비디아는 해외에 공급하는 최신 칩의 소유권을 유지해 유통 경로를 관리하겠다는 방침을 밝힌 바 있다.",
+        "sources": [
+          [
+            "상원 은행위원회 청문회",
+            "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
+          ],
+          [
+            "BBC 현장 보도",
+            "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o"
+          ],
+          [
+            "연합뉴스 종합",
+            "https://www.yna.co.kr/view/AKR20261218003952071"
+          ],
+          [
+            "연합뉴스 임대 제안 보도",
+            "https://www.yna.co.kr/view/AKR20261218017900091"
+          ],
+          [
+            "뉴스핌 매출 배분 조건",
+            "https://www.newspim.com/news/view/20261218000061"
+          ]
+        ],
+        "notes": [
+          [
+            "협상 중인 임대 조건",
+            "블룸버그가 보도한 제안대로라면 베라 루빈 200 한 개를 한 시간 빌려주고 8달러를 받았을 때 엔비디아 몫이 약 5달러, 클라우드 업체 몫이 약 3달러다. 8달러를 초과하는 매출은 두 회사가 나눠 갖는다. 세부 조건은 협상 중이다."
+          ]
+        ]
+      },
+      {
+        "id": "election",
+        "section": "global-ai",
+        "title": "챗GPT, 미국·브라질 개표 질문 약 1,500만 건에 AP 집계 활용",
+        "tag": "OpenAI · 선거 사후 보고서",
+        "body": "오픈AI는 두 나라의 선거일 전후 약 1,500만 건의 질문에 AP의 실시간 개표 수치를 이용해 답했다고 밝혔다. 전 세계에서 선거 개입이나 관련 사이버 활동을 시도해 차단한 계정은 1만 개에 육박했다고 보고했다. 회사가 집계한 답변과 제재 규모만으로 실제 유권자 수나 투표에 미친 영향을 알 수는 없다.",
+        "sources": [
+          [
+            "OpenAI 선거 보고서",
+            "https://openai.com/index/global-post-election-report"
+          ]
+        ]
+      },
+      {
+        "id": "green-light",
+        "section": "global-ai",
+        "title": "구글 지도 주행 자료로 교차로 신호 시간 조정…정차 횟수 최대 30% 감소",
+        "tag": "구글 Green Light · 교통",
+        "body": "구글은 지도 서비스에서 익명으로 집계한 주행 자료를 분석해 세계 100여 개 도시에 교차로 신호 조정안을 제안한다. 도시 교통 담당자는 제안을 검토해 기존 설비에 적용할 수 있다. 구글이 밝힌 교차로별 개선 폭은 차량 정차 횟수 최대 30%, 배출량 최대 10% 감소다.",
+        "sources": [
+          [
+            "구글 리서치 담당자 인터뷰",
+            "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/"
+          ]
+        ]
+      },
+      {
+        "id": "warehouse",
+        "section": "dom",
+        "title": "평택 위험물 창고에서 선반 붕괴, 작업자 2명 밤샘 수색",
+        "tag": "경기 평택 · 18일 오전 7시 37분 보도 기준",
+        "body": "17일 오후 2시 12분께 평택시 청북읍의 위험물 창고에서 높이 약 20m의 철제 선반이 무너졌다는 신고가 들어왔다. 소방당국은 고립된 작업자 두 명을 찾기 위해 밤새 잔해를 치웠다. 추가 붕괴 위험이 있는 데다 인화성 증기가 퍼져 배연차로 이를 빼내면서 진입로를 확보하고 있다.",
+        "sources": [
+          [
+            "MBN 아침 뉴스",
+            "https://www.mbn.co.kr/pages/news/newsView.php?news_seq_no=5237010"
+          ],
+          [
+            "연합뉴스 구조 현장",
+            "https://www.yna.co.kr/view/AKR20261218014600061"
+          ],
+          [
+            "문화일보 수색 상황",
+            "https://www.munhwa.com/article/11639590"
+          ]
+        ]
+      },
+      {
+        "id": "peru",
+        "section": "dom",
+        "title": "한·페루 정상회담, 아연 10년 공급 계약 갱신하고 FTA 공동위 재개하기로",
+        "tag": "공급망 · 통상",
+        "body": "한국과 페루가 17일 리마 정상회담을 계기로 조선·방산·핵심광물 등 협력 문건 15건을 채택했다. 페루 광산업체 SIMSA는 2027년부터 10년간 아연 생산량의 일정 비율을 고려아연에 공급하고, 고려아연은 업체의 조업 재개를 지원한다. 양국 정부는 내년 상반기 자유무역협정 공동위원회를 열어 어떤 분야를 새로 협상할지 살핀다.",
+        "sources": [
+          [
+            "연합뉴스 정상회담 결과",
+            "https://www.yna.co.kr/view/AKR20261218001500001"
+          ],
+          [
+            "스트레이트뉴스 계약 내용",
+            "https://www.straightnews.co.kr/news/articleView.html?idxno=317980"
+          ],
+          [
+            "직썰 산업 협력 정리",
+            "https://www.ziksir.com/news/articleView.html?idxno=157478"
+          ]
+        ]
+      },
+      {
+        "id": "weather",
+        "section": "dom",
+        "title": "오늘 아침 어제보다 5~10도 낮아져, 토요일은 더 춥다",
+        "tag": "기상청 · 18일 오전 예보",
+        "body": "북서쪽에서 찬 공기가 내려와 18일 전국 대부분 지역의 아침 기온이 전날보다 5~10도 낮겠다. 낮 최고기온은 1~10도다. 19일 아침 최저기온은 영하 8도에서 영상 3도로 예상된다. 기상청은 비나 눈이 왔던 곳에서 도로에 얇은 얼음이 생길 수 있다고 예보했다.",
+        "sources": [
+          [
+            "기상청 단기 전망",
+            "https://www.weather.go.kr/w/wnuri-fct2021/weather/weather-cmt-main.do"
+          ],
+          [
+            "기상청 18일 05시 예보",
+            "https://www.weather.go.kr/w/repositary/xml/fct/rpt_wid_day_202612180500_108.pdf"
+          ],
+          [
+            "연합뉴스 지역별 날씨",
+            "https://www.yna.co.kr/view/AKR20261218008900034"
+          ]
+        ]
+      },
+      {
+        "id": "exam",
+        "section": "dom",
+        "title": "수능 중 스마트기기 사용한 6명, 2028학년도부터 10년간 응시 제한",
+        "tag": "교육부 · 입시",
+        "body": "교육부가 17일 발표한 심의 결과에 따르면 수능 도중 스마트폰·카메라·스마트안경 등을 사용한 6명은 올해 시험이 무효 처리되고 앞으로 10년간 수능과 대학별고사에 응시할 수 없다. 통신 기기를 소지했다가 적발된 88명은 올해 성적 무효와 다음 한 차례 응시 제한 처분을 받았다. 개정 고등교육법을 지난달 치른 수능에도 적용한 결과다.",
+        "sources": [
+          [
+            "KBS 뉴스광장",
+            "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8742209"
+          ],
+          [
+            "연합뉴스 교육부 심의 결과",
+            "https://www.yna.co.kr/view/AKR20261217045651530"
+          ]
+        ]
+      },
+      {
+        "id": "campus",
+        "section": "dom",
+        "title": "고려대 학생총회, 대법원장 탄핵소추 규탄 결의",
+        "tag": "서울 · 대학가",
+        "body": "고려대 학생총회가 18일 오전 2시 58분께 조희대 대법원장 탄핵소추를 규탄하는 안건을 가결했다. 표결 참여자 2,201명 중 찬성 2,166명, 반대 9명, 기권 26명이었다. 찬성 측은 사법부 독립이 흔들릴 수 있다고 주장했다. 반대 측은 탄핵소추가 국회의 견제 수단이며 헌법재판소가 위법 여부를 가려야 한다고 맞섰다. 고려대에서 정치 현안을 놓고 학생총회를 연 것은 2년 만이다.",
+        "sources": [
+          [
+            "연합뉴스 학생총회 취재",
+            "https://www.yna.co.kr/view/AKR20261218002152004"
+          ],
+          [
+            "연합뉴스TV 찬반 토론",
+            "https://www.yonhapnewstv.co.kr/news/MYH20261218073252VVH"
+          ]
+        ]
+      },
+      {
+        "id": "hipass",
+        "section": "dom",
+        "title": "21일부터 모바일 장애인등록증과 일반 하이패스 카드로 통행료 감면",
+        "tag": "교통 · 신청 절차",
+        "body": "모바일 장애인등록증을 발급받은 휴대전화의 위치로 본인 탑승을 확인하는 방식이 추가된다. 통합 장애인등록증을 매번 단말기에 꽂을 필요가 없어진다. 21일 오전 10시부터 행정복지센터와 한국도로공사 영업소, 고속도로 통행료 누리집에서 위치 조회에 동의하고 신청하면 한 시간 뒤부터 이용할 수 있다. 본인 명의 휴대전화가 없는 18세 미만은 법정대리인 명의의 휴대전화로 행정복지센터에서 신청할 수 있다.",
+        "sources": [
+          [
+            "보건복지부 이용 안내",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978228"
+          ],
+          [
+            "메디컬월드뉴스 적용 구간",
+            "https://medicalworldnews.co.kr/news/view.php?idx=1510979055"
+          ]
+        ]
+      },
+      {
+        "id": "pension",
+        "section": "dom",
+        "title": "수도권 집을 임대하고 지방으로 이사해도 주택연금 받는 길 열린다",
+        "tag": "주거 · 2027년 시행 계획",
+        "body": "가입자나 배우자가 수도권 담보주택에 2년 이상 살았다면 내년부터 전월세 안심신탁으로 집을 빌려주고 비수도권으로 이주해도 한국주택금융공사의 승인을 거쳐 연금을 계속 받을 수 있다. 원칙적으로 부부 모두 이주해야 한다. 주택연금에 먼저 가입한 뒤 안심신탁 임대차계약을 맺어야 하며, 신탁 방식 연금 가입자는 저당권 방식으로 전환해야 한다.",
+        "sources": [
+          [
+            "국토교통부·금융위 세부 조건",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978205"
+          ],
+          [
+            "동아일보 적용 사례",
+            "https://www.donga.com/news/Economy/article/all/20261217/135221487/2"
+          ]
+        ]
+      },
+      {
+        "id": "foreign",
+        "section": "dom",
+        "title": "11월 외국인 국내 주식 순매도 19조 9,210억 원",
+        "tag": "금융감독원 · 월간 통계",
+        "body": "외국인 투자자는 11월까지 석 달 연속 국내 상장주식을 순매도했다. 11월 말 전체 시가총액에서 외국인이 보유한 주식의 비중은 33.0%로 한 달 전보다 1.0%포인트 하락했다. 같은 달 상장채권은 매수액에서 매도와 만기 상환분을 뺀 뒤에도 2,920억 원이 순유입됐다.",
+        "sources": [
+          [
+            "금융감독원 11월 동향",
+            "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250548&menuNo=200218"
+          ],
+          [
+            "연합뉴스 시장별 집계",
+            "https://www.yna.co.kr/view/AKR20261217176200002"
+          ]
+        ]
+      },
+      {
+        "id": "seoul-close",
+        "section": "dom",
+        "title": "코스피 5,153.66 마감, 원·달러 환율은 5.2원 하락",
+        "tag": "17일 서울 시장",
+        "body": "17일 코스피는 전 거래일보다 2.26% 오른 5,153.66, 코스닥은 1.49% 오른 743.46으로 거래를 마쳤다. 코스피에서 기관이 8,367억 원어치를 순매수했다. 오후 3시 30분 서울 외환시장에서 원·달러 환율은 전날 같은 시각보다 5.2원 내린 1,344.8원이었다.",
+        "sources": [
+          [
+            "뉴스핌 종가·환율",
+            "https://www.newspim.com/news/view/20261217001130"
+          ],
+          [
+            "메가경제 기관 수급",
+            "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065563720485688"
+          ]
+        ]
+      },
+      {
+        "id": "quantum",
+        "section": "dom",
+        "title": "국산 양자컴퓨터 완제품 개발에 민관 990억 원 투입 계획",
+        "tag": "산업 · 연구개발",
+        "body": "과기정통부가 내년부터 2029년까지 3년간 국비 866억 원과 민간 124억 원을 투입해 기업 주도의 양자컴퓨터 개발을 지원한다. 국내 소재·부품·장비 기업이 한 곳 이상 참여해야 한다. 부품을 따로 개발하는 단계에서 더 나아가 전체 장치를 조립하고 구동하는 제조 역량을 갖추는 게 목표다.",
+        "sources": [
+          [
+            "과기정통부 추진 계획",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978216"
+          ],
+          [
+            "매일일보 민관 분담 내역",
+            "https://www.m-i.kr/news/articleView.html?idxno=2032590"
+          ]
+        ]
+      },
+      {
+        "id": "rates",
+        "section": "world",
+        "title": "유럽중앙은행은 금리 인상, 영국은 한 표 차로 동결",
+        "tag": "유럽 · 통화정책",
+        "body": "유럽중앙은행은 17일 정책금리 세 가지를 0.25%포인트씩 올리기로 했다. 23일부터 은행이 중앙은행에 돈을 맡길 때 적용받는 금리는 연 2.75%다. 에너지 가격 충격이 예상보다 길어져 물가 상승 압력이 커졌다고 설명했다. 영국은 기준금리를 연 4%로 유지했다. 위원 아홉 명 중 다섯 명은 동결, 네 명은 0.25%포인트 인상에 표를 던졌다.",
+        "sources": [
+          [
+            "유럽중앙은행 결정문",
+            "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+          ],
+          [
+            "영란은행 의사록",
+            "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+          ],
+          [
+            "연합뉴스 유럽 금리 종합",
+            "https://www.yna.co.kr/view/AKR20261217189253082"
+          ]
+        ]
+      },
+      {
+        "id": "tanker-oil",
+        "section": "world",
+        "title": "중동 유조선 피격 늘며 브렌트유 배럴당 90달러 근접",
+        "tag": "에너지 · 17일 선물 종가",
+        "body": "로이터는 17일 해상 보안 소식통을 인용해 직전 24시간 동안 중동에서 유조선 최소 8척이 공격받았다고 보도했다. 원유 수송 차질에 대한 우려가 커지면서 2월 인도분 브렌트유는 전 거래일보다 4.04% 오른 배럴당 89.66달러, 1월 인도분 미국 서부텍사스산 원유는 4.05% 오른 81.51달러에 마감했다. 원유 수입국에서는 기름값과 운송비가 함께 오를 수 있다.",
+        "sources": [
+          [
+            "연합뉴스 유가 마감",
+            "https://www.yna.co.kr/view/AKR20261218009000072"
+          ],
+          [
+            "연합뉴스 중동 피격 보도",
+            "https://www.yna.co.kr/view/AKR20261218007300079"
+          ]
+        ]
+      },
+      {
+        "id": "tiktok",
+        "section": "world",
+        "title": "EU, 틱톡에 19억 1천만 유로 과징금…자동 재생과 무한 스크롤 지적",
+        "tag": "유럽연합 · 디지털서비스법",
+        "body": "유럽연합 집행위원회는 무한 스크롤과 자동 재생이 시청을 멈추기 어렵게 만든다고 지적했다. 틱톡이 특히 미성년자와 취약한 성인에게 미칠 위험을 충분히 평가하고 줄이지 않았다는 판단이다. 틱톡은 2027년 5월 말까지 개선 계획을 제출해야 한다. 회사는 집행위가 자사 제안을 제대로 반영하지 않았다며 불복하겠다고 밝혔다.",
+        "sources": [
+          [
+            "유럽연합 집행위원회 결정",
+            "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+          ],
+          [
+            "BBC 틱톡 반론",
+            "https://www.bbc.co.uk/news/articles/cqe8770kw60go"
+          ],
+          [
+            "연합뉴스 과징금 보도",
+            "https://www.yna.co.kr/view/AKR20261217188100082"
+          ]
+        ]
+      },
+      {
+        "id": "files",
+        "section": "world",
+        "title": "미 의회, 대통령 거부권 뒤집고 엡스틴 자료 추가 공개법 확정",
+        "tag": "미국 · 의회",
+        "body": "트럼프 대통령은 피해자의 사생활 침해를 우려해 엡스틴 사건 자료의 추가 공개를 요구하는 법안에 거부권을 행사했다. 17일 미국 하원은 찬성 415표 대 반대 5표, 상원은 98표 대 1표로 법안을 다시 통과시켰다. 트럼프 대통령 2기 들어 거부권이 의회에서 무력화된 첫 사례다. 피해자와 의원, 주 정부는 법무부가 자료를 위법하게 비공개 처리하거나 일부를 가렸다고 판단하면 공개를 요구하는 소송을 낼 수 있다.",
+        "sources": [
+          [
+            "BBC 법안 내용",
+            "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo"
+          ],
+          [
+            "연합뉴스 표결 결과",
+            "https://www.yna.co.kr/view/AKR20261218003851071"
+          ]
+        ]
+      },
+      {
+        "id": "philippines",
+        "section": "world",
+        "title": "필리핀 상원, 사라 두테르테 부통령 파면",
+        "tag": "필리핀 · 탄핵 심판",
+        "body": "필리핀 상원은 17일 탄핵 심판에서 사라 두테르테 부통령이 출처를 설명하지 못한 재산을 축적했다는 혐의를 인정했다. 출석 의원 20명 중 15명이 유죄에 표를 던졌다. 혐의를 부인해 온 두테르테는 파면과 함께 평생 공직을 맡을 수 없게 돼 2028년 대선 출마 계획에도 제동이 걸렸다.",
+        "sources": [
+          [
+            "AP 마닐라 보도",
+            "https://apnews.com/article/philippines-vice-president-sara-duterte-impeachment-3e24aae8219f869dcdb1104a45ee12f8"
+          ],
+          [
+            "BBC 표결·후속 절차",
+            "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o"
+          ]
+        ]
+      },
+      {
+        "id": "climate",
+        "section": "world",
+        "title": "기후 손실과 피해 기금, 5개국에 처음으로 8,360만 달러 지원 승인",
+        "tag": "기후 · 재해 복구",
+        "body": "기금 이사회가 17일 아르메니아·코트디부아르·자메이카·소말리아·바누아투의 지원 요청을 승인했다. 2022년 유엔기후변화협약 당사국총회에서 기금 설립에 합의한 지 4년 만이다. 자메이카의 허리케인 피해 복구처럼 이미 발생한 손실을 메우고 주민의 생계를 회복하는 데 쓸 자금이다.",
+        "sources": [
+          [
+            "기금 이사회 발표문",
+            "https://www.frld.org/sites/default/files/FRLD_Press_Release_First_Funding_Requests_17Dec2026.pdf"
+          ],
+          [
+            "BBC 국가별 복구 사업",
+            "https://www.bbc.co.uk/news/articles/c699eeg377vgo"
+          ]
+        ]
+      },
+      {
+        "id": "chip-rally",
+        "section": "world",
+        "title": "뉴욕증시, 엔비디아·AMD 강세에 나스닥 4.14% 상승",
+        "tag": "미국 · 17일 정규장",
+        "body": "17일 뉴욕에서 엔비디아와 AMD가 각각 11% 넘게 오르면서 나스닥 종합지수는 전 거래일보다 971.68포인트 오른 24,420.18로 마감했다. S&P 500은 3.19%, 다우는 2.21% 상승했다. 필라델피아 반도체지수는 하루에 8% 넘게 올라 반도체주의 반등 폭이 시장 전체보다 컸다.",
+        "sources": [
+          [
+            "AP 지수별 종가",
+            "https://apnews.com/article/wall-street-stocks-dow-nasdaq-b2472dc7c7411c261a8b7c7834f58d33"
+          ],
+          [
+            "연합뉴스 뉴욕 마감",
+            "https://www.yna.co.kr/view/AKR20261218011951072"
+          ]
+        ]
+      },
+      {
+        "id": "rfc",
+        "section": "talk",
+        "title": "앱 개발자가 플래시와 함께 명세서에서 찾아낸 허점 열 곳",
+        "tag": "해외 · Mistral 5 사용기",
+        "body": "언어 학습 앱을 만드는 한 개발자는 며칠 동안 다듬은 기능 명세서를 Mistral 5 플래시에 건네 검토를 맡겼다. 다른 모델은 문서에 쉽게 동의하거나 잘못된 가정에서 문제를 찾곤 했는데, 이번에는 본인이 실제로 놓쳤다고 판단한 지점 열 곳을 짚었다고 했다. 작성자도 문서 하나를 놓고 비교한 경험이라고 덧붙였다.",
+        "sources": [
+          [
+            "Hacker News 작성자 후기",
+            "https://news.ycombinator.com/item?id=50942137"
+          ],
+          [
+            "전체 토론",
+            "https://news.ycombinator.com/item?id=50940325"
+          ],
+          [
+            "플래시 모델 카드",
+            "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+          ]
+        ],
+        "related": "mistral-five",
+        "notes": [
+          [
+            "Editor's Note",
+            "빠진 조건을 몇 개 찾았는지 세려면 맞는 내용을 틀렸다고 지적한 횟수도 함께 기록해야 한다. 지적마다 근거 문장을 붙이게 하면 검토할 분량도 드러난다."
+          ]
+        ],
+        "bodyLabel": "명세서를 검토한 개발자의 후기"
+      },
+      {
+        "id": "asr-test",
+        "section": "talk",
+        "title": "같은 녹음도 언어를 자동으로 고르게 하니 받아쓰기 오류가 늘었다",
+        "tag": "해외 · TinyASR 비교 실험",
+        "body": "레딧에 결과를 공유한 팀이 10개 언어의 녹음 37개를 시험했다. 그중 발음이 또렷한 10개 파일에서 TinyASR의 평균 단어 오류율은 언어를 지정했을 때 9.2%, 자동 선택했을 때 24.6%였다. 우크라이나어 녹음 도중 러시아어가 섞인 사례도 보고했다. 한 댓글 작성자는 독일어로 직접 시험한 뒤 작은 모델 크기에 비해 성능이 만족스러웠다고 했다.",
+        "sources": [
+          [
+            "Reddit 실험 글·댓글",
+            "https://www.reddit.com/r/speechtech/comments/1ylqac1/tinyasr_30_mb_cpuonly_vs_whisper_on_37_recordings/"
+          ],
+          [
+            "MicToo 측정 방법과 결과",
+            "https://mictoo.com/blog/tinyasr-vs-whisper"
+          ],
+          [
+            "TinyASR 평가표",
+            "https://dkaraush.github.io/tinyasr/benchmark.html"
+          ]
+        ],
+        "related": "tinyasr",
+        "notes": [
+          [
+            "Editor's Note",
+            "이 표본에는 한국어가 없다. 한국어 FLEURS는 글자 단위로, 이 실험은 단어 단위로 오류를 셌다. 한국어 강의라면 언어 설정만 바꿔 같은 녹음을 두 번 돌려 보는 편이 정확하다."
+          ]
+        ],
+        "bodyLabel": "외부 비교 실험과 독일어 사용자 의견"
+      },
+      {
+        "id": "terminal",
+        "section": "talk",
+        "title": "코딩 도중 토큰이 떨어져서 터미널 도구를 직접 만들었다",
+        "tag": "국내 · 클리앙 제작기",
+        "body": "주로 쓰는 모델의 사용량을 소진한 뒤 웹과 터미널 사이에서 코드를 옮기는 일이 번거로웠다는 개발자가 volvoxcode를 공개했다. 모델을 바꾸면서도 바뀐 코드와 주변 함수를 함께 전달할 수 있게 만들었다. 댓글을 남긴 독자는 써 보겠다고 했고 제작자는 사용 후 의견을 부탁했다.",
+        "sources": [
+          [
+            "클리앙 제작자 글과 댓글",
+            "https://www.clien.net/service/board/cm_app/19309660"
+          ],
+          [
+            "volvoxcode 기능 설명",
+            "https://github.com/ivere27/volvoxcode"
+          ]
+        ],
+        "related": "volvox",
+        "notes": [
+          [
+            "Editor's Note",
+            "제작 동기와 구현 내용은 확인된다. 다른 사용자가 실제로 얼마나 절약했는지는 아직 알 수 없다. 같은 수정에서 전달한 글자 수와 추가 질문 횟수를 함께 재 보자."
+          ]
+        ],
+        "bodyLabel": "제작자의 경험과 독자의 기대"
+      },
+      {
+        "id": "rumor",
+        "section": "talk",
+        "title": "AI에 축구 이적설을 물어보니, 출처가 보이는 답에 눈이 갔다",
+        "tag": "국내 · 클리앙 비교 후기",
+        "body": "한 축구 팬이 AI 에이전트 네 종류에 울산 HD 이적설을 조사해 달라고 요청했다. 작성자는 톡톡박사의 자동 조사에 이미 상황이 달라진 이야기가 섞였다고 지적했다. 이음큐브는 내용이 적어도 항목별 근거를 붙여 신뢰하기 쉬웠다고 평가했다. 댓글에서도 감독 후보 명단의 최신성에 의문이 나왔다.",
+        "sources": [
+          [
+            "클리앙 네 서비스 비교와 댓글",
+            "https://www.clien.net/service/board/park/19309708"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "이적설 자체의 진위를 매긴 시험으로 보기는 어렵다. 날짜가 중요한 검색이라면 가장 최근 기사와 이전 보도를 구분하고, 공식 발표가 나온 뒤에도 과거 전망을 되풀이하는지 확인해 볼 만하다."
+          ]
+        ],
+        "bodyLabel": "같은 주제로 서비스 네 가지를 비교한 후기"
+      },
+      {
+        "id": "access",
+        "section": "talk",
+        "title": "OpenCode가 가벼워진 뒤에도 키보드만으로 메뉴를 찾을 수 있을까",
+        "tag": "해외 · 사용자 우려",
+        "body": "OpenCode의 메뉴 위치가 달라진 걸 알아챈 사용자가 새 화면에서 운영체제의 접근성 기능을 얼마나 충실히 지원할지 걱정했다. 다른 참여자는 보조 기술을 직접 쓸 때인지 화면 자동화를 할 때인지 구체적인 상황을 물었다. 이 대화만으로 특정 기능에서 오류가 재현됐다고 볼 수는 없다.",
+        "sources": [
+          [
+            "Hacker News 댓글과 답글",
+            "https://news.ycombinator.com/item?id=50941982"
+          ],
+          [
+            "OpenCode 전환 내역",
+            "https://opencode.ai/changelog/v2.6.0"
+          ]
+        ],
+        "related": "opencode",
+        "notes": [
+          [
+            "Editor's Note",
+            "앱을 처음 켜고 키보드만으로 프로젝트를 연 뒤 파일을 찾고 원래 입력창으로 돌아와 보자. 단계별로 초점이 보이는지, 화면 낭독기가 메뉴 이름을 읽는지 확인하면 실행 속도와 별개로 사용성을 비교할 수 있다."
+          ]
+        ],
+        "bodyLabel": "직접 써 본 뒤 제기한 우려"
+      },
+      {
+        "id": "open-science",
+        "section": "talk",
+        "title": "공개한 가설을 누가 검증하고, 연구 성과는 누구에게 돌아갈까",
+        "tag": "해외 · 연구자 반응",
+        "body": "과학 연구시설에서 일한다고 밝힌 참여자는 앤트로픽이 제시한 가설을 다른 연구자도 검증하고 그 결과를 계속 공유하기를 기대했다. 답글에서는 외부 연구진이 검증을 맡아도 성과는 AI 회사에 집중될 수 있다는 우려가 나왔다.",
+        "sources": [
+          [
+            "Hacker News 원댓글과 토론",
+            "https://news.ycombinator.com/item?id=50940003"
+          ],
+          [
+            "앤트로픽 지원 공고",
+            "https://www.anthropic.com/conjectures"
+          ]
+        ],
+        "related": "science-fund",
+        "notes": [
+          [
+            "Editor's Note",
+            "지원 규모만큼 중요한 후속 정보는 결과의 공개 범위다. 예상이 빗나간 사례까지 남겨야 다른 팀도 같은 가설에 연구비를 쓸지 판단할 수 있다."
+          ]
+        ],
+        "bodyLabel": "연구 공개에 대한 기대와 우려"
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "edition": "아침판",
     "time": "08:00",
