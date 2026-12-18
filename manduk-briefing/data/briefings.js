@@ -1,6 +1,1142 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-19",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "구글 제미나이 헬륨, 외부 평가서\n전작과 같은 점수에 과제당 비용 37% 절감",
+    "intro": "구글이 18일 제미나이 헬륨을 전 세계에 순차 배포하기 시작했다. 독립 평가기관 아티피셜 애널리시스의 지능 지수 5.1에서 헬륨은 기본 추론 설정으로 전작 하이드로젠의 최고 설정과 같은 50점을 받았다. 이때 과제당 비용은 3.61달러에서 2.28달러로 약 37% 줄었다. 개발자는 구글 AI 스튜디오와 API에서 시험할 수 있다. 제미나이 무료 이용자에게는 질문에 따라 헬륨이 자동으로 배정된다.",
+    "introSources": [
+      [
+        "구글 공식 발표",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      ],
+      [
+        "Artificial Analysis 비교 평가",
+        "https://artificialanalysis.ai/articles/gemini-helium"
+      ],
+      [
+        "딥마인드 모델 카드",
+        "https://deepmind.google/models/model-cards/gemini-helium/"
+      ],
+      [
+        "Google AI Studio에서 체험",
+        "https://aistudio.google.com/prompts/new_chat?model=gemini-helium"
+      ]
+    ],
+    "followups": [
+      "helium",
+      "glimmer",
+      "gpt-live",
+      "ai-law"
+    ],
+    "rail": [
+      {
+        "title": "공개 모델로 해볼 일",
+        "entries": [
+          "hydra",
+          "relic",
+          "loyal"
+        ]
+      },
+      {
+        "title": "개발자가 직접 써보니",
+        "entries": [
+          "retry",
+          "redstone",
+          "guitar"
+        ]
+      },
+      {
+        "title": "한국 경제와 생활",
+        "entries": [
+          "summit",
+          "housing",
+          "fires"
+        ]
+      },
+      {
+        "title": "세계 주요 뉴스",
+        "entries": [
+          "boj",
+          "enlargement",
+          "unifil"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "헬륨의 추론을 줄여도 음성 탐지 결과표의 오류를 잡을까",
+      "body": "음성 딥페이크 탐지 실험을 가정해 결과표 한 장에 가상 사례 10개를 적는다. 각 행에는 실제 음성 수, 그중 합성으로 잘못 분류한 수, 합성 음성 수와 오탐률을 넣는다. 실제 음성 80개 중 4개를 잘못 판정했다면 오탐률은 5%다. 세 행에만 합성 음성까지 포함한 전체 개수로 나눈 잘못된 값을 적어 둔다. AI 스튜디오에서 헬륨의 추론 설정을 최소와 중간으로 바꿔 가며 같은 표를 새 대화에 넣고 잘못된 행과 계산 근거를 요청해 보자. 세 오류를 모두 찾았는지, 맞는 행까지 오류로 표시했는지 확인한 뒤 재시도를 포함한 시간과 토큰 수를 비교한다.",
+      "sequence": "가상 사례 10개 준비 → 최소·중간 설정에서 각각 검산 → 정답과 총사용량 대조",
+      "sources": [
+        [
+          "음성 딥페이크 탐지 연구 소개",
+          "https://fromm-finnn.github.io/kdcpf/"
+        ],
+        [
+          "헬륨 추론 설정",
+          "https://aistudio.google.com/docs/whats-new-gemini-helium"
+        ],
+        [
+          "Google AI Studio",
+          "https://aistudio.google.com/prompts/new_chat?model=gemini-helium"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "12월 19일 07:32 KST에 GitHub 저장소에서 누적 스타를, GitHub Trending 일간 목록에서 당일 증가량을 확인했다. 목록 밖의 Rattle은 누적치만 실었다. 활용 예시는 공개 연구와 연결해 제안한 실험이다.",
+      "talk": "국내 GeekNews와 해외 Hacker News에서 최근 올라온 댓글과 해당 글을 함께 읽었다. 각 사례는 작성자 개인이나 평가팀의 경험과 의견이다. 시험 결과와 가정, 기대를 구분해 실었다."
+    },
+    "footer": "한국시간 2026년 12월 19일 07:34 기준 · 직전 24시간의 국내외 공식 발표와 보도를 중심으로 네이버 뉴스, RSS, 모델 카드, GitHub와 커뮤니티 원문을 대조했다. 최근 공개된 도구와 이전 발표의 후속 소식도 포함했다. 해외 발표와 시장 종가는 현지 날짜다.",
+    "entries": [
+      {
+        "id": "helium",
+        "section": "tech",
+        "title": "헬륨과 하이드로젠의 토큰 단가는 같은데, 왜 작업 비용은 달라졌을까",
+        "tag": "Google · API 정식판",
+        "body": "헬륨은 간단한 문서 분류부터 여러 파일을 고치는 코딩까지 작업에 맞춰 추론 강도를 다섯 단계로 조절한다. 외부 평가에서 헬륨은 기본값인 ‘높음’으로 하이드로젠의 ‘최고’ 설정과 같은 점수를 받았다. 추론에 쓰는 토큰도 출력 요금에 포함되므로 필요한 답을 더 적은 토큰으로 얻으면 비용이 내려간다. 구글의 사내 코딩 실험에서는 중간 설정으로 하이드로젠 대비 추정 비용이 20~30% 줄었다. 어떤 작업을 어떤 설정으로 비교하느냐에 따라 차이가 난다.",
+        "sources": [
+          [
+            "구글 발표",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+          ],
+          [
+            "독립 평가·비용 비교",
+            "https://artificialanalysis.ai/articles/gemini-helium"
+          ],
+          [
+            "지식 평가의 환각률 정의",
+            "https://artificialanalysis.ai/evaluations/omniscience"
+          ],
+          [
+            "모델 사양·한도",
+            "https://aistudio.google.com/docs/models/gemini-helium"
+          ],
+          [
+            "두 모델 API 요금",
+            "https://ai.google.dev/gemini-api/docs/pricing"
+          ],
+          [
+            "GitHub Copilot 적용 대상",
+            "https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+          ]
+        ],
+        "notes": [
+          [
+            "비용과 공개 범위",
+            "표준 API에는 무료 구간이 있다. 헬륨과 하이드로젠의 유료 표준 요금은 100만 토큰당 입력 1.50달러, 추론을 포함한 출력 7.50달러다. 헬륨의 일괄 처리 요금은 각각 0.75달러와 3.75달러다. 헬륨은 글·이미지·음성·영상·문서를 받아 글로 답하며 입력과 출력을 합쳐 최대 104만 8,576토큰을 쓴다. 가중치는 공개되지 않았다."
+          ],
+          [
+            "정확도와 한계",
+            "두 모델을 모두 최고 설정으로 비교하면 지능 지수 5.1에서 헬륨이 55점, 하이드로젠이 50점이다. 별도의 지식 평가에서 정답률도 헬륨 56%, 하이드로젠 50%였다. 다만 정답을 내지 못한 사례에서 오답이 차지한 비율은 헬륨 18%, 하이드로젠 8%였다. 평가팀은 부분 답변과 응답 보류를 오답과 구분했다."
+          ],
+          [
+            "GitHub Copilot",
+            "사용량에 따라 과금하는 Pro·Pro+·Max·Business·Enterprise 이용자는 순차적으로 VS Code와 CLI 등에서 헬륨을 선택할 수 있다. 기존 프리미엄 요청 방식으로 결제하는 연간 구독은 대상에서 빠진다."
+          ]
+        ]
+      },
+      {
+        "id": "glimmer",
+        "section": "tech",
+        "title": "메타, 맥과 개인용 GPU에서 돌리는 뮤즈 글리머 1.5 공개",
+        "tag": "Meta · Apache 2.0",
+        "body": "메타가 18일 글과 이미지, 영상을 읽는 300억 매개변수 모델의 가중치를 공개했다. 4비트 압축본 두 종류는 메모리 24GB·32GB급 기기를 겨냥했다. 아티피셜 애널리시스가 집계한 터미널 코딩 평가(Terminal-Bench 4.1) 성공률은 이전 글리머의 0.5%에서 34.8%로 올랐다. 반면 별도 지식 평가의 정답률은 28%에서 21%로 낮아졌다. 공개한 가중치를 직접 구동하면 외부 API 호출료 없이 쓸 수 있다.",
+        "sources": [
+          [
+            "메타 발표",
+            "https://research.meta.ai/blog/muse-glimmer-1-5"
+          ],
+          [
+            "모델 카드",
+            "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+          ],
+          [
+            "기기별 모델 선택",
+            "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/GETTING_STARTED.md"
+          ],
+          [
+            "공식 실행 도구",
+            "https://github.com/meta-models/muse-inference"
+          ],
+          [
+            "독립 평가",
+            "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+          ]
+        ],
+        "notes": [
+          [
+            "실행 환경",
+            "메타의 전용 도구는 Python 3.11 이상과 애플 실리콘 맥의 macOS 26.2 이상 또는 지원되는 엔비디아·AMD GPU를 갖춘 리눅스가 필요하다. 다른 실행 도구는 아직 정식 지원을 준비 중인 경우가 있어 버전별로 확인해야 한다."
+          ]
+        ]
+      },
+      {
+        "id": "gpt-live",
+        "section": "tech",
+        "title": "GPT-Live-1.2, 휴대폰 화면이 바뀌면 설명 도중에도 다음 단계를 안내한다",
+        "tag": "OpenAI · 실시간 영상",
+        "body": "휴대폰 화면을 공유한 채 앱 설정을 배우다 다른 메뉴를 열면, 챗GPT가 화면 변화를 보면서 안내를 이어 갈 수 있다. iOS와 안드로이드의 Plus·Pro·Business·Enterprise 이용자에게 영상과 화면 공유를 제공한다. Free와 Go의 기본 음성 모델은 별도 버전인 Quip이다. 개발자는 WebRTC로 영상과 소리를 보내고 사용자가 말을 멈춘 뒤 AI가 얼마나 빨리 응답할지도 조정할 수 있다. 영상은 입력만 지원한다. 작은 글씨를 잘못 읽거나 사용자가 건너뛴 단계까지 마쳤다고 판단할 수 있다.",
+        "sources": [
+          [
+            "오픈AI 배포 범위·한계",
+            "https://openai.com/index/introducing-gpt-live-1-2/"
+          ],
+          [
+            "API 기능·요금",
+            "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+          ],
+          [
+            "모델 안전성 평가",
+            "https://deploymentsafety.openai.com/gpt-live-1-2"
+          ]
+        ],
+        "notes": [
+          [
+            "10분 통화 비용",
+            "API에서 10분 내내 활성 상태라면 음성만 쓸 때 0.50달러, 영상을 계속 공유하면 0.70달러다. 대기 상태는 분당 0.02달러다. 뒤에서 호출한 모델과 도구 사용료는 별도로 붙는다."
+          ]
+        ]
+      },
+      {
+        "id": "inkling",
+        "section": "tech",
+        "title": "인클링, 대화를 이어 가면서 검색과 화면 작업을 따로 처리한다",
+        "tag": "Thinking Machines Lab · 미국 체험판",
+        "body": "싱킹머신스랩이 17일 공개한 Inkling Interaction은 대화를 이어 가는 동안 별도로 자료를 검색하거나 도구를 실행해 결과를 대화에 합친다. 교육 업체 브릴리언트의 시연에서는 학생이 풀이를 말하는 동안 수식을 쓰다가 실수가 나온 대목에서 힌트를 줬다. 웹 체험판은 초당 한 장씩 영상을 읽어 빠른 움직임은 놓칠 수 있다.",
+        "sources": [
+          [
+            "개발사 발표·이용 조건",
+            "https://thinkingmachines.ai/news/inkling-interaction/"
+          ],
+          [
+            "체험판 약관",
+            "https://thinkingmachines.ai/legal/inkling-interaction-preview-addendum/"
+          ],
+          [
+            "미국 웹 체험판",
+            "https://playground.thinkingmachines.ai/"
+          ],
+          [
+            "API 대기 등록",
+            "https://playground.thinkingmachines.ai/api-access"
+          ]
+        ],
+        "notes": [
+          [
+            "미국 한정 체험",
+            "미국 내 18세 이상 이용자가 결제 수단을 인증하면 하루 최대 15회, 회당 6분까지 무료다. 외부 도구를 연결하는 MCP 기능은 API용이다. API는 일부 협력사에 제공하며 일반 개발자는 대기 명단에 등록할 수 있다."
+          ]
+        ]
+      },
+      {
+        "id": "hydra",
+        "section": "tech",
+        "title": "퍼플렉시티, 여러 AI가 조사한 자료를 한 게시판에서 공유하는 도구 공개",
+        "tag": "Hydra 1 Flash · MIT",
+        "body": "퍼플렉시티가 웹 조사에 맞춰 추가 학습한 3,210억 매개변수 모델과 실행 도구를 공개했다. 여러 에이전트가 검색한 자료와 파일을 공유하며 서로의 결과를 확인할 수 있다. 모델 가중치는 MIT 라이선스다. 맥이나 리눅스에서 Rust 1.95 이상으로 명령줄 도구를 설치해 API로 시험할 수 있다. 검색과 모델 호출에는 요금이 들 수 있다. 자체 서버에서는 vLLM이나 SGLang으로 가중치를 구동하는 방법을 안내한다.",
+        "sources": [
+          [
+            "모델 카드와 평가",
+            "https://huggingface.co/perplexity-ai/hydra-1-flash"
+          ],
+          [
+            "실행 도구와 요구 사항",
+            "https://github.com/perplexityai/hydra"
+          ]
+        ]
+      },
+      {
+        "id": "relic",
+        "section": "tech",
+        "title": "1999년까지의 글로 배운 AI에 2000년대 예측을 맡겨 본다",
+        "tag": "Relic-Y2K · Apache 2.0",
+        "body": "제너럴 리즈닝은 2000년 이전에 작성된 자료로 사전 학습한 영어 대화 모델을 공개했다. 미래 예측을 평가할 때 결과를 이미 접했을 가능성을 낮추려는 시도다. ChatY2K 웹에서 1999년 말 시점으로 향후 10년의 인터넷 보급을 전망하게 한 뒤 실제 기록과 대조할 수 있다. 200억 매개변수 가중치는 공개돼 있으며 Transformers로 실행할 수 있다. 개발사 API는 100만 토큰당 입력 0.10달러, 출력 0.30달러다. 개발팀은 날짜가 잘못 붙은 문서 등으로 2000년 이후 지식이 섞였을 가능성을 남겨 뒀다.",
+        "sources": [
+          [
+            "연구팀 설명",
+            "https://gr.inc/releases/relic"
+          ],
+          [
+            "모델 카드·한계",
+            "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+          ],
+          [
+            "ChatY2K 체험",
+            "https://chaty2k.com"
+          ]
+        ]
+      },
+      {
+        "id": "loyal",
+        "section": "tech",
+        "title": "270억 매개변수급 모델을 6.16GB 파일에 담은 Loyal 6GB",
+        "tag": "로컬 실행 · Apache 2.0",
+        "body": "Loyal AI는 Qwen3.8-27B에서 대부분의 가중치를 −1, 0, 1 세 값으로 저장했다. 내려받는 GGUF 파일 크기는 약 6.16GB다. 긴 대화를 처리하는 데 필요한 메모리는 이보다 더 든다. 가중치를 읽을 때 변환을 거쳐야 해서 개발팀이 지정한 llama.cpp 버전과 수정 사항을 적용해야 한다. 모델 카드의 빌드 예시는 엔비디아 CUDA를 사용한다.",
+        "sources": [
+          [
+            "Loyal AI 모델 카드·실행 조건",
+            "https://huggingface.co/LoyalAI/loyal-6gb"
+          ]
+        ]
+      },
+      {
+        "id": "nano-gguf",
+        "section": "tech",
+        "title": "미스트랄 5 나노, 개인 서버용 압축 파일은 얼마나 클까",
+        "tag": "후속 · Unsloth",
+        "body": "전날 소개한 나노 프리뷰를 언슬로스가 GGUF 형식으로 변환해 올렸다. 4비트 계열인 UD-Q4_K_XL의 두 파일은 표시 용량을 합치면 약 53.4GB다. 이미지 처리용 파일은 별도이며 긴 입력을 처리하려면 추가 메모리도 필요하다. 변환본에도 미스트랄의 자체 공개 가중치 라이선스가 적용된다.",
+        "sources": [
+          [
+            "변환본·라이선스",
+            "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+          ],
+          [
+            "4비트 파일 두 개",
+            "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/tree/main/UD-Q4_K_XL"
+          ],
+          [
+            "이미지 처리 파일",
+            "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/tree/main"
+          ]
+        ]
+      },
+      {
+        "id": "blink",
+        "section": "tech",
+        "title": "화면 공유 중 인증번호를 기기 안에서 찾아내는 Blink",
+        "tag": "OBS · 승인제 모델",
+        "body": "Blink-4.3M은 영상 속 글자의 위치와 주변 화면을 보고 주소나 로그인 코드처럼 가릴 부분을 찾는다. 제작자가 제시한 가중치 크기는 17.5MB다. 독점 라이선스가 적용되며 허깅페이스에서 승인을 받아야 ONNX 파일을 내려받을 수 있다. OBS 연동 프로그램은 별도다. 놓치는 글자가 있을 수 있어 가상 정보가 들어간 녹화본으로 빠른 화면 전환부터 시험하는 편이 좋다.",
+        "sources": [
+          [
+            "Blink 모델 카드·접근 조건",
+            "https://huggingface.co/Igorblinkk/Blink-4.3M"
+          ]
+        ]
+      },
+      {
+        "id": "chronos",
+        "section": "tech",
+        "title": "다음 주 서버 이전 일정을 수요 예측에 반영하려면",
+        "tag": "다시 보기 · Chronos-3",
+        "body": "아마존이 4일 발표한 시계열 모델이 18일 국내 개발자 커뮤니티에 소개됐다. 과거 사용량과 함께 트래픽이 언제 돌아올지 글로 알려 주면 예측을 조정한다. Apache 2.0으로 공개한 다섯 모델 가운데 Tiny는 49.5MB로 CPU에서 돌릴 수 있다. 글을 조건으로 추가할 때는 별도 텍스트 인코더 1.2GB가 필요하다. 공식 예제는 문장 변환에 아마존 베드록의 클로드도 호출하므로 계정과 이용료를 확인해야 한다.",
+        "sources": [
+          [
+            "아마존 연구팀",
+            "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+          ],
+          [
+            "모델별 용량과 예제",
+            "https://huggingface.co/amazon/chronos-3-base"
+          ],
+          [
+            "GeekNews 소개",
+            "https://news.hada.io/topic?id=39197"
+          ]
+        ]
+      },
+      {
+        "id": "workflow",
+        "section": "tech",
+        "title": "GitHub Actions, 같은 조직 안에서 앱 비밀키 저장 없이 다른 저장소에 접근",
+        "tag": "개발 도구 · 공개 프리뷰",
+        "body": "GitHub 앱 관리자가 저장소와 워크플로 파일, 브랜치, 실행 이벤트를 지정해 두면 조건을 만족한 작업이 실행 중에 짧게 쓸 인증 정보를 받는다. 다른 저장소의 테스트 결과를 읽기 위해 앱 비밀키를 장기간 보관하고 주기적으로 교체하던 부담이 줄어든다. 접근 범위는 기존 앱 설치 권한 안으로 한정된다. 이번 프리뷰는 소유 조직에만 설치할 수 있는 비공개 앱과 같은 조직의 워크플로에 한정된다. 앱 하나에 정책을 최대 10개까지 등록할 수 있다.",
+        "sources": [
+          [
+            "GitHub 변경 공지",
+            "https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+          ]
+        ]
+      },
+      {
+        "id": "anarlog",
+        "section": "git",
+        "title": "fastrepl/anarlog",
+        "tag": "회의 기록 · MIT",
+        "body": "데스크톱 2.0.20에서는 녹음 전인 노트를 연 채 다른 앱이 마이크를 쓰면, 설정에 따라 5초 뒤 녹음이 시작된다. 자동 시작과 자동 요약을 각각 끌 수 있다. 음성 프라이버시 실험이라면 이 설정부터 확인하자. 지원되는 윈도우 PC에서 베타판을 열어 가상 회의 녹음을 내장 Whisper로 일괄 변환하고, 로컬 요약 모델을 선택한 뒤 네트워크를 끊어도 녹취와 요약이 모두 끝나는지 살펴볼 수 있다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/fastrepl/anarlog"
+          ],
+          [
+            "2.0.20 변경 사항",
+            "https://anarlog.so/changelog/desktop/2.0.20/"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 10524,
+        "growth": 16
+      },
+      {
+        "id": "cinetic",
+        "section": "git",
+        "title": "Leonxlnx/cinetic",
+        "tag": "연구 영상 제작 · MIT",
+        "body": "Cinetic 3의 Studio는 장면 구성부터 음악에 맞춘 편집, 내보낸 영상 점검까지 돕는다. 로컬 도구에는 Python 3.10 이상과 FFmpeg 등이 필요하다. SODA의 마이크 네 개를 지나는 파면을 그려 보고, 소리가 도착하는 순서와 영상에서 불이 켜지는 순서가 같은지 느린 재생으로 확인해 보자. 음원은 곡마다 별도 이용 조건이 있다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/Leonxlnx/cinetic"
+          ],
+          [
+            "3.0.0 예제와 변경점",
+            "https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 3928,
+        "growth": 768
+      },
+      {
+        "id": "unity",
+        "section": "git",
+        "title": "unitycatalog/unitycatalog",
+        "tag": "데이터 관리 · Apache 2.0",
+        "body": "음성 파일과 분석 표, 모델을 한곳에서 관리할 수 있는 카탈로그다. 19일 새벽 개발팀은 Iceberg 표를 생성하는 도중 임시 접근 권한이 만료돼도 저장을 확정하기 전에 갱신할 수 있도록 수정했다. 음성 딥페이크 탐지 실험에서는 같은 파일로 만든 서로 다른 버전의 특징값 표를 등록하고, 결과표에서 사용한 버전을 거슬러 찾을 수 있는지 점검해 보자.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/unitycatalog/unitycatalog"
+          ],
+          [
+            "Iceberg 변경 내역",
+            "https://github.com/unitycatalog/unitycatalog/pull/2611"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 3971,
+        "growth": 112
+      },
+      {
+        "id": "physicsnemo",
+        "section": "git",
+        "title": "NVIDIA/physicsnemo",
+        "tag": "물리 시뮬레이션 · Apache 2.0",
+        "body": "물리 현상을 학습하는 모델을 만들고 시험하는 프레임워크다. 개발팀은 공간을 작은 격자로 나누는 메시 기능을 별도 저장소로 옮기기 위해 기존 모듈의 변경을 동결했다. 공간 음향에 응용하려면 먼저 반사가 없는 가상 공간에서 네 마이크의 소리 도착 시각을 예측하고, 거리와 음속으로 계산한 값과 비교해 보자.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/NVIDIA/physicsnemo"
+          ],
+          [
+            "메시 모듈 분리 작업",
+            "https://github.com/NVIDIA/physicsnemo/pull/2468"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 3795,
+        "growth": 37
+      },
+      {
+        "id": "rattle",
+        "section": "git",
+        "title": "anthropics/rattle",
+        "tag": "앤트로픽 · 연구용 언어",
+        "body": "Rattle은 함수가 지켜야 할 조건을 적고, 컴파일러의 중간 표현에서 x86-64 리눅스 실행 파일까지 그 조건이 유지되는지 증명한다. 예를 들어 음성 데이터에서 구간을 잘라 내는 함수가 빈 입력에서도 범위를 벗어나지 않는지 따져 볼 수 있다. 소스 코드를 중간 표현으로 바꾸는 단계는 검증 범위 밖이다. 별도 표시가 없는 코드는 Apache 2.0이다. 유지보수와 보안 감사가 없는 연구용 공개본이므로 공식 예제로 범위를 한정하는 편이 좋다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/anthropics/rattle"
+          ],
+          [
+            "함수 조건 작성 안내",
+            "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 6883
+      },
+      {
+        "id": "ai-law",
+        "section": "kr-ai",
+        "title": "채용·대출 심사에 고영향 AI 쓰면 당사자에게 알리는 방안 추진",
+        "tag": "AI기본법 · 공청회",
+        "body": "과학기술정보통신부가 18일 공청회에서 생명과 안전, 기본권에 큰 영향을 미치는 AI를 업무에 쓰는 기관을 ‘운용자’로 구분하는 개선안을 제시했다. 채용 기업과 은행, 병원 등이 고영향 AI로 지원자를 평가하거나 환자를 진단한다면 사용 사실을 알리고 사람이 감독하도록 하는 내용이다. 개발사와 서비스를 제공하는 기업의 책임도 역할에 따라 나눈다. 실제 적용 대상과 시기는 향후 법 개정 과정에서 정해진다.",
+        "sources": [
+          [
+            "과기정통부 공청회",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794479"
+          ],
+          [
+            "이데일리 개선안 해설",
+            "https://www.edaily.co.kr/News/Read?newsId=04122966645679832"
+          ]
+        ]
+      },
+      {
+        "id": "patents",
+        "section": "kr-ai",
+        "title": "키프리스, 일상어로 특허를 찾고 학생·전공자별로 설명을 듣는다",
+        "tag": "지식재산처 · 서비스 개시",
+        "body": "18일 키프리스에 ‘이지 특허정보 에이전트’가 들어왔다. 예를 들어 마이크 여러 개로 소리가 난 곳을 찾는 기술을 말로 풀어 입력하면 관련 특허를 찾아준다. 각 발명이 해결하려는 문제와 효과를 요약하고 문헌에 대한 추가 질문에도 답한다. 기술을 비교할 때는 요약에서 눈여겨본 특징이 실제 특허 청구항에도 있는지 원문을 확인하자.",
+        "sources": [
+          [
+            "공동 발표",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978341"
+          ],
+          [
+            "이데일리",
+            "https://www.edaily.co.kr/News/Read?newsId=04106566645679832"
+          ],
+          [
+            "키프리스 검색",
+            "https://www.kipris.or.kr/"
+          ]
+        ]
+      },
+      {
+        "id": "usage",
+        "section": "kr-ai",
+        "title": "‘모두의 AI’ 첫 사흘 하루 평균 203만 명 접속, 직접 질문한 사람은 63만 명",
+        "tag": "이용 통계 · 후속",
+        "body": "과기정통부가 15~17일 집계한 하루 평균 접속자는 203만 3천 명, 질문을 입력한 이용자는 63만 1천 명이었다. 접속자 수의 약 31%다. 이 기간 하루 평균 증명서 발급은 1만 5,032건, KTX 예매는 2,659건이었다. 발급과 예매는 처리 건수여서 실제 이용자 수와는 차이가 날 수 있다.",
+        "sources": [
+          [
+            "과기정통부 집계",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794540"
+          ],
+          [
+            "대한경제",
+            "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612181643067480002"
+          ]
+        ]
+      },
+      {
+        "id": "agent-test",
+        "section": "kr-ai",
+        "title": "AI가 돌아오는 항공편까지 취소한다면…모의 예약으로 오류 찾는다",
+        "tag": "한국정보통신기술협회 · 2027년 계획",
+        "body": "정부가 18일 공개한 계획에 따르면 한국정보통신기술협회는 내년 상반기 기업 상담을 시작하고 하반기부터 모의 시험 환경과 지원센터를 운영한다. 예약이나 결제, 메일 발송 중에 일부러 오류를 일으켜 AI가 멈추고 확인하는지, 다른 AI에 권한을 제대로 넘기는지 점검한다. 협회는 네 차례 모집해 40건 이상을 상담할 계획이다.",
+        "sources": [
+          [
+            "과기정통부 행사 자료",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794444"
+          ],
+          [
+            "뉴시스 현장 보도",
+            "https://www.newsis.com/view/NISX20261218_0003915617"
+          ]
+        ]
+      },
+      {
+        "id": "security",
+        "section": "kr-ai",
+        "title": "정부, 내년 주요 시설과 공공 시스템에 AI 상시 보안 점검 시범 도입",
+        "tag": "개인정보보호위원회 · 과기정통부",
+        "body": "정부는 18일 주요 정보통신 기반시설과 정보보호 관리체계 인증 기업, 정부 시스템에서 AI로 보안 위험을 찾고 수정 여부까지 확인하는 사업을 내년에 시작하겠다고 밝혔다. 공공기관과 민간기업은 내년 1분기까지 방치한 계정과 사용하지 않는 서비스, 보유 기한이 지난 개인정보를 집중 점검한다. 유출 피해자를 위한 상담과 신고, 구제 창구도 통합할 계획이다.",
+        "sources": [
+          [
+            "정부 종합대책",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978322"
+          ],
+          [
+            "KBS 보도",
+            "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8742818"
+          ]
+        ]
+      },
+      {
+        "id": "chips",
+        "section": "global-ai",
+        "title": "미국, 메가스피드 인도네시아 법인 등 47곳 수출통제 명단에 추가",
+        "tag": "미 상무부 · 18일 발효",
+        "body": "미국 상무부는 첨단 연산 장비가 허가받지 않은 곳으로 흘러갈 위험 등을 이유로 수출통제 대상에 기업과 기관 47곳을 추가했다. 지난달 메가스피드 본사 등을 지정한 데 이어 이번에는 인도네시아 법인까지 포함했다. 한국 컴퓨터 조립업체 한 곳도 명단에 올랐다. 해당 업체에 미국의 수출관리규정이 적용되는 제품을 공급할 때는 허가 여부를 확인해야 한다. 한국 업체의 구체적인 관여 경위는 확인되지 않았다.",
+        "sources": [
+          [
+            "미 상무부 최종 규칙",
+            "https://public-inspection.federalregister.gov/2026-26009.pdf#page=1"
+          ],
+          [
+            "연합뉴스 명단 확인",
+            "https://www.yna.co.kr/view/AKR20261219004951071"
+          ]
+        ]
+      },
+      {
+        "id": "ms",
+        "section": "global-ai",
+        "title": "마이크로소프트, 핵심 제품의 양자내성암호 전환 목표를 2027년 말로 앞당겨",
+        "tag": "AI와 보안 · 전환 계획",
+        "body": "마이크로소프트가 핵심 제품과 서비스의 암호 교체 목표를 2029년에서 2027년 말로 앞당겼다. AI가 기존 암호 체계의 약점을 찾아낼 가능성에 대비해 양자컴퓨터 공격에도 견디도록 설계한 암호를 도입한다. 내년 초에는 기업이 오래된 암호 기술을 쓰는 시스템을 한눈에 파악할 수 있는 기능도 선보일 계획이다. 세부 일정은 1월 말에 공개한다.",
+        "sources": [
+          [
+            "마이크로소프트 발표",
+            "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+          ],
+          [
+            "디지털데일리",
+            "https://www.ddaily.co.kr/page/view/2026121907121370989"
+          ]
+        ]
+      },
+      {
+        "id": "marine",
+        "section": "global-ai",
+        "title": "노르웨이 앞바다에 풍력으로 돌리고 바닷물로 식히는 데이터센터 띄운다",
+        "tag": "AI 인프라 · 실증 예정",
+        "body": "아이키도 테크놀로지스(Aikido Technologies)는 부유식 데이터센터 시제품을 이달 중 미국에서 노르웨이로 보낼 예정이다. 내년 초부터 약 2년간 해상에서 시험한다. 바람으로 전력을 공급하고 바닷물로 서버를 식히는 구조다. 육지에 부지와 전력을 한꺼번에 확보하기 어려운 상황에서, 거친 해상 환경에서도 전력 공급과 유지보수가 가능한지 확인할 기회다.",
+        "sources": [
+          [
+            "AP 현장 취재",
+            "https://apnews.com/article/890be6683b01f580bd3e483c4ff93b82"
+          ],
+          [
+            "아이키도 설비 구조",
+            "https://www.aikidotechnologies.com/technology"
+          ]
+        ]
+      },
+      {
+        "id": "un-ai",
+        "section": "global-ai",
+        "title": "한국이 주재한 유엔 AI 협의에 900명 이상 참여",
+        "tag": "국제 협력 · 뉴욕",
+        "body": "차지훈 주유엔 대사가 17일 두 차례 진행한 화상 협의에 기업과 대학, 시민사회 등이 참여했다. 참가자들은 국가 간 AI 활용 격차를 줄이는 방법과 안전 규범을 논의했다. 이번 협의는 한국과 세인트키츠네비스가 공동의장을 맡은 유엔 AI 거버넌스 글로벌 대화의 의제를 정하는 과정이다. 본회의는 내년 5월 3~4일 뉴욕에서 열린다.",
+        "sources": [
+          [
+            "유엔 공식 일정",
+            "https://www.un.org/global-dialogue-ai-governance/en/consultations-2027"
+          ],
+          [
+            "이데일리 뉴욕 보도",
+            "https://www.edaily.co.kr/News/Read?newsId=01508806645680160"
+          ]
+        ]
+      },
+      {
+        "id": "anthropic",
+        "section": "global-ai",
+        "title": "앤트로픽 시가총액 2조 달러 돌파, 21일 나스닥100 편입",
+        "tag": "미국 증시 · AI 기업",
+        "body": "클로드 개발사 앤트로픽 주가가 18일 뉴욕 시장에서 전 거래일보다 12.78% 올라 155.07달러로 마감했다. 종가 기준 시가총액이 처음으로 2조 달러를 넘었다. 나스닥은 21일 개장 전부터 앤트로픽을 나스닥100에 넣는다. 이 지수를 그대로 따라가는 펀드의 보유 종목에도 앤트로픽이 들어가게 된다.",
+        "sources": [
+          [
+            "나스닥 편입 공지",
+            "https://ir.nasdaq.com/news-releases/news-release-details/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219008951072"
+          ],
+          [
+            "뉴스1 종가",
+            "https://www.news1.kr/world/usa-canada/6392243"
+          ]
+        ]
+      },
+      {
+        "id": "summit",
+        "section": "dom",
+        "title": "한미 정상회담서 트럼프, 무역적자와 주한미군 연계…이 대통령은 국방비 증액 강조",
+        "tag": "마러라고 · 회담 공개 발언",
+        "body": "미국 플로리다에서 18일 열린 한미 정상회담에서 도널드 트럼프 미국 대통령은 한국과의 무역적자와 군사비 부담을 거론하며 해법을 찾지 못하면 주한미군을 철수할 수 있다고 말했다. 이재명 대통령은 한국이 스스로 방어할 역량을 키우고 있다며 장기적으로 국방비를 국내총생산의 3.5%까지 늘린다는 기존 목표를 재확인했다. 회담 초반 공개 질의응답에서 두 정상은 주한미군 철수 결정이나 일정을 발표하지 않았다.",
+        "sources": [
+          [
+            "연합뉴스 현장 보도",
+            "https://www.yna.co.kr/view/AKR20261219014400071"
+          ],
+          [
+            "이 대통령 답변",
+            "https://www.yna.co.kr/view/AKR20261219012251001"
+          ],
+          [
+            "AP 취재",
+            "https://apnews.com/article/55b3f6798eb92913e829684806f891f6"
+          ],
+          [
+            "뉴스핌 회담 질의응답",
+            "https://www.newspim.com/news/view/20261219000048"
+          ]
+        ]
+      },
+      {
+        "id": "texas-power",
+        "section": "dom",
+        "title": "정부, 미국 텍사스 발전소에 76억 달러 추가 송금 결정",
+        "tag": "대미 투자 · 22일 납입 기한",
+        "body": "한미전략투자 운영위원회가 18일 대미 투자 1호 사업의 두 번째 투자금 집행을 의결했다. 한미전략투자공사가 22일까지 송금하면 9월에 낸 24억 달러를 합쳐 납입액이 100억 달러가 된다. 텍사스 AI 데이터센터에 전력을 공급할 6.5GW 규모의 가스복합화력발전소를 네 단계에 걸쳐 짓는 사업이다. 계획한 총사업비는 223억 달러다.",
+        "sources": [
+          [
+            "재정경제부 발표",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978328"
+          ],
+          [
+            "국제뉴스",
+            "https://www.gukjenews.com/news/articleView.html?idxno=3786871"
+          ]
+        ]
+      },
+      {
+        "id": "housing",
+        "section": "dom",
+        "title": "서울 전역과 경기 12곳, 내년 6월 말까지 토지거래허가구역 유지",
+        "tag": "국토교통부 · 주택",
+        "body": "국토교통부가 이달 말 끝날 예정이던 지정을 내년 1월 1일부터 6월 30일까지 이어 간다고 발표했다. 해당 지역에서 허가 대상 아파트를 사려면 계속 관할 시군구의 허가를 받아야 하고, 매입 후 2년간 직접 거주해야 한다. 전세 계약이 남은 집을 살 계획이라면 기존 세입자의 퇴거 시점과 입주 가능일을 함께 확인할 필요가 있다.",
+        "sources": [
+          [
+            "국토교통부 발표",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978329"
+          ],
+          [
+            "동아일보",
+            "https://www.donga.com/news/Economy/article/all/20261218/135228737/2"
+          ]
+        ]
+      },
+      {
+        "id": "fires",
+        "section": "dom",
+        "title": "영남 산불 피해 의료비, 비급여 진료와 간병비까지 확대",
+        "tag": "행정안전부 · 내년 1월 28일 신청 마감",
+        "body": "지난해 3월 경북·경남·울산 산불 때 대피하거나 복구에 참여하다 다치거나 병을 얻은 피해자는 비급여 진료비와 보조기기 구입비도 지원받을 수 있다. 간병비는 의학적으로 필요성을 인정받아야 한다. 2025년 3월 21일부터 2027년 1월 28일까지 발생한 비용이 기본 대상이다. 내년 1월 28일까지 주소지 시군구나 읍면동에 산불과의 관련성을 보여 주는 의사 소견서와 영수증 등 서류를 내면 심사를 거친다. 장기 치료는 추가 심의가 가능하다.",
+        "sources": [
+          [
+            "행안부 지원 기준과 구비서류",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978305"
+          ],
+          [
+            "더팩트",
+            "https://news.tf.co.kr/read/life/2403043.htm"
+          ]
+        ]
+      },
+      {
+        "id": "warehouse",
+        "section": "dom",
+        "title": "평택 창고에 고립된 노동자 두 명 숨져…고용노동부 특별감독 예정",
+        "tag": "사고 후속 · 경기 평택",
+        "body": "17일 평택 위험물 보관 창고에서 철제 선반이 무너져 고립됐던 노동자 두 명이 약 21시간 만인 18일 오전 숨진 채 발견됐다. 선반과 화물이 통로를 막은 데다 인화성 증기가 차 구조에 어려움이 컸다. 경찰은 사고 원인과 안전수칙 준수 여부를 조사하고 고용노동부는 사업장을 특별감독하기로 했다.",
+        "sources": [
+          [
+            "KBS 현장 취재",
+            "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8743111"
+          ],
+          [
+            "연합뉴스TV 후속 보도",
+            "https://www.yonhapnewstv.co.kr/news/MYH20261218201622muu"
+          ]
+        ]
+      },
+      {
+        "id": "tickets",
+        "section": "dom",
+        "title": "올해 11월까지 온라인 암표 단속으로 377명 검거",
+        "tag": "경찰청 · 공연과 스포츠",
+        "body": "경찰은 올해 1~11월 온라인 암표 매매와 관련해 377명을 검거하고 4명을 구속했다. 법원은 향후 범죄수익을 추징할 수 있도록 약 57억 원의 재산을 미리 묶어 뒀다. 8월 28일부터는 자동 예매 프로그램을 쓰지 않아도 원판매자 등의 동의 없이 상습적으로 또는 영업 목적으로 공연·스포츠 입장권에 웃돈을 붙여 되팔거나 이를 알선하면 처벌 대상이 된다.",
+        "sources": [
+          [
+            "경찰청 단속 결과와 적용 기준",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978302"
+          ],
+          [
+            "YTN 보도",
+            "https://www.ytn.co.kr/_ln/0103_202612171813431508"
+          ]
+        ]
+      },
+      {
+        "id": "weekend",
+        "section": "dom",
+        "title": "토요일 밤 제주에 비·눈, 일요일 강원 산지는 많은 곳 20㎝ 이상",
+        "tag": "기상청 · 19일 오전 5시 예보",
+        "body": "19일 오전 5시 서울은 영하 3.5도였다. 전국 낮 기온은 1~10도로 예상된다. 제주에는 밤 9시 이후 비가 내리는 곳이 있겠고 산지에는 눈이 섞일 수 있다. 20일 새벽부터 강원 동해안과 산지, 경북 동해안과 북동 산지에도 비나 눈이 예보됐다. 강원 산지에는 일요일 하루 5~15㎝, 많은 곳은 20㎝ 이상 쌓일 수 있다. 동해안으로 이동한다면 산길과 교량의 살얼음에 유의하자.",
+        "sources": [
+          [
+            "기상청 단기예보",
+            "https://www.weather.go.kr/w/weather/forecast/short-term.do"
+          ],
+          [
+            "MBC 주말 날씨",
+            "https://imnews.imbc.com/replay/2026/nwtoday/article/10001731_37012.html"
+          ],
+          [
+            "연합뉴스 오전 5시 관측",
+            "https://www.yna.co.kr/view/AKR20261219005700034"
+          ]
+        ]
+      },
+      {
+        "id": "fuel",
+        "section": "dom",
+        "title": "전국 휘발유 평균 1,833.5원, 31주 연속 하락",
+        "tag": "오피넷 · 12월 셋째 주",
+        "body": "한국석유공사 오피넷 집계로 13~17일 전국 주유소의 휘발유 평균 판매가격은 리터당 1,833.5원으로 전주보다 18.7원 내렸다. 40리터를 채운다면 평균 748원 덜 드는 셈이다. 경유는 리터당 1,824.2원이었다. 휘발유는 제주가 1,877.4원, 대구가 1,803.8원으로 지역별 차이가 컸다.",
+        "sources": [
+          [
+            "연합뉴스 주간 집계",
+            "https://www.yna.co.kr/view/AKR20261218153700003"
+          ],
+          [
+            "오피넷 평균 판매가격",
+            "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgSelect.do"
+          ],
+          [
+            "뉴시안 지역별 가격",
+            "https://www.newsian.co.kr/news/articleView.html?idxno=103515"
+          ]
+        ]
+      },
+      {
+        "id": "policy-funds",
+        "section": "dom",
+        "title": "내년 정책금융 공급 목표 260조 5천억 원, 올해 목표보다 8조 6천억 원 늘려",
+        "tag": "금융위원회 · 2027년 계획",
+        "body": "금융위원회는 산업은행·기업은행·신용보증기금·기술보증기금이 내년에 공급할 정책금융 가운데 160조 원을 다섯 개 중점 분야에 배정했다. 이들 분야의 증액분 10조 원 중 7조 원은 벤처·중소·중견기업 육성과 경영난 해소에 쓴다. 산업 현장의 수요를 반영해 로봇 등 물리 환경에서 작동하는 AI와 제조업 AI도 계획에 포함했다.",
+        "sources": [
+          [
+            "금융위 공급 계획",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978304"
+          ],
+          [
+            "MBC",
+            "https://imnews.imbc.com/news/2026/econo/article/10001546_36932.html"
+          ],
+          [
+            "경향신문 분야별 배정",
+            "https://www.khan.co.kr/article/202612181356001"
+          ]
+        ]
+      },
+      {
+        "id": "kospi",
+        "section": "dom",
+        "title": "코스피 5,150.48로 약보합…장중 고점과 저점은 122.68포인트 차이",
+        "tag": "한국 증시 · 18일 종가",
+        "body": "코스피는 전 거래일보다 3.18포인트 내린 5,150.48로 마쳤다. 종가 변동률은 −0.06%였지만 장중에는 5,236.44까지 올랐다가 5,113.76까지 밀렸다. 코스닥은 0.47% 오른 746.92에 마감했다.",
+        "sources": [
+          [
+            "파이낸셜뉴스",
+            "https://www.fnnews.com/news/202612182035207389"
+          ],
+          [
+            "CBC뉴스 장중 지수",
+            "https://www.cbci.co.kr/news/articleView.html?idxno=637665"
+          ]
+        ]
+      },
+      {
+        "id": "boj",
+        "section": "world",
+        "title": "일본은행, 기준금리 1.5%로 올려…31년 만에 최고",
+        "tag": "일본 · 통화정책",
+        "body": "일본은행이 18일 찬성 7표, 반대 2표로 단기 정책금리 목표를 1.25%에서 1.5% 수준으로 올렸다. 21일부터 적용한다. 6월과 9월에 이은 올해 세 번째 인상이다. 엔화로 단기 자금을 빌리는 비용이 높아지는 만큼, 변동금리 대출을 쓴 가계와 기업에는 은행이 언제 금리를 조정하는지가 중요해졌다.",
+        "sources": [
+          [
+            "일본은행 결정문",
+            "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1"
+          ],
+          [
+            "AP",
+            "https://apnews.com/article/655a56fd3df89ad97fb37e604f8f859c"
+          ],
+          [
+            "연합뉴스 도쿄 보도",
+            "https://www.yna.co.kr/view/AKR20261218084751073"
+          ]
+        ]
+      },
+      {
+        "id": "enlargement",
+        "section": "world",
+        "title": "우크라이나·몰도바, EU 가입에 필요한 6개 분야 모두 협상 시작",
+        "tag": "유럽연합 · 가입 절차",
+        "body": "유럽연합이 18일 우크라이나와 몰도바 각각에 대해 에너지·환경과 농업·재정 등 마지막 두 분야의 협상을 열었다. 이로써 두 나라는 가입에 필요한 모든 분야를 EU와 논의할 수 있게 됐다. 실제 가입까지는 법과 제도를 유럽 기준에 맞추고 현장에서 이행하는지 분야별로 평가받는 절차가 남았다.",
+        "sources": [
+          [
+            "EU 이사회",
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/"
+          ],
+          [
+            "뉴시스 양국 협상 보도",
+            "https://www.newsis.com/view/NISX20261219_0003915780"
+          ],
+          [
+            "AP",
+            "https://apnews.com/article/1b958276a53b2865b253668e6a3a11d8"
+          ]
+        ]
+      },
+      {
+        "id": "unifil",
+        "section": "world",
+        "title": "유엔 레바논 평화유지군, 철수 중에도 지뢰 제거와 구호 차량 호송 지원",
+        "tag": "유엔 안보리 · 중동",
+        "body": "안전보장이사회가 18일 레바논 남부 평화유지군의 단계적 철수 조건을 정했다. 올해 말 공식 임무가 끝나도 내년 한 해 동안 병력을 줄이면서 레바논군의 지뢰·불발탄 제거와 인도적 지원 차량의 이동을 도울 수 있다. 국경 지역에서 구호품을 전달하고 주민이 돌아갈 통로를 확보하는 작업이 이어진다.",
+        "sources": [
+          [
+            "BBC",
+            "https://www.bbc.co.uk/news/articles/c65y1yde4ke1o"
+          ],
+          [
+            "AP 결의 내용",
+            "https://apnews.com/article/762e1fe6b3b99f9b93eb2a7f7686ba4a"
+          ]
+        ]
+      },
+      {
+        "id": "kerch",
+        "section": "world",
+        "title": "러시아와 크림반도 잇는 케르치대교 피격, 열차 운행 재개",
+        "tag": "우크라이나 전쟁 · 교통",
+        "body": "러시아 당국은 18일 우크라이나의 공격으로 케르치대교 열차 운행을 몇 시간 중단했다가 재개했다고 밝혔다. 러시아가 점령한 크림반도와 러시아 본토를 잇는 이 다리는 지난달 도로 구간도 파손됐다. 러시아 측은 이번에 치명적인 구조 손상은 없었다며 연료와 생필품 수송에 우회로도 동원하겠다고 밝혔다.",
+        "sources": [
+          [
+            "BBC 현지 보도",
+            "https://www.bbc.co.uk/news/articles/cvglrr7804rro"
+          ],
+          [
+            "AP 운행 재개 보도",
+            "https://apnews.com/article/67b475736dba82ecbfade32f78d77e52"
+          ]
+        ]
+      },
+      {
+        "id": "farm",
+        "section": "world",
+        "title": "미 상원, 농가 대출 한도 늘리는 5년짜리 농업법안 통과",
+        "tag": "미국 의회 · 대통령 서명 절차",
+        "body": "미 상원이 18일 농업지원법안을 88대 9로 가결해 대통령에게 보냈다. 법안은 농민의 대출 한도를 높이고 긴급 지원을 받기 쉽게 한다. 옥수수로 만드는 에탄올을 최대 15% 섞은 휘발유를 연중 판매할 수 있도록 허용해 연료용 옥수수의 판로도 넓힌다.",
+        "sources": [
+          [
+            "미 상원 농업위원회",
+            "https://www.agriculture.senate.gov/newsroom/rep/press/release/boozman-klobuchar-applaud-senate-passage-of-the-farm-bill"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219005100071"
+          ]
+        ]
+      },
+      {
+        "id": "chile",
+        "section": "world",
+        "title": "칠레 산불로 138명 숨진 사건, 소방·산림 인력 7명에 최고 징역 38년",
+        "tag": "칠레 · 법원 판결",
+        "body": "칠레 발파라이소 법원은 2024년 2월 비냐델마르 일대에 불을 지른 혐의로 기소된 소방·산림 인력 7명에게 18일 유죄를 선고했다. 폭염과 강풍 속에 불이 번져 2만 명 넘게 집을 잃었다. 수사 당국은 일부가 진화 작업에 투입돼 초과근무 수당을 받으려 했다고 설명했다.",
+        "sources": [
+          [
+            "BBC 재판 보도",
+            "https://www.bbc.co.uk/news/articles/cw7v2vep53yvo"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219009300087"
+          ]
+        ]
+      },
+      {
+        "id": "oil",
+        "section": "world",
+        "title": "브렌트유 배럴당 90달러, 미국 원유는 소폭 하락",
+        "tag": "에너지 · 18일 종가",
+        "body": "중동 유조선 피격 소식에 이틀 연속 급등하던 국제유가가 엇갈렸다. 런던의 2월 인도분 브렌트유는 전 거래일보다 0.40% 올라 배럴당 90.02달러, 뉴욕의 1월 인도분 서부텍사스산원유는 0.32% 내려 81.25달러로 마쳤다. 해상 운송 위험에도 중동산 원유 공급이 계속된다는 분석이 나왔다.",
+        "sources": [
+          [
+            "연합뉴스 선물시장 마감",
+            "https://www.yna.co.kr/view/AKR20261219007200072"
+          ],
+          [
+            "이투데이 선물 종가",
+            "https://www.etoday.co.kr/news/view/2662927"
+          ]
+        ]
+      },
+      {
+        "id": "wall",
+        "section": "world",
+        "title": "뉴욕 3대 지수 사흘 연속 상승, 나스닥 1.92% 올라",
+        "tag": "미국 증시 · 18일 종가",
+        "body": "나스닥은 24,888.18로 마쳤다. S&P 500은 전 거래일보다 1.46%, 다우지수는 1.23% 올랐다. 반도체 업종 안에서는 엔비디아가 2.5% 오른 반면 마이크론은 예상을 웃돈 실적에도 6.2% 하락했다. 마이크론은 데이터센터 규제와 수출 허가 문제 등이 저장장치용 낸드 수요에 부담을 준다고 설명했다.",
+        "sources": [
+          [
+            "연합뉴스 종합",
+            "https://www.yna.co.kr/view/AKR20261219008951072"
+          ],
+          [
+            "AP 반도체주 분석",
+            "https://apnews.com/article/a75a8821396d828af35003cb0aafb3b7"
+          ]
+        ]
+      },
+      {
+        "id": "retry",
+        "section": "talk",
+        "title": "헬륨으로 화면 세 개를 구현하다 14번 다시 시도한 개발자",
+        "tag": "Hacker News · 직접 평가",
+        "body": "이미지를 HTML로 바꾸는 평가를 진행한 개발자는 세 과제를 끝내는 동안 총 14번 다시 시도했다고 썼다. 성공한 실행만 보면 과제당 평균 약 7분, 재시도를 합치면 약 45분이 걸렸다고 한다. 구글 AI 스튜디오 API와 커서의 명령줄 도구·앱을 섞어 사용해 어느 단계가 원인인지는 분명하지 않다.",
+        "sources": [
+          [
+            "평가자 댓글",
+            "https://news.ycombinator.com/item?id=50956069"
+          ],
+          [
+            "Linen 평가 페이지",
+            "https://linen.ai/evals/gemini-helium"
+          ]
+        ],
+        "related": "helium",
+        "notes": [
+          [
+            "Editor's Note",
+            "여러 모델에 같은 화면을 구현해 달라고 한다면 시작 시점과 통과 기준부터 맞춰 보자. 첫 요청부터 브라우저에서 화면을 확인할 때까지 걸린 시간을 재면 실패한 시도까지 비교할 수 있다."
+          ]
+        ]
+      },
+      {
+        "id": "redstone",
+        "section": "talk",
+        "title": "게임 속 행동은 빨랐지만, 필요한 숫자를 보고도 퍼즐을 풀지 못했다",
+        "tag": "KradleBench · 평가팀 기록",
+        "body": "마인크래프트에서 여러 AI가 긴 과제를 수행하는 실험을 한 평가팀은 헬륨의 빠른 반응을 강점으로 꼽았다. 공개 결과에서 행동 한 번에 걸린 시간의 중앙값은 1.3초였다. 반면 고난도 회로 퍼즐에서는 신호 세기가 11이라는 핵심 단서를 읽고도 쓰지 않은 사례가 있었다. 같은 과제에 도전한 30회 모두 실패했다.",
+        "sources": [
+          [
+            "평가팀 댓글",
+            "https://news.ycombinator.com/item?id=50953733"
+          ],
+          [
+            "KradleBench 결과와 영상",
+            "https://www.kradle.ai/bench/gemini-4-helium"
+          ]
+        ],
+        "related": "helium",
+        "notes": [
+          [
+            "Editor's Note",
+            "단서를 발견한 시점과 다음 행동을 나란히 보면 모델이 어디서 막혔는지 보인다. 음성 비서도 정정한 숫자를 알아듣는지와 실제 입력값을 바꾸는지를 따로 채점할 수 있다."
+          ]
+        ]
+      },
+      {
+        "id": "guitar",
+        "section": "talk",
+        "title": "기타를 들려줬는데 연주를 알아듣지 못했다",
+        "tag": "Hacker News · 사용 경험과 기대",
+        "body": "GPT-Live-1.2 공개 토론에서 한 이용자는 기타를 연주해 들려줬지만 소리를 제대로 인식하지 못한 것 같다고 썼다. 카메라로 운지를 비추며 실시간 지도를 받고 싶다는 기대도 덧붙였다. 기기와 마이크 설정, 실제로 쓴 모델 버전은 댓글만으로 확인하기 어렵다.",
+        "sources": [
+          [
+            "기타 연주 댓글",
+            "https://news.ycombinator.com/item?id=50954204"
+          ],
+          [
+            "원글과 토론",
+            "https://news.ycombinator.com/item?id=50953208"
+          ]
+        ],
+        "related": "gpt-live",
+        "notes": [
+          [
+            "Editor's Note",
+            "같은 리듬을 말로 세는 경우와 기타로 연주하는 경우를 따로 녹음해 보자. 각각 박자가 바뀐 지점을 맞히는지 비교하면 음성 대화와 악기 소리 인식의 차이를 살필 수 있다."
+          ]
+        ]
+      },
+      {
+        "id": "reference",
+        "section": "talk",
+        "title": "코딩 AI에 규칙을 얼마나 줘야 할까…화면 하나부터 손으로 만든 사례",
+        "tag": "GeekNews · 국내 개발 경험",
+        "body": "클로드 코드의 작업 규칙을 얼마나 촘촘하게 정할지 묻는 글에 한 개발자가 Vue와 TypeScript를 쓴 경험을 남겼다. 화면 하나를 처음부터 끝까지 직접 만든 뒤 구현 규칙을 세세하게 정하고 기획서와 디자인을 넘기자, 이어지는 작업이 만족스러웠다고 한다.",
+        "sources": [
+          [
+            "Ask GN 원글과 답변",
+            "https://news.hada.io/topic?id=38651"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "헬륨으로 이 방식을 시험한다면 같은 코딩 과제를 두 번 맡겨 보자. 한 번은 규칙만 주고 다음에는 완성한 예시 화면도 함께 준다. 화면이 의도대로 나올 때까지 사람이 몇 차례 고쳤는지 비교하면 예시를 준비할 가치가 있는지 판단할 수 있다."
+          ]
+        ],
+        "related": "helium"
+      },
+      {
+        "id": "chronos-alert",
+        "section": "talk",
+        "title": "멀쩡해 보이는 서버에 AI가 장애 경고를 보낸다면",
+        "tag": "GeekNews · 가정과 우려",
+        "body": "아마존의 시계열 모델 소개 글에는 사람이 보기엔 정상인 서버를 두고 모델이 갑자기 장애를 경고하면 당황스럽겠다는 댓글이 달렸다. 모델의 예측이 운영자에게 어떤 경보로 전달될지 상상한 반응이다.",
+        "sources": [
+          [
+            "GeekNews 원문과 댓글",
+            "https://news.hada.io/topic?id=39197"
+          ],
+          [
+            "Chronos-3 입력과 출력",
+            "https://huggingface.co/amazon/chronos-3-base"
+          ]
+        ],
+        "related": "chronos",
+        "notes": [
+          [
+            "Editor's Note",
+            "일정 설명은 예측에 넣는 입력이다. 경보를 보낼지는 운영자가 정한다. 과거의 실제 부하 기록에 임계값을 적용해 장애를 얼마나 일찍 포착했는지와 헛경보 횟수를 함께 기록해 보자."
+          ]
+        ]
+      },
+      {
+        "id": "proof",
+        "section": "talk",
+        "title": "프로그램의 정확성을 증명하는 도구는 어떻게 믿을까",
+        "tag": "Hacker News · 기술 토론",
+        "body": "한 개발자는 물리 법칙을 바탕으로 정한 조건을 광선 추적 프로그램이 지키는지 검증한 Rattle 예제를 높이 평가했다. 다른 참여자는 증명 도구 자체에 실수가 있으면 그 위에 쌓은 검증 전반에 영향을 줄 수 있다고 우려했다.",
+        "sources": [
+          [
+            "광선 추적 예제에 대한 평가",
+            "https://news.ycombinator.com/item?id=50957335"
+          ],
+          [
+            "증명 도구의 신뢰성 논의",
+            "https://news.ycombinator.com/item?id=50954483"
+          ],
+          [
+            "연구팀이 밝힌 검증 범위",
+            "https://github.com/anthropics/rattle"
+          ]
+        ],
+        "related": "rattle",
+        "notes": [
+          [
+            "Editor's Note",
+            "증명에는 가정이 붙는다. 이 연구에서는 프로세서와 운영체제를 본떠 만든 모형을 사용한다. 모형이 실제 기계와 똑같이 동작하는지는 시험으로 확인한다는 한계가 있다."
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-18",
     "edition": "아침판",
     "time": "08:00",
