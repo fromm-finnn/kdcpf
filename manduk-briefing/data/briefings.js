@@ -1,6 +1,947 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-20",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "여러 에이전트에 일을 나누는 INTELLECT-4,\n가중치와 무료 API 공개",
+    "intro": "프라임 인텔렉트가 18일 언어 모델 INTELLECT-4의 가중치를 MIT 라이선스로 공개했다. 개발자는 프라임 에이전트에 이 모델을 연결해 여러 에이전트가 자료를 나눠 읽게 하고, 파이썬으로 계산한 중간 결과를 다음 단계에서 다시 쓸 수 있다. 19일 오픈라우터에 무료 API도 열려 약 296GB의 가중치를 내려받지 않고 모델을 시험할 수 있다.",
+    "introSources": [
+      [
+        "Prime Intellect 발표",
+        "https://www.primeintellect.ai/blog/intellect-4"
+      ],
+      [
+        "OpenRouter 무료 모델",
+        "https://openrouter.ai/prime-intellect/intellect-4:free"
+      ],
+      [
+        "INTELLECT-4 모델 카드",
+        "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+      ],
+      [
+        "허깅페이스 가중치 파일 목록",
+        "https://huggingface.co/PrimeIntellect/INTELLECT-4/tree/main"
+      ]
+    ],
+    "followups": [
+      "intellect",
+      "opus",
+      "saemangeum",
+      "blacksea"
+    ],
+    "rail": [
+      {
+        "title": "연구실에서 써볼 도구",
+        "entries": [
+          "gnm",
+          "chonk",
+          "knolo"
+        ]
+      },
+      {
+        "title": "개발자들이 따져 본 문제",
+        "entries": [
+          "local-size",
+          "interview",
+          "restore"
+        ]
+      },
+      {
+        "title": "오늘의 생활 정보",
+        "entries": [
+          "snow",
+          "insurance",
+          "electric"
+        ]
+      },
+      {
+        "title": "세계 주요 뉴스",
+        "entries": [
+          "redsea",
+          "japan",
+          "fiji"
+        ]
+      }
+    ],
+    "notes": {
+      "git": "12월 20일 07:34 KST 기준. 누적 스타는 GitHub 저장소 API, 당일 증가량은 GitHub Trending 일간 목록을 기준으로 했다. 목록 밖의 chonk.cpp는 누적치만 표시했다. 활용 예시는 공개 연구에 맞춰 제안한 실험이다.",
+      "talk": "국내 GeekNews의 제작자 글과 해외 레딧·Hacker News의 토론을 읽었다. 직접 측정한 결과와 출시 전후의 기대·우려를 구분했다. 각 글은 참여자 개인의 경험과 의견을 담고 있다."
+    },
+    "experiment": {
+      "title": "학습용과 시험용 녹음에 같은 화자가 섞인 걸 찾아낼까",
+      "body": "가상의 학습용 목록에 A·B·C, 검증용에 C·D, 시험용에 B·E를 넣고 같은 화자라도 녹음마다 서로 다른 번호를 붙인다. 먼저 오픈라우터 무료 모델에 세 목록을 텍스트로 붙여 넣고 두 곳 이상에 등장한 화자와 해당 목록을 짝지어 달라고 한다. 정답은 B가 학습·시험, C가 학습·검증이다. 프라임 에이전트도 쓴다면 별도 실습 환경에서 같은 자료를 파일 세 개로 나눠 주고, 각 파일에서 읽은 화자 수와 교집합을 확인한다. 녹음 번호만 비교하면 두 건을 모두 놓친다.",
+      "sources": [
+        [
+          "OpenRouter 무료 모델",
+          "https://openrouter.ai/prime-intellect/intellect-4:free"
+        ],
+        [
+          "Prime Agent 사용 안내",
+          "https://github.com/PrimeIntellect-ai/prime-agent"
+        ],
+        [
+          "INTELLECT-4 모델 카드",
+          "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+        ]
+      ]
+    },
+    "footer": "한국시간 2026년 12월 20일 07:35 기준 · 직전 24시간의 국내외 발표와 보도를 중심으로 네이버 뉴스, RSS, 공식 문서, 모델 카드, GitHub 및 커뮤니티 원문을 대조했다. 최근 며칠 사이 공개된 연구와 도구도 포함했다. 해외 발표 날짜는 현지 기준이다.",
+    "entries": [
+      {
+        "id": "intellect",
+        "section": "tech",
+        "title": "INTELLECT-4의 무료 API와 프라임 에이전트로 각각 할 수 있는 일",
+        "tag": "공개 가중치 · MIT",
+        "body": "오픈라우터에서 텍스트 전용 모델을 호출하면 입력과 출력을 합쳐 최대 104만 8,576토큰을 쓸 수 있다. 무료 모델의 기본 한도는 분당 20회, 하루 50회다. 유료 모델은 100만 토큰당 일반 입력 0.10달러, 출력 0.40달러다. 모델이 작성한 코드를 실행하고 하위 에이전트를 관리하려면 별도 도구가 필요하다. 프라임 에이전트는 윈도우 x64 설치판을 제공하며 사용자 권한으로 코드를 실행한다.",
+        "sources": [
+          [
+            "Prime Intellect 발표",
+            "https://www.primeintellect.ai/blog/intellect-4"
+          ],
+          [
+            "INTELLECT-4 모델 카드",
+            "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+          ],
+          [
+            "OpenRouter 무료 모델",
+            "https://openrouter.ai/prime-intellect/intellect-4:free"
+          ],
+          [
+            "OpenRouter 요금",
+            "https://openrouter.ai/prime-intellect/intellect-4"
+          ],
+          [
+            "무료 요청 한도",
+            "https://openrouter.ai/collections/free-models"
+          ],
+          [
+            "Prime Agent 사용 안내",
+            "https://github.com/PrimeIntellect-ai/prime-agent"
+          ]
+        ],
+        "notes": [
+          [
+            "개발사 자체 평가",
+            "개발팀이 같은 기반 모델에서 출발한 두 모델을 비교했다. 코드 수정 평가 DeepSWE 1.1에서 INTELLECT-4는 58.0점, 딥시크 V4 플래시 0731은 54.4점이었다. 터미널 작업 평가 Terminal-Bench 2.1에서는 각각 81.0점과 82.7점으로 순서가 바뀌었다. 각 모델에 연결한 실행 도구도 달랐다."
+          ]
+        ]
+      },
+      {
+        "id": "cascade",
+        "section": "tech",
+        "title": "엔비디아, 터미널과 웹 화면 작업을 학습한 코딩 모델 공개",
+        "tag": "Nemotron-Labs Cascade-3 · OpenMDW 1.1",
+        "body": "엔비디아가 18일 공개한 캐스케이드 3는 매개변수 300억 개 중 토큰마다 약 30억 개를 쓴다. 개발팀은 소프트웨어 수정부터 화면 구현과 3D 제작까지 실습 환경과 과제를 합쳐 100만 개 가까이 만들었다. 가중치는 허깅페이스에서 받을 수 있다. 실행 예시는 vLLM 0.25.1 이상과 GPU 한 장을 쓰며, 시험 장비에는 H100과 H200이 포함됐다. 활성화되는 매개변수만 보고 필요한 메모리를 잡으면 전체 가중치를 담을 공간이 부족할 수 있다.",
+        "sources": [
+          [
+            "엔비디아 연구팀",
+            "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+          ],
+          [
+            "모델 카드와 실행 환경",
+            "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+          ]
+        ]
+      },
+      {
+        "id": "etched",
+        "section": "tech",
+        "title": "낯선 AI 칩에 맞춰 28시간 동안 다듬은 코드, 성능 상한의 97%에 도달",
+        "tag": "오픈AI·에치드 공동 실험",
+        "body": "오픈AI는 모델이 훈련 때 보지 못한 에치드 칩의 설명서를 읽고 Kimi K3의 일부 연산을 처리하는 코드를 작성했다고 밝혔다. 97%의 기준은 그 연산에서 칩의 계산 능력과 메모리 대역폭으로 추정한 최고 속도다. 별도 실험에서는 이미 최적화한 Kimi K3의 입력 처리 코드를 30시간 동안 개선해 칩당 처리량을 14.2% 높였다.",
+        "sources": [
+          [
+            "오픈AI 측정 방법과 결과",
+            "https://openai.com/index/faster-inference-with-etched/"
+          ]
+        ]
+      },
+      {
+        "id": "pi-one",
+        "section": "tech",
+        "title": "전문가가 7분 걸리는 작업, 로봇 AI π1은 어디까지 해낼까",
+        "tag": "피지컬 인텔리전스 · 연구 시연",
+        "body": "피지컬 인텔리전스는 16일 공개한 π1 연구에서 영상·언어와 로봇 동작을 처음부터 함께 학습시켰다. 연구진은 전문가가 같은 로봇을 원격 조종해 일을 마치는 데 걸린 시간으로 과제 난도를 표시했다. 8개월 전 모델 π0.7은 전문가가 39초 걸리는 과제에서 평균 절반까지 진행할 것으로 추정됐다. π1은 전문가가 7분 가까이 걸리는 과제에서 같은 수준에 도달했다. 공개 페이지에서 실제 작업 영상을 볼 수 있다.",
+        "sources": [
+          [
+            "π1 시연과 평가 방법",
+            "https://www.pi.website/blog/pi1"
+          ]
+        ]
+      },
+      {
+        "id": "mojo",
+        "section": "tech",
+        "title": "Mojo 1.3, 검색 결과가 없을 때를 코드에서 구분한다",
+        "tag": "개발 언어 · 정식판",
+        "body": "문자열을 찾는 함수가 이제 위치를 찾았을 때만 정수를 돌려준다. 기존에 반환값을 곧장 숫자로 쓰던 코드는 검색에 실패한 경우를 따로 처리해야 한다. 새로 도입한 union과 match를 쓰면 음성 처리 결과도 성공하면 자막, 실패하면 사유를 담아 한곳에서 분기할 수 있다. 애플 M6 GPU 지원도 추가됐다.",
+        "sources": [
+          [
+            "Mojo 1.3 변경 내역",
+            "https://mojolang.org/releases/v1.3.0/"
+          ],
+          [
+            "Modular 릴리스",
+            "https://github.com/modular/modular/releases/tag/max/v26.8.0"
+          ]
+        ]
+      },
+      {
+        "id": "copilot",
+        "section": "tech",
+        "title": "코파일럿에서 Kimi K3와 MAI-Code-1.1-Flash 지원 종료",
+        "tag": "GitHub Copilot · 전환 안내",
+        "body": "깃허브가 18일 채팅·자동완성·에이전트 등에서 두 모델 지원을 끝냈다. 권장 대체 모델은 각각 Kimi K3.1 Pro와 MAI Code 2 Flash다. 조직 계정에서 대체 모델이 보이지 않으면 관리자가 코파일럿 정책에서 사용을 허용했는지 확인할 수 있다.",
+        "sources": [
+          [
+            "GitHub 지원 종료 공지",
+            "https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+          ]
+        ]
+      },
+      {
+        "id": "gnm",
+        "section": "git",
+        "title": "google/GNM",
+        "tag": "머리 자세 추정 · Apache 2.0",
+        "body": "구글 GNM은 머리 모양과 표정, 자세를 따로 조절하는 3D 모델이다. 파이썬 3.12 이상이 필요하며 최근 파이토치에서 관절 회전을 확인하는 테스트를 추가했다. 함께 공개한 GMR은 얼굴 한 개를 잘라낸 사진에서 자세를 추정한다. SODA 실험에선 소리가 도착하는 방향을 고정한 채 가상 화자의 고개만 왼쪽·정면·오른쪽으로 돌려 보자. 영상에서 추정한 각도를 실제로 설정한 값과 비교하면, 소리와 영상을 합치기 전에 시각 정보의 오차를 알 수 있다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/google/GNM"
+          ],
+          [
+            "GMR v4 모델 카드",
+            "https://huggingface.co/google/gmr-v4"
+          ],
+          [
+            "회전 테스트 변경 내역",
+            "https://github.com/google/GNM/commit/90ba15b0d4ab97c32414a363463f66e8e9215b18"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 2870,
+        "growth": 329
+      },
+      {
+        "id": "chonk",
+        "section": "git",
+        "title": "V3sr/chonk.cpp",
+        "tag": "로컬 추론 · MIT",
+        "body": "그래픽카드 메모리보다 큰 모델의 일부를 시스템 메모리에 두고 자주 쓰는 부분만 GPU에 남긴다. 미스트랄 5 나노용 개발팀 예시에서 주 모델 파일은 49.72GiB다. RTX 3090 24GB 구성에는 시스템 메모리 64GB 이상을 권한다. 19일 공개한 1.2.0은 적재 전에 빈 메모리를 확인한다. 공개 음성 인식 예문을 짧은 문장과 긴 문단으로 나눠 교정할 때 첫 답변 대기 시간과 처리 속도를 따로 재볼 만하다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/V3sr/chonk.cpp"
+          ],
+          [
+            "1.2.0 변경 내역",
+            "https://github.com/V3sr/chonk.cpp/releases/tag/v1.2.0"
+          ],
+          [
+            "가중치와 메모리 조건",
+            "https://github.com/V3sr/chonk.cpp#hardware-requirements"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 225
+      },
+      {
+        "id": "immich",
+        "section": "git",
+        "title": "immich-app/immich",
+        "tag": "사진·영상 관리 · AGPL 3.0",
+        "body": "직접 서버를 운영하는 사진·영상 관리 도구다. 18일 나온 4.0에는 FUTO Backups 공개 베타가 들어갔다. 데이터베이스를 이전하는 절차도 달라졌다. 멀티모달 실험 영상을 보관한다면 우선 합성 영상 다섯 편을 앨범으로 묶어 별도 환경에서 복원해 보자. 파일이 모두 열리는지와 앨범 구성이 유지되는지를 따로 확인하면 된다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/immich-app/immich"
+          ],
+          [
+            "4.0 릴리스 노트",
+            "https://github.com/immich-app/immich/releases/tag/v4.0.0"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 122271,
+        "growth": 197
+      },
+      {
+        "id": "ds4",
+        "section": "git",
+        "title": "antirez/ds4",
+        "tag": "로컬 멀티모달 추론 · MIT",
+        "body": "DwarfStar는 미스트랄 5 나노와 플래시의 텍스트·이미지 입력을 Metal, CUDA, ROCm에서 지원한다. 최근 이미지 변환 결과나 출력 점수가 유효하지 않을 때 생성을 중단하도록 수정했다. 음성 딥페이크 탐지 보고서에 쓰는 스펙트로그램 한 장과 그에 맞춰 만든 빈 이미지를 각각 입력해 보자. 빈 그림에서도 음성의 특징을 지어내는지 살펴볼 수 있다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/antirez/ds4"
+          ],
+          [
+            "이미지 오류 처리 변경",
+            "https://github.com/antirez/ds4/commit/dd23541a2df726dae82fbba1cbb4fb233a6e5f02"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 24841,
+        "growth": 95
+      },
+      {
+        "id": "knolo",
+        "section": "git",
+        "title": "HiveForensics-AI/knolo-core",
+        "tag": "자료 출처 추적 · Apache 2.0",
+        "body": "여러 에이전트가 같은 자료를 읽었는지 대조하는 도구다. 저장소의 6.2.0 설명에는 답을 찾을 때 거친 근거를 추적하는 Cortex가 추가됐다. 화자 언러닝 논문의 수정 전후 평가표를 각각 묶고 두 도구가 같은 판본을 참조했는지 비교해 볼 수 있다. 조회 기록이 일치해도 논문에서 옮긴 숫자가 맞는지는 원표와 대조해야 한다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/HiveForensics-AI/knolo-core"
+          ],
+          [
+            "근거 확인 기능 수정",
+            "https://github.com/HiveForensics-AI/knolo-core/commit/cda32d907bec0c2aeff241d3acb77141915fbc38"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 433,
+        "growth": 12
+      },
+      {
+        "id": "saemangeum",
+        "section": "kr-ai",
+        "title": "현대차그룹, 새만금 AI 데이터센터 투자 규모 5조 8천억 원에서 10조 원으로 확대",
+        "tag": "산업 · 투자협약",
+        "body": "현대차그룹과 새만금개발청 등이 18일 데이터센터와 태양광 발전 사업에 관한 투자협약을 맺었다. 데이터센터 사업비는 현대차그룹이 4조 9천억 원, 외부 투자자가 5조 1천억 원을 맡는 구조다. 인허가와 기반 시설 협의를 거쳐 내년 3월 착공하고 2029년부터 AI 학습에 필요한 GPU를 빌려주는 서비스를 시작할 계획이다.",
+        "sources": [
+          [
+            "새만금개발청 투자협약",
+            "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794489"
+          ],
+          [
+            "연합뉴스 투자 내역",
+            "https://www.yna.co.kr/view/AKR20261218059400003"
+          ]
+        ]
+      },
+      {
+        "id": "traffic",
+        "section": "kr-ai",
+        "title": "올림픽대로와 강변북로 5개 구간서 AI가 역주행·낙하물 감지",
+        "tag": "서울 · 교통 관제",
+        "body": "서울시설공단이 기존 카메라 영상에서 정지 차량과 보행자 진입, 도로 화재 등 아홉 가지 상황을 감지해 관제 담당자에게 알리는 시스템을 도입했다. 영상 인식 기술이 움직임을 포착하면 시각언어모델이 무슨 일이 벌어졌는지 글로 설명한다. 반포대교~한남대교, 한강대교~동작대교 구간 등이 우선 적용 대상이다.",
+        "sources": [
+          [
+            "서울시설공단 설치 구간",
+            "https://www.sisul.or.kr/open_content/publicity/bbs/bbsMsgDetail.do?bcd=pub_news&msg_seq=998"
+          ],
+          [
+            "헤럴드경제",
+            "https://n.news.naver.com/mnews/article/016/0002739327"
+          ]
+        ]
+      },
+      {
+        "id": "lab",
+        "section": "kr-ai",
+        "title": "AI 정부 실험실 개발과제 69개 무단 반출, 이용자 14명 정보도 무단 조회",
+        "tag": "행정안전부 · 조사 결과",
+        "body": "행정안전부는 AI 정부 실험실에서 공무원이 만든 개발과제 69개가 외부로 반출됐으며 이 중 25개는 공개 과제였다고 밝혔다. 과제 안에서 개인정보는 발견되지 않았다. 별도로 이용자 14명의 이름과 소속 등은 무단 조회됐고, 이 정보가 외부로 전송된 흔적은 확인되지 않았다. 행안부는 당사자에게 통지하고 접근 권한을 점검했다.",
+        "sources": [
+          [
+            "행정안전부 설명자료",
+            "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000009&nttId=131899"
+          ],
+          [
+            "디지털데일리",
+            "https://n.news.naver.com/mnews/article/138/0002252706"
+          ]
+        ]
+      },
+      {
+        "id": "kat",
+        "section": "kr-ai",
+        "title": "AI 비서에 국내 070 번호를 연결해 통화와 문자 처리",
+        "tag": "KAT Cloud · 상용 서비스",
+        "body": "한국에이아이통신이 19일 국내 개발자 커뮤니티에 전화 연동 도구를 소개했다. 클로드 코드나 커서에서 외부 도구를 연결하는 규격인 MCP로 발신을 요청하거나 통화 요약과 받아쓰기를 조회할 수 있다. 가입 시 국내 휴대전화 본인 확인이 필요하다. 개인 요금은 부가세 별도 월 5천 원부터로, 발신 70분과 문자 50건 등을 포함한다. AI 통화 시간과 받아쓰기에는 별도 요금이 붙는다.",
+        "sources": [
+          [
+            "공식 요금표",
+            "https://katcloud.kr/pricing"
+          ],
+          [
+            "클로드 코드 연동",
+            "https://katcloud.kr/integrations/claude-code"
+          ],
+          [
+            "운영사 소개 글",
+            "https://news.hada.io/topic?id=39293"
+          ]
+        ]
+      },
+      {
+        "id": "students",
+        "section": "kr-ai",
+        "title": "사진 속 위치 단서와 학습용 문장의 문제점을 찾는 고교생들",
+        "tag": "전국민 AI 페스티벌 · 시연",
+        "body": "19일 공개된 AI 동행 성과공유회 후기에 두 학생 팀의 시연이 소개됐다. 광주 광덕고 팀은 사진을 올릴 때 위치 노출을 막는 웹서비스를, 부산일과학고 팀은 AI 학습 자료에서 주의가 필요한 문장과 이유를 표시하는 도구를 만들었다. 두 팀 모두 지난 11~13일 행사에서 시민들에게 시제품을 선보였다.",
+        "sources": [
+          [
+            "사업 운영사 동아사이언스 현장 취재",
+            "https://n.news.naver.com/mnews/article/584/0000040659"
+          ]
+        ]
+      },
+      {
+        "id": "indie",
+        "section": "kr-ai",
+        "title": "게임 난이도는 AI로 조절하고, 음향은 시안까지만 맡긴 이유",
+        "tag": "비버롹스 2026 · 현장 취재",
+        "body": "연합뉴스가 인디게임 축제에서 만난 개발자 20여 명은 작업에 따라 AI를 다르게 썼다. 반지하게임즈는 플레이 기록을 분석해 난이도를 조절하고 기획자가 직접 개발 도구를 만들 때 AI를 쓴다. 트루게임은 음향 담당자가 없을 때 AI로 시안을 만든 뒤 최종 작업은 외부 창작자에게 맡겼다. 뉴스1이 만난 관람객 사이에서도 재미를 우선하는 의견과 AI로 만든 그림에 거부감을 보인 의견이 나뉘었다.",
+        "sources": [
+          [
+            "연합뉴스 개발자 인터뷰",
+            "https://www.yna.co.kr/view/AKR20261218131500017"
+          ],
+          [
+            "뉴스1 현장 취재",
+            "https://www.news1.kr/it-science/game-review/6391640"
+          ]
+        ]
+      },
+      {
+        "id": "opus",
+        "section": "global-ai",
+        "title": "앤트로픽, 차기 클로드 오퍼스에서 언어 모델 사전학습 연구 제한",
+        "tag": "AI 연구 정책 · 적용 예고",
+        "body": "앤트로픽은 18일자 공지에서 다음 오퍼스부터 연구 대상 모델의 크기와 관계없이 사전학습용 데이터와 모델 구조, 학습 방법 등의 연구 요청을 차단하겠다고 밝혔다. 회사 측은 AI가 더 강한 모델을 만드는 방법을 찾아내는 속도를 늦추려는 조치라고 설명했다. 차단 사실을 표시하고 앱에서는 이전 모델로 자동 전환한다. API에서는 개발자가 전환 기능을 선택해야 한다. 일반 코딩과 추천 시스템 개발 등은 제한 대상에서 뺐다. 회사 내부 연구용 모델에는 같은 제한을 적용하지 않는다.",
+        "sources": [
+          [
+            "앤트로픽 정책 원문",
+            "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220003100091"
+          ]
+        ]
+      },
+      {
+        "id": "oversight",
+        "section": "global-ai",
+        "title": "코덱스가 내 실험에서 무엇을 결정했나…연구자가 중요하게 본 문항의 정답률 51%",
+        "tag": "오픈AI · 내부 연구",
+        "body": "오픈AI 연구자 94명이 최근 코덱스에 맡긴 작업에서 에이전트가 실제로 내린 결정을 맞히는 질문 540개에 답했다. 이 가운데 본인이 가장 중요하다고 평가한 결정의 정답률은 51%였다. 세 가지 답 중 무작위로 고르면 약 33%다. 연구진은 작업 후 기억을 물은 조사여서 실험 당시의 이해도와는 차이가 날 수 있다고 밝혔다. 실험을 맡길 때 비교 대상과 데이터 제외 기준을 별도 기록으로 남길 이유가 있다.",
+        "sources": [
+          [
+            "오픈AI 조사 설계와 한계",
+            "https://openai.com/index/human-oversight-of-ai-research/"
+          ]
+        ]
+      },
+      {
+        "id": "google-safety",
+        "section": "global-ai",
+        "title": "구글 AI 연구자 닐 난다 사임, 독립 평가기관 METR로 옮긴다",
+        "tag": "구글 · AI 안전",
+        "body": "구글에서 AI의 판단 과정을 해석하는 팀을 이끌었던 닐 난다가 18일 가디언 기고에서 사임과 함께 독립 평가기관 METR에 합류한다고 밝혔다. AI가 발전하는 속도를 안전 연구가 따라가기 어렵다는 게 그의 판단이다. 이달 초에는 구글에서 14년간 일한 제프 클링너가 자율무기 관련 회사 방침과 AI 개발 속도에 우려를 표하며 퇴사 이유를 밝혔다.",
+        "sources": [
+          [
+            "닐 난다의 가디언 기고",
+            "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"
+          ],
+          [
+            "AP 보도",
+            "https://apnews.com/article/fd1a6e106b8c44c65e6a79ed0a0fbab1"
+          ],
+          [
+            "제프 클링너의 공개 글",
+            "https://whyileftgoogle.ai/"
+          ]
+        ]
+      },
+      {
+        "id": "faa",
+        "section": "global-ai",
+        "title": "미 항공청, 고고도 관제 자동화 논의 보도에 관제사 대체 계획 부인",
+        "tag": "미국 · 항공교통",
+        "body": "뉴욕타임스는 미국 연방항공청 내부 회의에서 높은 고도를 비행하는 항공기의 관제를 AI에 맡기고 돌발 상황에 사람이 개입하는 방안이 논의됐다고 보도했다. 항공청은 관제사를 AI로 대체할 계획이 없다고 밝혔다. 이미 쓰이는 스마트 시스템은 날씨와 운항 일정을 분석해 항로 변경을 권고하는 역할을 한다. AI가 직접 관제 지시를 내리는 일정은 확정되지 않았다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220001800072"
+          ],
+          [
+            "데일리비스트가 받은 항공청 답변",
+            "https://www.thedailybeast.com/trump-faas-behind-the-scenes-ai-push-sparks-safety-fears"
+          ]
+        ]
+      },
+      {
+        "id": "journal",
+        "section": "global-ai",
+        "title": "도시계획 학술지 JPER, 논문 심사에 저자 발표와 질의 절차 도입",
+        "tag": "학술 출판 · 편집장 인터뷰",
+        "body": "미국 도시계획 학술지 JPER의 저스틴 홀랜더 공동 편집장은 20일 공개된 인터뷰에서 저자가 연구를 설명하는 영상을 내부에 공유한 뒤 질의와 토론을 거치도록 했다고 밝혔다. AI가 수행하거나 작성한 연구를 가려내려는 취지다. 심사 부담이 늘어난다는 지적에 따라 발표 검토를 도울 별도 심사자도 모집하기로 했다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219039900004"
+          ],
+          [
+            "편집장의 정책 설명",
+            "https://justinhollander.substack.com/p/if-a-bot-does-research-should-it"
+          ]
+        ]
+      },
+      {
+        "id": "productivity",
+        "section": "global-ai",
+        "title": "미국에서 AI를 많이 쓰는 업종, 생산성 증가율이 더 빠르게 올랐다",
+        "tag": "앤트로픽 경제지수 · 63개 산업",
+        "body": "앤트로픽이 올 2분기까지 미국 63개 산업의 생산성을 분석했다. 2025년 이후 업무에 AI를 쓰는 비중이 상위 25%인 업종의 연간 노동생산성 증가율은 나머지 업종보다 6%포인트 더 큰 폭으로 상승했다. IT와 금융 등은 챗GPT가 나오기 전에도 생산성이 상대적으로 빨리 늘던 업종이다. 연구진은 관측된 차이를 전부 AI의 효과로 해석하기 어렵다고 설명했다.",
+        "sources": [
+          [
+            "앤트로픽 분석 보고서",
+            "https://www.anthropic.com/research/economic-index-december-2026-report"
+          ],
+          [
+            "아이뉴스24",
+            "https://n.news.naver.com/mnews/article/031/0001085509"
+          ]
+        ]
+      },
+      {
+        "id": "snow",
+        "section": "dom",
+        "title": "강원 남부 산지에 30㎝ 이상 눈 예보, 일부 지역은 월요일 새벽까지",
+        "tag": "기상청 · 20일 05시 발표",
+        "body": "기상청은 20일 아침부터 강원 동해안과 산지에 비나 눈이 내리고, 일부 지역은 21일 새벽 3시까지 이어질 것으로 내다봤다. 이틀간 예상 적설량은 강원 산지 5~20㎝, 남부 산지 많은 곳 30㎝ 이상, 동해안 3~8㎝다. 산간 도로를 이용할 때는 눈이 그친 뒤에도 노면 결빙에 주의해야 한다.",
+        "sources": [
+          [
+            "강원지방기상청 예보",
+            "https://www.weather.go.kr/w/forecast/notice.do?stnId=105"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220004300062"
+          ]
+        ]
+      },
+      {
+        "id": "summit",
+        "section": "dom",
+        "title": "한미, 군함 건조 협력 논의…청와대는 내년 초 안보 대표단 교류 추진",
+        "tag": "한미 정상회담 · 결과 브리핑",
+        "body": "청와대가 19일 공개한 회담 결과에 따르면 양국 정상은 군함 건조를 포함한 조선 분야에서 협력을 서두르기로 했다. 이 대통령은 핵추진잠수함과 원자력 분야의 협의를 서둘러 달라고 요청했다. 청와대는 6월 이후 멈춘 안보 협의를 재개해 내년 초 대표단이 오가는 것을 목표로 제시했다.",
+        "sources": [
+          [
+            "국가안보실장 브리핑",
+            "https://www.korea.kr/briefing/presidentView.do?newsId=148978358"
+          ],
+          [
+            "연합뉴스 후속 취재",
+            "https://www.yna.co.kr/view/AKR20261219044800001"
+          ]
+        ]
+      },
+      {
+        "id": "electric",
+        "section": "dom",
+        "title": "전기요금 연료비 조정 폭, kWh당 ±5원에서 ±10원으로 확대 검토",
+        "tag": "에너지 · 검토 단계",
+        "body": "한전이 계산한 올 4분기 연료비 조정단가는 kWh당 7.3원이었지만 상한을 적용해 실제로는 5원이 붙었다. 연합뉴스는 기후에너지환경부와 한전이 연료 가격 변화를 더 반영할 수 있도록 상한과 하한을 두 배로 넓히는 방안을 논의 중이라고 보도했다. 아직 검토 단계라 이 방안만으로 다음 분기 요금이 얼마나 달라질지는 알 수 없다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219033100003"
+          ],
+          [
+            "한전 4분기 산정 내역",
+            "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2759"
+          ]
+        ]
+      },
+      {
+        "id": "cpi",
+        "section": "dom",
+        "title": "소비자물가에 AI 구독료 포함, 마라탕은 같은 재료와 양으로 비교",
+        "tag": "국가데이터처 · 물가 통계",
+        "body": "국가데이터처가 소비자물가지수 기준을 2025년으로 바꾸며 소프트웨어 구독료와 클라우드 저장공간 이용료 등을 추가했다. 챗GPT와 제미나이 같은 유료 서비스는 일반 소프트웨어와 함께 구독료 항목에 들어간다. 손님이 재료를 골라 담는 마라탕은 매장별로 대표 구성을 정해 같은 중량의 한 그릇 가격을 매달 비교한다.",
+        "sources": [
+          [
+            "국가데이터처 개편 설명",
+            "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794529"
+          ],
+          [
+            "뉴스1 조사 방식 해설",
+            "https://n.news.naver.com/mnews/article/421/0009354595"
+          ]
+        ]
+      },
+      {
+        "id": "benefit",
+        "section": "dom",
+        "title": "10월 실업급여 수급자 세 명 중 한 명은 60세 이상",
+        "tag": "고용행정통계 · 연령별 집계",
+        "body": "10월 실업급여를 받은 58만 4,509명 가운데 60세 이상은 19만 5,277명으로 33.4%였다. 2009년 10월에는 8.3%였다. 고용보험 가입자 중 60세 이상 비중은 올해 10월 19.2%로, 가입자 구성에 비해 수급자에서 고령층이 차지하는 비중이 더 컸다.",
+        "sources": [
+          [
+            "한국고용정보원 월별 지급 통계",
+            "https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=020030020"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219052600002"
+          ]
+        ]
+      },
+      {
+        "id": "incidents",
+        "section": "dom",
+        "title": "12월 첫 보름 대기업 침해사고 신고 68건, 작년 같은 기간은 7건",
+        "tag": "한국인터넷진흥원 · 국회 제출 자료",
+        "body": "한국인터넷진흥원이 국회에 제출한 자료를 보면 1~15일 대기업 침해사고 신고 68건 중 63건이 시스템 해킹, 5건이 악성코드 감염·유포였다. 신고는 지난해 같은 기간의 약 9.7배다. 같은 기업의 중복 신고 가능성을 감안해 기업명 첫 글자가 같은 곳을 한 곳으로 묶어도 최소 31곳이 피해를 봤다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261218135200017"
+          ],
+          [
+            "디지털데일리 주요 사고 정리",
+            "https://n.news.naver.com/mnews/article/138/0002252706"
+          ]
+        ]
+      },
+      {
+        "id": "repair",
+        "section": "dom",
+        "title": "경기도, 아파트 외벽 도장과 옥상 방수 면적을 계산해 준다",
+        "tag": "공동주택 · 내년 시행 계획",
+        "body": "경기도는 내년부터 설계 도면으로 보수공사 면적을 계산해 아파트 관리사무소 등에 제공할 계획이다. 기존 셀프 견적 프로그램은 사용자가 면적을 직접 입력해야 해 자료를 구하기 어려운 단지는 활용에 제약이 있었다. 입주민은 같은 면적을 기준으로 예상 공사비와 시공사 견적을 비교할 수 있게 된다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261218150800061"
+          ],
+          [
+            "경기도 지원 계획",
+            "https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=71939"
+          ]
+        ]
+      },
+      {
+        "id": "insurance",
+        "section": "dom",
+        "title": "내년 실손보험료 평균 8~9% 인상 전망, 아직 요율 검증 중",
+        "tag": "보험 · 업계 전망",
+        "body": "보험사들이 내년 실손의료보험료 희망 인상률을 제출해 보험개발원이 검증하고 있다. 연합뉴스가 20일 업계와 금융당국을 취재한 결과 전 세대 평균 인상률은 8~9%로 예상됐다. 올해 평균 인상률은 7.8%였다. 내년 수치는 검증과 협의를 거쳐 손해보험협회와 생명보험협회가 발표할 예정이며, 가입한 시기와 상품에 따라 개인별 인상 폭은 달라질 수 있다.",
+        "sources": [
+          [
+            "연합뉴스 20일 취재",
+            "https://www.yna.co.kr/view/AKR20261219036100002"
+          ],
+          [
+            "메가경제 보험업계 전망",
+            "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065601854160591"
+          ]
+        ]
+      },
+      {
+        "id": "blacksea",
+        "section": "world",
+        "title": "루마니아 영해에서 상선 3척 드론 피격, 대통령은 러시아 지목",
+        "tag": "흑해 · 해상 운송",
+        "body": "루마니아 영해에서 18일 상선 세 척이 드론 공격을 받았다. 니쿠쇼르 단 대통령은 19일 비행 궤적을 근거로 러시아가 점령한 크림반도에서 드론을 발사했다고 밝혔다. 러시아는 상선을 겨냥했다는 주장을 부인해 왔다. 피해 해역은 우크라이나가 다뉴브강 항구를 거쳐 곡물과 해바라기유를 수출하는 항로에 가깝다.",
+        "sources": [
+          [
+            "AP 대통령 브리핑 보도",
+            "https://apnews.com/article/1f1bd3bebc6cd421f1bbafe7d17d3b2b"
+          ],
+          [
+            "BBC 해상 운송 상황",
+            "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
+          ]
+        ]
+      },
+      {
+        "id": "redsea",
+        "section": "world",
+        "title": "사우디 주도 연합군이 예멘 항구 타격, 후티는 사우디 항구 공격 경고",
+        "tag": "예멘 · 홍해 항로",
+        "body": "사우디아라비아 주도 연합군은 19일 예멘 후티 반군이 통제하는 라스 이사 항구의 물자를 공격했다고 밝혔다. 후티는 보복 대상으로 사우디의 홍해 연안 항구를 지목하고 선사에 배를 빼라고 요구했다. 연합군은 유엔 사찰 절차를 어긴 선박 세 척에도 조치를 취했다고 밝혔으나 어떤 선박에 무슨 조치를 했는지는 공개하지 않았다.",
+        "sources": [
+          [
+            "KBS 연합군 발표 보도",
+            "https://n.news.naver.com/mnews/article/056/0012316750"
+          ],
+          [
+            "뉴스1 후티 성명 보도",
+            "https://n.news.naver.com/mnews/article/421/0009354561"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220002700079"
+          ]
+        ]
+      },
+      {
+        "id": "hormuz",
+        "section": "world",
+        "title": "이란 혁명수비대, 호르무즈 해협에서 하루 동안 유조선 4척 폭발 주장",
+        "tag": "이란 · 당사자 발표",
+        "body": "이란 혁명수비대는 19일 오전 유조선 두 척에 이어 저녁에 두 척이 더 폭발했다고 발표했다. 추가로 발표한 두 척은 해협 동쪽에서 원유를 옮겨 싣고 있었다는 설명이다. 선박별 피해와 폭발 경위는 독립적으로 확인되지 않았다. 해협의 물류 차질은 수개월째 이어지고 있다. 두바이에서는 지난달 성탄절 납기를 맞추려고 덴마크산 전나무 450그루를 화물기로 들여왔다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220001400079"
+          ],
+          [
+            "뉴스1",
+            "https://n.news.naver.com/mnews/article/421/0009354541"
+          ],
+          [
+            "연합뉴스 두바이 물류 보도",
+            "https://www.yna.co.kr/view/AKR20261220006600009"
+          ]
+        ]
+      },
+      {
+        "id": "japan",
+        "section": "world",
+        "title": "일본, 안보 전략 문서 3건 개정…미국은 동맹 강화에 도움 된다며 환영",
+        "tag": "일본 · 안보 정책",
+        "body": "일본 정부는 18일 국가안전보장전략과 국가방위전략, 방위력정비계획을 개정했다. 장기 분쟁에 대비해 방위 장비를 생산하고 공급하는 능력을 키우겠다는 취지다. 핵추진잠수함 도입 여부는 2027회계연도에 결정하기로 했다. 미국 국무부는 19일 일본이 역내 안보에서 더 큰 역할을 맡는 방향을 지지했다.",
+        "sources": [
+          [
+            "일본 방위성 개정 문서",
+            "https://www.mod.go.jp/en/d_policy/basis/index.html"
+          ],
+          [
+            "AP 전략 분석",
+            "https://apnews.com/article/21a2c3c076ff168d44835b94b8f86406"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220001500071"
+          ],
+          [
+            "아주프레스 잠수함 검토 일정",
+            "https://m.ajupress.com/view/20261218163939418"
+          ]
+        ]
+      },
+      {
+        "id": "paris",
+        "section": "world",
+        "title": "프랑스 생활비 부담 항의 시위, 내무부 집계 전국 7만 3천 명",
+        "tag": "프랑스 · 물가",
+        "body": "성탄절 방학이 시작된 19일 파리와 프랑스 각지에서 시민들이 생활비 상승에 항의했다. 프랑스 내무부는 파리 5,500명을 포함해 전국에서 7만 3천 명이 참가한 것으로 집계했다. 지난 10월 시위 때와 같은 충돌을 우려한 당국이 도심 집회를 제한하면서 파리 지하철역 약 20곳이 문을 닫았다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220001751081"
+          ],
+          [
+            "AP 파리 현장",
+            "https://apnews.com/article/c08e016b4dfd0b7dc234bdb1b4d6c3e7"
+          ]
+        ]
+      },
+      {
+        "id": "fiji",
+        "section": "world",
+        "title": "피지, 가뭄으로 국가 재난사태 내년 1월 16일까지 연장",
+        "tag": "남태평양 · 식수난",
+        "body": "피지가 엘니뇨로 인한 가뭄에 대응해 국가 재난사태를 30일 연장했다. 관측 대상 수원의 65% 이상이 위험 수준까지 떨어졌다. 피지 기상당국은 내년 2월까지 강수량이 평년을 밑돌 것으로 전망했다. 정부는 식수 확보에 어려움을 겪는 이웃과 물을 나눠 달라고 요청했다.",
+        "sources": [
+          [
+            "BBC 총리 발표 보도",
+            "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo"
+          ],
+          [
+            "피지빌리지 현지 보도",
+            "https://www.fijivillage.com/new/save-water-share-water-this-christmas-as-government-extends-state-of-disaster-by-30-days-8ec405/"
+          ]
+        ]
+      },
+      {
+        "id": "local-size",
+        "section": "talk",
+        "title": "INTELLECT-4를 집에서 돌리려면 얼마나 큰 저장장치가 필요할까",
+        "tag": "레딧 LocalLLaMA · 실행 전 논의",
+        "body": "한 참여자는 구형 딥시크 모델을 바탕으로 했다는 지적에, 더 큰 후속작을 돌리기 힘든 환경에서는 이 크기도 의미가 있다고 봤다. 다른 참여자는 4비트 모델을 가정해 장비 구성을 이야기하다가 공개된 파일은 8비트라고 짚었다. 해당 장비에서 직접 실행한 결과는 제시하지 않았다.",
+        "sources": [
+          [
+            "기반 모델 크기에 관한 댓글",
+            "https://www.reddit.com/r/LocalLLaMA/comments/1yoi4rg/comment/19ucn6aa07ooy/"
+          ],
+          [
+            "정밀도와 장비에 관한 댓글",
+            "https://www.reddit.com/r/LocalLLaMA/comments/1yoi4rg/comment/19ucknrzv2bb9/"
+          ],
+          [
+            "INTELLECT-4 모델 카드",
+            "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+          ],
+          [
+            "허깅페이스 가중치 파일 목록",
+            "https://huggingface.co/PrimeIntellect/INTELLECT-4/tree/main"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "MXFP8 판의 가중치 파일 44개를 합치면 약 296.3GB다. 한 번에 계산에 참여하는 매개변수가 130억 개여도 전체 2,840억 개를 저장할 공간은 필요하다. 이 파일 크기와 실행에 필요한 GPU 메모리는 서로 다른 값이다."
+          ]
+        ],
+        "related": "intellect"
+      },
+      {
+        "id": "interview",
+        "section": "talk",
+        "title": "AI 면접 요약에 평가의 근거가 된 발언을 붙인 이유",
+        "tag": "GeekNews · 국내 제작기",
+        "body": "국내 개발자가 공개한 AISensus는 답변이 모호하면 추가 질문을 하고, 면접이 끝나면 요약한 내용에 근거가 된 발언을 붙여 준다. 개발자는 합격 여부를 판단하는 기능을 두지 않았고 면접을 AI가 진행한다는 사실도 알린다고 설명했다. 채용 현장에서 이런 방식이 얼마나 유용할지 의견을 구했다.",
+        "sources": [
+          [
+            "개발자 소개 글",
+            "https://news.hada.io/topic?id=39273"
+          ],
+          [
+            "개발 일지",
+            "https://jblove.net/1948"
+          ],
+          [
+            "서비스 소개",
+            "https://aivance.kr/sensus.html"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "점수가 없어도 요약이 강조한 한마디가 인상을 좌우할 수 있다. 가상의 면접 답변에서 주장을 정정하는 대목을 끝에 넣고 요약에도 정정 내용이 남는지 살펴보자."
+          ]
+        ]
+      },
+      {
+        "id": "course",
+        "section": "talk",
+        "title": "동료들에게 언어 모델의 원리를 가르치는 일도 막힐까",
+        "tag": "Hacker News · 적용 전 우려",
+        "body": "한 이용자는 동료들에게 언어 모델이 다음 단어를 고르는 과정을 설명할 교재를 클로드와 함께 만들 계획이었다. 앤트로픽의 새 정책을 읽고 기초 개념 설명까지 제한될지 걱정했다. 다른 참여자는 새 모델을 만드는 스타트업과 선두 업체의 격차가 더 벌어질 가능성을 지적했다.",
+        "sources": [
+          [
+            "교재 제작을 준비하던 이용자",
+            "https://news.ycombinator.com/item?id=50962578"
+          ],
+          [
+            "신생 기업에 미칠 영향",
+            "https://news.ycombinator.com/item?id=50961543"
+          ],
+          [
+            "앤트로픽 정책 원문",
+            "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "차기 모델에서 실제로 교재 작성이 거절됐다는 후기는 아니다. 회사가 열거한 대상은 사전학습 연구이며, 그 주변의 요청까지 잘못 차단될 수 있다는 점은 회사도 인정했다."
+          ]
+        ],
+        "related": "opus"
+      },
+      {
+        "id": "chonk-test",
+        "section": "talk",
+        "title": "그래픽카드 한 장에서 초당 100토큰, 내 PC에서도 나올까",
+        "tag": "Hacker News · 개발자와 사용자 측정",
+        "body": "chonk.cpp 개발팀은 RTX 3090으로 길이가 4,096토큰인 산문을 입력했을 때 초당 108.2토큰을 생성했다고 기록했다. 윈도우 11에서 RTX 3090 Ti와 메모리 96GB를 쓴 이용자는 1.2 버전으로 짧은 시험을 세 차례 돌려 초당 39.9~53.5토큰을 얻었다며 차이가 나는 이유를 물었다.",
+        "sources": [
+          [
+            "사용자가 공개한 측정표",
+            "https://news.ycombinator.com/item?id=50969890"
+          ],
+          [
+            "개발자가 밝힌 입력 구성",
+            "https://news.ycombinator.com/item?id=50957952"
+          ],
+          [
+            "개발팀 측정표",
+            "https://github.com/V3sr/chonk.cpp#single-gpu-benchmarks"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "입력 내용과 실행 환경이 서로 달라 두 수치로 그래픽카드의 우열을 가릴 수 없다. 같은 파일과 문장으로 첫 실행과 반복 실행을 나누고, 입력을 읽는 시간과 답을 쓰는 시간을 구분하면 비교가 쉬워진다."
+          ]
+        ],
+        "related": "chonk"
+      },
+      {
+        "id": "restore",
+        "section": "talk",
+        "title": "사진 서버를 관리하던 사람이 자리를 비우면 누가 복원할까",
+        "tag": "Hacker News · 운영 경험",
+        "body": "Immich 4.0 공개 글에서 한 이용자는 가족 중 자신만 서버를 다룰 줄 알아 사진을 복원할 사람이 없다는 걱정을 꺼냈다. 비슷한 상황이라는 다른 이용자는 보조 저장장치와 외부에 사진을 백업하고, 복원하거나 관리형 서비스로 옮기는 절차를 가족이 볼 수 있게 위키에 적었다고 답했다.",
+        "sources": [
+          [
+            "가족 사진을 맡은 이용자의 질문",
+            "https://news.ycombinator.com/item?id=50959654"
+          ],
+          [
+            "다른 이용자의 복구 기록",
+            "https://news.ycombinator.com/item?id=50966296"
+          ],
+          [
+            "Immich 4.0 토론",
+            "https://news.ycombinator.com/item?id=50957839"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "백업 완료 표시만으로는 가족이 원하는 사진을 찾을 수 있는지 알기 어렵다. 사본을 두고 다른 사람이 안내문만 읽으며 특정 날짜의 앨범 하나를 되살릴 수 있는지 시험해 보자."
+          ]
+        ],
+        "related": "immich"
+      }
+    ]
+  },
+  {
     "date": "2026-12-19",
     "edition": "아침판",
     "time": "08:00",
