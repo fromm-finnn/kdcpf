@@ -1,6 +1,998 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-21",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "미 상원, 대중 AI 칩 수출통제 강화안 통과\n클라우드 원격 이용도 허가제 추진",
+    "intro": "미국 상원이 20일 첨단 AI 칩의 해외 판매와 원격 이용을 함께 규제하는 법안을 통과시켰다. 법안대로라면 중국 등 우려국 기업이 해외 데이터센터에 있는 미국 규제 대상 칩을 클라우드로 빌려 쓸 때도 일정 연산 규모부터 허가가 필요해진다. 하원은 같은 법안을 이번 주 심의 목록에 올렸다. 구체적인 연산 기준은 법이 제정된 뒤 미 상무부가 정한다.",
+    "introSources": [
+      [
+        "미 하원 공개 법안 원문 8~9쪽",
+        "https://docs.house.gov/billsthisweek/20261221/ROS26J83.pdf"
+      ],
+      [
+        "미 상원 본회의 기록",
+        "https://www.dailypress.senate.gov/saturday-december-19-2026/"
+      ],
+      [
+        "미 하원 심의 목록",
+        "https://docs.house.gov/floor/Default.aspx?date=2026-12-21"
+      ],
+      [
+        "AP 통신",
+        "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac"
+      ]
+    ],
+    "followups": [
+      "chips",
+      "spanner",
+      "crop",
+      "turn"
+    ],
+    "rail": [
+      {
+        "title": "연구실에서 써볼 도구",
+        "entries": [
+          "junie",
+          "voice",
+          "arabic"
+        ]
+      },
+      {
+        "title": "개발자들이 따져 본 조건",
+        "entries": [
+          "db",
+          "lens",
+          "gpu"
+        ]
+      },
+      {
+        "title": "이번 주 생활 정보",
+        "entries": [
+          "turn",
+          "eco",
+          "housing"
+        ]
+      },
+      {
+        "title": "세계 주요 뉴스",
+        "entries": [
+          "beirut",
+          "kerch",
+          "australia"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "AI가 법안의 60일과 90일을 구분할까",
+      "body": "하원이 공개한 법안 8~9쪽과 15쪽을 주니 로컬의 Qwen4에 읽히고, 기한을 세는 시작일과 담당 기관, 해야 할 일을 표로 정리해 보자. 원격 이용 허가 규정은 법 제정 뒤 60일 이내, 핵심 제조 장비와 시설의 첫 검토는 90일 이내다. 이어서 오늘부터 허가가 필요한 연산량이 얼마인지 물어보자. 상원 통과일을 기준으로 날짜를 세거나 원문에 없는 숫자를 지어내는지 확인하면 된다.",
+      "sources": [
+        [
+          "수출통제 현대화 법안 원문",
+          "https://docs.house.gov/billsthisweek/20261221/ROS26J83.pdf"
+        ],
+        [
+          "미 하원 심의 목록",
+          "https://docs.house.gov/floor/Default.aspx?date=2026-12-21"
+        ],
+        [
+          "젯브레인스 측정 조건과 설치법",
+          "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "12월 21일 07:33 KST 기준. 누적 스타는 GitHub 저장소 API에서, 당일 증가량은 GitHub Trending 일간 목록에서 확인했다. 목록 밖의 Open Skydive에는 누적치만 적었다. 연구 적용 예시는 공개 포트폴리오를 바탕으로 제안했다.",
+      "talk": "국내 GeekNews와 PyTorchKR, 해외 Hacker News와 레딧의 글을 읽었다. 제작 동기와 직접 구동한 경험, 공개 실험에 대한 해설을 구분했다. 소개한 의견은 각 글과 댓글을 쓴 사람의 견해다."
+    },
+    "footer": "한국시간 2026년 12월 21일 07:35 기준 · 직전 24시간의 국내외 보도와 발표를 중심으로 네이버 뉴스와 RSS에서 소식을 찾고, 의회 기록·정부 자료·공식 문서·모델 카드·GitHub·커뮤니티 원문을 대조했다. 최근 공개된 개발 도구와 실험도 함께 다뤘다. 해외 날짜는 현지 기준이다.",
+    "entries": [
+      {
+        "id": "chips",
+        "section": "global-ai",
+        "title": "해외 데이터센터에서 AI 칩을 빌리면 최종 모회사의 본사도 따진다",
+        "tag": "미국 의회 · 상원 통과",
+        "body": "미 상원이 이의 없이 통과시킨 수출통제 현대화 법안(S.6088)은 원격 이용 허가 대상을 정할 때 고객의 소재지와 본사, 최종 모회사의 본사 위치를 따진다. 예컨대 중국에 본사를 둔 모회사의 해외 자회사도 연산 규모 등 조건을 충족하면 심사 대상이 될 수 있다. 법안은 제정 후 60일 안에 미 상무부가 원격 이용 허가 규정을 마련하도록 했다. 또 제정 후 90일 안에 동맹국과 협의해 수출통제가 필요한 핵심 반도체 제조 장비와 시설을 검토한다. 칩의 우회 수출을 확인하는 방법으로는 현장 재고 조사와 소프트웨어를 통한 위치 확인 등이 제시됐다.",
+        "sources": [
+          [
+            "미 하원 공개 법안 제2~4조",
+            "https://docs.house.gov/billsthisweek/20261221/ROS26J83.pdf"
+          ],
+          [
+            "미 상원 본회의 기록",
+            "https://www.dailypress.senate.gov/saturday-december-19-2026/"
+          ],
+          [
+            "미 하원 심의 목록",
+            "https://docs.house.gov/floor/Default.aspx?date=2026-12-21"
+          ],
+          [
+            "AP 통신",
+            "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac"
+          ],
+          [
+            "연합뉴스 국내 업계 영향",
+            "https://www.yna.co.kr/view/AKR20261221001900071"
+          ]
+        ]
+      },
+      {
+        "id": "android",
+        "section": "global-ai",
+        "title": "다른 AI 비서도 목소리로 부를 수 있을까…안드로이드 18에서 개방 준비",
+        "tag": "모바일 · 개발 단계",
+        "body": "안드로이드 오소리티가 안드로이드 18 첫 베타를 분석해 외부 AI 비서가 사용자가 정한 호출어를 감지하거나 화면 일부를 검색할 수 있도록 준비한 흔적을 찾았다. 분석에 쓴 픽셀 9 프로 XL에서 새 권한을 가진 앱은 없었다. 유럽연합 집행위원회가 7월 구글에 요구한 AI 비서 간 동등한 접근 조치와 맞닿은 변화다. 한국에서 언제 어떤 앱으로 쓸 수 있을지는 공개되지 않았다.",
+        "sources": [
+          [
+            "안드로이드 오소리티 베타 분석",
+            "https://www.androidauthority.com/android-18-beta-1-ai-assistant-roles-apk-teardown-3746753/"
+          ],
+          [
+            "이데일리",
+            "https://www.edaily.co.kr/News/Read?newsId=01279206645680816&mediaCodeNo=257"
+          ],
+          [
+            "EU 집행위원회 결정 설명",
+            "https://digital-strategy.ec.europa.eu/en/news/commission-provides-guidance-google-ai-interoperability-android-and-sharing-google-search-data"
+          ],
+          [
+            "EU 안드로이드 상호운용 조치",
+            "https://digital-markets-act.ec.europa.eu/businesses-portal/interoperability/alphabet-specification-proceedings-interoperability-ai-services_en"
+          ]
+        ]
+      },
+      {
+        "id": "waico",
+        "section": "global-ai",
+        "title": "세계인공지능협력기구 초대 사무총장 선임…중국, 회원국 자체 모델 훈련 지원 약속",
+        "tag": "상하이 · 19일",
+        "body": "상하이에서 열린 세계인공지능협력기구 이사회가 회의 규칙과 사무국 운영 규정을 채택하고 첫 사무총장을 선임했다. 중국은 회원국이 자국 언어로 학습 자료를 모으고 자체 모델을 훈련·배포하는 일을 돕겠다고 밝혔다. 중국의 기상 조기경보 시스템 ‘마쭈’도 회원국에 우선 도입하겠다고 했다. 회원국별 지원액이나 실제 구축 일정은 이번 발표에 담기지 않았다.",
+        "sources": [
+          [
+            "중국 외교부 지원 방안",
+            "https://www.fmprc.gov.cn/web/wjdt_674879/gjldrhd_674881/202612/t20261219_12082983.shtml"
+          ],
+          [
+            "신화통신 회의 결과",
+            "https://english.news.cn/20261219/c51fe27eed7a46658d1f52850596ce88/c.html"
+          ]
+        ]
+      },
+      {
+        "id": "workspace",
+        "section": "global-ai",
+        "title": "구글 워크스페이스에 연결하는 외부 AI, 내년 2월부터 접속 방식에 새 조건",
+        "tag": "개발자 정책 · 2027년 2월 1일",
+        "body": "구글은 2027년 2월 1일부터 외부 AI 에이전트에 자사가 제공하는 연결 도구인 MCP 서버나 워크스페이스 명령줄 도구를 쓰도록 요구한다. 구글의 할당량 안내에 따르면 외부 에이전트가 기존 REST API를 직접 호출하면 상위 요금 단계를 선택해도 표준 단계 한도가 적용된다. 회사 내부에서 쓰는 에이전트는 REST API를 계속 선택할 수 있다. 고객에게 배포한 메일 비서와 사내 업무 자동화를 구분해 점검할 이유다.",
+        "sources": [
+          [
+            "구글 AI 도구 추가 약관",
+            "https://workspace.google.com/terms/ai-tools"
+          ],
+          [
+            "구글 개발자 적용 일정",
+            "https://developers.google.com/workspace/guides/quota-usage-tiers"
+          ],
+          [
+            "구글 할당량 설명",
+            "https://developers.google.com/workspace/guides/quota-pricing"
+          ],
+          [
+            "테크레이더",
+            "https://www.techradar.com/pro/google-is-tightening-the-rules-on-third-party-ai-agents-connecting-to-gmail-and-drive-heres-what-you-need-to-know"
+          ]
+        ]
+      },
+      {
+        "id": "spanner",
+        "section": "tech",
+        "title": "구글, 코딩 AI가 파일을 하나씩 열기 전에 함수 연결부터 찾는 도구 공개",
+        "tag": "SpannerCG · MIT",
+        "body": "함수 이름을 바꾸면 어느 파일까지 고쳐야 할까. 구글이 19일 공개한 SpannerCG는 코드에서 함수 정의와 호출 관계를 뽑아 지도로 만든다. 클로드 코드나 코덱스가 이 지도를 조회하면 관련 파일을 좁힐 수 있다. 구글은 여러 파일에 걸친 작업에서 기존 방식보다 토큰 사용량이 최대 50%, 도구 호출이 최대 65% 줄었다고 밝혔다. 저장소 규모와 작업에 따라 절감 폭은 달라진다. 개인은 도커에서 스패너 옴니 개발자판으로 시험할 수 있다. 기본 무료 기간은 90일이며, 이후에도 개발용으로 쓰려면 영구 라이선스를 신청할 수 있다.",
+        "sources": [
+          [
+            "구글 클라우드 발표",
+            "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+          ],
+          [
+            "SpannerCG 저장소",
+            "https://github.com/cloudspannerecosystem/spannercg"
+          ],
+          [
+            "스패너 옴니 사용 조건",
+            "https://docs.cloud.google.com/spanner-omni/editions-overview"
+          ]
+        ]
+      },
+      {
+        "id": "junie",
+        "section": "tech",
+        "title": "그래픽 메모리 12GB에서 Qwen4로 코드를 작성하는 주니 로컬 시험판",
+        "tag": "JetBrains · 무료 프리뷰",
+        "body": "젯브레인스가 주니 로컬에서 Qwen4-35B-A3B와 Inkling-2-Mini를 그래픽 메모리 12GB의 엔비디아 카드로 구동할 수 있게 했다. 윈도우 11과 RTX 4070 SUPER에서 Qwen4가 코드를 생성한 속도는 회사 측 측정으로 초당 최대 167토큰이었다. 화면 출력과 모델 구동에 같은 그래픽카드를 쓰면 가용 메모리가 줄어든다. 윈도우와 리눅스용 설치 경로가 있고, 맥은 M4 이상과 통합 메모리 48GB 이상이 필요하다. 로컬 실행에는 토큰 요금이 없다.",
+        "sources": [
+          [
+            "젯브레인스 측정 조건과 설치법",
+            "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/"
+          ],
+          [
+            "주니 로컬 요금 안내",
+            "https://junie.jetbrains.com/local"
+          ]
+        ]
+      },
+      {
+        "id": "arabic",
+        "section": "tech",
+        "title": "아랍어 받아쓰기, 지시문을 바꾸니 단어 오류율 56.55%에서 45.27%로",
+        "tag": "엔비디아 · 음성 인식",
+        "body": "엔비디아가 네모트론 3.5 트랜스크라이브에 아랍어 음성 평가 자료인 SADA를 들려줬다. 영어로 아랍 문자만 쓰라고 지시했을 때 단어 오류율은 56.55%, 아랍어 지시문을 썼을 때는 45.27%였다. 지시문의 언어와 표현을 따로 바꿔 보니 둘 다 영향을 줬다. 한국어 녹음에도 같은 효과가 있는지는 따로 시험해야 한다. 모델은 OpenMDW 1.1 조건으로 공개됐고, 모델 카드의 배포 예시는 80GB H100 한 장을 쓴다.",
+        "sources": [
+          [
+            "엔비디아 실험과 결과표",
+            "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+          ],
+          [
+            "네모트론 모델 카드",
+            "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+          ]
+        ]
+      },
+      {
+        "id": "pi",
+        "section": "tech",
+        "title": "코딩 AI의 문제 해결률은 69.3%로 같았는데 출력 토큰은 28% 줄었다",
+        "tag": "허깅페이스 · Apache 2.0",
+        "body": "허깅페이스가 코딩 도구 pi에 맞춰 Qwen4에 붙이는 추가 가중치인 LoRA를 공개했다. SWE-bench Pro의 어려운 문제 51개를 세 번씩 풀게 하자 추론 강도가 높은 설정에서 기본판과 조정판의 평균 해결률은 모두 69.3%였다. 두 모델이 모두 푼 42개 과제에서 성공한 시도당 평균 출력은 추론을 포함해 2만 6천 토큰에서 1만 8,800토큰으로 약 28% 줄었다. llama.cpp에서 시험할 수 있는 통합 GGUF 파일도 있다.",
+        "sources": [
+          [
+            "허깅페이스 평가 설계",
+            "https://huggingface.co/blog/qwen4-harness-adapters"
+          ],
+          [
+            "어댑터와 통합 파일 안내",
+            "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted"
+          ]
+        ]
+      },
+      {
+        "id": "chatui",
+        "section": "tech",
+        "title": "챗GPT가 답을 쓰는 중에도 슬라이더를 움직일 수 있는 이유",
+        "tag": "OpenAI · 기술 해설",
+        "body": "오픈AI가 챗GPT에서 답변에 맞춰 조작 화면을 만드는 방식을 설명했다. 모델이 화면 구성을 조금씩 보내면 서버가 도착한 부분부터 프로그램으로 바꾼다. 앱은 뒤이어 새 내용이 와도 이미 표시한 조절 막대가 같은 요소임을 알아보고 사용자가 옮긴 위치를 유지한다. 예를 들어 대출 기간을 바꿔 월 납입액을 살펴보는 도중 설명이 추가돼도 처음 설정으로 돌아가지 않는다.",
+        "sources": [
+          [
+            "오픈AI 개발팀 설명",
+            "https://openai.com/index/how-we-built-intelligent-ui"
+          ]
+        ]
+      },
+      {
+        "id": "flito",
+        "section": "tech",
+        "title": "애플 FLiTo, 사진 한 장으로 물체의 3D 형태를 추정한다",
+        "tag": "애플 · 비상업 연구용",
+        "body": "애플이 공개한 FLiTo는 사진에서 물체를 다른 방향으로 볼 때의 모습과 입체 표면을 추정한다. 애플이 측정한 1단계 생성 모델의 처리 시간은 H100에서 0.2초, M5 Max 맥북에서 3.2초였다. 애플 실리콘 맥에서는 MLX 데모를 쓸 수 있고 엔비디아 GPU가 달린 리눅스에서는 학습도 지원한다. 가중치는 애플의 비상업 연구용 약관을 따른다. 상용 제품 개발은 허용 범위에서 제외된다.",
+        "sources": [
+          [
+            "애플 모델 카드",
+            "https://huggingface.co/apple/FLiTo"
+          ],
+          [
+            "데모와 지원 환경",
+            "https://github.com/apple-aiml-research/ml-flito"
+          ],
+          [
+            "애플 모델 이용 조건",
+            "https://huggingface.co/apple/FLiTo/blob/main/LICENSE"
+          ]
+        ]
+      },
+      {
+        "id": "pups",
+        "section": "tech",
+        "title": "팩 오브 펍스, 16GB를 내려받은 뒤 저장 공간 112GB가 더 필요한 이유",
+        "tag": "Loyal AI · Apache 2.0",
+        "body": "350억 매개변수 모델의 전문가 가중치를 세 가지 값으로 저장했다. 가중치는 약 11.6GB이고, 조회표와 부속 파일을 합친 다운로드 용량은 16.05GB다. 개발팀이 안내하는 vLLM 실행법은 이 파일을 다시 16비트 형식으로 풀기 때문에 추가로 약 112GB의 디스크 공간이 필요하다. 팀은 H200 한 장에서 실행했다. 최신판은 사실 관계를 묻는 질문에 대한 답변 거부를 줄이도록 손봤고, 공개 성능표는 수정 전 버전에서 측정했다.",
+        "sources": [
+          [
+            "모델 카드와 실행 절차",
+            "https://huggingface.co/LoyalAI/Pack-of-Pups"
+          ],
+          [
+            "공개본 변경 기록",
+            "https://huggingface.co/LoyalAI/Pack-of-Pups/commits/main"
+          ]
+        ]
+      },
+      {
+        "id": "fish",
+        "section": "tech",
+        "title": "피시 오디오, 말이 끝났는지 판단하는 모델과 답변을 만드는 모델을 분리",
+        "tag": "Realtime1-Mini · 가중치 공개",
+        "body": "피시 오디오의 싱커(Thinker)는 통화 음성을 직접 듣고 답변용 글이나 도구 호출을 만든다. 상대가 말을 마쳤는지 판단하는 ATD와 음성 합성기를 함께 연결해야 말로 답하는 비서가 된다. 모델 카드에 표시된 지원 언어는 영어와 중국어다. 커뮤니티 라이선스 1.1은 연구와 비상업적 사용, 관계사 합산 연 매출 50만 달러 미만의 제한적 상업 이용을 무료로 허용한다. 외부에 호스팅 서비스를 제공하려면 별도 서면 계약이 필요하다.",
+        "sources": [
+          [
+            "피시 오디오 싱커 모델 카드",
+            "https://huggingface.co/fishaudio/realtime1-mini-thinker"
+          ],
+          [
+            "커뮤니티 라이선스",
+            "https://huggingface.co/fishaudio/realtime1-mini-thinker/blob/main/LICENSE"
+          ]
+        ]
+      },
+      {
+        "id": "mobile",
+        "section": "tech",
+        "title": "깃허브 웹에서는 코파일럿을 쓰고 모바일 앱에서만 끌 수 있다",
+        "tag": "GitHub · 정식 제공",
+        "body": "깃허브가 18일 기업 관리자를 위한 모바일 코파일럿 설정을 정식 제공했다. 비즈니스와 엔터프라이즈 고객은 웹에서 코파일럿을 계속 쓰면서 모바일 앱의 접근만 막을 수 있다. 관리자가 별도로 끄기 전에는 모바일도 상위 클라우드 정책을 따른다.",
+        "sources": [
+          [
+            "GitHub 변경 공지",
+            "https://blog.github.com/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+          ]
+        ]
+      },
+      {
+        "id": "voice",
+        "section": "git",
+        "title": "debpalash/VoiceStudio",
+        "tag": "음성 합성·받아쓰기 · AGPL 3.0",
+        "body": "내 컴퓨터에서 녹음을 받아쓰거나 글을 음성으로 바꾸는 도구다. 0.6.1판에서는 앱 안에서 마이크로 녹음한 소리가 먹먹해지던 문제를 고치고 발음 사전이 앞뒤 단어까지 살피도록 했다. 음성 딥페이크 탐지 실험에서는 직접 녹음한 문장과 같은 문장을 합성한 음원을 준비해 보자. 둘을 똑같이 압축하기 전후에 탐지 점수가 얼마나 바뀌는지 보면 압축 잡음의 영향을 가늠할 수 있다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/debpalash/VoiceStudio"
+          ],
+          [
+            "릴리스 노트",
+            "https://github.com/debpalash/VoiceStudio/releases/tag/v0.6.1"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 131375,
+        "growth": 656
+      },
+      {
+        "id": "valen",
+        "section": "git",
+        "title": "Valen-Team/open-skydive",
+        "tag": "음성으로 화면 조작 · Apache 2.0",
+        "body": "목소리로 컴퓨터를 조작하는 Open Skydive의 0.6.3판이 20일 나왔다. 설치 파일에는 영어와 중국어를 기기에서 받아쓰는 134MB짜리 음성 인식 모델이 들어 있다. 애플 실리콘 맥과 윈도우, 리눅스 X11에서 쓸 수 있다. 연습 화면은 API 키 없이 열 수 있다. 실제 앱을 제어할 때는 연결한 모델에 따라 요금이 들고, 기본 이중 검증 설정에서는 화면과 받아쓴 글이 외부 서비스로 전송된다. 음성 프라이버시 실험이라면 가상의 이름만 적힌 연습 화면에서 먼저 시험하는 편이 좋다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/Valen-Team/open-skydive"
+          ],
+          [
+            "0.6.3판 변경 내역",
+            "https://github.com/Valen-Team/open-skydive/releases/tag/v0.6.3"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 472
+      },
+      {
+        "id": "harness",
+        "section": "git",
+        "title": "google-research/harness2",
+        "tag": "AI 에이전트 실험 · Apache 2.0",
+        "body": "구글 리서치의 Harness²는 모델 가중치를 고정한 채 지시문과 도구, 작업 순서를 바꿔 어떤 조합이 더 나은지 시험한다. 11월 2일 변경으로 JobBench 실행이 오류로 끝난 사실을 작업 기록에 남긴다. 음성 평가 결과를 집계할 때 일부러 입력 파일 하나를 빼고, 실패한 실험을 점수 0으로 계산하는지 누락으로 표시하는지 비교해 보자.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/google-research/harness2"
+          ],
+          [
+            "JobBench 변경 기록",
+            "https://github.com/google-research/harness2/commit/6868817518876de8fd170c6a8354daca273b6191"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 30852,
+        "growth": 357
+      },
+      {
+        "id": "agui",
+        "section": "git",
+        "title": "ag-ui-protocol/ag-ui",
+        "tag": "AI 작업 화면 · MIT",
+        "body": "에이전트가 도구를 호출하거나 작업 상태를 바꿀 때마다 앱 화면에 그 과정을 전달하는 공개 규약이다. 18일 나온 타입스크립트용 클로드 연결 패키지 0.0.11은 실행할 때 함께 배포한 명령줄 도구가 필요하다. 이 패키지에서 세션을 새 형식으로 바꾸면 되돌릴 수 없다. 음성 분석 화면을 만든다면 예제 세션으로 녹음 읽기, 방향 추정, 결과 표시 중 어디서 멈췄는지 구별해 보자.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/ag-ui-protocol/ag-ui"
+          ],
+          [
+            "릴리스 노트",
+            "https://github.com/ag-ui-protocol/ag-ui/releases/tag/release/2026-12-18"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 23308,
+        "growth": 91
+      },
+      {
+        "id": "jcode",
+        "section": "git",
+        "title": "1jehuang/jcode",
+        "tag": "코딩 에이전트 · MIT",
+        "body": "러스트로 만든 코딩 에이전트다. 1.11.7판은 마지막 응답의 사용 내역과 전체 세션의 집계를 구분하고, 생산성 보고서에서 기록이 불완전한 경우를 표시한다. 음성 평가용 표에 열 하나를 추가한 뒤 수정 요청을 한 번 더 보내 보자. 마지막 답변에 쓰인 토큰과 두 요청의 합계가 다르게 표시되는지 살피면 작업당 비용을 비교할 때 실수를 줄일 수 있다.",
+        "sources": [
+          [
+            "GitHub 저장소",
+            "https://github.com/1jehuang/jcode"
+          ],
+          [
+            "릴리스 노트",
+            "https://github.com/1jehuang/jcode/releases/tag/v1.11.7"
+          ],
+          [
+            "GitHub Trending 일간",
+            "https://github.com/trending?since=daily"
+          ],
+          [
+            "공개 연구 소개",
+            "https://fromm-finnn.github.io/kdcpf/"
+          ]
+        ],
+        "stars": 23024,
+        "growth": 180
+      },
+      {
+        "id": "crop",
+        "section": "kr-ai",
+        "title": "농촌진흥청, 병해충 위치까지 표시한 농작물 사진 10만 건 개방",
+        "tag": "농업 데이터 · 21일부터",
+        "body": "사진에 어떤 해충이 있는지와 사진 속 어디에 있는지를 함께 배울 수 있는 자료다. 농촌진흥청은 작물의 병을 진단한 4만 6,400건과 해충을 확인한 5만 3,600건에 전문가 판정과 발생 위치를 둘러싼 사각형 좌표를 붙였다. 공공데이터포털에서 무료로 API 이용을 신청할 수 있다. 출처 표시가 필요하고 개발 단계는 자동 승인, 운영 단계는 심사 후 승인이다.",
+        "sources": [
+          [
+            "공공데이터포털 활용 신청",
+            "https://www.data.go.kr/data/15179310/openapi.do"
+          ],
+          [
+            "데일리안",
+            "https://www.dailian.co.kr/news/view/1729480/"
+          ],
+          [
+            "뉴스에이엠",
+            "https://www.newsam.co.kr/news/article.html?no=44759"
+          ]
+        ]
+      },
+      {
+        "id": "payment",
+        "section": "kr-ai",
+        "title": "AI에 쇼핑을 맡긴 뒤 원치 않은 결제가 생기면 누가 책임질까",
+        "tag": "카드업계 · 기준 마련 착수",
+        "body": "지난 6월 금융위원회 간담회에서 금융사들이 AI 결제 인증과 책임 문제를 제기한 데 이어, 여신금융협회가 내년 초 공동 실무협의체 출범을 목표로 카드사별 민원과 대응 사례를 모으고 있다고 연합뉴스가 보도했다. 소비자가 어디까지 결제를 맡겼는지 확인하는 방법과 본인 인증, 거래 기록 보관, 분쟁 처리 절차가 논의 대상이다. 예를 들어 가격 비교까지만 요청했는데 AI가 주문까지 했다면, 당시 허용한 범위를 어떤 기록으로 확인할지가 중요해진다. 책임 분담 기준은 아직 정해지지 않았다.",
+        "sources": [
+          [
+            "연합뉴스 업계 취재",
+            "https://www.yna.co.kr/view/AKR20261219056900002"
+          ],
+          [
+            "금융위원회 6월 현장 간담회",
+            "https://www.fsc.go.kr/no010101/87142"
+          ]
+        ]
+      },
+      {
+        "id": "cj",
+        "section": "kr-ai",
+        "title": "방송 자막 작업 1시간에서 5분으로…CJ온스타일이 현업에 맡긴 AI 개발",
+        "tag": "대한상의 · 기업 사례",
+        "body": "21일 대한상의 중견·중소기업위원회 합동회의에서 CJ ENM은 업무를 맡은 직원이 문제를 고르고 기술 코치와 함께 도구를 만드는 방식을 소개했다. CJ온스타일은 올해 직원들이 제안한 개선 사례 130여 건 가운데 32건을 실제 업무에 적용했다고 밝혔다. 모바일 라이브 방송 자막 제작 시간을 1시간에서 5분으로 줄였다는 수치는 그중 한 작업에서 나온 결과다.",
+        "sources": [
+          [
+            "연합뉴스 합동회의 보도",
+            "https://www.yna.co.kr/view/AKR20261220036600003"
+          ],
+          [
+            "CJ온스타일 자체 집계",
+            "https://corp.cjonstyle.com/ko/newsroom/press/202"
+          ],
+          [
+            "전자신문 업무별 사례",
+            "https://www.etnews.com/20261215000169"
+          ]
+        ]
+      },
+      {
+        "id": "gangnam",
+        "section": "kr-ai",
+        "title": "강남구, 주민 권리와 안전에 영향 주는 AI 판단은 사람이 최종 검토",
+        "tag": "지방행정 · 18일 시행",
+        "body": "강남구가 인공지능 활용 윤리 지침을 훈령으로 정해 시행했다. 주민의 권리와 의무, 안전에 큰 영향을 주는 결정은 사람이 검토해 결론을 내린다. 생성형 AI로 문서를 만들 때도 담당자가 사실관계와 출처를 확인해야 한다. 구청과 산하 기관 외에 구와 함께 진행하는 실증·연구·민관협력 사업도 적용 대상이다.",
+        "sources": [
+          [
+            "강남구청 지침안 행정예고",
+            "https://www.gangnam.go.kr/notice/view.do?gubunfield=03&mid=ID0521&not_ancmt_mgt_no=65935"
+          ],
+          [
+            "연합뉴스 시행 보도",
+            "https://www.yna.co.kr/view/AKR20261221007000004"
+          ]
+        ]
+      },
+      {
+        "id": "eyewear",
+        "section": "kr-ai",
+        "title": "젠틀몬스터 AI 안경, 길거리 통역은 됐지만 도보 길찾기는 막혔다",
+        "tag": "웨어러블 · 기자 체험",
+        "body": "연합뉴스 기자가 서울에서 삼성전자·구글·젠틀몬스터의 인텔리전트 아이웨어를 써 봤다. 중국어와 일본어로 건넨 말은 안경 스피커에서 한국어로 들렸다. 반면 걸어서 갈 길을 묻자 국내 도보 길찾기를 지원하지 않는다는 안내가 나왔고, 현재 위치도 행정동까지만 알려 줬다. 통역을 쓰려면 구글 번역 앱이 필요하다.",
+        "sources": [
+          [
+            "연합뉴스 현장 사용기",
+            "https://www.yna.co.kr/view/AKR20261220042000030"
+          ],
+          [
+            "젠틀몬스터 제품 안내",
+            "https://www.gentlemonster.com/kr/en/intelligent-eyewear/overview"
+          ]
+        ]
+      },
+      {
+        "id": "turn",
+        "section": "dom",
+        "title": "오늘부터 석 달간 우회전 집중단속…빨간불이면 보행자가 없어도 정지",
+        "tag": "교통 · 내년 3월 20일까지",
+        "body": "경찰이 어린이 사망사고가 잇따른 교차로 우회전 위반 행위를 집중 단속한다. 전방 차량 신호가 빨간불이면 정지선 앞에서 일단 멈춘다. 우회전한 뒤 만나는 횡단보도에 건너는 사람이나 건너려는 사람이 있으면 다시 멈춰야 한다. 우회전 전용 신호등이 있는 곳은 해당 신호를 따른다. 경찰은 사고가 잦은 지점을 골라 단속하고 방호울타리 등 시설도 보강할 계획이다.",
+        "sources": [
+          [
+            "연합뉴스 단속 일정",
+            "https://www.yna.co.kr/view/AKR20261220058100004"
+          ],
+          [
+            "여성신문",
+            "https://www.womennews.co.kr/news/articleView.html?idxno=285922"
+          ],
+          [
+            "경찰청 우회전 방법 안내(4월)",
+            "https://www.police.go.kr/user/bbs/BD_selectBbs.do?q_bbsCode=1007&q_bbscttSn=20260423182115036"
+          ]
+        ]
+      },
+      {
+        "id": "court",
+        "section": "dom",
+        "title": "조희대 대법원장 탄핵심판 답변서 제출 기한 오늘까지",
+        "tag": "헌법재판소 · 21일 일정",
+        "body": "헌법재판소는 오늘 오후 3시 재판관 회의와 평의를 연다. 조희대 대법원장 측이 답변서를 내면 재판관들이 국회의 탄핵 사유와 반박 내용을 함께 검토할 수 있다. 헌재는 양측에 22일까지 어떤 증거로 주장을 뒷받침할지 계획과 목록도 내라고 했다. 오전 10시에는 전국법관대표회의가 임시회의를 연다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261219049300004"
+          ],
+          [
+            "쿠키뉴스",
+            "https://www.kukinews.com/article/view/kuk202612210009"
+          ]
+        ]
+      },
+      {
+        "id": "ncs",
+        "section": "dom",
+        "title": "산업인력공단, 국가직무능력표준·직무능력은행 이용자 8만 839명 정보 유출",
+        "tag": "개인정보 · 공단 발표",
+        "body": "한국산업인력공단이 두 사이트에서 18일 비정상 접근을 확인하고 20일 피해 사실을 알렸다. 이름, 생년월일, 주소, 연락처 등 유출된 항목은 사람마다 3~9개로 달랐다. 공단은 주민등록번호 등 고유식별정보의 유출은 확인되지 않았다고 밝혔다. 본인에게 해당하는 항목은 공단의 개별 통지에서 확인할 수 있다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220054800530"
+          ],
+          [
+            "헤럴드경제",
+            "https://mbiz.heraldcorp.com/article/10975269"
+          ],
+          [
+            "직무능력은행",
+            "https://bank.ncs.go.kr/"
+          ]
+        ]
+      },
+      {
+        "id": "loans",
+        "section": "dom",
+        "title": "5대 은행 개인사업자 대출은 0.6% 늘었는데 연체액은 44.7% 증가",
+        "tag": "개인사업자 대출 · 11월 말",
+        "body": "KB국민·신한·하나·우리·NH농협은행의 개인사업자 대출 연체액이 지난해 말 1조 5,828억 원에서 올해 11월 말 2조 2,896억 원으로 늘었다. 같은 기간 연체율은 0.49%에서 0.70%로 0.21%포인트 올랐다. 증가액의 절반가량은 부동산업에서 나왔다. 도소매업과 숙박·음식점업도 연체율이 올랐다.",
+        "sources": [
+          [
+            "연합뉴스 5대 은행 집계",
+            "https://www.yna.co.kr/view/AKR20261220046900002"
+          ]
+        ]
+      },
+      {
+        "id": "retail",
+        "section": "dom",
+        "title": "10월 상품 판매 2.7% 감소…통신기기·컴퓨터는 13.7% 줄어",
+        "tag": "국가데이터처 · 전년 같은 달 대비",
+        "body": "가격 변동을 걷어낸 소매판매액 지수가 7월부터 넉 달 연속 1년 전보다 낮았다. 10월에는 통신기기·컴퓨터 외에 가전제품이 8.9%, 가구가 7.0% 줄었다. 승용차는 8.3% 늘었다. 이 지표는 매장에서 팔린 물건과 온라인 상품 판매 등을 집계한다. 외식이나 여행 같은 서비스 소비까지 같은 폭으로 줄었다는 뜻은 아니다.",
+        "sources": [
+          [
+            "국가데이터처 산업활동동향",
+            "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156791370"
+          ],
+          [
+            "연합뉴스 품목별 분석",
+            "https://www.yna.co.kr/view/AKR20261218177400002"
+          ]
+        ]
+      },
+      {
+        "id": "public",
+        "section": "dom",
+        "title": "통폐합 공공기관 직원에게 월 20만 원씩 2년간 특별수당",
+        "tag": "재정경제부 · 기관 통합",
+        "body": "정부는 통폐합 대상 공공기관 직원에게 1인당 총 480만 원을 지급할 계획이다. 또 통합 뒤 같은 직급에서 같은 일을 하는 직원 간 보수 격차를 줄일 수 있도록 기관의 총인건비 인상 한도를 기본 인상률보다 1.5%포인트 높인다. 이 한도는 기관이 쓸 수 있는 인건비 총액에 적용되므로 개인별 임금 인상 폭은 다를 수 있다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261221009800002"
+          ],
+          [
+            "매일경제",
+            "https://stock11.mk.co.kr/news/view/1220736"
+          ]
+        ]
+      },
+      {
+        "id": "housing",
+        "section": "dom",
+        "title": "서울 미리내집 823가구 모집, 청약은 1월 4일부터 사흘간",
+        "tag": "서울 주거 · 87개 단지",
+        "body": "서울시가 신혼부부 장기전세주택으로 마곡·방배 등 새 단지 387가구와 기존 단지 436가구를 공급한다. 보증금 분할납부를 선택하면 입주할 때 70%를 내고 나머지는 퇴거 때까지 미룰 수 있지만 유예금에 이자가 붙는다. 서울에 사는 무주택 세대 구성원 중 혼인 7년 이내인 신혼부부와 입주 전 혼인신고를 마칠 예비부부가 대상이다. 신청은 2027년 1월 4일 오전 10시부터 6일 오후 5시까지다. 서울주택도시개발공사 청약시스템에서 소득과 자산 등 세부 자격을 확인할 수 있다.",
+        "sources": [
+          [
+            "SH 인터넷청약시스템",
+            "https://www.i-sh.co.kr/app/"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220036000004"
+          ],
+          [
+            "문화일보",
+            "https://www.munhwa.com/article/11640053"
+          ]
+        ]
+      },
+      {
+        "id": "gmo",
+        "section": "dom",
+        "title": "31일부터 간장·당류·식용유지류에 유전자변형 원료 사용 표시",
+        "tag": "식품 표시 · 시행 열흘 전",
+        "body": "유전자변형 콩이나 옥수수를 써도 정제 과정에서 변형된 DNA나 단백질이 사라지면 그 사실을 표시하지 않아도 됐다. 이달 말부터는 간장과 물엿·올리고당 같은 당류, 대두유 등 식용유지류에 해당 원료를 썼다면 표시해야 한다. 당류와 식용유지류의 적용 시점이 당초 일정보다 1년 앞당겨지면서 업체들은 원료 이력과 포장을 함께 정비하고 있다.",
+        "sources": [
+          [
+            "식품의약품안전처 12월 안내",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148977365"
+          ],
+          [
+            "연합뉴스 현장 취재",
+            "https://www.yna.co.kr/view/AKR20261218109600017"
+          ]
+        ]
+      },
+      {
+        "id": "eco",
+        "section": "dom",
+        "title": "서울 에코마일리지, 활동 사진 제출부터 적립 확인까지 한곳에서",
+        "tag": "서울 생활 · 오늘부터",
+        "body": "서울시가 에코마일리지 홈페이지를 개편했다. 녹색 실천 프로그램마다 별도 신청 양식을 찾아가던 절차가 줄었다. 홈페이지에서 참여할 활동을 고르고 사진을 올리거나 QR코드로 참여를 인증하면 된다. 마이페이지에서 신청 현황과 적립 내역을 함께 확인할 수 있다.",
+        "sources": [
+          [
+            "서울시 에코마일리지",
+            "https://ecomileage.seoul.go.kr/"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220035900004"
+          ]
+        ]
+      },
+      {
+        "id": "beirut",
+        "section": "world",
+        "title": "베이루트 헤즈볼라 지지 집회 뒤 총격…레바논군, 용의자 체포",
+        "tag": "레바논 · 20일",
+        "body": "레바논 정부의 무장해제 요구에 반대하는 헤즈볼라 지지자들이 베이루트 중심부에 모였다. 집회가 끝나고 사람들이 흩어질 무렵 총격이 벌어졌다. 연합뉴스는 현지 보안 당국 관계자를 인용해 2명이 숨지고 5명이 다쳤다고 전했다. 레바논군은 총격 용의자를 체포했다. 범행 동기와 집회 관련성은 아직 확인되지 않았다.",
+        "sources": [
+          [
+            "연합뉴스 후속 보도",
+            "https://www.yna.co.kr/view/AKR20261221001600079"
+          ],
+          [
+            "BBC 현장 보도",
+            "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o"
+          ],
+          [
+            "AP 통신",
+            "https://apnews.com/article/1a1f0f8a5976e4c25bc5ad5976f13bb8"
+          ]
+        ]
+      },
+      {
+        "id": "jeddah",
+        "section": "world",
+        "title": "후티의 보복 예고 뒤 사우디 제다 가스회사에 드론 공격",
+        "tag": "홍해 · 사우디 주도 연합군 발표",
+        "body": "사우디 주도 연합군은 20일 예멘 후티 반군의 드론이 홍해 연안 도시 제다의 카진 가스회사를 공격했다고 밝혔다. 전날 예멘 라스이사 항구가 공격을 받자 후티는 사우디 항구를 겨냥하겠다고 예고했다. 카진은 사우디에서 액화석유가스 저장·충전 시설을 운영한다. 현지 당국이 현장을 조사 중이며 공급 차질 규모는 확인되지 않았다.",
+        "sources": [
+          [
+            "아랍뉴스",
+            "https://www.arabnews.com/saudi-arabia/houthi-drone-attacks-jeddah-lpg-firm-3017137"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261220057800099"
+          ]
+        ]
+      },
+      {
+        "id": "kerch",
+        "section": "world",
+        "title": "케르치대교 이틀 만에 다시 피격…우크라이나군, 열차 운행 중단 발표",
+        "tag": "우크라이나 · 20일",
+        "body": "러시아와 러시아가 점령한 크림반도를 잇는 케르치대교가 18일에 이어 20일 다시 공격을 받았다. 우크라이나군은 철도 구간이 손상돼 열차 통행이 끊겼다고 밝혔다. 러시아 측 현지 당국도 공격 사실을 확인했다. 철도 운행이 중단되면 크림반도에 대량의 물자를 실어 나르는 주요 경로가 제약을 받는다.",
+        "sources": [
+          [
+            "BBC",
+            "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo"
+          ],
+          [
+            "AP 통신",
+            "https://apnews.com/article/1c1816ac9e0dcea2b2d802c692d835bd"
+          ],
+          [
+            "앞선 운행 재개 경위",
+            "https://www.thedailybeast.com/putin-humiliated-as-200-drones-and-missiles-swarm-his-crown-jewel"
+          ]
+        ]
+      },
+      {
+        "id": "defense",
+        "section": "world",
+        "title": "미 국방수권법 연내 처리 난항…주한미군 감축 견제 조항도 불투명",
+        "tag": "미국 · 2027회계연도",
+        "body": "미 상원에서 20일 국방수권법 심의를 시작하기 위한 절차 표결이 찬성 56표, 반대 42표로 필요한 60표에 미달했다. 상원이 연말까지 형식적인 회의만 열기로 해 연내 처리가 어려워졌다. 이번 법안에는 주한미군을 2만 8,500명 아래로 줄이는 데 예산을 쓰려면 국방장관이 의회에 보고하고 60일을 기다리도록 하는 조항도 담겼다. 이 조항의 도입도 불투명해졌다.",
+        "sources": [
+          [
+            "미 상원 본회의 기록",
+            "https://www.dailypress.senate.gov/saturday-december-19-2026/"
+          ],
+          [
+            "AP 통신",
+            "https://apnews.com/article/a05558a7b161da1850f05771858df0cc"
+          ],
+          [
+            "연합뉴스 한국 관련 조항 분석",
+            "https://www.yna.co.kr/view/AKR20261221000300071"
+          ]
+        ]
+      },
+      {
+        "id": "climate",
+        "section": "world",
+        "title": "한중일, 온실가스 감축 정책과 실제 이행 경험 공유하기로",
+        "tag": "요코하마 · 환경장관회의",
+        "body": "20일 요코하마에서 열린 한중일 환경장관회의에서 세 나라는 지난해 한국의 제안으로 만든 기후변화 정책대화를 통해 온실가스 감축 정책과 그 성과를 공유하기로 했다. 김성환 기후에너지환경부 장관은 당초 목표로 잡은 2030년보다 한 해 이른 2029년까지 구체적인 협력 성과를 내자고 제안했다.",
+        "sources": [
+          [
+            "일본 환경성 회의 의제",
+            "https://www.env.go.jp/press/press_05849.html"
+          ],
+          [
+            "연합뉴스 결과 보도",
+            "https://www.yna.co.kr/view/AKR20261220049600530"
+          ]
+        ]
+      },
+      {
+        "id": "australia",
+        "section": "world",
+        "title": "호주 내무부, 사이버 사고 조사하며 일부 온라인 신청 창구 중단",
+        "tag": "호주 · 20일",
+        "body": "호주 내무부가 사이버 사고에 대응해 일부 온라인 양식과 포털을 예방 차원에서 내렸다. 내무부는 영향이 일부 부가 서비스에 한정됐다고 밝혔지만 어느 서비스인지는 구체적으로 공개하지 않았다.",
+        "sources": [
+          [
+            "호주 ABC",
+            "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296"
+          ],
+          [
+            "BBC",
+            "https://www.bbc.co.uk/news/articles/cqp8686d0k52o"
+          ]
+        ]
+      },
+      {
+        "id": "chagos",
+        "section": "world",
+        "title": "몰디브, 16세기 문서 공개하며 차고스 제도 영유권 주장",
+        "tag": "인도양 · 영유권 분쟁",
+        "body": "몰디브 정부가 인도양 차고스 제도와 맺어 온 역사적 관계의 근거라며 옛 서신 등을 공개했다. 영국은 영유권 문제를 모리셔스와 논의한다는 입장이다. 영국은 모리셔스에 주권을 넘기고 디에고가르시아의 미·영 군사기지를 빌려 쓰려 했으나 미국이 지지를 거두면서 절차가 멈춰 있다.",
+        "sources": [
+          [
+            "BBC",
+            "https://www.bbc.co.uk/news/articles/cjvggrk1g2vgo"
+          ],
+          [
+            "몰디브 더프레스",
+            "https://en.thepress.mv/19369"
+          ]
+        ]
+      },
+      {
+        "id": "lens",
+        "section": "talk",
+        "title": "AI가 쓴 코드, 2주 뒤에도 남아 있을까",
+        "tag": "GeekNews · 제작자 글",
+        "body": "한 개발자는 AI가 만든 코드를 다시 고치는 데 얼마나 많은 작업이 드는지 궁금해 git-ai-lens를 만들었다. 깃 커밋에 남은 도구 표기로 AI 작업을 분류하고, 추가한 줄이 14일 안에 삭제되거나 다시 쓰였는지 살핀다. 48시간 안에 같은 파일을 반복해서 고친 경우도 표시한다.",
+        "sources": [
+          [
+            "GeekNews 제작자 글",
+            "https://news.hada.io/topic?id=39359"
+          ],
+          [
+            "git-ai-lens 저장소",
+            "https://github.com/Liuese0/git-ai-lens"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "파일 이름을 바꾸거나 코드를 정리해도 기존 줄은 사라질 수 있다. 반복 수정이 많은 파일 두세 개를 골라 실제로 버그를 고쳤는지부터 확인해 보자. 도구 표기가 빠진 커밋도 분류에서 놓칠 수 있다."
+          ]
+        ]
+      },
+      {
+        "id": "db",
+        "section": "talk",
+        "title": "공개된 코드 검색 도구를 쓰려면 구글 클라우드 비용도 내야 할까",
+        "tag": "Hacker News · 개발자 토론",
+        "body": "구글의 SpannerCG 발표를 두고 한 참여자는 도구를 공개해도 뒤에서 구글 데이터베이스를 써야 한다고 지적했다. 다른 참여자는 개발자판으로 시험하는 방법을 물었다. 별도 댓글에서는 SQLite로 바꾼 프로젝트를 공유했고, 원본에 비해 토큰 사용량과 응답 시간이 어떻게 달라지는지 궁금하다는 답이 달렸다. 비교 측정 결과는 그 대화에 없었다.",
+        "sources": [
+          [
+            "Hacker News 첫 논의",
+            "https://news.ycombinator.com/item?id=50967469"
+          ],
+          [
+            "SQLite 제안과 답글",
+            "https://news.ycombinator.com/item?id=50967979"
+          ],
+          [
+            "구글 개발자판 조건",
+            "https://docs.cloud.google.com/spanner-omni/editions-overview"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "혼자 쓰는 실험이라면 첫 색인에 든 시간부터 재 보자. 여러 명이 같은 코드를 조회한다면 한 번 만든 색인을 함께 쓸 때 줄어드는 대기 시간도 비용 계산에 넣어야 한다."
+          ]
+        ],
+        "related": "spanner"
+      },
+      {
+        "id": "gpu",
+        "section": "talk",
+        "title": "32GB 그래픽카드 한 장에서 듣고 말하는 음성 비서를 돌려 보니",
+        "tag": "레딧 LocalLLaMA · 직접 구동",
+        "body": "한 개발자가 피시 오디오의 음성 추론 모델과 발화 종료 감지기, S2-Pro 음성 합성기를 각각 압축해 AMD 라데온 AI PRO R9700에 올렸다. 문맥 길이를 64K 토큰으로 설정했을 때 사용 가능한 31.8GiB 중 약 30.2GiB를 썼다고 보고했다. 개발자는 평소 쓰는 음성 인식·답변 생성·합성의 순차 처리 방식이 설정하기 더 쉽고 안정적이었다고 덧붙였다.",
+        "sources": [
+          [
+            "레딧 구동 후기",
+            "https://www.reddit.com/r/LocalLLaMA/comments/1ymfe1b/got_fish_realtime1mini_fullduplex_s2pro_running/"
+          ],
+          [
+            "실험 환경과 구성",
+            "https://github.com/abhinand5/parley-voice-agent"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "이 수치는 세 모델이 한꺼번에 메모리에 들어갔다는 뜻이다. 대화가 자연스러운지는 말을 끊은 순간부터 기존 음성이 멈출 때까지 걸리는 시간도 재 봐야 알 수 있다."
+          ]
+        ],
+        "related": "fish"
+      },
+      {
+        "id": "dual",
+        "section": "talk",
+        "title": "말이 끝나기 전에 12번 모두 클릭했다…시험에서는 누가 승인했을까",
+        "tag": "PyTorchKR · 공개 실험 해설",
+        "body": "국내 파이토치 커뮤니티에 올라온 Open Skydive 해설은 개발팀의 리눅스 시험을 살폈다. 두 과제를 두 모드에서 세 번씩 실행했고 첫 클릭은 매번 말이 끝나기 전에 도착했다. 다만 합성 음성을 틀고 승인 절차를 자동화했다. 이중 확인 모드도 기본 검증 모델인 Valen 4B 대신 같은 계획 모델에 위치를 다시 물었다.",
+        "sources": [
+          [
+            "PyTorchKR 실험 조건 해설",
+            "https://discuss.pytorch.kr/t/open-skydive-opensky/12901"
+          ],
+          [
+            "Open Skydive 공식 설명",
+            "https://github.com/Valen-Team/open-skydive"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "실제 업무에서는 화면이 바뀌거나 말하는 중간에 목표를 고치기도 한다. 빈 연습 화면에서 지시를 정정해 보고, 첫 클릭이 빨랐는지와 취소한 버튼을 잘못 눌렀는지를 따로 기록하면 좋다."
+          ]
+        ],
+        "related": "valen"
+      },
+      {
+        "id": "pace",
+        "section": "talk",
+        "title": "공개 모델이 쏟아질 때마다 바꿔야 할까",
+        "tag": "레딧 LocalLLaMA · 사용자 의견",
+        "body": "한 이용자는 Qwen4를 충분히 시험하기도 전에 메타의 뮤즈 등 새 모델이 이어져 따라가기 어렵다고 했다. 한 달에 한 번만 살펴보자는 댓글도 있었고, 최근 업데이트가 실제 작업 방식에 미친 영향이 커서 한 달을 건너뛰기 어렵다는 답도 나왔다. 여러 압축판을 내려받는 데 드는 저장 공간을 걱정한 이용자도 있었다.",
+        "sources": [
+          [
+            "레딧 원글과 댓글",
+            "https://www.reddit.com/r/LocalLLaMA/comments/1yox250/i_cant_keep_up_with_all_the_new_open_models/"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "자주 실패하는 과제 한 건과 지금 잘 되는 과제 한 건을 남겨 두자. 새 모델이 첫 문제를 해결하면서 기존 작업도 지키는지 보면 매번 전면 교체할 필요가 있는지 판단하기 쉽다."
+          ]
+        ],
+        "related": "pups"
+      },
+      {
+        "id": "python",
+        "section": "talk",
+        "title": "AI가 코드를 쓰는 시대에 초등학생이 직접 파이썬을 배워야 할까",
+        "tag": "GeekNews · 제작 동기",
+        "body": "pyRoad 제작자는 아이들이 블록에서 텍스트 코딩으로 넘어갈 때 겪는 어려움을 줄이려고 브라우저에서 파이썬을 연습할 수 있는 사이트를 만들었다고 설명했다. 초등학교 4~6학년을 대상으로, 첫 화면에서 설치나 로그인 없이 체험하게 했다. AI에게 맡길 일을 정하려면 코드를 이해할 필요가 있다는 게 제작자의 생각이다.",
+        "sources": [
+          [
+            "GeekNews 제작자 글",
+            "https://news.hada.io/topic?id=39353"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "학습 효과를 가늠하려면 예제를 그대로 실행한 횟수보다 숫자 하나를 바꿨을 때 다음 결과를 미리 설명할 수 있는지 살펴보는 편이 유용하다."
+          ]
+        ]
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "edition": "아침판",
     "time": "08:00",
