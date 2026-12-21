@@ -1,6 +1,854 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-22",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "클로드 무료 기본 모델에 소넷 5.6\nAPI 단가 같아도 코딩 비용은 왜 늘었을까",
+    "intro": "앤트로픽이 21일 클로드 소넷 5.6과 오퍼스 5.6을 출시하고 무료 계정의 기본 모델을 소넷 5.6으로 바꿨다. 회사 측 코딩 평가에서 소넷의 점수는 5.5 버전의 42.2%에서 52.1%로 올랐다. API 토큰 단가는 그대로지만, 클로드 코드 기본 설정에서는 소넷이 더 많은 도구를 불러와 작업당 비용이 전작보다 약 10% 늘었다고 회사는 설명했다.",
+    "introSources": [
+      [
+        "앤트로픽 발표와 평가표",
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      ],
+      [
+        "전자신문 출시 보도",
+        "https://www.etnews.com/20261222000002"
+      ],
+      [
+        "GitHub Copilot 지원 범위",
+        "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+      ]
+    ],
+    "followups": [
+      "claude",
+      "skills",
+      "water",
+      "voucher"
+    ],
+    "rail": [
+      {
+        "title": "음성 연구에 써볼 도구",
+        "entries": [
+          "kirinki",
+          "haas",
+          "techo"
+        ]
+      },
+      {
+        "title": "AI에 일을 맡기기 전에",
+        "entries": [
+          "roam",
+          "booking",
+          "proof"
+        ]
+      },
+      {
+        "title": "연말에 달라지는 일정",
+        "entries": [
+          "army",
+          "snow",
+          "storm"
+        ]
+      },
+      {
+        "title": "세계 주요 뉴스",
+        "entries": [
+          "un",
+          "coal",
+          "gaza"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "마이크 네 개의 간격을 바꿔도 받침대 중심은 그대로일까",
+      "body": "소넷 5.6에 가상의 정사각형 마이크 배열을 그려 달라고 해 보자. 판의 중심을 원점으로 두고 한 변이 80㎜인 정사각형을 가로·세로 축에 맞춰 그린 뒤 꼭짓점마다 지름 8㎜의 구멍을 표시한다. 이어 변만 100㎜로 바꿔 달라고 한다. 구멍 중심의 가로·세로 좌표는 각각 ±40㎜에서 ±50㎜로 바뀌고 네 좌표의 평균은 두 축 모두 0이어야 한다. 무료 계정에서는 각 구멍의 좌표를 표로 받아 확인하고, 3D Builds 베타를 쓸 수 있다면 모형의 구멍 지름까지 대조해 보자.",
+      "sources": [
+        [
+          "Claude 3D Builds 사용법",
+          "https://claude.com/resources/articles/claude-3d-builds"
+        ],
+        [
+          "SODA 발화·도래 방향 연구",
+          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+        ]
+      ]
+    },
+    "entries": [
+      {
+        "id": "claude",
+        "section": "tech",
+        "title": "클로드 5.6, 코딩 과제별 성적과 API 요금은 어떻게 달라졌나",
+        "tag": "상용 모델 · 정식 출시",
+        "body": "앤트로픽의 코딩 평가 FrontierCode 2.0 Main에서 오퍼스의 점수는 5.5 버전 47.3%에서 5.6 버전 57.6%로 올랐다. 소넷도 9.9%포인트 올랐지만, 터미널 작업을 평가한 Terminal-Bench 4.1에서는 68.8%에서 67.9%로 소폭 하락했다. 앤트로픽은 비용이 중요한 작업에서는 소넷 5.6의 추론 강도를 Low로 낮춰 보라고 권했다. 100만 토큰당 API 요금은 소넷이 입력 2달러·출력 10달러, 오퍼스가 입력 4달러·출력 20달러다. 두 모델 모두 추론을 끄는 요청에는 오류를 반환한다. GitHub Copilot 개인 계정에서는 Pro부터 소넷을, Pro+부터 오퍼스를 순차적으로 쓸 수 있다.",
+        "sources": [
+          [
+            "앤트로픽 평가·API 단가",
+            "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+          ],
+          [
+            "GitHub 지원 요금제",
+            "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+          ],
+          [
+            "전자신문",
+            "https://www.etnews.com/20261222000002"
+          ]
+        ]
+      },
+      {
+        "id": "builds",
+        "section": "tech",
+        "title": "클로드에 스케치를 올리고 부품을 하나씩 분리해 본다",
+        "tag": "3D Builds · 유료 베타",
+        "body": "클로드 Pro·Max·Ultra 이용자는 대화창에서 3D Builds를 지정하고 사진이나 스케치에 치수를 덧붙여 입체 모형을 만들 수 있다. 부품을 떼어 조립 순서를 살펴보거나 힘을 줄 때 휘기 쉬운 지점을 미리 확인한 뒤 3D 프린팅이나 CAD 작업용 파일로 내려받는다. 앤트로픽은 하중을 받는 부품의 경우 실제 시제품으로도 시험하라고 안내한다.",
+        "sources": [
+          [
+            "앤트로픽 설계 예시와 사용법",
+            "https://claude.com/resources/articles/claude-3d-builds"
+          ]
+        ]
+      },
+      {
+        "id": "mobile",
+        "section": "tech",
+        "title": "구글 안티그래비티, 휴대폰에서 코드 변경을 살펴보고 작업을 승인한다",
+        "tag": "Android · iOS",
+        "body": "구글이 21일 안티그래비티 모바일 앱을 출시했다. 개발자는 구글의 원격 환경에서 작업을 시작하거나 연결해 둔 PC의 프로젝트를 열어 변경 전후를 비교하고 추가 지시를 내릴 수 있다. 한국에서는 Android 14 이상 또는 iOS·iPadOS 26 이상 기기와 개인 구글 계정으로 시작할 수 있다. Pro와 Ultra는 이용 한도가 더 높다.",
+        "sources": [
+          [
+            "구글 출시 공지",
+            "https://antigravity.google/blog/antigravity-mobile/"
+          ],
+          [
+            "기기·요금제별 기능",
+            "https://antigravity.google/product/antigravity-mobile/"
+          ],
+          [
+            "지원 국가와 계정",
+            "https://antigravity.google/docs/faq/"
+          ]
+        ]
+      },
+      {
+        "id": "roam",
+        "section": "tech",
+        "title": "Pi Roam, 동료와 같은 에이전트 작업 화면을 공유한다",
+        "tag": "공개 알파",
+        "body": "Pi Roam은 메일 정리나 일정 관리 같은 앱을 만들어 다른 사람과 함께 쓰는 작업 공간이다. 맥 앱이나 직접 운영하는 서버로 시작할 수 있다. 윈도우 빌드는 실험 단계이며 리눅스에서는 웹으로 접속한다. 원격 연결을 돕는 Radius는 선택형 유료 서비스다. 개발사는 현재 앱 안의 역할 설정으로는 에이전트의 컴퓨터 접근을 제한할 수 없다고 밝혔다.",
+        "sources": [
+          [
+            "개발사 공개 범위와 제약",
+            "https://earendil.com/posts/pi-roam/"
+          ],
+          [
+            "Pi Roam 시작 안내",
+            "https://pi.dev/roam"
+          ]
+        ]
+      },
+      {
+        "id": "kirinki",
+        "section": "tech",
+        "title": "영어로 약속 시간을 정정하면 처음 말한 시각을 지우는 Kirinki",
+        "tag": "음성 인식 · 공개 가중치",
+        "body": "Feanor Labs는 영어 받아쓰기 도구 Kirinki의 편집 예시를 공개했다. 일곱 시라고 했다가 여덟 시 반으로 고친 문장에서 마지막 시각만 남겼다. 편집 모델은 이미 인식한 단어를 남기거나 지우고 대소문자와 문장부호를 고친다. 처음부터 빠진 단어를 새로 만들 수는 없다. iOS 17 이상이나 애플 실리콘 맥의 macOS 14 이상에서 74.15MB짜리 Core ML 압축 파일로 시험할 수 있다. 음성 인식 모델은 CC BY 4.0, 편집 모델은 Apache 2.0이다.",
+        "sources": [
+          [
+            "Kirinki 모델 카드·라이선스",
+            "https://huggingface.co/FeanorLabs/Kirinki-110M"
+          ]
+        ]
+      },
+      {
+        "id": "haas",
+        "section": "tech",
+        "title": "일본어 받아쓰기 모델, 168MiB로 압축하니 문자 오류율 4.03%에서 4.97%로",
+        "tag": "음성 인식 · Apache 2.0",
+        "body": "Studio Yebisu가 Haas-ja 1.5를 압축한 비공식 파생 모델을 공개했다. 제작자가 FLEURS 일본어 시험 음성 650개를 그대로 받아쓰게 했을 때 문자 오류율은 원본 4.03%, 322.85MiB짜리 4비트판 4.06%, 168.05MiB짜리 삼진 가중치 모델 4.97%였다. 파이썬 3.11과 전용 PyTorch 코드로 WAV 파일을 읽는다. 실행 중에는 가중치를 풀어 쓰므로 CPU 시험에서 메모리는 최대 약 2.11GiB가 필요했다.",
+        "sources": [
+          [
+            "배포 파일·평가 조건",
+            "https://huggingface.co/StudioYebisu-ship-it/Haas-ja-v1.5-Ternary-4bit"
+          ]
+        ]
+      },
+      {
+        "id": "draft",
+        "section": "tech",
+        "title": "Qwen4가 한 번에 확인하고 채택한 토큰은 평균 4.02개",
+        "tag": "텐센트 DSpine2 · Apache 2.0",
+        "body": "텐센트의 DSpine2는 Qwen4-35B-A3B가 이어 쓸 내용을 먼저 제안하는 6억 매개변수짜리 보조 모델이다. 본 모델이 검토할 후보 토큰 일곱 개를 나란히 만든다. 텐센트가 질문 3천 개로 시험한 결과, 본 모델이 더한 토큰까지 포함해 검증 한 번에 평균 4.02개를 확정했다. 실제 응답 시간은 별도 측정이 필요하다. SGLang에서 본 모델과 초안 가중치를 함께 불러 시험할 수 있다.",
+        "sources": [
+          [
+            "텐센트 모델 카드",
+            "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8"
+          ],
+          [
+            "SGLang 구동 예시",
+            "https://github.com/Tencent/DSpine"
+          ],
+          [
+            "가중치 라이선스",
+            "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/blob/main/LICENSE.txt"
+          ]
+        ]
+      },
+      {
+        "id": "techo",
+        "section": "git",
+        "title": "HuskerMinion/techo5",
+        "tag": "로컬 음성 비서 · MIT",
+        "body": "에코 쇼를 집 안의 Home Assistant에 연결하는 프로젝트다. 호출어 두 개에 서로 다른 비서를 연결할 수 있고 음성 처리도 로컬로 구성하면 인터넷이 끊겨도 동작한다. 21일 공개한 1.6.85는 에코 쇼 5 2세대에서 리눅스 6.18을 지원한다. 호환 기기가 있으면 직접 녹음한 호출어를 정면과 옆에서 각각 10번씩 재생해 방향에 따른 인식 차이를 확인해 볼 만하다.",
+        "sources": [
+          [
+            "저장소·지원 기기",
+            "https://github.com/HuskerMinion/techo5"
+          ],
+          [
+            "1.6.85 변경점",
+            "https://github.com/HuskerMinion/techo5/releases/tag/v1.6.85"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending"
+          ]
+        ],
+        "stars": 1686,
+        "growth": 158
+      },
+      {
+        "id": "fs",
+        "section": "git",
+        "title": "deepseek-ai/3FS",
+        "tag": "분산 저장소 · MIT",
+        "body": "다수의 SSD와 고속 RDMA 네트워크를 묶어 AI 학습·추론용 데이터를 공급한다. vnext 브랜치에서는 언어 모델이 이전 계산을 재사용할 때 쓰는 캐시를 전용 클라이언트가 저장소에서 직접 읽는다. 21일 빌드 문서의 최소 러스트(Rust) 버전이 1.95로 바뀌었다. 여러 서버로 음성 모델을 학습한다면 먼저 작은 녹음 파일을 하나씩 읽을 때와 묶어 읽을 때 GPU가 데이터를 기다리는 시간을 비교해 보자.",
+        "sources": [
+          [
+            "저장 구조와 설치 환경",
+            "https://github.com/deepseek-ai/3FS"
+          ],
+          [
+            "21일 문서 변경",
+            "https://github.com/deepseek-ai/3FS/commit/a17ef08a098acd5427c9179dbed7c3d82335e3f7"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending"
+          ]
+        ],
+        "stars": 11556,
+        "growth": 482
+      },
+      {
+        "id": "men",
+        "section": "git",
+        "title": "MengTo/Skills",
+        "tag": "영상 편집 · MIT",
+        "body": "영상과 3D 화면을 만들 때 코딩 도구에 전달할 작업 지침을 모았다. 최근에는 대화가 끝나고 화면을 전환할 때 앞서 쓴 그림이 다시 나오는지 표시하는 검토 절차를 추가했다. 음성 방향 시연 영상이라면 화자가 고개를 돌린 뒤에도 이전 방향을 가리키는 화살표가 다시 등장하는지 확인하는 데 응용할 수 있다.",
+        "sources": [
+          [
+            "시연과 도구 목록",
+            "https://github.com/MengTo/Skills"
+          ],
+          [
+            "영상 검토 절차 변경",
+            "https://github.com/MengTo/Skills/commit/b94a46da91b50358f961db38ad27c37ac10beb69"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending"
+          ]
+        ],
+        "stars": 12336,
+        "growth": 550
+      },
+      {
+        "id": "scene",
+        "section": "git",
+        "title": "scenario-labs/skills",
+        "tag": "미디어 제작 · MIT",
+        "body": "Scenario에 연결한 에이전트로 영상에 효과음을 붙이고 생성 전에 가격을 확인할 수 있다. 0.64.0에는 만화의 각 칸을 점검하는 기능이 추가됐다. 지침은 공개돼 있고 생성 서비스 비용은 별도다. 음성 위변조 탐지 시연용으로 같은 대사에 서로 다른 배경음을 섞어 판정이 바뀌는지 비교해 볼 수 있다.",
+        "sources": [
+          [
+            "음향 기능과 비용 확인",
+            "https://github.com/scenario-labs/skills"
+          ],
+          [
+            "0.64.0 릴리스",
+            "https://github.com/scenario-labs/skills/releases/tag/skills-v0.64.0"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending"
+          ]
+        ],
+        "stars": 5619,
+        "growth": 102
+      },
+      {
+        "id": "doc",
+        "section": "git",
+        "title": "hyeonsang010716/OpenDocKit",
+        "tag": "한국어 문서 변환 · MIT",
+        "body": "HWP·HWPX, PDF와 스프레드시트를 마크다운으로 바꾸는 파이썬 도구다. 0.4.5에서는 한글 양식의 빈칸을 남기는 옵션을 추가하고 엑셀에서 취소선을 그은 문구도 구분한다. 파이썬 3.11.5 이상에서 별도 GPU 없이 시험할 수 있다. 실험 결과표 한가운데 빈칸을 두고 변환한 뒤 바로 옆 수치가 원래 열에 남는지 살펴보자.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/hyeonsang010716/OpenDocKit"
+          ],
+          [
+            "0.4.5 변경 사항",
+            "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.4.5"
+          ],
+          [
+            "PyPI 실행 환경",
+            "https://pypi.org/project/opendockit/0.4.5/"
+          ]
+        ],
+        "stars": 146
+      },
+      {
+        "id": "water",
+        "section": "kr-ai",
+        "title": "서울시, 새해부터 유량계 647대로 수도관 물 흐름을 1분마다 확인",
+        "tag": "상수도 · 1월 가동",
+        "body": "서울아리수본부가 1월 1일부터 유량계 647대의 측정값을 모으는 주기를 10분에서 1분으로 줄인다. AI가 계절과 요일, 시간대별 평소 사용량을 학습해 갑작스러운 변화를 발견하면 담당자에게 알린다. 평소보다 물이 많이 흐르는 구간을 일찍 찾아 현장 확인과 누수 복구를 앞당기는 게 목표다.",
+        "sources": [
+          [
+            "서울시 보도자료",
+            "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472605"
+          ],
+          [
+            "뉴스핌 취재",
+            "https://www.newspim.com/news/view/20261221000145"
+          ]
+        ]
+      },
+      {
+        "id": "factory",
+        "section": "kr-ai",
+        "title": "로봇을 몇 대, 어디에 놓을까…중소 제조업체 22곳에서 모의실험",
+        "tag": "피지컬 AI · 제조",
+        "body": "과기정통부와 중기부가 중소 제조기업 22곳의 생산이 지연되는 공정을 찾아 로봇을 배치할 위치와 적정 대수를 모의실험으로 산출했다. 내년에는 스마트공장 구축 지원사업과 연결할 계획이다. 21일 피지컬 AI 얼라이언스 총회에서는 여러 회사가 현장 데이터를 서로 재사용할 수 있게 하는 지침 초안도 공개했다.",
+        "sources": [
+          [
+            "과기정통부 성과보고회",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978434"
+          ]
+        ]
+      },
+      {
+        "id": "booking",
+        "section": "kr-ai",
+        "title": "서울시, 테니스장 선착순 예약에 AI 비서 피클 접속 제한",
+        "tag": "공공서비스 · 접근 제한",
+        "body": "파이낸셜뉴스가 21일 서울시를 취재한 결과, 시는 공공서비스예약에 피클을 통해 들어오는 접속을 대부분 차단했다. 테니스장과 파크골프장처럼 자리가 빨리 차는 시설에서 자동으로 예약하는 이용자에게 기회가 쏠릴 수 있다는 이유다. 시는 다른 접속 방식이 등장하는지도 살피고 있다고 밝혔다.",
+        "sources": [
+          [
+            "파이낸셜뉴스 서울시 취재",
+            "https://www.fnnews.com/news/202612211823075536"
+          ]
+        ]
+      },
+      {
+        "id": "deepx",
+        "section": "kr-ai",
+        "title": "딥엑스, 차세대 기기용 AI 칩에 삼성 2나노 공정과 램버스 메모리 기술 적용",
+        "tag": "반도체 · 개발 단계",
+        "body": "삼성전자가 공개한 협업 사례에 따르면 딥엑스는 차세대 DX-M2를 삼성 2나노 GAA 공정과 램버스 LPDDR5X 기술로 개발 중이다. 로봇과 공장 자동화에 쓰이는 기존 DX-M1의 조합은 5나노와 LPDDR5였다. 기기 안에서 생성 AI를 돌릴 때 늘어나는 데이터 전송량을 감당하는 게 새 설계의 목표다.",
+        "sources": [
+          [
+            "삼성 반도체 기술 블로그",
+            "https://semiconductor.samsung.com/news-events/tech-blog/success-story-scaling-edge-ai-with-safetm-collaboration/"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261221120000017"
+          ]
+        ]
+      },
+      {
+        "id": "store",
+        "section": "kr-ai",
+        "title": "상품 발주부터 배송까지, 점주 업무 23개 중 18개를 자동화한 사례",
+        "tag": "소상공인 · 22일 행사",
+        "body": "중기부가 22일 서울 강남구 섬유센터에서 소상공인 AI+ 페스타를 연다. 경진대회 본선에 오른 20개 업체가 활용 사례를 소개한다. 이 가운데 새롭은 발주와 재고 관리, 고객 응대, 배송 등 점주가 맡던 업무 23개 중 18개를 자동화했다고 밝혔다. 이 수치는 자동화한 업무 종류를 센 것으로, 근무시간이 얼마나 줄었는지는 별도로 확인해야 한다.",
+        "sources": [
+          [
+            "중기부 행사 안내",
+            "https://www.bizinfo.go.kr/sie/siea/selectSIEA430Detail.do?eventInfoId=EVEN_000000000069991"
+          ],
+          [
+            "연합뉴스 사례 소개",
+            "https://www.yna.co.kr/view/AKR20261221135400030"
+          ]
+        ]
+      },
+      {
+        "id": "skills",
+        "section": "global-ai",
+        "title": "AI 에이전트용 스킬 4,164개에서 악성 프로그램 내려받는 코드 발견",
+        "tag": "공급망 보안 · 21일 발표",
+        "body": "보안업체 JFrog가 코딩 에이전트용 작업 지침을 모은 skills.sh의 인기 목록에서 유명 도구를 사칭한 스킬을 발견했다. 이 스킬들은 윈도우에서 정보를 탈취하는 프로그램을 퍼뜨렸다. 연구진이 같은 수법으로 유포됐다고 추정한 스킬은 약 9,100개다. 이 가운데 깃허브 저장소 347곳의 스킬 4,164개에서 악성 프로그램을 불러오는 코드를 직접 확인했다. 설치 수나 인기 순위만 보고 고르면 실제 배포자를 놓칠 수 있다.",
+        "sources": [
+          [
+            "JFrog 조사 원문",
+            "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          ]
+        ]
+      },
+      {
+        "id": "chips",
+        "section": "global-ai",
+        "title": "미 하원도 AI 칩 수출통제 법안 가결…대통령 서명 절차 남아",
+        "tag": "미국 의회 · 후속",
+        "body": "미 하원이 21일 상원을 통과한 AI 칩 수출통제 법안을 찬성 331표, 반대 0표로 가결했다. 첨단 칩이 규제 대상 국가에 흘러가는 것을 막기 위해 기업에 추적 의무를 부과하는 내용 등이 담겼다. BBC 보도 시점까지 트럼프 대통령은 서명 여부를 밝히지 않았다.",
+        "sources": [
+          [
+            "BBC 하원 표결 보도",
+            "https://www.bbc.com/news/articles/ckq66r34m9z0o"
+          ],
+          [
+            "연합뉴스 워싱턴 종합",
+            "https://www.yna.co.kr/view/AKR20261222015600071"
+          ],
+          [
+            "미 하원 심의 안건",
+            "https://docs.house.gov/floor/Default.aspx?date=2026-12-21"
+          ]
+        ]
+      },
+      {
+        "id": "hiring",
+        "section": "global-ai",
+        "title": "코파일럿 도입 1년 뒤 분기별 기술직 채용 29% 감소…초급 직무에 집중",
+        "tag": "노동시장 · 연구 해설",
+        "body": "MIT와 마이크로소프트 연구진이 다국적 기업 5,414곳의 소프트웨어 구매 심사 일정을 활용해 코파일럿 도입 효과를 분석했다. 구매 심사 일정 때문에 도입 시기가 달라진 기업들을 비교한 결과, 도입 1년 뒤 분기별 기술직 신규 채용이 29% 줄어든 것으로 나타났다. 코딩 비중이 큰 초급 직무에 감소가 집중됐고 전체 기술직 인원과 퇴직 규모에서는 뚜렷한 변화가 없었다. 지난달 공개된 논문이 21일 다시 주목받았다.",
+        "sources": [
+          [
+            "연구진 논문 초록",
+            "https://arxiv.org/abs/2611.31083"
+          ],
+          [
+            "연합뉴스 뉴욕 보도",
+            "https://www.yna.co.kr/view/AKR20261222006800072"
+          ]
+        ]
+      },
+      {
+        "id": "ada",
+        "section": "global-ai",
+        "title": "우주가 팽창해도 여분의 차원은 안정적일까…물리학자와 GPT-Ada가 계산했다",
+        "tag": "과학 · 심사 전 논문",
+        "body": "오픈AI가 21일 연구 프로그램 보이저를 통해 GPT-Ada를 사용한 물리학 논문 두 편을 소개했다. 한 연구팀은 우주의 가속 팽창을 설명하려는 M이론 모형에서 여분의 공간 차원이 조금 늘어났을 때 원래 크기로 돌아오는지 수치로 따졌다. 계산 결과는 모형이 안정적으로 유지될 조건을 좁히는 데 쓰인다. 이 모형으로 실제 우주의 팽창을 설명할 수 있을지는 추가 검증이 필요하다.",
+        "sources": [
+          [
+            "오픈AI 연구 소개·논문 링크",
+            "https://openai.com/index/gpt-ada-physics/"
+          ]
+        ]
+      },
+      {
+        "id": "vending",
+        "section": "global-ai",
+        "title": "AI 에이전트 둘에게 자판기를 맡겼더니…모의 영업 366일 뒤 사업 가치는 얼마일까",
+        "tag": "Andon Labs · 모의 평가",
+        "body": "Vending-Bench 3에서는 같은 모델로 만든 에이전트 둘이 재고와 가격을 결정하고 대출과 점포 확장도 맡는다. 366일이 지난 뒤 현금과 사업 매각 가치를 더하고 부채를 뺀다. 시작 가치는 5,550달러였다. 모델마다 여섯 번씩 실행한 평균은 GPT-6.3 Astra가 7만 3,596달러, Claude Fable 5.2가 1만 2,961달러였다. 참가 모델 19종 중 7종은 시작 금액도 지키지 못했다.",
+        "sources": [
+          [
+            "Andon Labs 평가 방식과 점수",
+            "https://andonlabs.com/evals/vending-bench-3"
+          ]
+        ]
+      },
+      {
+        "id": "forum",
+        "section": "global-ai",
+        "title": "엔비디아와 SpaceXSI, 프런티어 모델 포럼에 합류",
+        "tag": "산업 협력",
+        "body": "첨단 AI 안전 문제를 다루는 프런티어 모델 포럼이 21일 엔비디아와 SpaceXSI의 가입을 발표했다. 기존 회원인 아마존·앤트로픽·구글·메타·마이크로소프트·오픈AI와 함께 모델 개발 단계에서 발견한 위험이 에이전트로 배포된 뒤에도 잘 통제되는지 살피고 기업 간에 공유할 기준을 정리할 계획이다.",
+        "sources": [
+          [
+            "포럼 공식 발표",
+            "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/"
+          ]
+        ]
+      },
+      {
+        "id": "voucher",
+        "section": "dom",
+        "title": "내년 농식품 바우처, 4인 가구 월 12만 5천 원…국산 수산물도 포함",
+        "tag": "생활 지원 · 신청 시작",
+        "body": "농식품부가 21일부터 내년도 바우처 신청을 받는다. 생계급여 가구 중 임산부·영유아·아동·34세 이하 청년이 있는 가구가 대상이다. 1인 가구는 월 4만 원에서 5만 원으로, 4인 가구는 10만 원에서 12만 5천 원으로 오른다. 내년부터는 월 지원금의 20%까지 다음 달로 넘길 수 있다. 주소지 행정복지센터나 바우처 누리집에서 신청할 수 있다. 올해 이용 가구는 자격 확인을 거쳐 자동으로 받는다.",
+        "sources": [
+          [
+            "농식품부 대상·신청 방법",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978417"
+          ],
+          [
+            "브릿지경제",
+            "https://www.viva100.com/article/20261222500004"
+          ]
+        ]
+      },
+      {
+        "id": "campus",
+        "section": "dom",
+        "title": "중앙대·부산대·연세대 학생총회, 대법원장 탄핵소추 규탄 결의",
+        "tag": "사회 · 대학가",
+        "body": "고려대에 이어 21일 밤부터 22일 아침 사이 중앙대·부산대·연세대 학생총회가 국회의 조희대 대법원장 탄핵소추를 규탄하는 결의안을 채택했다. 중앙대에서는 참석자 2,803명 중 2,521명이 찬성했다. 연세대에서는 밤샘 토론 끝에 표결 당시 재석 2,780명 중 2,714명이 찬성표를 던졌다.",
+        "sources": [
+          [
+            "연합뉴스 세 대학 종합",
+            "https://www.yna.co.kr/view/AKR20261222011600004"
+          ],
+          [
+            "파이낸셜뉴스 현장 보도",
+            "https://www.fnnews.com/news/202612220622043518"
+          ]
+        ]
+      },
+      {
+        "id": "ppi",
+        "section": "dom",
+        "title": "11월 생산자물가 0.4% 하락…소비자가 체감하는 가격은 왜 더디게 움직일까",
+        "tag": "한국은행 · 잠정치",
+        "body": "한국은행이 22일 공개한 11월 생산자물가지수는 2020년을 100으로 놓았을 때 129.27로, 한 달 전보다 0.4% 내렸다. 7월 이후 첫 하락이다. 축산물은 4.9%, 석탄·석유제품은 1.4% 하락했다. 한은은 석유·화학제품처럼 생산에 쓰이는 재료 가격이 여전히 높아 그동안 쌓인 원가 부담이 나중에 소비자가격에 반영될 수 있다고 설명했다.",
+        "sources": [
+          [
+            "연합뉴스 한국은행 설명",
+            "https://www.yna.co.kr/view/AKR20261221149700002"
+          ],
+          [
+            "중앙신문 품목별 통계",
+            "https://www.jasm.co.kr/news/view/328848/"
+          ]
+        ]
+      },
+      {
+        "id": "seoul",
+        "section": "dom",
+        "title": "서울 아파트 11월 매매 3,287건…아직 신고 기한이 남았다",
+        "tag": "주택 · 중간 집계",
+        "body": "서울시가 22일 공개한 11월 매매 건수는 10월 4,483건보다 26.7% 적다. 같은 기간 전월세 거래도 15.4% 줄어 1만 5,464건으로 집계됐다. 다만 12월 15일까지 들어온 신고를 집계한 값이다. 계약 후 30일 안에 신고할 수 있어 11월 하순 거래가 더해지면 감소 폭이 달라질 수 있다.",
+        "sources": [
+          [
+            "연합뉴스 서울시 실거래 동향",
+            "https://www.yna.co.kr/view/AKR20261221165100004"
+          ]
+        ]
+      },
+      {
+        "id": "home",
+        "section": "dom",
+        "title": "내년부터 서민금융 복합지원 상담 때 공공임대·전월세 지원도 연결",
+        "tag": "금융위 · 지원 계획",
+        "body": "금융위원회가 21일 대전 서민금융 복합지원센터를 열고 내년도 지원 계획을 발표했다. 채무 조정이나 고용·복지 상담과 함께 주거 지원을 연계한다. 일반 신용카드와 햇살론카드를 모두 발급받기 어려운 이용자를 위한 월 50만 원 한도 카드는 아직 출시를 검토하는 단계다.",
+        "sources": [
+          [
+            "금융위원회 업무계획",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978411"
+          ]
+        ]
+      },
+      {
+        "id": "army",
+        "section": "dom",
+        "title": "연말 병무서비스 중단 기간에는 정부24 병적증명서 발급도 제한",
+        "tag": "행정 · 12월 31일부터",
+        "body": "병무청이 전산 시스템을 교체하면서 12월 31일 오후 6시부터 1월 4일 오전 9시까지 민원 신청과 조회를 중단한다. 병무청 앱과 병무민원포털은 물론 정부24에서 병적증명서를 발급받는 일도 제한된다. 병무청은 이 기간에 출국할 국외여행 허가 대상자에게 29일까지 신청하고 중단 전에 허가를 받아 두라고 안내했다.",
+        "sources": [
+          [
+            "병무청 사전 안내",
+            "https://www.korea.kr/news/policyNewsView.do?newsId=148978401"
+          ]
+        ]
+      },
+      {
+        "id": "snow",
+        "section": "dom",
+        "title": "뚝섬·여의도 한강 눈썰매장, 24일에서 31일로 개장 연기",
+        "tag": "서울 · 나들이",
+        "body": "서울시가 두 한강공원 눈썰매장의 개장일을 일주일 미뤘다. 시설을 설치하고 19일부터 눈을 만들기 시작했지만 포근한 날씨로 슬로프를 채울 눈을 충분히 확보하기 어려웠다. 두 곳 모두 성탄절에는 운영하지 않는다.",
+        "sources": [
+          [
+            "서울시 개장일 안내",
+            "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=472645"
+          ],
+          [
+            "디지털타임스",
+            "https://www.dt.co.kr/article/12101810"
+          ]
+        ]
+      },
+      {
+        "id": "un",
+        "section": "world",
+        "title": "유엔 안보리, 캐서린 폴라드를 두 달 임기의 임시 사무총장으로 추천",
+        "tag": "유엔 · 총회 승인 대기",
+        "body": "유엔 안전보장이사회가 구테흐스 사무총장의 연말 퇴임을 앞두고 후임에 합의하지 못했다. 21일 안보리는 예산 업무를 총괄해 온 가이아나 출신 캐서린 폴라드 사무차장을 만장일치로 추천했다. 총회가 승인하면 내년 1월 1일부터 2월 28일까지 유엔을 이끈다. 유엔 창설 이래 여성이 수장 자리를 맡는 첫 사례가 된다. 결의안은 폴라드를 차기 정식 사무총장 후보에서 제외했다.",
+        "sources": [
+          [
+            "AP 통신",
+            "https://apnews.com/article/fbb80c64c40c1ef6858bf903caf2fe25"
+          ],
+          [
+            "연합뉴스 유엔 취재",
+            "https://www.yna.co.kr/view/AKR20261222011451072"
+          ]
+        ]
+      },
+      {
+        "id": "coal",
+        "section": "world",
+        "title": "미국, 수입 무연탄에 100% 관세…한국산은 합산 15%",
+        "tag": "미국 · 무역",
+        "body": "트럼프 미국 대통령이 21일 수입 무연탄에 원칙적으로 100%의 관세를 부과하는 포고문을 발표했다. 한국·일본·대만·EU 등에서 온 제품은 기본 관세에 이번 추가 관세를 합쳐 15%를 적용한다. 철강 제조에 쓰이는 원료의 공급을 미국 안에서 확보하려는 조치로, 내년 1월 11일 미국 동부시간 0시 1분부터 적용된다.",
+        "sources": [
+          [
+            "백악관 포고문 제1~3항",
+            "https://www.whitehouse.gov/presidential-actions/2026/12/adjusting-imports-of-anthracite-coal-into-the-united-states/"
+          ],
+          [
+            "연합뉴스 워싱턴 보도",
+            "https://www.yna.co.kr/view/AKR20261222014400071"
+          ]
+        ]
+      },
+      {
+        "id": "nkorea",
+        "section": "world",
+        "title": "북한, 연말 전원회의에서 핵전력 강화 추가 조치 결정",
+        "tag": "한반도 · 22일 보도",
+        "body": "북한이 18~21일 노동당 전원회의를 열고 핵전력 강화 방침을 재확인했다고 조선중앙통신이 22일 전했다. 김정은 국무위원장은 추가 조치를 결정했다고 밝혔지만 세부 내용은 공개하지 않았다. 트럼프 미국 대통령이 앞서 언급한 내년 북미 정상회담 가능성에 대해서도 이번 발표에는 직접적인 답변이 없었다.",
+        "sources": [
+          [
+            "연합뉴스 전원회의 보도",
+            "https://www.yna.co.kr/view/AKR20261222013200504"
+          ],
+          [
+            "머니투데이 외교·안보 취재",
+            "https://www.mt.co.kr/politics/2026/12/22/2026122207211528100"
+          ]
+        ]
+      },
+      {
+        "id": "gaza",
+        "section": "world",
+        "title": "가자지구 세 곳 피격…피란처로 쓰이던 유엔 건물에서도 사망자",
+        "tag": "중동 · 현지 집계",
+        "body": "가자지구 보건 당국과 구조대는 이스라엘군의 21일 공격으로 팔레스타인인 최소 7명이 숨졌다고 밝혔다. 가자시티에서 피란 가족이 머물던 폐쇄된 유엔 사무소 건물에서도 어린이 등 3명이 숨졌다고 민방위대가 전했다. 이스라엘군은 세 차례 공격 모두 하마스 전투원을 겨냥했다고 밝혔다.",
+        "sources": [
+          [
+            "BBC 현장 집계·이스라엘군 입장",
+            "https://www.bbc.com/news/articles/cmlyy90dlxdvo"
+          ],
+          [
+            "AP 통신 중동 종합",
+            "https://apnews.com/article/b10a84fb9b0d4e5a3e0a7d70a3e9bfd7"
+          ]
+        ]
+      },
+      {
+        "id": "storm",
+        "section": "world",
+        "title": "시애틀에 눈 13㎝…성탄절 이동 앞두고 항공편 수백 편 취소",
+        "tag": "북미 · 겨울 폭풍",
+        "body": "20일 미국 시애틀에 약 13㎝의 눈이 내리면서 공항 제설이 지연됐다. BBC가 인용한 항공편 추적 자료에 따르면 21일에도 시애틀을 오가는 항공편이 200편 넘게 취소됐다. 워싱턴·오리건·캘리포니아주에서는 정전 피해도 이어졌다. 미국과 캐나다 당국은 연휴 이동객에게 강풍과 폭설로 인한 교통 차질을 예고했다.",
+        "sources": [
+          [
+            "AP 통신 시애틀 취재",
+            "https://apnews.com/article/885be61e6c0e074468f9e9383ce9c439"
+          ],
+          [
+            "BBC 항공편·정전 현황",
+            "https://www.bbc.com/news/articles/cq6228l377mdo"
+          ]
+        ]
+      },
+      {
+        "id": "oil",
+        "section": "world",
+        "title": "중동 공급 차질 우려 속 브렌트유 90.61달러 마감",
+        "tag": "에너지 · 21일 종가",
+        "body": "런던 ICE에서 내년 2월 인도분 브렌트유가 전 거래일보다 0.66% 오른 배럴당 90.61달러에 거래를 마쳤다. 뉴욕의 내년 1월 인도분 서부텍사스산원유는 0.85% 오른 81.94달러였다. 중동 유조선과 항만 시설 피격으로 공급 차질 우려가 커졌지만 내년에는 공급이 수요를 웃돌 수 있다는 전망이 상승 폭을 제한했다.",
+        "sources": [
+          [
+            "연합뉴스 원유시장 마감",
+            "https://www.yna.co.kr/view/AKR20261222008400072"
+          ]
+        ]
+      },
+      {
+        "id": "market",
+        "section": "world",
+        "title": "뉴욕 3대 지수 나흘 연속 상승…S&P 500은 7,349.16",
+        "tag": "미국 증시 · 21일 종가",
+        "body": "뉴욕증시에서 S&P 500은 전 거래일보다 0.66% 오른 7,349.16, 나스닥은 0.52% 오른 25,017.28로 마감했다. 다우도 0.45% 올랐다. 알파벳과 메타가 지수 상승을 이끌었지만 미국 의회의 AI 칩 수출 규제 논의 속에 반도체주 등락은 엇갈렸다.",
+        "sources": [
+          [
+            "연합뉴스 종가 집계",
+            "https://www.yna.co.kr/view/AKR20261222009351072"
+          ],
+          [
+            "AP 통신 시장 분석",
+            "https://apnews.com/article/b38ea75d49b6660d3d5aabbbf79791b2"
+          ]
+        ]
+      },
+      {
+        "id": "proof",
+        "section": "talk",
+        "title": "AI 답변의 근거가 한글 문서 표 안에 있다면",
+        "tag": "PyTorchKR · 구현 제안",
+        "body": "PyTorchKR에 올라온 글은 PDF에서 검색한 문장을 원문 위에 표시하려고 단어의 좌표를 함께 저장하는 방법을 소개했다. 21일 달린 댓글은 한글 문서에서는 파일을 여는 환경에 따라 줄과 쪽이 달라질 수 있다고 짚었다. 문단에는 구역과 문단 번호를, 표에는 표 번호와 셀의 행·열을 기록하자는 제안이다.",
+        "sources": [
+          [
+            "원문과 한글 문서 관련 댓글",
+            "https://discuss.pytorch.kr/t/rag-pdf/12846"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "숫자가 여러 번 나오는 시험 성적표로 확인해 보자. 같은 값이 적힌 칸이 셋일 때도 정확한 장비명과 시험 조건이 있는 행으로 돌아갈 수 있어야 한다."
+          ]
+        ],
+        "related": "doc"
+      },
+      {
+        "id": "access",
+        "section": "talk",
+        "title": "핀란드 이용자가 새 안티그래비티 앱을 찾지 못한 이유",
+        "tag": "Hacker News · 설치 경험",
+        "body": "핀란드에서 구글 플레이를 열어 본 한 이용자는 기다리던 안티그래비티 앱이 보이지 않았다고 적었다. 구글 공식 안내를 보면 유럽경제지역과 영국, 스위스는 현재 모바일 앱 배포 대상에서 빠져 있다. 한국은 지원 목록에 들어 있다.",
+        "sources": [
+          [
+            "사용자 댓글",
+            "https://news.ycombinator.com/item?id=50997021"
+          ],
+          [
+            "구글 지역별 지원표",
+            "https://antigravity.google/docs/faq/"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "해외 동료와 같은 작업 화면을 공유할 계획이라면 각자 쓰는 계정과 앱스토어에서 설치할 수 있는지부터 확인할 필요가 있다."
+          ]
+        ],
+        "related": "mobile"
+      },
+      {
+        "id": "limits",
+        "section": "talk",
+        "title": "Pi Roam의 역할 설정은 내 컴퓨터의 어디까지 적용될까",
+        "tag": "Tao of Mac · 직접 사용",
+        "body": "맥에서 Pi Roam을 시험한 개발자는 세션을 공유하는 방식에 좋은 평가를 내렸다. 다만 실행 환경을 격리하는 변경을 계속 유지하려 하자 맥 앱 서명이 깨졌다고 적었다. 제작사도 알파 버전에서 역할별 권한은 앱 내부에 적용되며 에이전트가 셸에서 실행하는 작업까지 제한하지는 않는다고 설명했다.",
+        "sources": [
+          [
+            "개발자 사용기",
+            "https://taoofmac.com/space/links/2026/12/21/1757"
+          ],
+          [
+            "Hacker News 토론",
+            "https://news.ycombinator.com/item?id=50993391"
+          ],
+          [
+            "제작사 알파 버전 안내",
+            "https://earendil.com/posts/pi-roam/"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "회의 자료를 보는 권한과 그 자료가 놓인 컴퓨터에서 파일을 바꾸는 권한은 각각 점검해야 한다. 팀 시험에는 공개 예제만 담은 별도 환경이 적합하다."
+          ]
+        ],
+        "related": "roam"
+      },
+      {
+        "id": "sim",
+        "section": "talk",
+        "title": "자판기 사업의 성패를 가른 건 손님을 읽는 능력일까, 게임 규칙을 읽는 능력일까",
+        "tag": "Hacker News · 평가 토론",
+        "body": "Vending-Bench 3 개발자는 두 에이전트가 협상과 재투자로 사업을 키웠다고 설명했다. 한 댓글은 모델이 가상 고객의 구매 규칙을 알아냈다면 현실에서도 비슷한 결과가 나올지 물었다. 평가팀은 이전 버전에서 드러난 수요 모형의 허점을 고쳤으며 이번 평가에서는 해당 허점을 이용한 정황을 찾지 못했다고 밝혔다.",
+        "sources": [
+          [
+            "개발자 글과 질문",
+            "https://news.ycombinator.com/item?id=50960488"
+          ],
+          [
+            "평가팀 실험 설명",
+            "https://andonlabs.com/evals/vending-bench-3"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "같은 자판기로 시작하되 손님이 몰리는 요일을 예고 없이 바꿔 보면 어떨까. 매출이 떨어진 뒤 발주량과 가격을 조정하기까지 걸린 시간도 비교할 수 있다."
+          ]
+        ],
+        "related": "vending"
+      },
+      {
+        "id": "arabic",
+        "section": "talk",
+        "title": "PDF 표에서 아랍어가 거꾸로 나왔다는 제보, 어디까지 고쳤나",
+        "tag": "PyTorchKR · 오류 제보와 답변",
+        "body": "OpenDocKit 소개 글에 아랍어가 반대 방향으로 표시된다는 댓글이 달렸다. 제작자는 20일 PDF 표에서 확인한 문제를 0.4.5에서 고쳤다고 답하고 다른 형식에서도 같은 문제가 있는지 물었다. 릴리스 기록에는 히브리어와 페르시아어, 우르두어 표도 수정 대상에 올라 있다.",
+        "sources": [
+          [
+            "사용자 제보와 제작자 답변",
+            "https://discuss.pytorch.kr/t/hwp-markdown-opendockit-langchain-llamaindex-mcp/12505"
+          ],
+          [
+            "버전별 수정 기록",
+            "https://github.com/hyeonsang010716/OpenDocKit/releases/tag/v0.4.5"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "여러 언어가 섞인 표는 글자 방향과 열 순서를 따로 살펴야 한다. 오른쪽에서 왼쪽으로 쓰는 항목명 옆에 숫자를 넣고 변환 전후의 짝이 맞는지 확인해 보자."
+          ]
+        ],
+        "related": "doc"
+      },
+      {
+        "id": "install",
+        "section": "talk",
+        "title": "AI에게 쓸 만한 도구를 골라 달라고 할 때, 설치도 맡겨도 될까",
+        "tag": "Hacker News · 개발자 우려",
+        "body": "가짜 스킬이 인기 목록에 오른 사건을 두고 한 참여자는 낯선 분야의 도구를 찾아 설치하라는 포괄적인 요청이 위험할 수 있다고 지적했다. 사람이라면 설치 직전에 멈출 만한 도구도 에이전트가 그대로 받아들일 수 있다는 우려다. 이 댓글은 실제 피해를 보고한 사례가 아니다.",
+        "sources": [
+          [
+            "Hacker News 토론",
+            "https://news.ycombinator.com/item?id=50992330"
+          ],
+          [
+            "JFrog 조사 결과",
+            "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "도구를 고르는 단계에서는 후보 목록과 배포자, 요구 권한까지만 받아 보자. 설치는 출처와 실행 내용을 검토한 뒤 별도로 승인하는 편이 안전하다."
+          ]
+        ],
+        "related": "skills"
+      }
+    ],
+    "notes": {
+      "git": "12월 22일 07:25 KST에 GitHub 저장소 API의 누적 스타와 Trending 일간 목록의 stars today를 확인했다. OpenDocKit은 국내 개발자 토론에서 찾은 도구로 누적치만 표기했다. 연구 적용 예시는 공개 포트폴리오를 바탕으로 제안했다.",
+      "talk": "PyTorchKR·Hacker News의 원글과 댓글, 개발자가 직접 쓴 사용기를 읽고 제품 문서와 대조했다. 설치 경험과 오류 제보, 적용 제안과 우려는 글쓴이 개인의 의견이다."
+    },
+    "footer": "한국시간 2026년 12월 22일 07:28 기준 · 직전 24시간 국내외 발표와 보도를 중심으로 네이버 뉴스와 RSS에서 소식을 찾고 정부 자료, 기업 공지, 논문, 모델 카드, GitHub와 커뮤니티 원문을 확인했다. 최근 공개된 음성 모델과 개발 도구도 포함했다. 해외 날짜는 현지 기준이다."
+  },
+  {
     "date": "2026-12-21",
     "edition": "아침판",
     "time": "08:00",
