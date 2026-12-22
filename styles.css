@@ -1412,6 +1412,11 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .open-id-cv .icon { width: 18px; height: 18px; }
 }
 
+@media (max-width: 340px) {
+  .header-bar { padding-inline: 10px; }
+  .wordmark { gap: 6px; }
+}
+
 /* ---------- Field-first classification: filter rows, type badges, record areas ---------- */
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
 .filter-row-label { width: 100%; margin-top: 10px; color: var(--ink-3); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; }
