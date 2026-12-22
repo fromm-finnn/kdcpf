@@ -35,7 +35,6 @@
   --header-bg: rgba(247, 248, 250, 0.84);
   --shadow-md: 0 1px 2px rgba(60, 72, 94, 0.06), 0 18px 40px -22px rgba(60, 72, 94, 0.30);
   --shadow-plate: 0 1px 2px rgba(14, 23, 38, 0.05), 0 24px 48px -28px rgba(14, 23, 38, 0.24);
-  --shadow-game: 0 2px 6px rgba(7, 12, 24, 0.18), 0 28px 56px -26px rgba(7, 12, 24, 0.42);
 
   --font-display: "Maru Buri", Georgia, "AppleMyungjo", "Batang", serif;
   --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
@@ -110,7 +109,6 @@
   --header-bg: rgba(7, 12, 24, 0.8);
   --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 20px 44px -22px rgba(0, 0, 0, 0.7);
   --shadow-plate: 0 2px 8px rgba(0, 0, 0, 0.35), 0 24px 52px -24px rgba(0, 0, 0, 0.72);
-  --shadow-game: 0 2px 10px rgba(0, 0, 0, 0.45), 0 28px 60px -24px rgba(0, 0, 0, 0.82);
   --track-body-ko: 0em;
 }
 
@@ -747,7 +745,7 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
 .pd-spec dd.tabular { font-family: var(--font-num); font-weight: 600; }
 .pd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 
-/* Hero Showcase Plate — tailored by archetype (research / product / game) */
+/* Hero Showcase Plate — tailored by archetype (research / product) */
 .pd-showcase { margin: 0; display: grid; gap: 14px; }
 .pd-cover { margin: 0; }
 .pd-showcase-mat {
@@ -781,18 +779,6 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
 }
 .pd-showcase-mat.is-art .fig-img {
   max-height: min(70vh, 740px); border-radius: 0; object-fit: cover;
-}
-.pd-showcase-mat.is-game {
-  padding: 0;
-  background: #0B1220;
-  border-color: rgba(14, 23, 38, 0.22);
-  box-shadow: var(--shadow-game);
-}
-[data-theme="dark"] .pd-showcase-mat.is-game {
-  border-color: rgba(226, 236, 255, 0.14);
-}
-.pd-showcase-mat.is-game .fig-img {
-  max-height: min(72vh, 760px); border-radius: 0; background: #0B1220; object-fit: cover;
 }
 @media (hover: hover) and (pointer: fine) {
   .pd-showcase-mat:hover { border-color: var(--rule-2); }
@@ -1135,9 +1121,6 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   transition: border-color 0.18s ease, box-shadow 0.2s ease;
 }
 .fig-mat.is-art, .fig-mat.is-edge { padding: 0; }
-.fig-mat.is-game-plate { padding: 0; background: #0B1220; border-color: rgba(14, 23, 38, 0.2); }
-[data-theme="dark"] .fig-mat.is-game-plate { border-color: rgba(226, 236, 255, 0.14); }
-.fig-mat.is-game-plate .fig-img { background: #0B1220; border-radius: 0; }
 .fig-mat.is-edge .fig-img, .fig-mat.is-art .fig-img { border-radius: 0; }
 .fig-img { width: 100%; height: auto; margin-inline: auto; border-radius: 4px; background: var(--mat); transition: transform 0.5s var(--ease); }
 .fig-zoom {
@@ -1347,7 +1330,7 @@ body.on-stage .site-nav a[aria-current="page"] { background: transparent; color:
   .pd-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; width: 100%; }
   .pd-links { width: 100%; }
   .pd-showcase-mat { padding: 10px; }
-  .pd-showcase-mat.is-product-ui, .pd-showcase-mat.is-art, .pd-showcase-mat.is-game { padding: 0; }
+  .pd-showcase-mat.is-product-ui, .pd-showcase-mat.is-art { padding: 0; }
   .pd-showcase-hint { display: none; }
   .pd-band { padding-block: 32px; }
   .pd-topbar { gap: 4px 12px; }

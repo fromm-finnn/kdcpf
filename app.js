@@ -34,29 +34,14 @@
 
   // Intrinsic sizes of every published figure (prevents layout shift and drives panorama layout).
   const FIG_SIZE = {
+    "assets/fig-ax-monitor-flow.png": [1280, 720],
+    "assets/fig-ax-comparison.png": [1460, 863],
     "assets/art-hero-acoustic.jpg": [1344, 756],
-    "assets/art-srpg.jpg": [1344, 756],
     "assets/art-workspace-hub.jpg": [1344, 756],
     "assets/fig-ai-scanner.png": [2400, 1500],
     "assets/fig-authflow-home.png": [1440, 1000],
     "assets/fig-authflow-ops.png": [1440, 1000],
     "assets/fig-deepfake-moe.png": [2400, 1500],
-    "assets/fig-fruit-3d-concept.png": [1280, 720],
-    "assets/fig-fruit-9witches-hd.png": [1620, 1180],
-    "assets/fig-fruit-boss-arena.png": [1280, 720],
-    "assets/fig-fruit-continent-join.png": [1280, 720],
-    "assets/fig-fruit-day-village.png": [1280, 720],
-    "assets/fig-fruit-fog.png": [1280, 720],
-    "assets/fig-fruit-looks-everyday.png": [2688, 1152],
-    "assets/fig-fruit-macro-4x.png": [1280, 720],
-    "assets/fig-fruit-night-hearth.png": [1280, 720],
-    "assets/fig-fruit-opening.png": [1280, 720],
-    "assets/fig-fruit-palette.png": [1280, 720],
-    "assets/fig-fruit-parchment-book.png": [1280, 720],
-    "assets/fig-fruit-title-hd.png": [1280, 720],
-    "assets/fig-fruit-ui-compare.png": [1600, 1026],
-    "assets/fig-fruit-v5-ending.png": [1280, 720],
-    "assets/fig-fruit-workforce.png": [1280, 720],
     "assets/fig-industrial-ad.png": [2400, 1500],
     "assets/fig-ksl-system.png": [2400, 1500],
     "assets/fig-soda-arch.png": [2466, 501],
@@ -241,7 +226,7 @@
           <text x="340" y="229" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">AGENTS.md · STATUS.md · WORKSPACE_MAP.md | orchestration · youtube-transcript · init-project · file-organizer</text>
 
           <rect x="52" y="254" width="576" height="34" rx="8" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 3"/>
-          <text x="340" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">실전 적용: career-hub · creative-hub · my-portfolio (kdcpf) · srpg</text>
+          <text x="340" y="275" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">실전 적용: 포트폴리오 · 날짜별 작업 기록</text>
         </svg>`
     },
     "traffic-hybrid": {
@@ -309,10 +294,8 @@
           <text x="28" y="37" font-size="12.5" font-weight="700" fill="var(--accent)">1구역 · projects\\</text>
           <text x="28" y="55" font-size="10.5" fill="var(--ink-3)">활성 작업실 (AI 안내판 탑재)</text>
           <g font-size="11.5" fill="var(--ink)">
-            <text x="28" y="80">• career-hub/ (취준·CV·PT)</text>
-            <text x="28" y="100">• creative-hub/ (SONGI·에셋)</text>
-            <text x="28" y="120">• my-portfolio/ (블로그·웹)</text>
-            <text x="28" y="140">• srpg/ (게임 개발 Git)</text>
+            <text x="28" y="80">• 포트폴리오 · 작업 기록</text>
+            <text x="28" y="100">• 공통 작업 규칙과 상태 문서</text>
           </g>
 
           <rect x="238" y="14" width="204" height="148" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
@@ -334,244 +317,6 @@
             <text x="470" y="120">• C드라이브: +201.9 GB</text>
             <text x="470" y="140">• undo_log.json 100% 원복</text>
           </g>
-        </svg>`
-    },
-    "fruit-orchestration": {
-      caption: "Fig. C — 2026-12-10 Project Fruit 3단계 고속 이터레이션 & 멀티에이전트 무중단 역할 전환 흐름",
-      svg: `
-        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project Fruit 고속 이터레이션과 멀티에이전트 무중단 역할 전환 구조">
-          <rect x="148" y="10" width="384" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
-          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">인간 디렉터 (실플레이 감각) × 송이 봇 (Orca 관제)</text>
-          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.8">실창 플레이테스트 피드백 → 병렬 워크트리 분배 · 무중단 역할 인계</text>
-
-          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
-            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
-            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
-          </g>
-
-          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · 데모 완주 &amp; 3축 감사</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="32" y="138">• 9섬·9동료·3페이즈 보스 완주</text>
-            <text x="32" y="157">• 아트·기능·재미 P0 15건 해결</text>
-            <text x="32" y="176">• UX 6축 29 → 38 → 44 / 60</text>
-            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 정리 199.4ms → 4.332ms</text>
-          </g>
-
-          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
-          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · 생존 UX 전면 재설계</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="254" y="138">• 해무 [살구+수첩] 2장 오프닝</text>
-            <text x="254" y="157">• 수첩 습득 서랍 · 호버 인스펙터</text>
-            <text x="254" y="176">• 솜인형 일꾼 vs 식량 2/인 유지비</text>
-            <text x="254" y="193" font-weight="700" fill="var(--ink-2)">• 메인 컨트롤러 1,052→377줄</text>
-          </g>
-
-          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 무중단 역할 전환</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="476" y="138">• Claude 한도 소진 즉시 인계</text>
-            <text x="476" y="157">• Antigravity: 설계·UI·시각 검수</text>
-            <text x="476" y="176">• Codex: 코어·밸런스·EXE 빌드</text>
-            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 포트폴리오 아카이빙 완료</text>
-          </g>
-
-          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 산출물: ProjectFruit.exe 독립 데모 · 1280×720 인게임 도판 4종 · 날짜별 아카이브 &amp; GitHub Pages 배포</text>
-        </svg>`
-    },
-    "fruit-v4-architecture": {
-      caption: "Fig. D — 2026-12-11 Project Fruit 4대 전면 전환 (9마녀 V3 본편 · 시안 A UI · 판게아 V4 심리스 대륙 · Pixelbanana 파이프라인)",
-      svg: `
-        <svg class="blog-svg" viewBox="0 0 680 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026-12-11 Project Fruit 4대 전면 전환 구조">
-          <rect x="116" y="10" width="448" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
-          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">Project Fruit V3 → V4 전면 전환 (게임성 · UI · 월드 · 아트)</text>
-          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">부스터 카드팩·바둑판 섬·웹형 HUD 전면 폐기 → 고유 세계관·심리스 대륙·칼도트 기반 구축</text>
-
-          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
-            <path d="M340 56v20M92 76h496M92 76v14M257 76v14M423 76v14M588 76v14"/>
-            <path d="M92 206v16M257 206v16M423 206v16M588 206v16M92 222h496M340 222v14"/>
-          </g>
-
-          <rect x="16" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="92" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">01 · 9마녀 V3 본편</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="24" y="133">• 9마녀 합동 마법 서사</text>
-            <text x="24" y="151">• 마녀의 공방 4탭(100%)</text>
-            <text x="24" y="169">• 60fps 32광원·오두막</text>
-            <text x="24" y="191" font-weight="700" fill="var(--ok)">• 1섬 141.99분 완결</text>
-          </g>
-
-          <rect x="181" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
-          <text x="257" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">02 · 시안 A UI/UX</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="189" y="133">• 4종 시안 1:1 비교</text>
-            <text x="189" y="151">• 황동 천구의 다이얼</text>
-            <text x="189" y="169">• 3색 천 책갈피 마도서</text>
-            <text x="189" y="191" font-weight="700" fill="var(--ok)">• 평소 보드 95% 개방</text>
-          </g>
-
-          <rect x="347" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="423" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">03 · 판게아 V4 대륙</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="355" y="133">• 10,240×7,680 보로노이</text>
-            <text x="355" y="151">• 100% 퍼즐 킨츠기 도킹</text>
-            <text x="355" y="169">• 16×16 컬링·17단계 줌</text>
-            <text x="355" y="191" font-weight="700" fill="var(--ink-2)">• overlap=0, missing=0</text>
-          </g>
-
-          <rect x="512" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-          <text x="588" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">04 · Pixelbanana</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="520" y="133">• 4-pass 픽셀 정제 엔진</text>
-            <text x="520" y="151">• Lab 압축·#38262E 정리</text>
-            <text x="520" y="169">• A/B/C → Style A 확정</text>
-            <text x="520" y="191" font-weight="700" fill="var(--accent)">• 꺾임 0 · 잡티 -98~100%</text>
-          </g>
-
-          <rect x="40" y="236" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="340" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">다음 단계 연결: Style A Ultra-Clean 기준 전 에셋 211 HD PNG 양산 및 독립 상업 품질 게이트 검증</text>
-        </svg>`
-    },
-    "fruit-hd-gate": {
-      caption: "Fig. E — 2026-12-12 Style A Ultra-Clean 211 HD PNG 풀 리마스터 & 독립 상업 품질 게이트(54/60 PASS) 완결 파이프라인",
-      svg: `
-        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Style A Ultra-Clean 211 HD PNG 리마스터와 독립 상업 품질 게이트 54/60 PASS 구조">
-          <rect x="112" y="10" width="456" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
-          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">Style A Ultra-Clean HD 풀 리마스터 100% 완결 &amp; 상업 게이트 PASS</text>
-          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">Pixelbanana 5단계 · 40° 탑다운 원근 통일 · 독립 60점 검수 · 24/24 자동 회귀 테스트</text>
-
-          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
-            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
-            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
-          </g>
-
-          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · 211 HD PNG 100% 완결</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="32" y="138">• 9마녀 40° 탑다운 9인 9색</text>
-            <text x="32" y="157">• 122 아이콘(1섬 106/106 HD)</text>
-            <text x="32" y="176">• 보스8·적18·UI23·지형9·모션21</text>
-            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 엄격감사 EXIT=0 · Mixel 0%</text>
-          </g>
-
-          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
-          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · 독립 상업 게이트 PASS</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="254" y="138">• 39/60 → 49/60 → 54/60</text>
-            <text x="254" y="157">• Art 18 · UI/UX 19 · Atmos 17</text>
-            <text x="254" y="176">• 치명/주요 결함 P0=0 · P1=0</text>
-            <text x="254" y="193" font-weight="700" fill="var(--ok)">• Claude Code FINAL PASS</text>
-          </g>
-
-          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 릴리스 &amp; 아카이빙</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="476" y="138">• 24/24 스위트 16,909 checks</text>
-            <text x="476" y="157">• 0 failures · 0 script errors</text>
-            <text x="476" y="176">• ProjectFruit.exe (167.87MB)</text>
-            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 60fps 개발일지 3·4화 MP4</text>
-          </g>
-
-          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 검증 완료: OpenGL 3.3 실창 스모크 EXIT=0 · 1440px/375px 포트폴리오 검수 &amp; GitHub Pages 배포</text>
-        </svg>`
-    },
-    "fruit-wave-audit": {
-      caption: "Fig. F — 2026-12-12 후반 GPT-6.3-Astra 7축 감사(31/70) → Wave 1·2(44/70 PASS) & 3D 카툰 R&D → 2D 본편 재확정",
-      svg: `
-        <svg class="blog-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2026-12-12 후반 7축 상업 감사 Wave 1~2 완치와 3D R&D 비교 흐름">
-          <rect x="96" y="10" width="488" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
-          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">7축 상업성 독설 감사 돌파 (31 → 38 → 44/70 PASS) &amp; 3D R&amp;D 검증</text>
-          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">줌아웃 1:1 픽셀 이름표 · Wave 1 P0 복구 · 실플레이 4대 불편 &amp; 양피지 수첩 · WebGL2 3D 비교</text>
-
-          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
-            <path d="M340 56v22M118 78h444M118 78v14M340 78v14M562 78v14"/>
-            <path d="M118 202v18M340 202v18M562 202v18M118 220h444M340 220v14"/>
-          </g>
-
-          <rect x="18" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="118" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent)">01 · Wave 1 신뢰 복구</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="32" y="138">• 0.30~1.15x 1:1 픽셀 이름표</text>
-            <text x="32" y="157">• 7축 감사 31/70 → P0 5건 완치</text>
-            <text x="32" y="176">• 배식 경고·실두께·자동 정지</text>
-            <text x="32" y="193" font-weight="700" fill="var(--ok)">• 24/24 테스트 17,003 checks</text>
-          </g>
-
-          <rect x="240" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
-          <text x="340" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">02 · Wave 2 &amp; 교차 PASS</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="254" y="138">• 실플레이 제보 4대 불편 완치</text>
-            <text x="254" y="157">• 2쪽 양피지 수첩(px 문구 0)</text>
-            <text x="254" y="176">• R1 38(24건 수정)→R2 44/70</text>
-            <text x="254" y="193" font-weight="700" fill="var(--ok)">• 21,162 checks · 54일 89/89</text>
-          </g>
-
-          <rect x="462" y="92" width="200" height="110" rx="10" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-          <text x="562" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">03 · 3D R&amp;D → 2D 확정</text>
-          <g font-size="11" fill="var(--ink)">
-            <text x="476" y="138">• Nano Banana 3D 툰 3종 보드</text>
-            <text x="476" y="157">• WebGL2 59.97fps 오프라인</text>
-            <text x="476" y="176">• 9마녀×13예장 확장성 비교</text>
-            <text x="476" y="193" font-weight="700" fill="var(--accent)">• 2D 픽셀 본편 노선 재확정</text>
-          </g>
-
-          <rect x="40" y="234" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="340" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">다음 단계 연결: 10대 영역 49개 세부 항목 95점 달성 자율 마라톤(이중 만장일치 검수) 돌입</text>
-        </svg>`
-    },
-    "fruit-target95-marathon": {
-      caption: "Fig. G — 2026-12-13 10대 영역 49개 세부 항목 95점 자율 마라톤 — Gemini 4 Neon & Claude Code Opus 5.5 4라운드 이중 만장일치 PASS (49/49)",
-      svg: `
-        <svg class="blog-svg" viewBox="0 0 680 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10대 영역 49개 세부 항목 95점 달성 4라운드 이중 만장일치 PASS 구조">
-          <rect x="88" y="10" width="504" height="46" rx="10" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.6"/>
-          <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--canvas)">10대 영역 49개 세부 항목 95+ 자율 마라톤 — 49/49 이중 만장일치 PASS</text>
-          <text x="340" y="47" text-anchor="middle" font-size="10.5" fill="var(--canvas)" fill-opacity="0.82">GPT-6.3-Astra 구현 ↔ Gemini 4 Neon + Claude Code Opus 5.5 적대적 QA (NOT ASSESSED 봉쇄)</text>
-
-          <g stroke="var(--rule-2)" stroke-width="1.5" fill="none">
-            <path d="M340 56v20M92 76h496M92 76v14M257 76v14M423 76v14M588 76v14"/>
-            <path d="M92 206v16M257 206v16M423 206v16M588 206v16M92 222h496M340 222v14"/>
-          </g>
-
-          <rect x="16" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.5"/>
-          <text x="92" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok)">01 · 이중 4라운드 PASS</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="24" y="133">• Neon: 3→16→46→49</text>
-            <text x="24" y="151">  (평균 95.6 · 최저 95)</text>
-            <text x="24" y="169">• Opus: 3→18→41→49</text>
-            <text x="24" y="191" font-weight="700" fill="var(--ok)">• 10/10 전 영역 95+ PASS</text>
-          </g>
-
-          <rect x="181" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="257" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">02 · 48kHz 오디오</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="189" y="133">• 다성부 BGM 19곡</text>
-            <text x="189" y="151">• 합체곡·승리곡 분리</text>
-            <text x="189" y="169">• LUFS 0.38 · 드롭 0</text>
-            <text x="189" y="191" font-weight="700" fill="var(--accent)">• 전용 12종 SFX 완비</text>
-          </g>
-
-          <rect x="347" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-          <text x="423" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">03 · 캐릭터·V5 연출</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="355" y="133">• 실루엣 ≥145px · 1,638f</text>
-            <text x="355" y="151">• 감정 45종 · 편지 54통</text>
-            <text x="355" y="169">• V5 카드 226 · VFX 청산</text>
-            <text x="355" y="191" font-weight="700" fill="var(--ink-2)">• 합체 리본·보스·엔딩</text>
-          </g>
-
-          <rect x="512" y="90" width="152" height="116" rx="9" fill="var(--surface)" stroke="var(--ink-3)" stroke-width="1.5"/>
-          <text x="588" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">04 · 설계·성능·EXE</text>
-          <g font-size="10" fill="var(--ink)">
-            <text x="520" y="133">• 8섬 복구·규칙·수호자</text>
-            <text x="520" y="151">• 공백 561.6→173.9s</text>
-            <text x="520" y="169">• 193장 p95 13.101ms</text>
-            <text x="520" y="191" font-weight="700" fill="var(--ok)">• 25/25 · 22,685 checks</text>
-          </g>
-
-          <rect x="40" y="236" width="600" height="36" rx="9" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.2"/>
-          <text x="340" y="259" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">최종 릴리스: 실창 126컷 · 라벨교차 0/1,793 · 도트불일치 0/7,054 · ProjectFruit.exe 214.45MB (EXIT=0)</text>
         </svg>`
     }
   };
@@ -611,7 +356,7 @@
     const regular = figures.filter((f) => !isPanorama(f.src));
     const promoteFirst = figures.length > 1 && regular.length % 2 === 1;
     const layout = figures.length === 1 ? "fig-grid-single" : "fig-grid-multi";
-    const plateCls = opts.plateStyle === "game" ? " is-game-plate" : opts.plateStyle === "edge" ? " is-edge" : "";
+    const plateCls = opts.plateStyle === "edge" ? " is-edge" : "";
 
     return `<div class="fig-grid ${layout}">${figures.map((figure) => {
       const wide = figures.length > 1 && (isPanorama(figure.src) || (promoteFirst && figure === regular[0]));
@@ -718,7 +463,7 @@
     { id: "proj-timeseries-ad", focus: "0% 0%", zoom: 1.7 },
     { id: "proj-network-traffic", focus: "56% 50%", zoom: 1 }
   ];
-  const HOME_HIDDEN = new Set(["proj-song2", "proj-fruit"]);
+  const HOME_HIDDEN = new Set(["proj-song2"]);
   // Screen cover: editorial override (e.g. SONG2's character-free UI cover) → data cover → first figure
   function coverSrcOf(p) {
     if (!p) return "";
@@ -1015,7 +760,6 @@
     "proj-ax-monitor", "proj-dialogue-qa", "proj-daily-brief"
   ]);
   function projectArchetype(p) {
-    if (projectField(p) === "game") return "game";
     if (PRODUCT_IDS.has(p.id)) return "product";
     return "research";
   }
@@ -1194,8 +938,7 @@
 
     const archetypeMeta = {
       research: { ko: "연구 기록", en: "Research", resKo: "대표 결과", resEn: "Key Results", figKo: extraFigures.length && diagrams ? "도판 · 구조도" : extraFigures.length ? "도판" : "구조도", figEn: extraFigures.length ? "Figures" : "Diagram" },
-      product: { ko: "제품 · 시스템", en: "Product", resKo: "주요 지표", resEn: "Highlights", figKo: extraFigures.length && diagrams ? "화면 · 구조도" : extraFigures.length ? "화면" : "구조도", figEn: extraFigures.length ? "Interface" : "Architecture" },
-      game: { ko: "게임 개발", en: "Game", resKo: "개발 지표", resEn: "Milestones", figKo: "인게임 도판", figEn: "Gallery" }
+      product: { ko: "제품 · 시스템", en: "Product", resKo: "주요 지표", resEn: "Highlights", figKo: extraFigures.length && diagrams ? "화면 · 구조도" : extraFigures.length ? "화면" : "구조도", figEn: extraFigures.length ? "Interface" : "Architecture" }
     }[kind];
 
     const links = p.links || [];
@@ -1205,8 +948,7 @@
 
     let matCls = "pd-showcase-mat";
     if (coverFig) {
-      if (kind === "game") matCls += " is-game";
-      else if (kind === "product") matCls += isArt(coverFig.src) ? " is-art" : " is-product-ui";
+      if (kind === "product") matCls += isArt(coverFig.src) ? " is-art" : " is-product-ui";
       else if (isArt(coverFig.src)) matCls += " is-art";
       else if (isPanorama(coverFig.src)) matCls += " is-pano";
     }
@@ -1248,16 +990,12 @@
         </div>`).join(""))
       : "";
 
-    const plateStyle = kind === "game" ? "game" : kind === "product" ? "edge" : "";
+    const plateStyle = kind === "product" ? "edge" : "";
     const extraFigsHtml = extraFigures.length ? figureGalleryHtml(extraFigures, { plateStyle }) : "";
 
-    const mediaBand = kind === "game"
-      ? (extraFigsHtml ? bandHtml("pd-fig-h", archetypeMeta.figKo, archetypeMeta.figEn, extraFigsHtml, { count: extraFigures.length }) : "")
-      : (extraFigsHtml || diagrams ? bandHtml("pd-fig-h", archetypeMeta.figKo, archetypeMeta.figEn, `${extraFigsHtml}${diagrams}`) : "");
-    const gameDiagramBand = kind === "game" && diagrams
-      ? bandHtml("pd-diag-h", "구조도", "Architecture", diagrams)
+    const mediaBand = extraFigsHtml || diagrams
+      ? bandHtml("pd-fig-h", archetypeMeta.figKo, archetypeMeta.figEn, `${extraFigsHtml}${diagrams}`)
       : "";
-
     const logsBand = relLogs.length
       ? bandHtml("pd-log-h", "관련 기록", "Daily Log", relatedLogRowsHtml(relLogs), { count: relLogs.length })
       : "";
@@ -1294,11 +1032,9 @@
       </details>`;
     const appendixBand = bandHtml("pd-appendix-h", "기술 상세", "Appendix", appendixHtml);
 
-    const bodyOrder = kind === "game"
-      ? [updateBand, resultsBand, mediaBand, storyBand, gameDiagramBand, logsBand, appendixBand]
-      : kind === "product"
-        ? [updateBand, resultsBand, storyBand, mediaBand, logsBand, appendixBand]
-        : [updateBand, resultsBand, termsBand, sodaBand, storyBand, experimentsBand, mediaBand, logsBand, furtherBand, appendixBand];
+    const bodyOrder = kind === "product"
+      ? [updateBand, resultsBand, storyBand, experimentsBand, mediaBand, logsBand, appendixBand]
+      : [updateBand, resultsBand, termsBand, sodaBand, storyBand, experimentsBand, mediaBand, logsBand, furtherBand, appendixBand];
 
     rootEl.innerHTML = `
       <div class="pd-topbar">
@@ -2300,7 +2036,14 @@
   }
 
   function applyRoute(opts = {}) {
-    const route = parseRoute();
+    let route = parseRoute();
+    const missingProject = route.page === "project" && !Object.hasOwn(projectById, route.param);
+    const missingDay = route.page === "day" && !uniqueDates().includes(route.param);
+    if (missingProject || missingDay) {
+      const listing = route.nav;
+      window.history.replaceState(null, "", `#/${listing}`);
+      route = { page: listing, nav: listing };
+    }
     closeLightbox();
     setMobileNavOpen(false);
 
