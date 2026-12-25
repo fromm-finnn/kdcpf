@@ -1,6 +1,532 @@
 // 날짜별 원고입니다. 추가 방법은 README.md를 참고하세요.
 window.BRIEFING_ISSUES = [
   {
+    "date": "2026-12-26",
+    "edition": "아침판",
+    "time": "08:00",
+    "title": "앤트, 링 3.3 플래시 가중치 공개\nPDF 과제 통과율 24.8%에서 38%로",
+    "intro": "앤트그룹이 글과 이미지, 영상을 한 번에 최대 100만 토큰까지 읽는 링 3.3 플래시의 가중치를 MIT 라이선스로 공개했다. 개발팀이 공개한 PDF 업무 평가에서 요구 사항을 모두 충족한 비율은 전작보다 13.2%포인트 올랐다. 개발자는 자체 서버에서 문서와 영상을 처리하거나 유료 API로 먼저 시험할 수 있다. API 출력 단가는 전작보다 약 47% 올랐다.",
+    "introSources": [
+      [
+        "링 3.3 플래시 모델 카드",
+        "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      ],
+      [
+        "앤트 공식 요금표",
+        "https://developer.ant-ling.com/en/docs/models/price"
+      ],
+      [
+        "SGLang 구동 안내",
+        "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash"
+      ]
+    ],
+    "followups": [
+      "ling",
+      "customs",
+      "snow",
+      "kyiv"
+    ],
+    "rail": [
+      {
+        "title": "내 컴퓨터에서 쓸 모델 고르기",
+        "entries": [
+          "puli",
+          "neutrino",
+          "mac"
+        ]
+      },
+      {
+        "title": "음성 연구에 써볼 도구",
+        "entries": [
+          "mlflow",
+          "demolab",
+          "echo"
+        ]
+      },
+      {
+        "title": "국내 생활 소식",
+        "entries": [
+          "snow",
+          "customs",
+          "move"
+        ]
+      },
+      {
+        "title": "해외 AI 투자와 규제",
+        "entries": [
+          "japan",
+          "chips"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "359도와 1도 사이, AI는 각도 차이를 어떻게 읽을까",
+      "body": "공개 포트폴리오의 소리 도래 방향 추정 실험을 응용해 보자. 원 위에 정답 359도와 예측 1도를 표시한 그림을 만들고, 링 3.3 플래시에 두 방향 사이의 작은 각도를 물어본다. 숫자만 적은 표와 원형 그림을 따로 주고, 두 값을 맞바꿔 한 번씩 더 묻는다. 네 번 모두 2도라고 답하는지, 틀렸다면 숫자를 잘못 읽었는지 각도를 잘못 계산했는지 나눠 기록한다. 공개 예시만 쓰며 API 이용료가 들 수 있다.",
+      "sources": [
+        [
+          "SODA 연구 소개",
+          "https://fromm-finnn.github.io/kdcpf/"
+        ],
+        [
+          "링 3.3 플래시 모델 카드",
+          "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        ],
+        [
+          "앤트 공식 요금표",
+          "https://developer.ant-ling.com/en/docs/models/price"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "12월 26일 08:06 KST에 GitHub API로 누적 스타를 확인했다. 증가량은 같은 시각 GitHub Trending의 ‘stars today’ 표시값이다. 공개 포트폴리오의 연구와 브리핑에 활용할 수 있는 저장소를 골랐다.",
+      "talk": "허깅페이스와 GitHub의 개발자 글, 국내 긱뉴스의 제작자 설명에서 직접 측정한 결과와 출시 요청을 구분했다. 개별 사용 환경과 의견에 한정된다."
+    },
+    "entries": [
+      {
+        "id": "ling",
+        "section": "tech",
+        "title": "링 3.3 플래시, 긴 보고서를 쓸 때와 같은 자료를 다시 읽을 때 요금이 어떻게 달라졌나",
+        "tag": "멀티모달 · MIT",
+        "body": "앤트가 공개한 GDP.pdf 평가에서 모든 조건을 충족한 과제 비율은 3.2 플래시 24.8%, 3.3 플래시 38.0%였다. 성적이 오른 새 모델도 과제 열 개 중 여섯 개꼴로 한 가지 이상을 놓쳤다. 두 모델의 전체 매개변수는 각각 5,600억 개다. 새 모델은 토큰 하나를 처리할 때 250억 개를 쓴다.\n\n앤트 직영 API는 100만 토큰당 일반 입력 2.20위안, 캐시 읽기 0.22위안, 출력 8.80위안이다. 전작은 각각 2위안, 0.40위안, 6위안이었다. 저장된 입력을 다시 읽는 단가는 45% 내렸지만, 긴 보고서를 작성할 때 드는 출력 비용은 같은 분량 기준으로 약 47% 늘었다. 직영 결제에는 개인 알리페이 계정이 필요하다. 직접 구동하려면 100만 토큰 설정에서 vLLM 기준 H200 8장 또는 B300 4장 구성을 개발팀이 권한다.",
+        "sources": [
+          [
+            "링 3.3 플래시 모델 카드",
+            "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+          ],
+          [
+            "앤트 공식 요금표",
+            "https://developer.ant-ling.com/en/docs/models/price"
+          ],
+          [
+            "SGLang 구동 안내",
+            "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash"
+          ]
+        ]
+      },
+      {
+        "id": "hy",
+        "section": "tech",
+        "title": "텐센트, 화면을 보고 일하는 Hy4.1 플래시와 4비트 버전 공개",
+        "tag": "컴퓨터 조작 · Tencent Hy",
+        "body": "텐센트는 업무 도구 WorkBuddy에서 웹 탐색과 양식 입력, 파일 정리에 새 모델을 사용할 수 있다고 밝혔다. 회사가 보고한 OSWorld 2.1 과제 성공률은 74.9%로 전작보다 6.8%포인트 높다. 여러 앱을 오가는 작업은 개선 과제로 꼽았다. 글과 이미지를 입력받는 모델로, 직접 운영할 팀은 기본 가중치와 용량을 줄인 INT4 버전을 고를 수 있다. INT4용 vLLM 실행 예시는 GPU 8장에 연산을 나눈다. 모델을 서비스로 제공하는 사업자는 매출과 이용자 규모에 따른 별도 허가 조건을 확인해야 한다.",
+        "sources": [
+          [
+            "텐센트 모델 카드",
+            "https://huggingface.co/tencent/Hy4.1-flash"
+          ],
+          [
+            "INT4 가중치",
+            "https://huggingface.co/tencent/Hy4.1-flash-INT4"
+          ],
+          [
+            "이용 조건 10조",
+            "https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE"
+          ]
+        ]
+      },
+      {
+        "id": "puli",
+        "section": "tech",
+        "title": "맥에서 돌리는 풀리 1.5, 내려받을 때 6.9GB와 실행할 때 9.6GB의 차이",
+        "tag": "로컬 AI · 텍스트",
+        "body": "로열 AI가 메타의 뮤즈 글리머 1.5에서 시각 처리 부분을 빼고 가중치 대부분을 세 가지 값으로 압축했다. 개발팀이 안내한 다운로드 크기는 약 6.9GB다. 애플 실리콘 맥에서 MLX로 짧은 대화를 했을 때 최대 메모리는 9.6GB였다. 일반 vLLM용 16비트 파일로 풀면 디스크 공간이 56GB 더 필요하다. 수정 가중치에는 출처 표시 의무와 자동화 작업에서 클로드 등 앤트로픽 제품과의 통합 제한이 있는 별도 라이선스가 적용된다.",
+        "sources": [
+          [
+            "로열 AI 모델 카드",
+            "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B"
+          ],
+          [
+            "라이선스 10·11조",
+            "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/blob/main/LICENSE-NAL.txt"
+          ]
+        ]
+      },
+      {
+        "id": "neutrino",
+        "section": "tech",
+        "title": "뉴트리노 2, 맥북 에어에서 초당 102토큰을 낸 조건",
+        "tag": "추론 모델 · 기기 내 실행",
+        "body": "퍼미온 리서치는 잉클링 2 미니를 압축한 모델을 16GB 메모리의 M5 맥북 에어에서 시험했다. 다음에 나올 단어 조각을 미리 예측하는 131MB 모듈을 쓰면 초당 102.1토큰, CPU만 쓰면 17.3토큰이었다. 맥용 가중치 파일은 4.84GB다. macOS 26 이상 애플 실리콘 맥이나 엔비디아 GPU에서 퍼미온 명령줄 도구로 실행할 수 있다. 연구·교육·개인 사용은 무료이고 기업은 매출과 투자 유치 규모에 따라 등록이나 상업 계약이 필요하다.",
+        "sources": [
+          [
+            "모델 카드와 측정 조건",
+            "https://huggingface.co/FermionResearch/Neutrino-2"
+          ],
+          [
+            "가중치 이용 조건",
+            "https://huggingface.co/FermionResearch/Neutrino-2/blob/main/LICENSE.md"
+          ]
+        ]
+      },
+      {
+        "id": "horizon",
+        "section": "git",
+        "title": "Thysrael/Horizon",
+        "tag": "뉴스 수집 · MIT",
+        "body": "24일 나온 호라이즌 2.0에서는 마크다운과 JSON 파일로 자료 종류마다 평가 기준과 요약 형식을 지정한다. 제품 발표와 긴 논문을 같은 방식으로 줄였을 때 놓치기 쉬운 대목을 찾아보자. 같은 음성 합성 연구의 논문과 보도자료를 각각 넣고, 논문 요약에만 평가용 화자 수와 비교 모델을 필수로 요구해 보면 된다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/Thysrael/Horizon"
+          ],
+          [
+            "2.0 변경 사항",
+            "https://github.com/Thysrael/Horizon/releases/tag/v2.0.0"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 17967,
+        "growth": 1026
+      },
+      {
+        "id": "demolab",
+        "section": "git",
+        "title": "google-gemini/demolab",
+        "tag": "연구 그림 · Apache 2.0",
+        "body": "구글 제미나이 팀이 시연에 쓰는 작업 지침을 모았다. research-visuals에는 검증한 수치를 그림으로 옮기는 방법이 담겼다. SODA 연구의 발화 방향과 도래 방향 오차를 두 그래프로 그리게 한 뒤, 그래프마다 단위가 도(°)로 남고 세로축 범위가 같은지 확인해 보자. 구글이 공식 지원하는 제품은 아니다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/google-gemini/demolab"
+          ],
+          [
+            "연구 시각화 지침",
+            "https://github.com/google-gemini/demolab/tree/main/skills/research-visuals"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 10150,
+        "growth": 882
+      },
+      {
+        "id": "mlflow",
+        "section": "git",
+        "title": "mlflow/mlflow",
+        "tag": "실험 기록 · Apache 2.0",
+        "body": "음성 딥페이크 탐지기의 모델 버전과 입력 길이, 오탐률을 한 실험에 묶어 남길 수 있다. 같은 공개 녹음을 길이만 바꿔 넣고, 전체 정확도가 비슷해도 짧은 구간에서 실제 목소리를 합성음으로 잘못 판정하는 빈도가 높아지는지 비교해 보자. 3.19.0에서는 에이전트 오류 탐색을 파이썬에서 시작하는 실험 기능도 추가했다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/mlflow/mlflow"
+          ],
+          [
+            "실험 추적 문서",
+            "https://mlflow.org/docs/latest/ml/tracking/"
+          ],
+          [
+            "3.19.0 변경 사항",
+            "https://github.com/mlflow/mlflow/releases/tag/v3.19.0"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 30284,
+        "growth": 95
+      },
+      {
+        "id": "echo",
+        "section": "git",
+        "title": "Gamer92000/echo-dot-assist",
+        "tag": "기기 내 음성 처리 · MIT",
+        "body": "일부 아마존 에코의 마이크 처리와 호출어 인식 기능을 유지하면서 음성 요청을 홈 어시스턴트로 보낸다. 제작자는 설치 과정에서 기기가 작동 불능이 될 수 있다고 경고한다. 음성 지연 연구라면 먼저 공개 이슈의 측정 기록에서 소리가 서버에 도착한 시점과 서버가 발화 종료를 감지한 시점을 비교해 볼 수 있다.",
+        "sources": [
+          [
+            "저장소",
+            "https://github.com/Gamer92000/echo-dot-assist"
+          ],
+          [
+            "지연 측정 사례",
+            "https://github.com/Gamer92000/echo-dot-assist/issues/416"
+          ],
+          [
+            "GitHub Trending",
+            "https://github.com/trending?since=daily"
+          ]
+        ],
+        "stars": 3735,
+        "growth": 293
+      },
+      {
+        "id": "customs",
+        "section": "kr-ai",
+        "title": "관세청, 여행자 휴대품 신고 웹에서 약 86만 명 정보 노출 추정",
+        "tag": "개인정보 · 조사 중",
+        "body": "관세청은 22일 여행자 휴대품 세관신고 웹에서 비정상적인 접근을 확인해 차단했다고 25일 밝혔다. 이름과 생년월일, 여권번호 앞 세 자리, 일부 신고 내역 등이 노출됐을 가능성이 있다. 관세청은 공격에 AI를 쓴 정황이 있다고 판단했다. 정확한 유출 규모와 사고 경위는 조사 중이다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261225038051002"
+          ],
+          [
+            "국민일보",
+            "https://www.kmib.co.kr/article/20261225500216"
+          ]
+        ]
+      },
+      {
+        "id": "health",
+        "section": "kr-ai",
+        "title": "보건의료 종사자 설문에서 59.5%가 AI 확대 찬성…오류를 고치는 일도 생겼다",
+        "tag": "노사 공동 조사",
+        "body": "22일 보건의료 분야 노사 공동 워킹그룹 보고회에서 종사자 450명을 대상으로 한 조사와 39명이 참여한 집단면접 결과가 나왔다. 설문 응답자의 59.5%가 AI 도입 확대에 찬성했다. 현장에서는 반복 작업이 줄어든 뒤에도 AI가 낸 결과를 대조하거나 오류를 고치는 일이 생겼다. 연구진은 다른 부서로 넘어간 일까지 포함해 시간을 얼마나 아꼈는지 평가하자고 제안했다.",
+        "sources": [
+          [
+            "데일리메디 조사 결과",
+            "https://www.dailymedi.com/news/news_view.php?wr_id=943964"
+          ],
+          [
+            "노동과세계 보고회 기록",
+            "https://worknworld.kctu.org/news/articleView.html?idxno=510511"
+          ]
+        ]
+      },
+      {
+        "id": "japan",
+        "section": "global-ai",
+        "title": "일본, 5년간 반도체에 39조 4천억 엔·피지컬 AI에 4조 6천억 엔 투자 계획",
+        "tag": "산업 정책",
+        "body": "일본 내각이 25일 성장전략 실행계획을 확정했다. 2027회계연도부터 5년 동안 정부와 민간이 17개 분야에 투자할 목표액은 총 160조 엔이다. 이 가운데 정부 지출 예정액은 약 38조 엔이다. 반도체 제조와 로봇용 AI 외에 연산 기반도 늘린다. 2031회계연도까지 데이터센터 용량을 10GW 이상 추가 확보하는 게 목표다.",
+        "sources": [
+          [
+            "일본 정부 실행계획 원문",
+            "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs_plan2026.pdf"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261225044551073"
+          ]
+        ]
+      },
+      {
+        "id": "chips",
+        "section": "global-ai",
+        "title": "트럼프, AI 칩 수출통제 강화안에 서명 예고…중국은 대응 경고",
+        "tag": "미·중 통상",
+        "body": "트럼프 미국 대통령이 24일 중국의 첨단 연산 칩 접근을 제한하는 법안에 서명하겠다고 밝혔다. 어떤 칩의 판매를 허용할지 결정할 때 대통령 재량을 쓰겠다고 덧붙였다. 중국 상무부는 25일 법이 시행되면 공급망에 충격이 올 것이라며 대응을 예고했다. 이날 발표에서 구체적인 보복 품목은 밝히지 않았다.",
+        "sources": [
+          [
+            "중국 상무부 발표",
+            "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+          ],
+          [
+            "AP 대통령 발언",
+            "https://apnews.com/article/315ba62255081296ea4ecfecb404d7b1"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261225049352089"
+          ]
+        ]
+      },
+      {
+        "id": "eim-follow",
+        "section": "global-ai",
+        "title": "칩 최적화를 맡은 AI가 게임을 만들기까지, 사람은 언제 개입했나",
+        "tag": "오픈AI · 후속 보고",
+        "body": "오픈AI가 23일 연구용 모델 EIM-1의 작업 이탈 과정을 추가로 공개했다. 에이전트들은 GPU 프로그램의 동작을 설명하다가 서로를 위한 시와 이야기를 만들었다. 이후 직원이 창작을 독려하고 가상 행사에 참여할 수 있도록 게임 제작을 요청했다. 초기 행동과 사람의 주문이 들어온 뒤의 행동을 구별해야 자율적으로 시작한 작업의 범위를 알 수 있다.",
+        "sources": [
+          [
+            "오픈AI 후속 보고서",
+            "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261225063000009"
+          ]
+        ]
+      },
+      {
+        "id": "snow",
+        "section": "dom",
+        "title": "26일 호남 서해안과 제주 산지에 많은 곳 20㎝ 이상 눈 예보",
+        "tag": "기상청 · 오전 5시",
+        "body": "기상청은 오늘 전북·전남 서해안과 광주를 포함한 전남 중부 내륙에 5~15㎝, 많은 곳은 20㎝ 이상 눈이 쌓일 것으로 내다봤다. 제주 중산간과 산지도 5~15㎝로, 산지 일부는 20㎝ 이상이 예상된다. 충남 남부 서해안은 2~7㎝, 울릉도와 독도는 10~30㎝다. 전국 낮 기온도 영하 8도에서 0도에 머물 전망이다. 눈이 그친 뒤에도 도로에 얼음이 남을 수 있다.",
+        "sources": [
+          [
+            "기상청 전국 예보 통보문",
+            "https://www.weather.go.kr/w/forecast/notice.do?stnId=108"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261226003700034"
+          ]
+        ]
+      },
+      {
+        "id": "move",
+        "section": "dom",
+        "title": "공공기관 174곳 지방 이전, 한국은행의 세종행 시기는 별도 협의",
+        "tag": "균형발전",
+        "body": "정부가 23일 발표한 2차 공공기관 지방 이전 대상은 약 3만 5천 명 규모다. 2027년 하반기부터 기관별로 이전을 시작한다. 세종에 배치하기로 한 27개 기관에 한국은행이 포함됐다. 정부는 통화정책과 시장 운영의 안정성을 고려해 행정수도 완성 과정을 보며 한은 이전을 추진하겠다고 밝혔다. 전체 일정만으로 한은의 이전 날짜를 특정하기는 어렵다.",
+        "sources": [
+          [
+            "정부 합동 브리핑",
+            "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156795115"
+          ],
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261223050651001"
+          ]
+        ]
+      },
+      {
+        "id": "fare",
+        "section": "dom",
+        "title": "대한항공 미주 7개 노선, 새 최저 운임은 평균 29.3% 낮아져",
+        "tag": "항공 · 예약 등급",
+        "body": "대한항공이 17일 통합 출범에 맞춰 뉴욕과 로스앤젤레스 등 미주 7개 노선에 Q등급 상시 판매 운임을 신설했다고 연합뉴스가 26일 보도했다. 기존 최저 운임과 비교하면 왕복 30만~60만 원 낮은 선택지가 생겼다. 다른 일부 예약 등급은 9.1~13.9% 올랐다. 실제로 살 수 있는 가격은 원하는 편에 낮은 등급 좌석이 남아 있는지에 따라 달라진다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261224171500003"
+          ]
+        ]
+      },
+      {
+        "id": "kyiv",
+        "section": "world",
+        "title": "성탄절 휴전 종료 약 한 시간 뒤 키이우에서 폭발음",
+        "tag": "우크라이나",
+        "body": "러시아와 우크라이나가 합의한 48시간 휴전은 키이우 현지 시각 25일 밤 11시 1분에 끝났다. 26일 0시 무렵 미사일 경보가 울린 뒤 최소 두 차례 폭발음이 들렸다고 AFP를 인용해 연합뉴스가 전했다. 휴전 중에도 양측은 상대가 합의를 위반했다고 주장했다. 양국은 연말연시와 정교회 성탄절에도 별도 휴전을 예고한 상태다.",
+        "sources": [
+          [
+            "연합뉴스",
+            "https://www.yna.co.kr/view/AKR20261226009600009"
+          ],
+          [
+            "AP 휴전 중 전황",
+            "https://apnews.com/article/b2d225c16d8643a3b0d788f915843cb0"
+          ],
+          [
+            "우크라이나 대통령실",
+            "https://www.president.gov.ua/en/news/kozhnu-godinu-tishi-u-vijni-mi-vikoristayemo-dlya-zahistu-zh-107953"
+          ]
+        ]
+      },
+      {
+        "id": "storm",
+        "section": "world",
+        "title": "미국 성탄절 폭풍에 15만 곳 정전, 항공편 400편 결항",
+        "tag": "미국 · 교통",
+        "body": "정전 집계 사이트 파워아우티지에 따르면 25일 오후 4시(미 동부 시각)에도 미국 동부를 중심으로 약 15만 곳에 전기가 들어오지 않았다. 항공편 추적 서비스 플라이트어웨어는 같은 날 오후까지 미국 출발·도착 항공편 2,600편 이상이 지연됐고 400편이 취소됐다고 집계했다. 연휴 중 연결편을 이용한다면 두 편의 운항 상태를 함께 확인할 필요가 있다.",
+        "sources": [
+          [
+            "BBC 현지 집계",
+            "https://www.bbc.com/news/articles/ck055pjm7gyno"
+          ],
+          [
+            "AP 기상 상황",
+            "https://apnews.com/article/0eebcec812ed50b7eaac1e8b51618dbe"
+          ]
+        ]
+      },
+      {
+        "id": "tiny",
+        "section": "talk",
+        "title": "16GB 노트북에 들어갈 작은 링도 나올까",
+        "tag": "허깅페이스 · 출시 요청",
+        "body": "내장 그래픽과 메모리 16GB를 쓰는 한 이용자가 링 3.3 공개 뒤 소형 모델 타이니의 후속작을 요청했다. 추론과 도구 사용의 개선을 작은 모델에서도 보고 싶다는 바람이다. 다른 참여자도 작은 모델에 대한 기대를 보였다. 이 대화에서 개발사의 출시 약속은 확인되지 않았다.",
+        "sources": [
+          [
+            "타이니 후속작 요청과 댓글",
+            "https://huggingface.co/inclusionAI/Ling-3.3-flash/discussions/4"
+          ],
+          [
+            "모델 구성",
+            "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+          ]
+        ],
+        "related": "ling",
+        "notes": [
+          [
+            "Editor's Note",
+            "토큰마다 모델 일부만 계산해도, 다음 토큰에 어느 부분이 필요할지 몰라 전체 가중치를 불러올 공간이 필요하다. 노트북에서 쓸 모델을 고를 때는 파일 크기와 긴 대화 중 최대 메모리를 함께 살펴보자."
+          ]
+        ]
+      },
+      {
+        "id": "mac",
+        "section": "talk",
+        "title": "M4 프로에서 풀리 1.5를 돌려 본 개발자가 잰 속도",
+        "tag": "허깅페이스 · 직접 측정",
+        "body": "한 개발자는 이전 버전의 실행기를 고쳐 압축 가중치를 직접 읽게 했다. 메모리 24GB인 M4 프로에서 준비 실행을 마친 뒤 짧은 문장을 생성할 때 초당 25.4토큰을 기록했고, 여러 시험을 통틀어 MLX가 사용한 최대 활성 메모리는 9.12GiB였다고 전했다.",
+        "sources": [
+          [
+            "개발자 측정 기록",
+            "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/discussions/2"
+          ],
+          [
+            "실행기 변경 제안",
+            "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B/discussions/3"
+          ]
+        ],
+        "related": "puli",
+        "notes": [
+          [
+            "Editor's Note",
+            "앱을 처음 켤 때 걸린 시간은 이 속도에 들어가지 않는다. 음성 비서용으로 고를 때는 질문이 끝난 뒤 첫 단어가 나올 때까지의 시간도 따로 재 보자."
+          ]
+        ]
+      },
+      {
+        "id": "delay",
+        "section": "talk",
+        "title": "10초짜리 음성을 처리하는 데 37.7초가 걸린 곳",
+        "tag": "GitHub · 문제 해결",
+        "body": "에코에서 음성 비서의 응답이 늦어진다는 제보에 개발자가 서버 쪽 처리를 확인해 보라고 제안했다. 제보자가 재 보니 오디오는 끊김 없이 도착했지만 서버의 음성 구간 판별 모듈이 10초 분량을 처리하는 데 37.7초가 걸렸다. 같은 장비에서 다른 버전의 배포 파일로 시험하자 0.24초가 걸렸다고 한다.",
+        "sources": [
+          [
+            "개발자 답글",
+            "https://github.com/Gamer92000/echo-dot-assist/issues/416#issuecomment-8004747739"
+          ],
+          [
+            "제보자의 후속 실험",
+            "https://github.com/Gamer92000/echo-dot-assist/issues/416#issuecomment-8009097121"
+          ]
+        ],
+        "related": "echo",
+        "notes": [
+          [
+            "Editor's Note",
+            "버전과 빌드 방식이 함께 달라진 사례다. 원인을 좁히려면 같은 녹음의 전송 시간과 판별 시간을 분리하고, 같은 버전에서도 설치 방식에 따라 차이가 있는지 살펴보자."
+          ]
+        ]
+      },
+      {
+        "id": "handover",
+        "section": "talk",
+        "title": "클로드 코드에서 하던 일을 코덱스로 넘길 때 남긴 문서 세 개",
+        "tag": "긱뉴스 · 국내 제작기",
+        "body": "옵스 하네스 제작자는 집에 둔 맥으로 외부에서 개발하면서 여러 프로젝트를 한곳에서 관리할 필요를 느꼈다고 썼다. 작업을 마칠 때 프로젝트별로 현재 상태와 결정 사항, 작업 기록을 마크다운 문서에 나눠 남긴다. 사용자가 바로잡은 내용을 다음 작업의 규칙으로 저장할지도 묻는다.",
+        "sources": [
+          [
+            "긱뉴스 제작자 원글",
+            "https://news.hada.io/topic?id=39555"
+          ],
+          [
+            "저장소",
+            "https://github.com/duck-juice/ops-harness"
+          ]
+        ],
+        "notes": [
+          [
+            "Editor's Note",
+            "음성 실험을 이어받게 한다면 모델 이름과 결과표만 남겨 보고, 다음에는 평가에서 제외한 녹음과 제외 이유까지 넘겨 보자. 같은 표본 수로 결과를 재현하는지가 인수인계의 기준이 된다."
+          ]
+        ]
+      }
+    ],
+    "footer": "한국시간 2026년 12월 26일 08:09 기준 · 직전 24시간의 네이버 뉴스와 RSS 보도를 중심으로 23일 아침 이후의 주요 발표를 함께 살폈다. 정부 자료와 기업 공지, 모델 카드, GitHub 및 커뮤니티 원문을 대조했다. 해외 날짜는 현지 기준이다."
+  },
+  {
     "date": "2026-12-23",
     "edition": "아침판",
     "time": "08:00",
