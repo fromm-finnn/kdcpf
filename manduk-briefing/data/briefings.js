@@ -527,6 +527,968 @@ window.BRIEFING_ISSUES = [
     "footer": "한국시간 2026년 12월 26일 08:09 기준 · 직전 24시간의 네이버 뉴스와 RSS 보도를 중심으로 23일 아침 이후의 주요 발표를 함께 살폈다. 정부 자료와 기업 공지, 모델 카드, GitHub 및 커뮤니티 원문을 대조했다. 해외 날짜는 현지 기준이다."
   },
   {
+    "date": "2026-12-25",
+    "edition": "아침판",
+    "title": "ChatGPT·Codex에 스테레오 음향 생성\n영상과 게임의 장면에 맞춰 효과음 편집",
+    "intro": "OpenAI가 24일 ChatGPT와 Codex에 스테레오 음향 생성을 추가했다. 제작자는 영상이나 게임에 효과음과 환경음을 겹쳐 넣고, 화면 속 사건에 맞춰 각 소리의 타이밍을 다듬을 수 있다. 출시 공지 기준 유료 ChatGPT 요금제의 웹과 데스크톱에서 쓸 수 있다. 이 호는 12월 26일 보완 발행했다.",
+    "introSources": [
+      [
+        "OpenAI 개발자 포럼 발표",
+        "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015"
+      ],
+      [
+        "음향 생성 사용 안내",
+        "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+      ]
+    ],
+    "followups": [
+      "openai-stereo-sound",
+      "sensenova-q4-q8",
+      "korea-ai-ip-plan",
+      "kinshasa-floods"
+    ],
+    "rail": [
+      {
+        "title": "새 모델과 개발 도구",
+        "entries": [
+          "actively-act-1",
+          "comfyui-050",
+          "ollama-04026",
+          "crush-120"
+        ]
+      },
+      {
+        "title": "개발자 반응",
+        "entries": [
+          "sound-midi-forum",
+          "strata-edit-observation",
+          "glm-smaller-request"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "Project Fruit 시연의 소리 세 개를 화면에 맞추기",
+      "body": "직접 만든 6초 분량의 공개 Project Fruit 시연 영상에서 카드 선택, 조합 완료, 결과 등장 시점을 적는다. Sound로 종이 넘김과 나무 조각이 맞물리는 소리, 짧은 알림음을 만들고 효과음별 위치와 크기를 조절한다. 소리만 듣고 적은 사건 순서가 영상과 일치하는지, 헤드폰과 스피커 모두에서 알림이 배경음에 묻히지 않는지 확인한다.",
+      "sources": [
+        [
+          "공개 프로젝트 목록",
+          "https://fromm-finnn.github.io/kdcpf/#/projects"
+        ],
+        [
+          "Sound 사용 안내",
+          "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "별은 2026년 12월 26일 GitHub API 조회 시점의 누적 수입니다. 릴리스 공개일은 한국시간 기준입니다.",
+      "talk": "취재 마감 전에 작성된 포럼·GitHub·Hugging Face 원글과 댓글을 사용했습니다. 직접 시험과 기대·의견을 표시했습니다."
+    },
+    "entries": [
+      {
+        "id": "openai-stereo-sound",
+        "section": "tech",
+        "title": "스테레오 효과음·환경음, 한 장면 안에서 여러 소리로 편집",
+        "tag": "12월 24일 12:31 KST · 웹·데스크톱 · 유료 요금제",
+        "body": "OpenAI가 음향 생성 모델을 ChatGPT와 Codex에 연결했다. 효과음, 환경음, 악기 연주, 말소리를 스테레오로 만들어 여러 겹으로 배치할 수 있다. 회사는 GPT-6.3 Astra와 함께 쓸 때 영상 속 사건에 소리 타이밍을 맞추고 각 소리를 수정할 수 있다고 설명했다.",
+        "sources": [
+          [
+            "OpenAI 12월 24일 발표",
+            "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015"
+          ],
+          [
+            "사용 조건과 단계",
+            "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+          ],
+          [
+            "Sound 시스템 카드",
+            "https://deploymentsafety.openai.com/sound/introduction"
+          ]
+        ],
+        "notes": [
+          [
+            "이용 조건",
+            "출시 공지에 따르면 유료 ChatGPT 요금제의 웹·데스크톱에서 사용할 수 있다. 작업에 소리를 추가한 뒤 결과물을 재생해 영상의 각 사건과 효과음이 맞는지 검토할 수 있다."
+          ]
+        ],
+        "related": "sound-midi-forum"
+      },
+      {
+        "id": "sensenova-q4-q8",
+        "section": "tech",
+        "title": "SenseNova-Decision 4B, 2.763GB짜리 4비트 가중치 추가",
+        "tag": "12월 24일 12:54 KST · Apache 2.0",
+        "body": "센스노바가 텍스트·이미지·영상을 보고 선택지별 확률이나 사건이 일어난 구간을 내는 모델의 경량 파일을 공개했다. 8비트 가중치는 약 4.502GB, 4비트는 약 2.763GB다. 양쪽 모두 약 0.672GB의 공용 시각 처리 파일이 추가로 필요하다.",
+        "sources": [
+          [
+            "12월 24일 공개 기록과 실행 조건",
+            "https://github.com/OpenSenseNova/SenseNova-Decision/blob/757d60d89cd1759679ca64eee1ab281520644e58/README.md"
+          ],
+          [
+            "Hugging Face 4비트 모델",
+            "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q4"
+          ],
+          [
+            "Hugging Face 8비트 모델",
+            "https://huggingface.co/sensenova/SenseNova-Decision-4B-GGUF-Q8"
+          ]
+        ],
+        "notes": [
+          [
+            "로컬 체험",
+            "C++ 실행 환경은 Linux·Windows의 NVIDIA CUDA나 Apple 실리콘의 Metal을 지원한다. 공개 포트폴리오 영상에서 장면 전환 시작·끝 시간을 두 가중치로 비교할 수 있다. 파일 크기 외에 실행 메모리도 따로 측정해야 한다."
+          ]
+        ]
+      },
+      {
+        "id": "actively-act-1",
+        "section": "tech",
+        "title": "Actively, 영업 업무에 맞춘 ACT-1 공개",
+        "tag": "12월 25일 06:35 KST · 상용 특화 모델",
+        "body": "Actively가 영업 이메일 초안이나 고객 미팅 준비에 초점을 맞춘 모델을 발표했다. 회사의 SalesBench 평가에서 ACT-1은 58.0%, GPT-6.3 Astra는 57.3%를 기록했다. 같은 평가의 과제당 추정 비용은 각각 0.033달러와 0.96달러로, 실제 구매 가격과 구분해서 봐야 한다.",
+        "sources": [
+          [
+            "Actively 모델 및 자체 평가",
+            "https://www.actively.ai/model"
+          ],
+          [
+            "시각이 명시된 공식 보도자료",
+            "https://www.prnewswire.com/news-releases/actively-ai-releases-act-1-the-first-specialized-model-for-sales-and-customer-facing-work-that-outperforms-frontier-models-302974918.html"
+          ]
+        ],
+        "notes": [
+          [
+            "비교 범위",
+            "영업용 과제에 맞춘 자체 시험이다. 다른 분야에 적용할 때는 새 데이터로 정확도와 비용을 다시 잰다."
+          ]
+        ]
+      },
+      {
+        "id": "comfyui-050",
+        "section": "git",
+        "title": "ComfyUI 0.50.0 · 이미지 확대 모델과 GPU 실행 경로 개선",
+        "tag": "12월 24일 08:44 KST · 정식 릴리스",
+        "body": "Kandinsky ImageSR 2.0 지원이 추가됐고, 일부 연산을 AMD HIP에서도 활용하도록 바꿨다. 직접 만든 포트폴리오 썸네일의 작은 글자와 물체 경계가 확대 전후에 얼마나 선명한지 같은 입력에서 비교할 수 있다.",
+        "sources": [
+          [
+            "ComfyUI 0.50.0 변경 내역",
+            "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+          ],
+          [
+            "저장소 · GPL 3.0",
+            "https://github.com/Comfy-Org/ComfyUI"
+          ]
+        ],
+        "stars": 153113
+      },
+      {
+        "id": "ollama-04026",
+        "section": "git",
+        "title": "Ollama 0.40.26 · Muse Glimmer의 도구 호출 개선",
+        "tag": "12월 24일 13:43 KST · 정식 릴리스",
+        "body": "Muse Glimmer 1.0·1.5의 도구 호출 처리를 개선했다. 애플 실리콘의 MLX 환경에서는 클라이언트가 응답을 수정해 다시 보내도 프롬프트 캐시를 유지한다. 이전에 처리한 입력을 다시 쓰는 기능이다. 공개 Daily Brief 목록을 읽는 작은 도구로 호출 성공률과 연속 응답 시간을 비교할 수 있다.",
+        "sources": [
+          [
+            "Ollama 변경 내역",
+            "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+          ],
+          [
+            "저장소 · MIT",
+            "https://github.com/ollama/ollama"
+          ]
+        ],
+        "stars": 191464,
+        "related": "strata-edit-observation"
+      },
+      {
+        "id": "crush-120",
+        "section": "git",
+        "title": "Crush 1.2.0 · 편집기에서 사용하고 시작 토큰 절반가량 절약",
+        "tag": "12월 24일 22:12 KST · 정식 릴리스",
+        "body": "ACP라는 연결 규약을 지원해 Zed나 JetBrains처럼 호환되는 편집기에서 Crush 세션을 열 수 있다. 제작진이 제시한 대화 시작 시 기본 프롬프트와 도구 설명 분량은 약 2만 1,700토큰에서 1만 토큰으로 줄었다. 공개 포트폴리오 한 파일을 읽는 데 드는 비용부터 비교하기 좋다.",
+        "sources": [
+          [
+            "Crush 1.2.0 변경과 ACP 설명",
+            "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+          ],
+          [
+            "Crush 저장소",
+            "https://github.com/charmbracelet/crush"
+          ]
+        ],
+        "stars": 29871
+      },
+      {
+        "id": "n8n-376",
+        "section": "git",
+        "title": "n8n 3.7.6 · 배포 오류 메시지에 버전 정보 추가",
+        "tag": "12월 24일 17:27 KST · 정식 릴리스",
+        "body": "워크플로 배포 과정에서 필요한 설정 파일을 찾을 수 없을 때 n8n 버전을 오류 메시지에 적는다. 별도의 로컬 시험 워크플로에서 파일이 빠진 배포의 메시지만 보고 사용 버전을 확인할 수 있는지 점검할 만하다.",
+        "sources": [
+          [
+            "n8n 3.7.6 변경 내역",
+            "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.6"
+          ],
+          [
+            "n8n 저장소",
+            "https://github.com/n8n-io/n8n"
+          ]
+        ],
+        "stars": 215604
+      },
+      {
+        "id": "korea-ai-ip-plan",
+        "section": "kr-ai",
+        "title": "정부, AI 발명·창작의 권리 귀속과 학습 데이터 이용 기준 마련 추진",
+        "tag": "12월 24일 16:17 KST · 정책",
+        "body": "정부가 2027~2031년 제4차 국가지식재산 기본계획을 확정했다. AI를 이용해 만든 발명과 창작물의 권리 귀속 기준을 마련하고, 지식재산 데이터 개방과 분야 특화 AI 개발을 지원할 계획이다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261224134000001"
+          ]
+        ]
+      },
+      {
+        "id": "interx-machine-pilot",
+        "section": "kr-ai",
+        "title": "인터엑스·위아공작기계, 전시회 자율가공 시연을 제조 현장으로 확대 추진",
+        "tag": "12월 24일 08:30 KST · 제조",
+        "body": "두 회사가 전시회에서 시연한 자율가공 기술을 실제 현장에 적용하기 위해 후속 개발에 들어갔다. 전자신문에 따르면 시연 영상은 구미 제조 AI 오픈랩에서 지역 제조기업이 설비와 AI의 작동을 살피는 데 활용된다.",
+        "sources": [
+          [
+            "전자신문 협력 보도",
+            "https://www.etnews.com/20261223000496"
+          ]
+        ]
+      },
+      {
+        "id": "tax-appeals-ai-pilot",
+        "section": "kr-ai",
+        "title": "조세불복 검색·문서 초안 지원 AI, 공공 실증 우수사례로 선정",
+        "tag": "12월 24일 09:00 KST · 공공 실증",
+        "body": "조세심판원과 씨에스리 등으로 구성된 팀이 세금 부과에 이의를 제기할 때 참고할 법령과 사례를 찾고 청구 이유 초안을 작성하는 AI를 실증했다. 심판원 실무자가 사건 기록을 검토하는 도구도 포함됐다. 개발팀은 대상 서비스 네 종류의 최종평가에서 우수 등급을 받았다고 밝혔다.",
+        "sources": [
+          [
+            "전자신문 실증 보도",
+            "https://www.etnews.com/20261223000447"
+          ]
+        ]
+      },
+      {
+        "id": "altman-federal-oversight",
+        "section": "global-ai",
+        "title": "샘 올트먼, AI 피해 방지와 이용 기회를 맡을 미국 연방 감독기구 제안",
+        "tag": "12월 24일 17:18 UTC · 미국 AI 정책",
+        "body": "AP에 따르면 OpenAI 샘 올트먼 최고경영자는 AI가 일부 분야에서 사람을 앞서기 시작했다며 미국의 연방 차원 감독을 강화하자고 제안했다. 새 기구가 중대한 피해 예방과 기술 이용 기회 확대를 함께 맡아야 한다는 주장이다.",
+        "sources": [
+          [
+            "AP 원문",
+            "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f"
+          ],
+          [
+            "ABC의 AP 배포본",
+            "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410"
+          ]
+        ]
+      },
+      {
+        "id": "anthropic-arm-mhs-preview",
+        "section": "global-ai",
+        "title": "앤트로픽·Arm 장비 연결 표준, 클라우드와 반도체 업체도 연구 미리보기 참여",
+        "tag": "12월 24일 00:05 UTC · 산업 표준 후속",
+        "body": "TechRadar는 앤트로픽과 Arm이 공동 개발하는 장비 연결 규격 MHS의 연구 미리보기에 AWS와 Oracle 등이 참여하고 있다고 보도했다. 제조사가 서로 다른 장비도 공통 형식으로 상태와 허용 동작을 알리는 게 목표다. 연구 미리보기는 분야별 연결 방법과 안전 확인 절차를 시험하는 단계다.",
+        "sources": [
+          [
+            "12월 24일 TechRadar 보도",
+            "https://www.techradar.com/pro/we-actually-dont-know-everywhere-it-will-take-us-anthropic-and-arm-want-to-help-take-ai-agents-out-into-the-real-world-could-a-new-generation-of-smarter-more-capable-robots-be-just-around-the-corner"
+          ],
+          [
+            "앤트로픽의 연구 미리보기 설명",
+            "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+          ]
+        ]
+      },
+      {
+        "id": "sky-early-enrollment-decline",
+        "section": "dom",
+        "title": "서울대·고려대·연세대 수시 최초 합격자 2,540명 등록 포기",
+        "tag": "12월 24일 · 입시",
+        "body": "종로학원 집계에서 2027학년도 세 대학의 수시 최초 합격자 7,154명 중 35.5%가 등록을 포기했다. 6년 기준으로 1차 추가 합격 인원이 가장 많은 해다. 모집 단위별 충원 규모는 대학 공지에서 확인할 수 있다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261224130400530"
+          ]
+        ]
+      },
+      {
+        "id": "yun-isang-retrial",
+        "section": "dom",
+        "title": "작곡가 윤이상, 동백림 사건 59년 만에 재심 무죄",
+        "tag": "12월 24일 · 사법",
+        "body": "서울고법이 국가보안법 위반 등 혐의로 옥살이한 작곡가 윤이상의 유죄 부분을 재심에서 파기하고 무죄를 선고했다. 동백림 사건은 1967년 중앙정보부가 유럽 거주 유학생과 교민 등을 간첩 활동에 연루됐다고 발표한 사건이다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261224124800004"
+          ]
+        ]
+      },
+      {
+        "id": "joint-chiefs-first-ruling",
+        "section": "dom",
+        "title": "김명수 전 합참의장 등 4명, 계엄 관련 내란 가담 혐의 1심 무죄",
+        "tag": "12월 24일 · 사법",
+        "body": "서울중앙지법이 12·3 비상계엄 때 내란 중요임무에 가담했다는 혐의로 기소된 김명수 전 합참의장과 군 관계자 3명에게 모두 무죄를 선고했다. 특검은 항소 방침을 밝혔다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261224115051004"
+          ]
+        ]
+      },
+      {
+        "id": "kinshasa-floods",
+        "section": "world",
+        "title": "콩고민주공화국 수도 킨샤사 홍수로 최소 115명 사망",
+        "tag": "12월 24일 · 재난",
+        "body": "현지 당국에 따르면 킨샤사에서 며칠간 이어진 폭우와 홍수로 최소 115명이 숨졌다. 지방 보건 당국은 5,600가구 이상이 피해를 보고 12명이 실종됐다고 집계했다.",
+        "sources": [
+          [
+            "AP 원문",
+            "https://apnews.com/article/91d8e043e8760a68902b659ddaf03b6e"
+          ],
+          [
+            "Boston 25의 AP 배포본",
+            "https://cmg-cmg-tv-10020-prod.cdn.arcpublishing.com/news/world/authorities-congo/MZIA2XHLME6HLPXW6PEKHJGTH4/"
+          ]
+        ]
+      },
+      {
+        "id": "ukraine-world-bank-budget",
+        "section": "world",
+        "title": "우크라이나, 영국 보증으로 세계은행에서 약 12억 달러 확보",
+        "tag": "12월 24일 · 국제 지원",
+        "body": "우크라이나 정부는 영국이 보증한 세계은행 자금 약 12억 달러가 국가 예산에 입금됐다고 발표했다. 이 중 9억 9,750만 달러는 연금 지급에 이미 쓴 예산을 보전하는 데 쓰인다.",
+        "sources": [
+          [
+            "우크라이나 내각 발표",
+            "https://www.kmu.gov.ua/en/news/ukraina-otrymala-blyzko-12-mlrd-dolariv-vid-svitovoho-banku-pid-harantii-uriadu-velykoi-brytanii"
+          ]
+        ]
+      },
+      {
+        "id": "us-christmas-eve-travel",
+        "section": "world",
+        "title": "미국 성탄 전야 폭풍에 항공편 500편 이상 취소",
+        "tag": "12월 24일 19:01 UTC · 교통",
+        "body": "Axios는 미국 북동부 등지의 폭풍으로 24일 보도 시점까지 항공편 500편 넘게 취소되고 수천 편이 지연됐다고 전했다. 취소가 가장 많았던 곳은 뉴욕 라과디아 공항이다.",
+        "sources": [
+          [
+            "Axios 보도",
+            "https://www.axios.com/2026/12/24/flight-delays-christmas-eve"
+          ],
+          [
+            "AP 현장 보도",
+            "https://apnews.com/article/b48c71ef0edba911f00fdfa9872fbc1f"
+          ],
+          [
+            "같은 날 AP 영상 배포본",
+            "https://www.youtube.com/watch?v=U4omot9gqTo"
+          ]
+        ]
+      },
+      {
+        "id": "sound-midi-forum",
+        "section": "talk",
+        "title": "새 음향 기능을 반기는 반응과 기존 MIDI 작업을 우려한 반응",
+        "tag": "12월 24일 UTC · OpenAI 개발자 포럼",
+        "body": "포럼에서 한 사용자는 기존 MIDI 생성 작업이 기대대로 되지 않았다고 보고했다. 음악 개발 도구를 만드는 다른 참여자는 음표 단위로 편집할 수 있는 형식이 필요하다는 의견을 냈다. 또 다른 이용자는 음향 생성이 오래 기다린 기능이라고 반겼다.",
+        "sources": [
+          [
+            "15:06 UTC · 사용자 경험",
+            "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015/9"
+          ],
+          [
+            "15:11 UTC · 개발자 의견",
+            "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015/10"
+          ],
+          [
+            "16:49 UTC · 기대",
+            "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015/12"
+          ]
+        ],
+        "bodyLabel": "직접 경험과 의견",
+        "related": "openai-stereo-sound",
+        "notes": [
+          [
+            "Editor's Note",
+            "바로 재생할 효과음과 음표를 하나씩 편집할 파일은 작업 방식이 다르다. 댓글에서 보고된 동작만으로 모든 계정의 지원 상태나 원인을 알 수는 없다."
+          ]
+        ]
+      },
+      {
+        "id": "strata-edit-observation",
+        "section": "talk",
+        "title": "두 파일을 고치는 작업에서 모델 응답과 실제 도구 호출이 달랐다는 보고",
+        "tag": "12월 24일 21:19 KST · GitHub 사용자 제보",
+        "body": "Strata 사용자가 Muse Glimmer 1.5로 파일 두 개를 수정하는 시험에서 일부 수정 요청이 도구 호출로 전달되지 않았다고 보고했다. 같은 날 댓글에서 참여자들은 실제 파일을 수정하지 않는 시험으로 두 요청이 섞이는 사례도 확인했다고 밝혔다.",
+        "sources": [
+          [
+            "Strata 이슈 원글",
+            "https://github.com/Niko1221/Strata/issues/11397"
+          ],
+          [
+            "같은 날 재현 확인 댓글",
+            "https://github.com/Niko1221/Strata/issues/11397#issuecomment-8033247679"
+          ]
+        ],
+        "bodyLabel": "사용자 재현 보고",
+        "related": "ollama-04026",
+        "notes": [
+          [
+            "Editor's Note",
+            "모델 이름이 같아도 실행 도구에 따라 응답 해석이 달라진다. 공개 예제의 복사본으로 완료 메시지와 실제 변경 파일이 일치하는지 확인할 만하다."
+          ]
+        ]
+      },
+      {
+        "id": "glm-smaller-request",
+        "section": "talk",
+        "title": "GLM-5.4 토론에서 개인 장비용 작은 모델을 요청",
+        "tag": "12월 24일 16:46·18:38 KST · Hugging Face 독자 의견",
+        "body": "가중치 공개 다음 날 모델 저장소의 일부 이용자는 300억~600억 매개변수 규모 모델도 내달라고 제안했다. 개인 장비에서 가볍게 돌릴 수 있는 크기를 바라는 의견이다.",
+        "sources": [
+          [
+            "09:38 UTC · 300억급 요청",
+            "https://huggingface.co/zai-org/GLM-5.4/discussions/7"
+          ],
+          [
+            "07:46 UTC · 600억급 요청",
+            "https://huggingface.co/zai-org/GLM-5.4/discussions/6"
+          ]
+        ],
+        "bodyLabel": "사용자 요청과 기대",
+        "notes": [
+          [
+            "Editor's Note",
+            "가중치가 공개돼도 실행에 필요한 장비는 모델마다 다르다. 발표를 볼 때 다운로드 크기와 구동 메모리를 각각 확인할 만하다."
+          ]
+        ]
+      }
+    ],
+    "footer": "2026년 12월 26일 보완 발행. 취재 기준은 12월 25일 한국시간 오전 8시(12월 24일 23:00 UTC)입니다. 해당 시각까지 공개된 공식 발표와 보도·커뮤니티 원문을 사용했습니다. GitHub 누적 스타는 12월 26일 조회값입니다."
+  },
+  {
+    "date": "2026-12-24",
+    "edition": "아침판",
+    "title": "Z.ai, GLM-5.4 가중치 공개\n약 780GB를 내려받아 자체 서버에 배포",
+    "intro": "Z.ai가 23일 기존에 유료 API로 제공하던 코딩 모델 GLM-5.4의 가중치를 공개했다. 기업과 연구팀은 자체 서버에서 모델을 돌리며 문서나 코드를 처리할 수 있다. 기본 가중치 파일만 약 780GB라, 장비를 갖추기 전에는 API로 작업 적합성을 먼저 확인할 수 있다. 이 호는 12월 26일 보완 발행했다.",
+    "introSources": [
+      [
+        "GLM-5.4 모델 카드",
+        "https://huggingface.co/zai-org/GLM-5.4"
+      ],
+      [
+        "12월 23일 공개 기록",
+        "https://huggingface.co/zai-org/GLM-5.4/commits/main"
+      ]
+    ],
+    "followups": [
+      "glm-54-weights",
+      "epoch-laptop-gap",
+      "kaist-ai-course",
+      "un-pollard-interim"
+    ],
+    "rail": [
+      {
+        "title": "새 모델과 개발 도구",
+        "entries": [
+          "pangram-42",
+          "kimi-k32-flash",
+          "ideogram-layerize",
+          "codex-0180"
+        ]
+      },
+      {
+        "title": "개발자 반응",
+        "entries": [
+          "llama-draft-japanese-user",
+          "llama-java-contributor",
+          "glm-template-user"
+        ]
+      }
+    ],
+    "experiment": {
+      "title": "공개 SODA 설명을 읽고 두 각도를 구분할까",
+      "body": "공개 SODA 페이지의 도래 방향과 발화 방향 설명으로 짧은 한국어 문제 8개를 만든다. 같은 문항을 GLM-5.4 API와 실행 가능한 소형 공개 모델에 주고 방향 이름·근거 문장·응답 시간을 나란히 기록한다. 두 모델의 정확도와 실행 환경을 따로 적는다.",
+      "sources": [
+        [
+          "공개 SODA 프로젝트",
+          "https://fromm-finnn.github.io/kdcpf/#/project/proj-soda"
+        ],
+        [
+          "GLM-5.4 API 개요",
+          "https://docs.z.ai/guides/llm/glm-5.4"
+        ],
+        [
+          "Epoch AI 노트북 평가",
+          "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        ]
+      ]
+    },
+    "notes": {
+      "git": "별은 2026년 12월 26일 GitHub API 조회 시점의 누적 수입니다. 릴리스 공개일은 한국시간 기준입니다.",
+      "talk": "취재 마감 전에 작성된 GitHub 원글과 댓글에서 개별 재현과 기여자 보고를 골랐습니다."
+    },
+    "entries": [
+      {
+        "id": "glm-54-weights",
+        "section": "tech",
+        "title": "GLM-5.4, API로 쓰던 모델을 자체 서버에 올릴 수 있다",
+        "tag": "12월 23일 UTC · 공개 가중치",
+        "body": "Z.ai가 GLM-5.4 가중치를 공개했다. 중간 신경망 층을 두 번 거치는 구조로 텍스트·이미지·영상 입력을 처리한다. 기본 MXFP8 가중치 파일은 약 780GB다. vLLM 팀이 공개 당일 소개한 배포 예시는 엔비디아 B300 또는 GB300 GPU 여덟 장을 쓴다.",
+        "sources": [
+          [
+            "Hugging Face 모델 카드",
+            "https://huggingface.co/zai-org/GLM-5.4"
+          ],
+          [
+            "가중치 공개 기록",
+            "https://huggingface.co/zai-org/GLM-5.4/commits/main"
+          ],
+          [
+            "vLLM의 12월 23일 배포 예시",
+            "https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-12-23-glm54-day0.md"
+          ],
+          [
+            "GLM-5.4 라이선스",
+            "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/LICENSE"
+          ],
+          [
+            "Z.ai API 요금",
+            "https://docs.z.ai/guides/overview/pricing"
+          ]
+        ],
+        "notes": [
+          [
+            "접근과 비용",
+            "가중치는 GLM-5.4 전용 라이선스로 배포한다. API는 토큰 100만 개당 캐시 미적중 입력 1.40달러, 캐시 적중 입력 0.26달러, 출력 4.40달러다. 자체 실행에는 별도의 장비와 운영 비용이 든다."
+          ]
+        ]
+      },
+      {
+        "id": "pangram-42",
+        "section": "tech",
+        "title": "팽그램 4.2, AI 창작문 누락률을 자체 평가에서 낮췄다",
+        "tag": "12월 23일 · 상용 텍스트 판별",
+        "body": "팽그램이 최신 모델의 생성문을 학습 데이터에 더한 판별기 4.2를 공개했다. 업체가 선별한 긴 AI 창작문 표본에서 놓친 비율은 4.1의 48%에서 0.3%로 줄었다. 업체가 권장하는 입력은 대체로 완전한 문장으로 이뤄진 50단어 이상의 산문이다.",
+        "sources": [
+          [
+            "평가 모델 카드",
+            "https://www.pangram.com/research/model-card/pangram-4-2"
+          ],
+          [
+            "웹 체험과 요금",
+            "https://www.pangram.com/pricing"
+          ]
+        ],
+        "notes": [
+          [
+            "적용의 한계",
+            "표본별 오판 가능성이 있다. 교육 현장에서는 작성 과정과 원본 초안 등 추가 증거를 함께 검토해야 한다."
+          ]
+        ]
+      },
+      {
+        "id": "kimi-k32-flash",
+        "section": "tech",
+        "title": "키미 K3.2 플래시, 이미지·영상까지 읽는 경량 모델 순차 배포",
+        "tag": "12월 22일 · 키미 웹·앱·Work·Code",
+        "body": "문샷 AI가 K3.2 플래시를 공개했다. 텍스트와 이미지·영상을 최대 100만 토큰 분량까지 받아 문서 처리나 자료 분류에 쓰도록 설계했다. 회사가 예고한 API 단가는 토큰 100만 개당 입력 0.30달러, 출력 1.20달러다.",
+        "sources": [
+          [
+            "키미 기술 발표",
+            "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+          ]
+        ],
+        "notes": [
+          [
+            "체험 조건",
+            "발표 당시 자체 서비스부터 배포했고 공개 가중치와 API는 뒤이어 제공할 계획이라고 밝혔다."
+          ]
+        ]
+      },
+      {
+        "id": "ideogram-layerize",
+        "section": "tech",
+        "title": "아이디오그램, 한 장의 포스터를 배경과 수정할 요소로 분리",
+        "tag": "12월 22일 · 상용 이미지 API",
+        "body": "Layerize 4.6은 합쳐진 이미지에서 배경과 개별 요소를 분리한다. Runware API 문서에는 일부 텍스트를 편집 가능한 형태로 돌려주는 옵션도 있다. fal의 요금은 배경을 포함한 입력 한 장에 0.04달러, 분리한 전경 레이어 한 개당 0.03달러다.",
+        "sources": [
+          [
+            "Runware 12월 22일 사용 가이드",
+            "https://runware.ai/docs/models/ideogram-4-6-layerize/guides/layer-decomposition"
+          ],
+          [
+            "fal 체험과 단가",
+            "https://fal.ai/models/ideogram/v4.6/layerize"
+          ]
+        ],
+        "notes": [
+          [
+            "포트폴리오 실험",
+            "직접 만든 프로젝트 소개 이미지의 제목과 배경을 분리해 본다. 제목만 바꿀 때 아래에 가려졌던 배경이 원본처럼 복원되는지 확인한다."
+          ]
+        ]
+      },
+      {
+        "id": "codex-0180",
+        "section": "git",
+        "title": "Codex 0.180.0 · 스크립트에서 추론 강도 지정",
+        "tag": "12월 23일 KST · 정식 릴리스",
+        "body": "터미널의 자동 실행과 코드 리뷰에서 추론 강도를 명시할 수 있고, 오래 걸리는 MCP 작업의 진행 상황도 볼 수 있다. 공개 Daily Brief의 작은 검수 작업에서 추론 강도별 소요 시간과 잘못된 원문 연결 탐지 건수를 비교하기 좋다.",
+        "sources": [
+          [
+            "Codex 0.180.0 변경 내역",
+            "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+          ],
+          [
+            "저장소 · Apache 2.0",
+            "https://github.com/openai/codex"
+          ]
+        ],
+        "stars": 140117
+      },
+      {
+        "id": "llama-b13638",
+        "section": "git",
+        "title": "llama.cpp b13638 · Inkling 2 실행 중 불필요한 복사 감소",
+        "tag": "12월 23일 KST · 사전 빌드",
+        "body": "호환되는 GPU 연산 경로에서 Inkling 2의 중간 상태를 복사하는 횟수를 줄였다. 공개 변경 내역의 RTX 5090 CUDA 실험에서 Inkling 2 Mini 4비트 모델의 128토큰 출력은 초당 163.8개에서 166.6개로 늘었다. 이 수치는 해당 장비와 설정에 한정된다.",
+        "sources": [
+          [
+            "b13638 변경 내역",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13638"
+          ],
+          [
+            "저장소 · MIT",
+            "https://github.com/ggml-org/llama.cpp"
+          ]
+        ],
+        "stars": 140770
+      },
+      {
+        "id": "opencode-native-preview",
+        "section": "git",
+        "title": "OpenCode 네이티브 미리보기 · Windows ARM64와 Alpine 빌드 추가",
+        "tag": "12월 24일 02:54 KST · 사전 출시",
+        "body": "Rust로 만든 터미널 클라이언트의 9번째 미리보기에 Windows ARM64용 서명된 설치 파일와 Alpine 등에서 쓰는 정적 Linux 빌드가 추가됐다. 개발팀은 플랫폼별 대화형 검증이 진행 중이라고 밝혔다. 공개 포트폴리오의 변경 내역 탐색과 재시작 뒤 세션 복원부터 확인하기 좋다.",
+        "sources": [
+          [
+            "preview.9 변경과 지원 환경",
+            "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
+          ],
+          [
+            "저장소 · MIT",
+            "https://github.com/anomalyco/opencode"
+          ]
+        ],
+        "stars": 236486
+      },
+      {
+        "id": "fastmcp-ts-121",
+        "section": "git",
+        "title": "FastMCP TypeScript 1.21 · 어떤 입력 항목이 틀렸는지 도구 응답에 표시",
+        "tag": "12월 24일 00:17 KST · 정식 릴리스",
+        "body": "도구 인수의 형식이 맞지 않으면 실패 결과에 항목 이름이 실린다. 호출 오류를 잡는 클라이언트는 새 오류 유형과 결과 형식을 확인해야 한다. 공개 브리핑의 읽기 전용 날짜 검색 예제로 잘못된 날짜를 보냈을 때 오류가 이해하기 쉬운지 확인할 수 있다.",
+        "sources": [
+          [
+            "TypeScript 1.21.0 변경 내역",
+            "https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.21.0"
+          ],
+          [
+            "저장소 · Apache 2.0",
+            "https://github.com/PrefectHQ/fastmcp"
+          ]
+        ],
+        "stars": 29129
+      },
+      {
+        "id": "msit-research-ai",
+        "section": "kr-ai",
+        "title": "과기정통부, 연구·행정에 AI 쓰는 방안 놓고 68개 학회와 논의",
+        "tag": "12월 23일 · 연구 정책",
+        "body": "과기정통부는 연구과제 평가와 연구비 집행 점검에 AI를 쓰는 구상을 설명했다. 논문 수 같은 정량 지표 중심 평가를 개편하고 연구의 독창성과 파급효과를 더 깊게 살피겠다고 밝혔다. 학회 측은 데이터 축적과 연구 기반 시설 공동 활용을 제안했다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223015200017"
+          ]
+        ]
+      },
+      {
+        "id": "kaist-ai-course",
+        "section": "kr-ai",
+        "title": "KAIST, 내년 봄 강의계획서에 과제별 AI 활용 기준 제시",
+        "tag": "12월 23일 · 교육",
+        "body": "KAIST는 활동에 따라 AI 미사용, 보조 활용, 핵심 활용으로 나눠 수업 기준을 표시할 계획이다. 같은 수업에서도 독자 풀이를 확인하는 평가와 보조 활용을 허용하는 보고서의 기준을 다르게 안내할 수 있다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223099300063"
+          ]
+        ]
+      },
+      {
+        "id": "enhans-ai-survey",
+        "section": "kr-ai",
+        "title": "기업 AI 실태 조사, 부서 간 확대에는 업무 규칙과 시스템 연결이 관건",
+        "tag": "12월 23일 · 기업 조사",
+        "body": "인핸스가 국내 기업·기관 종사자 1,035명 설문과 AI 프로젝트 경험자 166명의 후속 조사 결과를 공개했다. 후속 응답자 105명은 다른 부서로 확대하려면 업무 규칙이나 시스템 연결의 재설계, 상당한 재구축 또는 별도 프로젝트가 필요하리라 내다봤다.",
+        "sources": [
+          [
+            "한스경제 조사 보도",
+            "https://www.hansbiz.co.kr/news/articleView.html?idxno=897647"
+          ]
+        ]
+      },
+      {
+        "id": "epoch-laptop-gap",
+        "section": "global-ai",
+        "title": "48GB 노트북급 공개 모델의 ECI 기록, 최전선 점수까지 평균 11.2개월",
+        "tag": "12월 22일 UTC · 독립 평가",
+        "body": "Epoch AI가 2024년 1월 이후 400억 매개변수 미만 공개 가중치 모델의 최고점 추세와 전체 최고점 추세를 비교했다. 공개 모델 추세가 같은 종합점수에 도달하는 데 평균 11.2개월이 걸렸고, 90% 신뢰구간은 9.8~12.2개월이었다. 연구진은 상위 3개 모델을 48GB 맥북 프로에서 코딩 작업으로 시험했다.",
+        "sources": [
+          [
+            "Epoch AI 분석 원문과 방법",
+            "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+          ]
+        ],
+        "notes": [
+          [
+            "수치 읽는 법",
+            "ECI는 여러 평가를 합친 성능 지표다. 실제 실행 속도나 특정 한국어 업무에서의 정확도는 기기와 모델을 맞춰 따로 재야 한다."
+          ]
+        ]
+      },
+      {
+        "id": "colorado-ai-dismissal",
+        "section": "global-ai",
+        "title": "미 법무부, 콜로라도의 폐지된 AI 차별 방지법 관련 소송 취하",
+        "tag": "12월 23일 · 미국 규제",
+        "body": "미 법무부는 콜로라도가 기존 법을 폐지하고 새 법으로 대체한 뒤 관련 소송을 자발적으로 취하했다고 밝혔다. 같은 법을 다퉜던 xAI도 취하했다. 고용 등에서 AI가 내린 판단을 규율하는 주 법률에 대해선 개별 법안과 적용 시점을 확인해야 한다.",
+        "sources": [
+          [
+            "미 법무부 12월 23일 발표",
+            "https://www.justice.gov/opa/pr/justice-department-secures-relief-colorados-algorithmic-discrimination-law"
+          ],
+          [
+            "블룸버그 로 보도",
+            "https://news.bloomberglaw.com/artificial-intelligence/musk-led-suit-challenging-colorado-ai-law-ends-as-doj-drops-out"
+          ]
+        ]
+      },
+      {
+        "id": "india-whatsapp-ai",
+        "section": "global-ai",
+        "title": "인도 경쟁 당국, 왓츠앱의 외부 AI 에이전트 차단 문제 검토",
+        "tag": "12월 22일 · 플랫폼 경쟁",
+        "body": "로이터는 메타가 왓츠앱에서 외부 범용 AI 비서 접근을 차단한 조치에 대해 인도 경쟁 당국이 시장 지배력 남용 주장에 문제가 있는지 살펴볼 예정이라고 보도했다. 서비스 업체 인스팅트는 이용자에게 자체 앱과 다른 메신저를 안내했다.",
+        "sources": [
+          [
+            "로이터 보도",
+            "https://www.investing.com/news/stock-market-news/exclusivewhatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents-5099690"
+          ],
+          [
+            "Gulf Times의 로이터 배포본 2쪽",
+            "https://www.gulf-times.com/gulftimes/uploads/pdf/2026/12/23/business-20261223-2-1798047603.pdf#page=2"
+          ]
+        ]
+      },
+      {
+        "id": "constitutional-appeal-first",
+        "section": "dom",
+        "title": "헌재, 재판소원 첫 인용으로 녹십자 사건 대법원 판결 취소",
+        "tag": "12월 23일 · 사법",
+        "body": "헌재가 녹십자의 재판소원 청구를 전원일치로 받아들였다. 입찰담합 사건의 상고를 본안 심리 없이 기각한 대법원 판결을 취소했다. 올해 3월 재판소원 제도 도입 이후 첫 인용 사례다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223133952004"
+          ]
+        ]
+      },
+      {
+        "id": "jeju-hail-recovery",
+        "section": "dom",
+        "title": "우박 피해 서귀포 남원·성산·표선, 특별재난지역으로 선포",
+        "tag": "12월 23일 · 재난 복구",
+        "body": "정부는 12월 5~6일 호우·우박·강풍 피해를 입은 제주 서귀포의 세 읍·면을 특별재난지역으로 정했다. 지자체가 부담할 복구비 일부에 국비가 추가로 투입된다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223138700530"
+          ]
+        ]
+      },
+      {
+        "id": "health-insurance-2027",
+        "section": "dom",
+        "title": "내년 실손보험료 평균 조정률 9.2% 수준으로 발표",
+        "tag": "12월 23일 · 생활비",
+        "body": "손해보험협회가 2027년 1~4세대 실손의료보험 보험료의 평균 인상률을 약 9.2%로 산출했다고 밝혔다. 가계가 체감할 금액은 가입한 상품과 계약 조건에 따라 달라진다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223131400002"
+          ]
+        ]
+      },
+      {
+        "id": "kospi-close-dec23",
+        "section": "dom",
+        "title": "코스피 5,223.44 마감, 전 거래일보다 0.97% 상승",
+        "tag": "12월 23일 · 증시",
+        "body": "한국거래소 기준 코스피가 전 거래일보다 50.03포인트 올랐다. 증권가에서는 정부 기금의 단계적 투입이 증시에 미친 영향을 두고 견해가 엇갈렸다.",
+        "sources": [
+          [
+            "연합뉴스 원문",
+            "https://www.yna.co.kr/view/AKR20261223141900008"
+          ]
+        ]
+      },
+      {
+        "id": "un-pollard-interim",
+        "section": "world",
+        "title": "유엔 총회, 캐서린 폴러드를 두 달 임기의 사무총장 대행으로 임명",
+        "tag": "12월 23일 뉴욕 · 국제기구",
+        "body": "유엔 총회가 가이아나 출신 외교관 캐서린 폴러드를 사무총장 대행으로 임명했다. 임기는 2027년 1월 1일부터 2월 28일까지다. 유엔을 이끄는 첫 여성이고, 정식 후임을 정하는 절차는 계속된다.",
+        "sources": [
+          [
+            "유엔 임명 발표",
+            "https://www.un.org/en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general"
+          ],
+          [
+            "유엔 총회 의장 12월 23일 발언",
+            "https://www.un.org/pga/wp-content/uploads/sites/111/2026/12/PGA81-Caretaker-Secretary-General-Appointment-As-Delivered-23-December-2026.pdf"
+          ]
+        ]
+      },
+      {
+        "id": "sudan-blue-nile-displacement",
+        "section": "world",
+        "title": "수단 블루나일주에서 연초 이후 37만 8천 명 넘게 피란",
+        "tag": "12월 23일 · 인도주의",
+        "body": "유엔 국제이주기구 추정으로 수단 남동부 블루나일주의 올해 피란 인구가 37만 8천 명을 넘었다. 유엔은 다르푸르와 코르도판에서도 교전으로 주민의 이동이 이어지고, 일부 지역에 구호가 닿기 어렵다고 밝혔다.",
+        "sources": [
+          [
+            "유엔 정오 브리핑",
+            "https://transcripts.un.org/en/briefing/sg/2026-12-23"
+          ],
+          [
+            "유엔 뉴스 배포본",
+            "https://www.miragenews.com/sudan-escalation-displaces-380000-amid-colossal-1799685/"
+          ],
+          [
+            "유엔 공식 요약",
+            "https://www.un.org/en/sudan-380000-people-now-displaced-escalation-amid-%E2%80%98colossal%E2%80%99-needs"
+          ]
+        ]
+      },
+      {
+        "id": "france-election-dates",
+        "section": "world",
+        "title": "프랑스, 2027년 대선 일정을 4월 11일과 25일로 앞당겨",
+        "tag": "12월 23일 · 선거",
+        "body": "프랑스 정부가 대선 1차 투표와, 결선이 필요한 경우의 2차 투표를 각각 일주일 앞당겼다. 이전 결선 날짜는 노동절 다음 날인 5월 2일이었다.",
+        "sources": [
+          [
+            "AP 보도",
+            "https://apnews.com/article/74736d73915f5c116636f1e6e7b106aa"
+          ],
+          [
+            "ABC의 AP 배포본",
+            "https://abcnews.com/International/wireStory/french-government-moves-presidential-election-1-week-after-139150820"
+          ]
+        ]
+      },
+      {
+        "id": "llama-draft-japanese-user",
+        "section": "talk",
+        "title": "윈도우의 일본어 생성 테스트에서 가속 옵션을 켜자 답이 반복됐다",
+        "tag": "12월 23일 14:01 KST · GitHub 사용자 제보",
+        "body": "llama.cpp 사용자 한 명이 윈도우 Vulkan에서 Muse Glimmer 1.5로 일본어 산문을 만들다가, 짧은 초안을 먼저 만드는 가속 설정을 켠 일부 실행에서 대화가 정상 종료되지 않는 현상을 보고했다. 같은 환경의 코드·도구 응답에서는 양상이 달랐다고 밝혔다.",
+        "sources": [
+          [
+            "사용자 원글",
+            "https://github.com/ggml-org/llama.cpp/issues/35653"
+          ],
+          [
+            "같은 날 추가 비교 실험",
+            "https://github.com/ggml-org/llama.cpp/issues/35653#issuecomment-7991124344"
+          ]
+        ],
+        "bodyLabel": "사용자 재현 보고",
+        "related": "llama-b13638",
+        "notes": [
+          [
+            "Editor's Note",
+            "가속을 평가할 때 속도만 보면 출력이 끝나지 않는 사례를 놓칠 수 있다. 실제로 사용할 언어별 종료율도 함께 기록할 만하다."
+          ]
+        ]
+      },
+      {
+        "id": "llama-java-contributor",
+        "section": "talk",
+        "title": "자바 연동 기여자가 노트북 GPU의 구동 결과를 공유",
+        "tag": "12월 23일 10:58 KST · GitHub 기여자 보고",
+        "body": "llama.cpp의 자바 연결 코드를 기여한 개발자가 Linux 노트북에서 RTX 4060과 소형 Qwen 모델로 반복 실행을 시험한 결과를 공개했다. 기여자는 여러 실행 문맥을 나눈 검사도 거쳤다고 보고했다.",
+        "sources": [
+          [
+            "기여자 원글과 시험 조건",
+            "https://github.com/ggml-org/llama.cpp/issues/35605"
+          ],
+          [
+            "Bytedeco 공개 저장소",
+            "https://github.com/bytedeco/llama.cpp-java"
+          ]
+        ],
+        "bodyLabel": "기여자 자체 시험",
+        "related": "llama-b13638",
+        "notes": [
+          [
+            "Editor's Note",
+            "이 결과는 자바 앱에 모델을 넣을 수 있는지 판단하는 출발점이다. 모델 크기와 장비가 달라지면 같은 처리 속도를 기대하기 어렵다."
+          ]
+        ]
+      },
+      {
+        "id": "glm-template-user",
+        "section": "talk",
+        "title": "GLM-5.4 공개 직후, 도구 호출 형식을 점검한 기여자",
+        "tag": "12월 24일 01:41 KST · Hugging Face 수정 제안",
+        "body": "기여자가 일부 도구 호출 입력에서 모델의 대화 형식을 만드는 템플릿이 중단된다고 보고하고 수정안을 올렸다. 작성자는 여러 형태의 호출을 대조해 스스로 확인했다고 밝혔다.",
+        "sources": [
+          [
+            "Hugging Face 수정 제안 원문",
+            "https://huggingface.co/zai-org/GLM-5.4/discussions/4"
+          ]
+        ],
+        "bodyLabel": "직접 시험과 수정 제안",
+        "related": "glm-54-weights",
+        "notes": [
+          [
+            "Editor's Note",
+            "가중치를 구동한 뒤 실제 사용하는 도구 호출 형식도 따로 검사해야 한다. 이 글은 게시 시점의 기여자 제안이다."
+          ]
+        ]
+      }
+    ],
+    "footer": "2026년 12월 26일 보완 발행. 취재 기준은 12월 24일 한국시간 오전 8시(12월 23일 23:00 UTC)입니다. 해당 시각까지 공개된 공식 발표와 보도·커뮤니티 원문을 사용했습니다. GitHub 누적 스타는 12월 26일 조회값입니다."
+  },
+  {
     "date": "2026-12-23",
     "edition": "아침판",
     "time": "08:00",
